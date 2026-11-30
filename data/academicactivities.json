@@ -1042,6 +1042,15 @@
       "url": "https://link.springer.com/journal/44464"
     },
     {
+      "id": 118,
+      "category": "journal",
+      "name": "Future Business Journal",
+      "publisher": "Springer",
+      "type": "ESCI",
+      "since": "2026-11-28",
+      "url": "https://link.springer.com/journal/43093"
+    },
+    {
       "id": 115,
       "category": "chair",
       "name": "2026 Fall Conference of the Korean Institute of Information Technology, Session 1-OF",
@@ -1059,6 +1068,16 @@
       "publisher": "Korean Society of Industry Convergence (KSIC)",
       "type": "Session Chair",
       "period": "2026-11-26",
+      "url": ""
+    },
+    {
+      "id": 117,
+      "category": "chair",
+      "name": "2026 Winter Conference of the Korea Society for Innovation Management & Economics, General Session 2 (Open Innovation)",
+      "name_ko": "2026 기술경영경제학회 동계학술대회 일반 2 개방형 혁신 세션",
+      "publisher": "Korea Society for Innovation Management & Economics (KOSIME)",
+      "type": "Session Chair",
+      "period": "2026-12-10",
       "url": ""
     }
   ]
