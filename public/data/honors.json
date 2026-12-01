@@ -1372,6 +1372,21 @@
           "level": "phd"
         }
       ]
+    },
+    {
+      "type": "award",
+      "icon": "🏆",
+      "title": "수상작 선정",
+      "title_en": "Award-Winning Paper (Selected)",
+      "event": "2026 한국지식경영학회 추계학술대회",
+      "organization": "한국지식경영학회",
+      "date": "Dec 4",
+      "winners": [
+        {
+          "name": "최인수",
+          "level": "phd"
+        }
+      ]
     }
   ]
 }
