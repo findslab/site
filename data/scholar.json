@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-08",
+  "lastUpdated": "2026-12-01",
   "scholarId": "p9JwRLwAAAAJ",
   "scholarUrl": "https://scholar.google.com/citations?user=p9JwRLwAAAAJ&hl=en",
   "name": "Insu Choi",
@@ -10,15 +10,15 @@
     "Machine Learning"
   ],
   "metrics": {
-    "totalCitations": 343,
-    "citations5y": 343,
+    "totalCitations": 367,
+    "citations5y": 367,
     "hIndex": 12,
     "hIndex5y": 12,
-    "i10Index": 14,
-    "i10Index5y": 14,
+    "i10Index": 15,
+    "i10Index5y": 15,
     "i5Index": 18,
     "gIndex": 17,
-    "eIndex": 10.54,
+    "eIndex": 10.91,
     "mQuotient": 1.71
   },
   "citationsByYear": {
@@ -30,25 +30,25 @@
     "2021": 3
   },
   "pubStats": {
-    "totalPublications": 354,
-    "journals": 85,
+    "totalPublications": 355,
+    "journals": 86,
     "conferences": 263,
     "books": 4,
     "reports": 2,
     "indexing": {
       "scie": 20,
-      "ssci": 24,
+      "ssci": 25,
       "ahci": 0,
       "esci": 1,
       "scopus": 6,
       "otherInternational": 1,
       "kci": 33,
-      "webOfScience": 45
+      "webOfScience": 46
     },
     "firstPubYear": 2017,
     "publicationsByYear": {
       "2027": 14,
-      "2026": 161,
+      "2026": 162,
       "2025": 23,
       "2024": 40,
       "2023": 51,
