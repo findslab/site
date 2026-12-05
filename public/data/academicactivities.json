@@ -1097,6 +1097,26 @@
       "type": "Session Chair",
       "period": "2026-12-10",
       "url": ""
+    },
+    {
+      "id": 121,
+      "category": "chair",
+      "name": "2026 Winter Conference of the Korean Data Analysis Society, Session A2 (Financial Time Series and Forecasting Models)",
+      "name_ko": "2026 한국자료분석학회 동계학술논문발표대회 A2 금융 시계열·예측 모형 세션",
+      "publisher": "Korean Data Analysis Society (KDAS)",
+      "type": "Session Chair",
+      "period": "2026-12-11",
+      "url": ""
+    },
+    {
+      "id": 122,
+      "category": "discussant",
+      "name": "2026 Fall Conference of the Korean Academic Association of Business Administration, Session 2 (Finance/Accounting/ESG)",
+      "name_ko": "2026 대한경영학회 추계학술대회 세션 2 재무/회계/ESG",
+      "publisher": "Korean Academic Association of Business Administration",
+      "type": "Discussant",
+      "period": "2026-12-04",
+      "url": ""
     }
   ]
 }
