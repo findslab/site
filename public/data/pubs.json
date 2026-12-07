@@ -496,7 +496,7 @@
     "type": "conference",
     "indexing_group": "Domestic Conference",
     "code_label": "C",
-    "published_date": "2027-01-31",
+    "published_date": "2027-01-15",
     "year": 2027,
     "title": "Construction of a Disclosure-Timed Dataset for Predicting Complete Capital Impairment of KOSDAQ Semiconductor Firms",
     "title_ko": "공시 시점을 반영한 코스닥 반도체 기업의 완전자본잠식 예측 데이터 구축",
@@ -516,11 +516,11 @@
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "Kang, Y., Hwang, T., & Choi, I. (2027, January 31). Construction of a disclosure-timed dataset for predicting complete capital impairment of KOSDAQ semiconductor firms [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
-      "mla": "Kang, Yeonsoo, et al. \"Construction of a Disclosure-Timed Dataset for Predicting Complete Capital Impairment of KOSDAQ Semiconductor Firms.\" 2027 Winter Conference of the Korea Society of Computer and Information, 31 Jan. 2027.",
-      "chicago": "Kang, Yeonsoo, Taewon Hwang, and Insu Choi. \"Construction of a Disclosure-Timed Dataset for Predicting Complete Capital Impairment of KOSDAQ Semiconductor Firms.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 31, 2027.",
-      "harvard": "Kang, Y., Hwang, T. & Choi, I. (2027) 'Construction of a disclosure-timed dataset for predicting complete capital impairment of KOSDAQ semiconductor firms', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 31 January.",
-      "vancouver": "Kang Y, Hwang T, Choi I. Construction of a disclosure-timed dataset for predicting complete capital impairment of KOSDAQ semiconductor firms. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 31.",
+      "apa": "Kang, Y., Hwang, T., & Choi, I. (2027, January 15). Construction of a disclosure-timed dataset for predicting complete capital impairment of KOSDAQ semiconductor firms [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
+      "mla": "Kang, Yeonsoo, et al. \"Construction of a Disclosure-Timed Dataset for Predicting Complete Capital Impairment of KOSDAQ Semiconductor Firms.\" 2027 Winter Conference of the Korea Society of Computer and Information, 15 Jan. 2027.",
+      "chicago": "Kang, Yeonsoo, Taewon Hwang, and Insu Choi. \"Construction of a Disclosure-Timed Dataset for Predicting Complete Capital Impairment of KOSDAQ Semiconductor Firms.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 15, 2027.",
+      "harvard": "Kang, Y., Hwang, T. & Choi, I. (2027) 'Construction of a disclosure-timed dataset for predicting complete capital impairment of KOSDAQ semiconductor firms', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 15 January.",
+      "vancouver": "Kang Y, Hwang T, Choi I. Construction of a disclosure-timed dataset for predicting complete capital impairment of KOSDAQ semiconductor firms. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 15.",
       "korean": "강연수, 황태원, 최인수. (2027). 공시 시점을 반영한 코스닥 반도체 기업의 완전자본잠식 예측 데이터 구축. 2027 한국컴퓨터정보학회 동계학술대회 발표논문.",
       "bibtex": "@inproceedings{kang2027construction,\n  title = {{Construction of a Disclosure-Timed Dataset for Predicting Complete Capital Impairment of KOSDAQ Semiconductor Firms}},\n  author = {Kang, Y. and Hwang, T. and Choi, I.},\n  booktitle = {2027 Winter Conference of the Korea Society of Computer and Information (KSCI)},\n  year = {2027},\n}"
     }
@@ -531,8 +531,8 @@
     "code_label": "C",
     "published_date": "2026-12-22",
     "year": 2026,
-    "title": "Persistence and Transitions of Korean Household Financial Portfolio Types: Differences in Household Characteristics by Transition Status and Direction",
-    "title_ko": "한국 가계 금융포트폴리오 유형의 지속과 이동: 이동 여부와 방향에 따른 가구 특성의 차이를 중심으로",
+    "title": "Transitions and Determinants of Household Financial Asset Portfolio Types Using the National Survey of Tax and Benefit",
+    "title_ko": "재정패널조사를 활용한 가구 금융자산 포트폴리오 유형의 전이와 결정요인 분석",
     "authors": [
       10,
       200,
@@ -542,7 +542,7 @@
     "author_marks": [
       "1",
       "1",
-      "1",
+      "2",
       "*"
     ],
     "venue": "2026 Winter Conference of the Korean Statistical Society (KSS)",
@@ -551,13 +551,13 @@
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "Shin, K. S., Kang, D., Lee, E., & Choi, I. (2026, December 22). Persistence and transitions of Korean household financial portfolio types: Differences in household characteristics by transition status and direction [Poster presentation]. 2026 Winter Conference of the Korean Statistical Society.",
-      "mla": "Shin, Kyeong Soo, et al. \"Persistence and Transitions of Korean Household Financial Portfolio Types: Differences in Household Characteristics by Transition Status and Direction.\" 2026 Winter Conference of the Korean Statistical Society, 22 Dec. 2026.",
-      "chicago": "Shin, Kyeong Soo, Donghee Kang, Eunkyung Lee, and Insu Choi. \"Persistence and Transitions of Korean Household Financial Portfolio Types: Differences in Household Characteristics by Transition Status and Direction.\" Poster presented at the 2026 Winter Conference of the Korean Statistical Society, December 22, 2026.",
-      "harvard": "Shin, K.S., Kang, D., Lee, E. & Choi, I. (2026) 'Persistence and transitions of Korean household financial portfolio types: Differences in household characteristics by transition status and direction', poster presented at the 2026 Winter Conference of the Korean Statistical Society, 22 December.",
-      "vancouver": "Shin KS, Kang D, Lee E, Choi I. Persistence and transitions of Korean household financial portfolio types: Differences in household characteristics by transition status and direction. Poster presented at: 2026 Winter Conference of the Korean Statistical Society; 2026 Dec 22.",
-      "korean": "신경수, 강동희, 이은경, 최인수. (2026). 한국 가계 금융포트폴리오 유형의 지속과 이동: 이동 여부와 방향에 따른 가구 특성의 차이를 중심으로. 2026 한국통계학회 동계학술논문발표회 발표논문.",
-      "bibtex": "@inproceedings{shin2026persistence,\n  title = {{Persistence and Transitions of Korean Household Financial Portfolio Types: Differences in Household Characteristics by Transition Status and Direction}},\n  author = {Shin, K. S. and Kang, D. and Lee, E. and Choi, I.},\n  booktitle = {2026 Winter Conference of the Korean Statistical Society (KSS)},\n  year = {2026},\n}"
+      "apa": "Shin, K. S., Kang, D., Lee, E., & Choi, I. (2026, December 22). Transitions and determinants of household financial asset portfolio types using the National Survey of Tax and Benefit [Poster presentation]. 2026 Winter Conference of the Korean Statistical Society.",
+      "mla": "Shin, Kyeong Soo, et al. \"Transitions and Determinants of Household Financial Asset Portfolio Types Using the National Survey of Tax and Benefit.\" 2026 Winter Conference of the Korean Statistical Society, 22 Dec. 2026.",
+      "chicago": "Shin, Kyeong Soo, Donghee Kang, Eunkyung Lee, and Insu Choi. \"Transitions and Determinants of Household Financial Asset Portfolio Types Using the National Survey of Tax and Benefit.\" Poster presented at the 2026 Winter Conference of the Korean Statistical Society, December 22, 2026.",
+      "harvard": "Shin, K.S., Kang, D., Lee, E. & Choi, I. (2026) 'Transitions and determinants of household financial asset portfolio types using the National Survey of Tax and Benefit', poster presented at the 2026 Winter Conference of the Korean Statistical Society, 22 December.",
+      "vancouver": "Shin KS, Kang D, Lee E, Choi I. Transitions and determinants of household financial asset portfolio types using the National Survey of Tax and Benefit. Poster presented at: 2026 Winter Conference of the Korean Statistical Society; 2026 Dec 22.",
+      "korean": "신경수, 강동희, 이은경, 최인수. (2026). 재정패널조사를 활용한 가구 금융자산 포트폴리오 유형의 전이와 결정요인 분석. 2026 한국통계학회 동계학술논문발표회 발표논문.",
+      "bibtex": "@inproceedings{shin2026transitions,\n  title = {{Transitions and Determinants of Household Financial Asset Portfolio Types Using the National Survey of Tax and Benefit}},\n  author = {Shin, K. S. and Kang, D. and Lee, E. and Choi, I.},\n  booktitle = {2026 Winter Conference of the Korean Statistical Society (KSS)},\n  year = {2026},\n}"
     }
   },
   {
