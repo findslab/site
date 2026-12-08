@@ -2,31 +2,6 @@ import { memo, useState, useEffect, useRef, useCallback } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { Home, Music2, X, Minimize2, Maximize2, Play, Pause, List, LayoutGrid, SkipBack, SkipForward } from 'lucide-react'
 
-// Scroll animation hook
-const useScrollAnimation = () => {
-  const ref = useRef<HTMLDivElement>(null)
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    )
-
-    if (ref.current) {
-      observer.observe(ref.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  return { ref, isVisible }
-}
-
 // 화면 크기 체크 hook
 const useIsPC = () => {
   const [isPC, setIsPC] = useState(typeof window !== 'undefined' ? window.innerWidth >= 1024 : true)

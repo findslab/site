@@ -1069,6 +1069,15 @@
       "url": "https://www.mdpi.com/journal/analytics"
     },
     {
+      "id": 123,
+      "category": "journal",
+      "name": "Journal of Open Innovation: Technology, Market, and Complexity",
+      "publisher": "Elsevier",
+      "type": "Scopus",
+      "since": "2026-12-08",
+      "url": "https://www.sciencedirect.com/journal/journal-of-open-innovation-technology-market-and-complexity"
+    },
+    {
       "id": 115,
       "category": "chair",
       "name": "2026 Fall Conference of the Korean Institute of Information Technology, Session 1-OF",

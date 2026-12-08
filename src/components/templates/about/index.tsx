@@ -1,4 +1,4 @@
-import { memo, useState, useEffect, useRef } from 'react'
+import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import { Home } from 'lucide-react'
 
@@ -6,31 +6,6 @@ import { Home } from 'lucide-react'
 import bannerLocation from '@/assets/images/banner/location.webp'
 import bannerLocationM from '@/assets/images/banner/location-m.webp'
 import locationImg from '@/assets/images/location/1.webp'
-
-// Scroll animation hook
-const useScrollAnimation = () => {
-  const ref = useRef<HTMLDivElement>(null)
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    )
-
-    if (ref.current) {
-      observer.observe(ref.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  return { ref, isVisible }
-}
 
 export const LocationTemplate = () => {
 

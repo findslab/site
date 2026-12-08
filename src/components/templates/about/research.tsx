@@ -1,4 +1,4 @@
-import { memo, useState, useEffect, useRef } from 'react'
+import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import { Home } from 'lucide-react'
 
@@ -8,31 +8,6 @@ import bannerIntroM from '@/assets/images/banner/intro-m.webp'
 import fdsImg from '@/assets/images/icons/fds.webp'
 import baImg from '@/assets/images/icons/ba.webp'
 import dimImg from '@/assets/images/icons/dim.webp'
-
-// Scroll animation hook
-const useScrollAnimation = () => {
-  const ref = useRef<HTMLDivElement>(null)
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    )
-
-    if (ref.current) {
-      observer.observe(ref.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  return { ref, isVisible }
-}
 
 // 연구 분야 데이터
 const researchAreas = [

@@ -1,10 +1,10 @@
-import { memo, useState, useEffect, useMemo, useCallback, useRef } from 'react'
+import { memo, useState, useEffect, useMemo, useCallback } from 'react'
+import { FilterPopover, SearchClear } from '@/components/common/FilterPopover'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
   ChevronDown,
   ChevronUp,
   Search,
-  SlidersHorizontal,
   Home,
   FileText,
   MessageSquare,
@@ -33,31 +33,6 @@ const niceAxis = (raw: number) => {
   return { step, max: Math.ceil(target / step) * step }
 }
 
-// Scroll animation hook
-const useScrollAnimation = () => {
-  const ref = useRef<HTMLDivElement>(null)
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    )
-
-    if (ref.current) {
-      observer.observe(ref.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  return { ref, isVisible }
-}
-
 // Color map for filter options - matches actual badge/rendering colors
 const pubFilterColors: Record<string, { bg: string; border: string; text: string }> = {
   'Journal': { bg: '#D6B14D', border: '#D6B14D', text: '#FFFFFF' },
@@ -83,8 +58,6 @@ const pubFilterColors: Record<string, { bg: string; border: string; text: string
 const FilterModal = ({
   filters,
   onChange,
-  onReset,
-  onClose
 }: {
   filters: {
     type: string[];
@@ -93,8 +66,6 @@ const FilterModal = ({
     presentation: string[];
   };
   onChange: (key: keyof typeof filters, value: string) => void;
-  onReset: () => void;
-  onClose: () => void;
 }) => {
   // Color map for filter options - matches actual badge/rendering colors (module-level reference)
   const colors = pubFilterColors
@@ -123,17 +94,7 @@ const FilterModal = ({
   ]
 
   return (
-    <div className="flex flex-col gap-20 p-20">
-      {/* Header with X button */}
-      <div className="flex items-center justify-between">
-        <h3 className="text-base font-bold text-gray-900">Filters</h3>
-        <button
-          onClick={onClose}
-          className="size-28 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-600"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
+    <>
       {sections.map((section) => (
         <div key={section.key} className="flex flex-col gap-16">
           <h4 className="text-sm font-bold text-gray-500">{section.label}</h4>
@@ -176,15 +137,7 @@ const FilterModal = ({
           </div>
         </div>
       ))}
-      <div className="flex justify-end pt-16 border-t border-gray-100">
-        <button
-          onClick={onReset}
-          className="px-16 py-8 text-sm font-medium text-gray-500 hover:text-gray-800 transition-colors"
-        >
-          Reset all filters
-        </button>
-      </div>
-    </div>
+    </>
   )
 }
 
@@ -302,7 +255,6 @@ export const PublicationsTemplate = () => {
     conference: [],
     presentation: [],
   })
-  const [isFilterOpen, setIsFilterOpen] = useState(false)
   const [loading, setLoading] = useState(true)
   const { showModal } = useStoreModal()
 
@@ -467,7 +419,8 @@ export const PublicationsTemplate = () => {
     [authors]
   )
 
-  const filteredPublications = useMemo(() => {
+  // 검색어·필터를 적용한 목록. 필터 팝업의 결과 수 미리보기에도 쓴다.
+  const filterPublications = useCallback((f: typeof filters) => {
     let result = publications
 
     // 검색어 필터링
@@ -484,6 +437,7 @@ export const PublicationsTemplate = () => {
       })
     }
 
+    const filters = f
     // 타입 필터링
     if (filters.type.length > 0) {
       result = result.filter((pub) => filters.type.some(t => t.toLowerCase() === pub.type.toLowerCase()))
@@ -515,7 +469,9 @@ export const PublicationsTemplate = () => {
     }
 
     return result
-  }, [publications, searchTerm, authors, filters])
+  }, [publications, searchTerm, authors])
+
+  const filteredPublications = useMemo(() => filterPublications(filters), [filterPublications, filters])
 
   const publicationsByYear = useMemo(() => {
     const grouped: { [year: number]: Publication[] } = {}
@@ -950,37 +906,14 @@ export const PublicationsTemplate = () => {
 
           {/* Filter & Search */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-12 md:gap-20 relative z-30">
-            <div className="relative">
-              <button
-                onClick={() => setIsFilterOpen(!isFilterOpen)}
-                className={`w-full sm:w-auto flex items-center justify-center gap-8 px-12 md:px-16 py-12 md:py-16 border rounded-xl text-sm md:text-base transition-all ${
-                  isFilterOpen || filters.type.length > 0 || filters.indexing.length > 0 || filters.conference.length > 0 || filters.presentation.length > 0
-                    ? 'bg-primary/5 border-primary text-primary font-medium'
-                    : 'bg-white border-gray-100 text-gray-500 hover:bg-gray-50'
-                }`}
-              >
-                Filters
-                <SlidersHorizontal className="size-16 md:size-20" />
-              </button>
-
-              {/* Filter Popup */}
-              {isFilterOpen && (
-                <>
-                  <div
-                    className="fixed inset-0 z-10"
-                    onClick={() => setIsFilterOpen(false)}
-                  />
-                  <div className="absolute top-[calc(100%+12px)] left-0 w-[calc(100vw-32px)] sm:w-[600px] lg:w-[1000px] max-w-[calc(100vw-32px)] bg-white border border-gray-100 rounded-2xl shadow-xl z-20 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
-                    <FilterModal
-                      filters={filters}
-                      onChange={handleFilterChange}
-                      onReset={handleFilterReset}
-                      onClose={() => setIsFilterOpen(false)}
-                    />
-                  </div>
-                </>
-              )}
-            </div>
+            <FilterPopover
+              applied={filters}
+              onApply={setFilters}
+              countFor={(f) => filterPublications(f).length}
+              widthClass="sm:w-[600px] lg:w-[1000px]"
+            >
+              {(draft, toggle) => <FilterModal filters={draft} onChange={toggle} />}
+            </FilterPopover>
 
             <div className="flex-1 flex items-center px-12 md:px-16 py-12 md:py-16 bg-white border border-gray-100 rounded-xl focus-within:border-primary transition-colors">
               <input
@@ -995,6 +928,7 @@ export const PublicationsTemplate = () => {
                   }
                 }}
               />
+              <SearchClear value={searchTerm} onClear={() => setSearchTerm('')} />
               <Search className="size-16 md:size-20 text-gray-500 shrink-0 ml-8" />
             </div>
             <div className="px-12 md:px-16 py-12 md:py-16 bg-gray-50 border border-gray-100 rounded-xl text-sm md:text-base font-medium text-gray-500 text-center shrink-0">

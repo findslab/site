@@ -1,34 +1,11 @@
-import {memo, useState, useEffect, useRef} from 'react'
+import { memo, useState, useEffect } from 'react'
+import { FilterPopover, SearchClear } from '@/components/common/FilterPopover'
+import { toggleIn } from '@/components/common/filterUtils'
 import { DIRECTOR_NAME_KO } from '@/data/director-common'
 import {Link} from 'react-router-dom'
-import {Home, School, Landmark, FlaskConical, Briefcase, ChevronDown, ChevronUp, Folder, TrendingUp, SlidersHorizontal, X, Search, CheckCircle, Factory} from 'lucide-react'
+import {Home, School, Landmark, FlaskConical, Briefcase, ChevronDown, ChevronUp, Folder, TrendingUp, X, Search, CheckCircle, Factory} from 'lucide-react'
 import bannerProjects from '@/assets/images/banner/projects.webp'
 import bannerProjectsM from '@/assets/images/banner/projects-m.webp'
-
-// Scroll animation hook
-const useScrollAnimation = () => {
-  const ref = useRef<HTMLDivElement>(null)
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    )
-
-    if (ref.current) {
-      observer.observe(ref.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  return { ref, isVisible }
-}
 
 type Project = {
   titleEn: string
@@ -98,13 +75,9 @@ const typeConfig = {
 const FilterModal = ({
   filters,
   onChange,
-  onReset,
-  onClose,
 }: {
   filters: { type: string[]; status: string[] }
   onChange: (key: 'type' | 'status', value: string) => void
-  onReset: () => void
-  onClose: () => void
 }) => {
   const typeOptions = ['government', 'industry', 'institution', 'academic']
   const statusOptions = ['ongoing', 'completed']
@@ -121,17 +94,7 @@ const FilterModal = ({
   }
 
   return (
-    <div className="flex flex-col gap-20 p-20">
-      {/* Header with X */}
-      <div className="flex items-center justify-between">
-        <h3 className="text-base font-bold text-gray-900">Filters</h3>
-        <button
-          onClick={onClose}
-          className="size-28 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-600"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
+    <>
 
       {/* Type Filter */}
       <div className="flex flex-col gap-12">
@@ -195,16 +158,7 @@ const FilterModal = ({
         </div>
       </div>
 
-      {/* Actions */}
-      <div className="flex justify-end pt-16 border-t border-gray-100">
-        <button
-          onClick={onReset}
-          className="px-16 py-8 text-sm font-medium text-gray-500 hover:text-gray-800 transition-colors"
-        >
-          Reset all filters
-        </button>
-      </div>
-    </div>
+    </>
   )
 }
 
@@ -213,7 +167,6 @@ export const ProjectsTemplate = () => {
   const [loading, setLoading] = useState(true)
   const [statsExpanded, setStatsExpanded] = useState(true)
   const [expandedYears, setExpandedYears] = useState<Set<string>>(new Set())
-  const [isFilterOpen, setIsFilterOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [filters, setFilters] = useState<{ type: string[]; status: string[] }>({
     type: [],
@@ -270,34 +223,14 @@ export const ProjectsTemplate = () => {
   // 검색어나 필터가 있을 때 검색 결과가 있는 모든 연도 펼침
   useEffect(() => {
     if (searchQuery.trim() || filters.type.length > 0 || filters.status.length > 0) {
-      const filteredProjs = projects.filter((p) => {
-        if (filters.type.length > 0 && !filters.type.includes(p.type)) return false
-        if (filters.status.length > 0) {
-          const status = getProjectStatus(p.period)
-          if (!filters.status.includes(status)) return false
-        }
-        if (searchQuery.trim()) {
-          const query = searchQuery.toLowerCase()
-          const matchesTitle = p.titleEn.toLowerCase().includes(query) || p.titleKo.toLowerCase().includes(query)
-          const matchesFunding = p.fundingAgency.toLowerCase().includes(query) || (p.fundingAgencyKo?.toLowerCase() || '').includes(query)
-          const matchesPeriod = p.period.includes(query)
-          if (!matchesTitle && !matchesFunding && !matchesPeriod) return false
-        }
-        return true
-      })
-      const yearsWithResults = [...new Set(filteredProjs.map(p => p.period.split('–')[0].trim().slice(0, 4)))]
+      const yearsWithResults = [...new Set(filteredProjects.map(p => p.period.split('–')[0].trim().slice(0, 4)))]
       setExpandedYears(new Set(yearsWithResults))
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchQuery, filters, projects])
 
   const handleFilterChange = (key: 'type' | 'status', value: string) => {
-    setFilters((prev) => {
-      const current = prev[key]
-      const updated = current.includes(value)
-        ? current.filter((v) => v !== value)
-        : [...current, value]
-      return { ...prev, [key]: updated }
-    })
+    setFilters((prev) => toggleIn(prev, key, value))
   }
 
   const handleFilterReset = () => {
@@ -312,7 +245,8 @@ export const ProjectsTemplate = () => {
     return endDate >= today ? 'ongoing' : 'completed'
   }
 
-  const filteredProjects = projects.filter((p) => {
+  // 검색어·필터를 적용한 목록. 필터 팝업의 결과 수 미리보기에도 쓴다.
+  const filterProjects = (filters: { type: string[]; status: string[] }) => projects.filter((p) => {
     if (filters.type.length > 0 && !filters.type.includes(p.type)) return false
     if (filters.status.length > 0) {
       const status = getProjectStatus(p.period)
@@ -327,6 +261,7 @@ export const ProjectsTemplate = () => {
     }
     return true
   })
+  const filteredProjects = filterProjects(filters)
 
   const projectsByYear = filteredProjects.reduce((acc, project) => {
     const year = project.period.split('–')[0].trim().slice(0, 4)
@@ -512,36 +447,13 @@ export const ProjectsTemplate = () => {
 
           {/* Filter & Search - Matching Publications Style Exactly */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-12 md:gap-20 relative z-30">
-            <div className="relative">
-              <button
-                onClick={() => setIsFilterOpen(!isFilterOpen)}
-                className={`w-full sm:w-auto flex items-center justify-center gap-8 px-12 md:px-16 py-12 md:py-16 border rounded-xl text-sm md:text-base transition-all ${
-                  isFilterOpen || filters.type.length > 0 || filters.status.length > 0
-                    ? 'bg-primary/5 border-primary text-primary font-medium'
-                    : 'bg-white border-gray-100 text-gray-500 hover:bg-gray-50'
-                }`}
-              >
-                Filters
-                <SlidersHorizontal className="size-16 md:size-20" />
-              </button>
-
-              {isFilterOpen && (
-                <>
-                  <div
-                    className="fixed inset-0 z-10"
-                    onClick={() => setIsFilterOpen(false)}
-                  />
-                  <div className="absolute top-[calc(100%+12px)] left-0 w-[calc(100vw-32px)] sm:w-[400px] max-w-[calc(100vw-32px)] bg-white border border-gray-100 rounded-2xl shadow-xl z-20 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
-                    <FilterModal
-                      filters={filters}
-                      onChange={handleFilterChange}
-                      onReset={handleFilterReset}
-                      onClose={() => setIsFilterOpen(false)}
-                    />
-                  </div>
-                </>
-              )}
-            </div>
+            <FilterPopover
+              applied={filters}
+              onApply={setFilters}
+              countFor={(f) => filterProjects(f).length}
+            >
+              {(draft, toggle) => <FilterModal filters={draft} onChange={toggle} />}
+            </FilterPopover>
 
             <div className="flex-1 flex items-center px-12 md:px-16 py-12 md:py-16 bg-white border border-gray-100 rounded-xl focus-within:border-primary transition-colors">
               <input
@@ -556,6 +468,7 @@ export const ProjectsTemplate = () => {
                   }
                 }}
               />
+              <SearchClear value={searchQuery} onClear={() => setSearchQuery('')} />
               <Search className="size-16 md:size-20 text-gray-500 shrink-0 ml-8" />
             </div>
             <div className="px-12 md:px-16 py-12 md:py-16 bg-gray-50 border border-gray-100 rounded-xl text-sm md:text-base font-medium text-gray-500 text-center shrink-0">

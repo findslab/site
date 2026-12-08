@@ -27,31 +27,6 @@ import {useStoreModal} from '@/store/modal'
 import type {HonorsData} from '@/types/data'
 import {researchInterests, isDirectorInResearchers, DIRECTOR_NAME_KO} from '@/data/director-common'
 
-// Scroll animation hook
-const useScrollAnimation = () => {
-  const ref = useRef<HTMLDivElement>(null)
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    )
-
-    if (ref.current) {
-      observer.observe(ref.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  return { ref, isVisible }
-}
-
 // Format date from "Dec 5" to "MM-DD" format
 const formatHonorDate = (dateStr: string): string => {
   const monthMap: Record<string, string> = {

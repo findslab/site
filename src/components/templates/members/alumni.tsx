@@ -1,4 +1,4 @@
-import React, {memo, useState, useEffect, useRef, useMemo} from 'react'
+import React, { memo, useState, useEffect, useMemo } from 'react'
 import {Link} from 'react-router-dom'
 import EmptyNote from '@/components/atoms/empty-note'
 import {Home, GraduationCap, Building2, ChevronDown, ChevronUp, FileText, ExternalLink, BookOpen, Lightbulb, Users, ArrowUpDown, ArrowUp, ArrowDown} from 'lucide-react'
@@ -56,31 +56,6 @@ const AlumniPhoto = ({ nameEn, baseUrl, avatar }: { nameEn?: string, baseUrl: st
       <div className="absolute inset-0" />
     </div>
   )
-}
-
-// Scroll animation hook
-const useScrollAnimation = () => {
-  const ref = useRef<HTMLDivElement>(null)
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    )
-
-    if (ref.current) {
-      observer.observe(ref.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  return { ref, isVisible }
 }
 
 type Education = {

@@ -1,36 +1,12 @@
-import { memo, useState, useEffect, useMemo, useRef } from 'react'
+import { memo, useState, useEffect, useMemo } from 'react'
+import { FilterPopover, SearchClear } from '@/components/common/FilterPopover'
 import { Link } from 'react-router-dom'
-import { Award, Trophy, Medal, Home, ChevronDown, ChevronUp, Search, SlidersHorizontal } from 'lucide-react'
+import { Award, Trophy, Medal, Home, ChevronDown, ChevronUp, Search } from 'lucide-react'
 import type { HonorsData, HonorItem } from '@/types/data'
 
 // Image Imports
 import bannerHonors from '@/assets/images/banner/honors.webp'
 import bannerHonorsM from '@/assets/images/banner/honors-m.webp'
-
-// Scroll animation hook
-const useScrollAnimation = () => {
-  const ref = useRef<HTMLDivElement>(null)
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    )
-
-    if (ref.current) {
-      observer.observe(ref.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  return { ref, isVisible }
-}
 
 // Format date from "Dec 5" to "MM-DD" format, or handle date ranges
 const formatDate = (dateStr: string, year?: string): string => {
@@ -66,7 +42,6 @@ export const AboutHonorsTemplate = () => {
   const [honorsData, setHonorsData] = useState<HonorsData>({})
   const [selectedTypes, setSelectedTypes] = useState<('honor' | 'award')[]>([])
   const [searchTerm, setSearchTerm] = useState('')
-  const [isFilterOpen, setIsFilterOpen] = useState(false)
   const [expandedYears, setExpandedYears] = useState<Set<string>>(new Set())
   const [loading, setLoading] = useState(true)
   const [statsExpanded, setStatsExpanded] = useState(true)
@@ -176,10 +151,10 @@ export const AboutHonorsTemplate = () => {
     return years.sort((a, b) => Number(b) - Number(a))
   }, [honorsData, selectedTypes, searchTerm])
 
-  const getFilteredItems = (items: HonorItem[]) => {
-    let filtered = items || []
-    if (selectedTypes.length > 0) {
-      filtered = filtered.filter((item) => selectedTypes.includes(item.type))
+  const getFilteredItems = (items: HonorItem[], types: string[] = selectedTypes) => {
+    let filtered = [...(items || [])]
+    if (types.length > 0) {
+      filtered = filtered.filter((item) => types.includes(item.type))
     }
     if (searchTerm.trim()) {
       const term = searchTerm.toLowerCase()
@@ -345,48 +320,33 @@ export const AboutHonorsTemplate = () => {
         {/* Filter & Search - Unified Design */}
         <div className="mb-20 md:mb-[30px]">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-12 md:gap-20 relative z-30">
-            <div className="relative">
-              <button onClick={() => setIsFilterOpen(!isFilterOpen)}
-                className={`w-full sm:w-auto flex items-center justify-center gap-8 px-12 md:px-16 py-12 md:py-16 border rounded-xl text-sm md:text-base transition-all ${
-                  isFilterOpen || selectedTypes.length > 0 ? 'bg-primary/5 border-primary text-primary font-medium' : 'bg-white border-gray-100 text-gray-500 hover:bg-gray-50'
-                }`}>
-                Filters <SlidersHorizontal className="size-16 md:size-20" />
-              </button>
-              {isFilterOpen && (
+            <FilterPopover
+              applied={{ type: selectedTypes as string[] }}
+              onApply={(f) => setSelectedTypes(f.type as ('honor' | 'award')[])}
+              countFor={(f) => Object.values(honorsData).reduce((n, items) => n + getFilteredItems(items, f.type).length, 0)}
+            >
+              {(draft, toggle) => (
                 <>
-                  <div className="fixed inset-0 z-10" onClick={() => setIsFilterOpen(false)} />
-                  <div className="absolute top-[calc(100%+12px)] left-0 w-[calc(100vw-32px)] sm:w-[400px] max-w-[calc(100vw-32px)] bg-white border border-gray-100 rounded-2xl shadow-xl z-20 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
-                    <div className="flex flex-col gap-20 p-20">
-                      <div className="flex items-center justify-between">
-                        <h3 className="text-base font-bold text-gray-900">Filters</h3>
-                        <button onClick={() => setIsFilterOpen(false)} className="size-28 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-600">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                        </button>
-                      </div>
-                      <div className="flex flex-col gap-12">
-                        <h4 className="text-sm font-bold text-gray-500">Type</h4>
-                        <div className="flex flex-wrap gap-8">
-                          {filterOptions.map((opt) => {
-                            const isActive = selectedTypes.includes(opt.key)
-                            return (
-                              <button key={opt.key} onClick={() => handleFilterToggle(opt.key)}
-                                className="px-12 md:px-16 py-6 md:py-8 rounded-lg text-sm font-medium transition-all border"
-                                style={isActive ? { backgroundColor: opt.color.bg, borderColor: opt.color.bg, color: opt.color.text, boxShadow: '0 1px 3px rgba(0,0,0,0.1)' } : { backgroundColor: 'white', borderColor: '#f0f0f0', color: '#7f8894' }}
-                              >{opt.label}</button>
-                            )
-                          })}
-                        </div>
-                      </div>
-                      <div className="flex justify-end pt-16 border-t border-gray-100">
-                        <button onClick={() => setSelectedTypes([])} className="px-16 py-8 text-sm font-medium text-gray-500 hover:text-gray-800 transition-colors">Reset all filters</button>
-                      </div>
+                  <div className="flex flex-col gap-12">
+                    <h4 className="text-sm font-bold text-gray-500">Type</h4>
+                    <div className="flex flex-wrap gap-8">
+                      {filterOptions.map((opt) => {
+                        const isActive = draft.type.includes(opt.key)
+                        return (
+                          <button key={opt.key} onClick={() => toggle('type', opt.key)}
+                            className="px-12 md:px-16 py-6 md:py-8 rounded-lg text-sm font-medium transition-all border"
+                            style={isActive ? { backgroundColor: opt.color.bg, borderColor: opt.color.bg, color: opt.color.text, boxShadow: '0 1px 3px rgba(0,0,0,0.1)' } : { backgroundColor: 'white', borderColor: '#f0f0f0', color: '#7f8894' }}
+                          >{opt.label}</button>
+                        )
+                      })}
                     </div>
                   </div>
                 </>
               )}
-            </div>
+            </FilterPopover>
             <div className="flex-1 flex items-center px-12 md:px-16 py-12 md:py-16 bg-white border border-gray-100 rounded-xl focus-within:border-primary transition-colors">
               <input type="text" placeholder="Search by title, organization..." className="flex-1 text-sm md:text-base text-gray-700 outline-none min-w-0" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+              <SearchClear value={searchTerm} onClear={() => setSearchTerm('')} />
               <Search className="size-16 md:size-20 text-gray-500 shrink-0 ml-8" />
             </div>
             <div className="px-12 md:px-16 py-12 md:py-16 bg-gray-50 border border-gray-100 rounded-xl text-sm md:text-base font-medium text-gray-500 text-center shrink-0">
