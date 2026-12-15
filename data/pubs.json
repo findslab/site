@@ -248,7 +248,7 @@
     "type": "conference",
     "indexing_group": "Domestic Conference",
     "code_label": "C",
-    "published_date": "2027-01-31",
+    "published_date": "2027-01-15",
     "year": 2027,
     "title": "Detecting Surging Hotspot Areas in Seoul From Search Trends and Exploring Their Predictability",
     "title_ko": "검색 트렌드 기반 서울시 핫플레이스 급등 지역 탐지 및 예측 가능성 탐색",
@@ -270,11 +270,11 @@
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "Park, S., Yu, S., Choi, S., & Choi, I. (2027, January 31). Detecting surging hotspot areas in Seoul from search trends and exploring their predictability [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
-      "mla": "Park, Seyoon, et al. \"Detecting Surging Hotspot Areas in Seoul From Search Trends and Exploring Their Predictability.\" 2027 Winter Conference of the Korea Society of Computer and Information, 31 Jan. 2027.",
-      "chicago": "Park, Seyoon, Saebom Yu, Soomin Choi, and Insu Choi. \"Detecting Surging Hotspot Areas in Seoul From Search Trends and Exploring Their Predictability.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 31, 2027.",
-      "harvard": "Park, S., Yu, S., Choi, S. & Choi, I. (2027) 'Detecting surging hotspot areas in Seoul from search trends and exploring their predictability', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 31 January.",
-      "vancouver": "Park S, Yu S, Choi S, Choi I. Detecting surging hotspot areas in Seoul from search trends and exploring their predictability. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 31.",
+      "apa": "Park, S., Yu, S., Choi, S., & Choi, I. (2027, January 15). Detecting surging hotspot areas in Seoul from search trends and exploring their predictability [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
+      "mla": "Park, Seyoon, et al. \"Detecting Surging Hotspot Areas in Seoul From Search Trends and Exploring Their Predictability.\" 2027 Winter Conference of the Korea Society of Computer and Information, 15 Jan. 2027.",
+      "chicago": "Park, Seyoon, Saebom Yu, Soomin Choi, and Insu Choi. \"Detecting Surging Hotspot Areas in Seoul From Search Trends and Exploring Their Predictability.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 15, 2027.",
+      "harvard": "Park, S., Yu, S., Choi, S. & Choi, I. (2027) 'Detecting surging hotspot areas in Seoul from search trends and exploring their predictability', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 15 January.",
+      "vancouver": "Park S, Yu S, Choi S, Choi I. Detecting surging hotspot areas in Seoul from search trends and exploring their predictability. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 15.",
       "korean": "박세윤, 유새봄, 최수민, 최인수. (2027). 검색 트렌드 기반 서울시 핫플레이스 급등 지역 탐지 및 예측 가능성 탐색. 2027 한국컴퓨터정보학회 동계학술대회 발표논문.",
       "bibtex": "@inproceedings{park2027detecting,\n  title = {{Detecting Surging Hotspot Areas in Seoul From Search Trends and Exploring Their Predictability}},\n  author = {Park, S. and Yu, S. and Choi, S. and Choi, I.},\n  booktitle = {2027 Winter Conference of the Korea Society of Computer and Information (KSCI)},\n  year = {2027},\n}"
     }
@@ -283,7 +283,7 @@
     "type": "conference",
     "indexing_group": "Domestic Conference",
     "code_label": "C",
-    "published_date": "2027-01-31",
+    "published_date": "2027-01-15",
     "year": 2027,
     "title": "An Integrative Literature Review on Irrationality in Financial Decision-Making in the Digital Era",
     "title_ko": "디지털 시대 금융 의사결정 비합리성에 관한 통합 문헌 고찰",
@@ -299,11 +299,11 @@
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I. (2027, January 31). An integrative literature review on irrationality in financial decision-making in the digital era [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
-      "mla": "Choi, Insu. \"An Integrative Literature Review on Irrationality in Financial Decision-Making in the Digital Era.\" 2027 Winter Conference of the Korea Society of Computer and Information, 31 Jan. 2027.",
-      "chicago": "Choi, Insu. \"An Integrative Literature Review on Irrationality in Financial Decision-Making in the Digital Era.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 31, 2027.",
-      "harvard": "Choi, I. (2027) 'An integrative literature review on irrationality in financial decision-making in the digital era', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 31 January.",
-      "vancouver": "Choi I. An integrative literature review on irrationality in financial decision-making in the digital era. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 31.",
+      "apa": "Choi, I. (2027, January 15). An integrative literature review on irrationality in financial decision-making in the digital era [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
+      "mla": "Choi, Insu. \"An Integrative Literature Review on Irrationality in Financial Decision-Making in the Digital Era.\" 2027 Winter Conference of the Korea Society of Computer and Information, 15 Jan. 2027.",
+      "chicago": "Choi, Insu. \"An Integrative Literature Review on Irrationality in Financial Decision-Making in the Digital Era.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 15, 2027.",
+      "harvard": "Choi, I. (2027) 'An integrative literature review on irrationality in financial decision-making in the digital era', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 15 January.",
+      "vancouver": "Choi I. An integrative literature review on irrationality in financial decision-making in the digital era. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 15.",
       "korean": "최인수. (2027). 디지털 시대 금융 의사결정 비합리성에 관한 통합 문헌 고찰. 2027 한국컴퓨터정보학회 동계학술대회 발표논문.",
       "bibtex": "@inproceedings{choi2027integrative,\n  title = {{An Integrative Literature Review on Irrationality in Financial Decision-Making in the Digital Era}},\n  author = {Choi, I.},\n  booktitle = {2027 Winter Conference of the Korea Society of Computer and Information (KSCI)},\n  year = {2027},\n}"
     }
@@ -312,7 +312,7 @@
     "type": "conference",
     "indexing_group": "Domestic Conference",
     "code_label": "C",
-    "published_date": "2027-01-31",
+    "published_date": "2027-01-15",
     "year": 2027,
     "title": "A Systematic Literature Review on User Experience in Data-Driven Financial Services",
     "title_ko": "데이터 기반 금융서비스 사용자 경험에 관한 체계적 문헌 고찰",
@@ -328,11 +328,11 @@
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I. (2027, January 31). A systematic literature review on user experience in data-driven financial services [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
-      "mla": "Choi, Insu. \"A Systematic Literature Review on User Experience in Data-Driven Financial Services.\" 2027 Winter Conference of the Korea Society of Computer and Information, 31 Jan. 2027.",
-      "chicago": "Choi, Insu. \"A Systematic Literature Review on User Experience in Data-Driven Financial Services.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 31, 2027.",
-      "harvard": "Choi, I. (2027) 'A systematic literature review on user experience in data-driven financial services', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 31 January.",
-      "vancouver": "Choi I. A systematic literature review on user experience in data-driven financial services. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 31.",
+      "apa": "Choi, I. (2027, January 15). A systematic literature review on user experience in data-driven financial services [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
+      "mla": "Choi, Insu. \"A Systematic Literature Review on User Experience in Data-Driven Financial Services.\" 2027 Winter Conference of the Korea Society of Computer and Information, 15 Jan. 2027.",
+      "chicago": "Choi, Insu. \"A Systematic Literature Review on User Experience in Data-Driven Financial Services.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 15, 2027.",
+      "harvard": "Choi, I. (2027) 'A systematic literature review on user experience in data-driven financial services', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 15 January.",
+      "vancouver": "Choi I. A systematic literature review on user experience in data-driven financial services. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 15.",
       "korean": "최인수. (2027). 데이터 기반 금융서비스 사용자 경험에 관한 체계적 문헌 고찰. 2027 한국컴퓨터정보학회 동계학술대회 발표논문.",
       "bibtex": "@inproceedings{choi2027systematic,\n  title = {{A Systematic Literature Review on User Experience in Data-Driven Financial Services}},\n  author = {Choi, I.},\n  booktitle = {2027 Winter Conference of the Korea Society of Computer and Information (KSCI)},\n  year = {2027},\n}"
     }
@@ -341,7 +341,7 @@
     "type": "conference",
     "indexing_group": "Domestic Conference",
     "code_label": "C",
-    "published_date": "2027-01-31",
+    "published_date": "2027-01-15",
     "year": 2027,
     "title": "Regime-Dependent Effects of Covariance Shrinkage Estimation and Their Application to Graph Neural Network Forecasting",
     "title_ko": "시장 국면에 따른 공분산 축소 추정의 효과와 그래프 신경망 예측에의 적용",
@@ -357,11 +357,11 @@
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I. (2027, January 31). Regime-dependent effects of covariance shrinkage estimation and their application to graph neural network forecasting [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
-      "mla": "Choi, Insu. \"Regime-Dependent Effects of Covariance Shrinkage Estimation and Their Application to Graph Neural Network Forecasting.\" 2027 Winter Conference of the Korea Society of Computer and Information, 31 Jan. 2027.",
-      "chicago": "Choi, Insu. \"Regime-Dependent Effects of Covariance Shrinkage Estimation and Their Application to Graph Neural Network Forecasting.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 31, 2027.",
-      "harvard": "Choi, I. (2027) 'Regime-dependent effects of covariance shrinkage estimation and their application to graph neural network forecasting', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 31 January.",
-      "vancouver": "Choi I. Regime-dependent effects of covariance shrinkage estimation and their application to graph neural network forecasting. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 31.",
+      "apa": "Choi, I. (2027, January 15). Regime-dependent effects of covariance shrinkage estimation and their application to graph neural network forecasting [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
+      "mla": "Choi, Insu. \"Regime-Dependent Effects of Covariance Shrinkage Estimation and Their Application to Graph Neural Network Forecasting.\" 2027 Winter Conference of the Korea Society of Computer and Information, 15 Jan. 2027.",
+      "chicago": "Choi, Insu. \"Regime-Dependent Effects of Covariance Shrinkage Estimation and Their Application to Graph Neural Network Forecasting.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 15, 2027.",
+      "harvard": "Choi, I. (2027) 'Regime-dependent effects of covariance shrinkage estimation and their application to graph neural network forecasting', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 15 January.",
+      "vancouver": "Choi I. Regime-dependent effects of covariance shrinkage estimation and their application to graph neural network forecasting. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 15.",
       "korean": "최인수. (2027). 시장 국면에 따른 공분산 축소 추정의 효과와 그래프 신경망 예측에의 적용. 2027 한국컴퓨터정보학회 동계학술대회 발표논문.",
       "bibtex": "@inproceedings{choi2027regime,\n  title = {{Regime-Dependent Effects of Covariance Shrinkage Estimation and Their Application to Graph Neural Network Forecasting}},\n  author = {Choi, I.},\n  booktitle = {2027 Winter Conference of the Korea Society of Computer and Information (KSCI)},\n  year = {2027},\n}"
     }
@@ -370,7 +370,7 @@
     "type": "conference",
     "indexing_group": "Domestic Conference",
     "code_label": "C",
-    "published_date": "2027-01-31",
+    "published_date": "2027-01-15",
     "year": 2027,
     "title": "Detecting Lead-Lag Relationships Among ETFs via Dynamic Time Warping and Extending Them to Systemic Risk Assessment",
     "title_ko": "동적 시간 워핑 기반 ETF 자산 간 선행·후행 관계 탐지와 시스템 리스크 평가로의 확장",
@@ -386,11 +386,11 @@
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I. (2027, January 31). Detecting lead-lag relationships among ETFs via dynamic time warping and extending them to systemic risk assessment [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
-      "mla": "Choi, Insu. \"Detecting Lead-Lag Relationships Among ETFs via Dynamic Time Warping and Extending Them to Systemic Risk Assessment.\" 2027 Winter Conference of the Korea Society of Computer and Information, 31 Jan. 2027.",
-      "chicago": "Choi, Insu. \"Detecting Lead-Lag Relationships Among ETFs via Dynamic Time Warping and Extending Them to Systemic Risk Assessment.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 31, 2027.",
-      "harvard": "Choi, I. (2027) 'Detecting lead-lag relationships among ETFs via dynamic time warping and extending them to systemic risk assessment', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 31 January.",
-      "vancouver": "Choi I. Detecting lead-lag relationships among ETFs via dynamic time warping and extending them to systemic risk assessment. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 31.",
+      "apa": "Choi, I. (2027, January 15). Detecting lead-lag relationships among ETFs via dynamic time warping and extending them to systemic risk assessment [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
+      "mla": "Choi, Insu. \"Detecting Lead-Lag Relationships Among ETFs via Dynamic Time Warping and Extending Them to Systemic Risk Assessment.\" 2027 Winter Conference of the Korea Society of Computer and Information, 15 Jan. 2027.",
+      "chicago": "Choi, Insu. \"Detecting Lead-Lag Relationships Among ETFs via Dynamic Time Warping and Extending Them to Systemic Risk Assessment.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 15, 2027.",
+      "harvard": "Choi, I. (2027) 'Detecting lead-lag relationships among ETFs via dynamic time warping and extending them to systemic risk assessment', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 15 January.",
+      "vancouver": "Choi I. Detecting lead-lag relationships among ETFs via dynamic time warping and extending them to systemic risk assessment. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 15.",
       "korean": "최인수. (2027). 동적 시간 워핑 기반 ETF 자산 간 선행·후행 관계 탐지와 시스템 리스크 평가로의 확장. 2027 한국컴퓨터정보학회 동계학술대회 발표논문.",
       "bibtex": "@inproceedings{choi2027detecting,\n  title = {{Detecting Lead-Lag Relationships Among ETFs via Dynamic Time Warping and Extending Them to Systemic Risk Assessment}},\n  author = {Choi, I.},\n  booktitle = {2027 Winter Conference of the Korea Society of Computer and Information (KSCI)},\n  year = {2027},\n}"
     }
@@ -399,7 +399,7 @@
     "type": "conference",
     "indexing_group": "Domestic Conference",
     "code_label": "C",
-    "published_date": "2027-01-31",
+    "published_date": "2027-01-15",
     "year": 2027,
     "title": "A Multi-Scale Extended Analysis of the Effect of Technological Similarity on Cryptocurrency Return Co-movement",
     "title_ko": "기술적 유사성이 암호화폐 수익률 동조화에 미치는 영향의 다중 스케일 확장 분석",
@@ -415,11 +415,11 @@
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I. (2027, January 31). A multi-scale extended analysis of the effect of technological similarity on cryptocurrency return co-movement [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
-      "mla": "Choi, Insu. \"A Multi-Scale Extended Analysis of the Effect of Technological Similarity on Cryptocurrency Return Co-movement.\" 2027 Winter Conference of the Korea Society of Computer and Information, 31 Jan. 2027.",
-      "chicago": "Choi, Insu. \"A Multi-Scale Extended Analysis of the Effect of Technological Similarity on Cryptocurrency Return Co-movement.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 31, 2027.",
-      "harvard": "Choi, I. (2027) 'A multi-scale extended analysis of the effect of technological similarity on cryptocurrency return co-movement', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 31 January.",
-      "vancouver": "Choi I. A multi-scale extended analysis of the effect of technological similarity on cryptocurrency return co-movement. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 31.",
+      "apa": "Choi, I. (2027, January 15). A multi-scale extended analysis of the effect of technological similarity on cryptocurrency return co-movement [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
+      "mla": "Choi, Insu. \"A Multi-Scale Extended Analysis of the Effect of Technological Similarity on Cryptocurrency Return Co-movement.\" 2027 Winter Conference of the Korea Society of Computer and Information, 15 Jan. 2027.",
+      "chicago": "Choi, Insu. \"A Multi-Scale Extended Analysis of the Effect of Technological Similarity on Cryptocurrency Return Co-movement.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 15, 2027.",
+      "harvard": "Choi, I. (2027) 'A multi-scale extended analysis of the effect of technological similarity on cryptocurrency return co-movement', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 15 January.",
+      "vancouver": "Choi I. A multi-scale extended analysis of the effect of technological similarity on cryptocurrency return co-movement. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 15.",
       "korean": "최인수. (2027). 기술적 유사성이 암호화폐 수익률 동조화에 미치는 영향의 다중 스케일 확장 분석. 2027 한국컴퓨터정보학회 동계학술대회 발표논문.",
       "bibtex": "@inproceedings{choi2027multi,\n  title = {{A Multi-Scale Extended Analysis of the Effect of Technological Similarity on Cryptocurrency Return Co-movement}},\n  author = {Choi, I.},\n  booktitle = {2027 Winter Conference of the Korea Society of Computer and Information (KSCI)},\n  year = {2027},\n}"
     }
@@ -428,7 +428,7 @@
     "type": "conference",
     "indexing_group": "Domestic Conference",
     "code_label": "C",
-    "published_date": "2027-01-31",
+    "published_date": "2027-01-15",
     "year": 2027,
     "title": "Extreme-Loss Risk Transmission Among Global Stock Markets: Evidence From a Coherent Risk Measure and Forecast Error Variance Decomposition",
     "title_ko": "정합적 위험측도와 예측오차 분산분해를 이용한 글로벌 주식시장 간 극단손실 위험 파급 분석",
@@ -448,11 +448,11 @@
     "awards": 0,
     "presentation_type": "oral",
     "citations": {
-      "apa": "Choi, I. (2027, January 31). Extreme-loss risk transmission among global stock markets: Evidence from a coherent risk measure and forecast error variance decomposition [Paper presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
-      "mla": "Choi, Insu. \"Extreme-Loss Risk Transmission Among Global Stock Markets: Evidence From a Coherent Risk Measure and Forecast Error Variance Decomposition.\" 2027 Winter Conference of the Korea Society of Computer and Information, 31 Jan. 2027.",
-      "chicago": "Choi, Insu. \"Extreme-Loss Risk Transmission Among Global Stock Markets: Evidence From a Coherent Risk Measure and Forecast Error Variance Decomposition.\" Paper presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 31, 2027.",
-      "harvard": "Choi, I. (2027) 'Extreme-loss risk transmission among global stock markets: Evidence from a coherent risk measure and forecast error variance decomposition', paper presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 31 January.",
-      "vancouver": "Choi I. Extreme-loss risk transmission among global stock markets: Evidence from a coherent risk measure and forecast error variance decomposition. Paper presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 31.",
+      "apa": "Choi, I. (2027, January 15). Extreme-loss risk transmission among global stock markets: Evidence from a coherent risk measure and forecast error variance decomposition [Paper presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
+      "mla": "Choi, Insu. \"Extreme-Loss Risk Transmission Among Global Stock Markets: Evidence From a Coherent Risk Measure and Forecast Error Variance Decomposition.\" 2027 Winter Conference of the Korea Society of Computer and Information, 15 Jan. 2027.",
+      "chicago": "Choi, Insu. \"Extreme-Loss Risk Transmission Among Global Stock Markets: Evidence From a Coherent Risk Measure and Forecast Error Variance Decomposition.\" Paper presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 15, 2027.",
+      "harvard": "Choi, I. (2027) 'Extreme-loss risk transmission among global stock markets: Evidence from a coherent risk measure and forecast error variance decomposition', paper presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 15 January.",
+      "vancouver": "Choi I. Extreme-loss risk transmission among global stock markets: Evidence from a coherent risk measure and forecast error variance decomposition. Paper presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 15.",
       "korean": "최인수. (2027). 정합적 위험측도와 예측오차 분산분해를 이용한 글로벌 주식시장 간 극단손실 위험 파급 분석. 2027 한국컴퓨터정보학회 동계학술대회 발표논문.",
       "bibtex": "@inproceedings{choi2027extreme,\n  title = {{Extreme-Loss Risk Transmission Among Global Stock Markets: Evidence From a Coherent Risk Measure and Forecast Error Variance Decomposition}},\n  author = {Choi, I.},\n  booktitle = {2027 Winter Conference of the Korea Society of Computer and Information (KSCI)},\n  year = {2027},\n}"
     }
@@ -461,7 +461,7 @@
     "type": "conference",
     "indexing_group": "Domestic Conference",
     "code_label": "C",
-    "published_date": "2027-01-31",
+    "published_date": "2027-01-15",
     "year": 2027,
     "title": "Testing the Predictive Power of Stock Message Board Sentiment for 30-Minute Stock Returns: Evidence From Equivalence Tests and Out-of-Sample Evaluation",
     "title_ko": "종목토론방 여론의 30분봉 주가 예측력 검증 — 동등성 검정과 표본 외 평가를 이용한 분석을 중심으로",
@@ -483,11 +483,11 @@
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "Kim, N., Kim, D., Kim, J., & Choi, I. (2027, January 31). Testing the predictive power of stock message board sentiment for 30-minute stock returns: Evidence from equivalence tests and out-of-sample evaluation [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
-      "mla": "Kim, Nagyun, et al. \"Testing the Predictive Power of Stock Message Board Sentiment for 30-Minute Stock Returns: Evidence From Equivalence Tests and Out-of-Sample Evaluation.\" 2027 Winter Conference of the Korea Society of Computer and Information, 31 Jan. 2027.",
-      "chicago": "Kim, Nagyun, Dongwoo Kim, Jeongjin Kim, and Insu Choi. \"Testing the Predictive Power of Stock Message Board Sentiment for 30-Minute Stock Returns: Evidence From Equivalence Tests and Out-of-Sample Evaluation.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 31, 2027.",
-      "harvard": "Kim, N., Kim, D., Kim, J. & Choi, I. (2027) 'Testing the predictive power of stock message board sentiment for 30-minute stock returns: Evidence from equivalence tests and out-of-sample evaluation', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 31 January.",
-      "vancouver": "Kim N, Kim D, Kim J, Choi I. Testing the predictive power of stock message board sentiment for 30-minute stock returns: Evidence from equivalence tests and out-of-sample evaluation. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 31.",
+      "apa": "Kim, N., Kim, D., Kim, J., & Choi, I. (2027, January 15). Testing the predictive power of stock message board sentiment for 30-minute stock returns: Evidence from equivalence tests and out-of-sample evaluation [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
+      "mla": "Kim, Nagyun, et al. \"Testing the Predictive Power of Stock Message Board Sentiment for 30-Minute Stock Returns: Evidence From Equivalence Tests and Out-of-Sample Evaluation.\" 2027 Winter Conference of the Korea Society of Computer and Information, 15 Jan. 2027.",
+      "chicago": "Kim, Nagyun, Dongwoo Kim, Jeongjin Kim, and Insu Choi. \"Testing the Predictive Power of Stock Message Board Sentiment for 30-Minute Stock Returns: Evidence From Equivalence Tests and Out-of-Sample Evaluation.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 15, 2027.",
+      "harvard": "Kim, N., Kim, D., Kim, J. & Choi, I. (2027) 'Testing the predictive power of stock message board sentiment for 30-minute stock returns: Evidence from equivalence tests and out-of-sample evaluation', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 15 January.",
+      "vancouver": "Kim N, Kim D, Kim J, Choi I. Testing the predictive power of stock message board sentiment for 30-minute stock returns: Evidence from equivalence tests and out-of-sample evaluation. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 15.",
       "korean": "김나균, 김동우, 김정진, 최인수. (2027). 종목토론방 여론의 30분봉 주가 예측력 검증 — 동등성 검정과 표본 외 평가를 이용한 분석을 중심으로. 2027 한국컴퓨터정보학회 동계학술대회 발표논문.",
       "bibtex": "@inproceedings{kim2027testing,\n  title = {{Testing the Predictive Power of Stock Message Board Sentiment for 30-Minute Stock Returns: Evidence From Equivalence Tests and Out-of-Sample Evaluation}},\n  author = {Kim, N. and Kim, D. and Kim, J. and Choi, I.},\n  booktitle = {2027 Winter Conference of the Korea Society of Computer and Information (KSCI)},\n  year = {2027},\n}"
     }
@@ -1327,8 +1327,8 @@
     "type": "book",
     "indexing_group": "Book",
     "code_label": "B",
-    "published_date": "2026-12-31",
-    "year": 2026,
+    "published_date": "2027-02-28",
+    "year": 2027,
     "title": "Proving Experiences: From Engineering Portfolio Competitions to Application",
     "title_ko": "경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지",
     "authors": [
@@ -1341,13 +1341,13 @@
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "최인수. (2026). 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지. 퍼플.",
-      "mla": "최인수. 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지. 퍼플, 2026.",
-      "chicago": "최인수. 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지. 퍼플, 2026.",
-      "harvard": "최인수 (2026) 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지, 퍼플.",
-      "vancouver": "Choi I. 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지. PubPle; 2026.",
-      "korean": "최인수. (2026). 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지. 퍼플.",
-      "bibtex": "@book{choi2026proving,\n  title = {{경험을 증명하다 --- 공학 포트폴리오의 경진대회에서 활용까지}},\n  author = {Choi, I.},\n  publisher = {PubPle},\n  year = {2026}\n}"
+      "apa": "최인수. (2027). 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지. 퍼플.",
+      "mla": "최인수. 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지. 퍼플, 2027.",
+      "chicago": "최인수. 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지. 퍼플, 2027.",
+      "harvard": "최인수 (2027) 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지, 퍼플.",
+      "vancouver": "Choi I. 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지. PubPle; 2027.",
+      "korean": "최인수. (2027). 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지. 퍼플.",
+      "bibtex": "@book{choi2027proving,\n  title = {{경험을 증명하다 --- 공학 포트폴리오의 경진대회에서 활용까지}},\n  author = {Choi, I.},\n  publisher = {PubPle},\n  year = {2027}\n}"
     }
   },
   {
@@ -10109,17 +10109,17 @@
     "volume": "31",
     "issue": "3",
     "pages": "85-100",
-    "doi": "",
+    "doi": "10.35373/KMES.31.3.6",
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "최인수. (2026). 해운 운임을 조건 변수로 본 한국 금융시장의 변동성 전이와 정보 파급 분석. <em>한국경영공학회지</em>, <em>31</em>(3), 85-100.",
-      "mla": "최인수. \"해운 운임을 조건 변수로 본 한국 금융시장의 변동성 전이와 정보 파급 분석.\" <em>한국경영공학회지</em>, vol. 31, no. 3, 2026, pp. 85-100.",
-      "chicago": "최인수. \"해운 운임을 조건 변수로 본 한국 금융시장의 변동성 전이와 정보 파급 분석.\" <em>한국경영공학회지</em> 31, no. 3 (2026): 85-100.",
-      "harvard": "최인수 (2026) '해운 운임을 조건 변수로 본 한국 금융시장의 변동성 전이와 정보 파급 분석', <em>한국경영공학회지</em>, 31(3), pp. 85-100.",
+      "apa": "최인수. (2026). 해운 운임을 조건 변수로 본 한국 금융시장의 변동성 전이와 정보 파급 분석. <em>한국경영공학회지</em>, <em>31</em>(3), 85-100. https://doi.org/10.35373/KMES.31.3.6",
+      "mla": "최인수. \"해운 운임을 조건 변수로 본 한국 금융시장의 변동성 전이와 정보 파급 분석.\" <em>한국경영공학회지</em>, vol. 31, no. 3, 2026, pp. 85-100. https://doi.org/10.35373/KMES.31.3.6.",
+      "chicago": "최인수. \"해운 운임을 조건 변수로 본 한국 금융시장의 변동성 전이와 정보 파급 분석.\" <em>한국경영공학회지</em> 31, no. 3 (2026): 85-100. https://doi.org/10.35373/KMES.31.3.6.",
+      "harvard": "최인수 (2026) '해운 운임을 조건 변수로 본 한국 금융시장의 변동성 전이와 정보 파급 분석', <em>한국경영공학회지</em>, 31(3), pp. 85-100. https://doi.org/10.35373/KMES.31.3.6",
       "vancouver": "Choi I. 해운 운임을 조건 변수로 본 한국 금융시장의 변동성 전이와 정보 파급 분석. 한국경영공학회지. 2026;31(3):85-100.",
       "korean": "최인수. (2026). 해운 운임을 조건 변수로 본 한국 금융시장의 변동성 전이와 정보 파급 분석. 한국경영공학회지, 31(3), 85-100.",
-      "bibtex": "@article{choi2026conditioning,\n  title = {{Conditioning on Maritime Transport Costs: Volatility Transmission and Information Spillover in Korean Financial Markets}},\n  author = {Choi, I.},\n  journal = {Journal of the Korea Management Engineers Society},\n  volume = {31},\n  number = {3},\n  pages = {85--100},\n  year = {2026},\n}"
+      "bibtex": "@article{choi2026conditioning,\n  title = {{Conditioning on Maritime Transport Costs: Volatility Transmission and Information Spillover in Korean Financial Markets}},\n  author = {Choi, I.},\n  journal = {Journal of the Korea Management Engineers Society},\n  volume = {31},\n  number = {3},\n  pages = {85--100},\n  year = {2026},\n  doi = {10.35373/KMES.31.3.6},\n}"
     }
   },
   {
@@ -10870,7 +10870,7 @@
     "pages": "",
     "doi": "",
     "language": "Korean",
-    "awards": 0,
+    "awards": 1,
     "presentation_type": "poster",
     "citations": {
       "apa": "Lee, C., Jeong, Y., Kim, D. Y., & Choi, I. (2026, November 26). Complementing overlap candidate screening and review procedures for youth-targeted national subsidy programs using Korean embeddings and lexical measures [Poster presentation]. 2026 Fall Conference of the Korean Society of Industry Convergence.",
@@ -10880,6 +10880,14 @@
       "vancouver": "Lee C, Jeong Y, Kim DY, Choi I. Complementing overlap candidate screening and review procedures for youth-targeted national subsidy programs using Korean embeddings and lexical measures. Poster presented at: 2026 Fall Conference of the Korean Society of Industry Convergence; 2026 Nov 26.",
       "korean": "이채민, 정유민, 김도이, 최인수. (2026). 한국어 임베딩과 어휘 지표를 함께 활용한 청년 국고보조사업 간 중첩 후보 선별 및 검토 절차의 보완 연구. 2026 한국산업융합학회 추계학술대회 발표논문.",
       "bibtex": "@inproceedings{lee2026complementing,\n  title = {{Complementing Overlap Candidate Screening and Review Procedures for Youth-Targeted National Subsidy Programs Using Korean Embeddings and Lexical Measures}},\n  author = {Lee, C. and Jeong, Y. and Kim, D. Y. and Choi, I.},\n  booktitle = {2026 Fall Conference of the Korean Society of Industry Convergence (KSIC)},\n  year = {2026},\n}"
+    },
+    "award_details": {
+      "prize": "Outstanding Paper Presentation Award",
+      "prize_ko": "우수논문발표상",
+      "category": "Data Convergence Analysis Session (P-II-B)",
+      "category_ko": "데이터 융합분석 부문 (P-II-B)",
+      "organization": "Korean Society of Industry Convergence",
+      "organization_ko": "한국산업융합학회"
     }
   },
   {
@@ -11314,8 +11322,8 @@
     "type": "conference",
     "indexing_group": "Domestic Conference",
     "code_label": "C",
-    "published_date": "2026-12-22",
-    "year": 2026,
+    "published_date": "2027-01-15",
+    "year": 2027,
     "title": "The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance",
     "title_ko": "한글 자모 편집거리에 따른 종목 간 기업 고유 충격의 파급과 지속성에 관한 연구",
     "authors": [
@@ -11324,8 +11332,8 @@
     "author_marks": [
       "1,*"
     ],
-    "venue": "2026 Winter Conference of the Korean Statistical Society (KSS)",
-    "venue_ko": "2026 한국통계학회 동계학술논문발표회",
+    "venue": "2027 Winter Conference of the Korea Society of Computer and Information (KSCI)",
+    "venue_ko": "2027 한국컴퓨터정보학회 동계학술대회",
     "volume": "",
     "issue": "",
     "pages": "",
@@ -11333,15 +11341,15 @@
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I. (2026, December 22). The spillover and persistence of firm-specific shocks across stocks linked by Hangul Jamo edit distance [Paper presentation]. 2026 Winter Conference of the Korean Statistical Society.",
-      "mla": "Choi, Insu. \"The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance.\" 2026 Winter Conference of the Korean Statistical Society, 22 Dec. 2026.",
-      "chicago": "Choi, Insu. \"The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance.\" Paper presented at the 2026 Winter Conference of the Korean Statistical Society, December 22, 2026.",
-      "harvard": "Choi, I. (2026) 'The spillover and persistence of firm-specific shocks across stocks linked by Hangul Jamo edit distance', paper presented at the 2026 Winter Conference of the Korean Statistical Society, 22 December.",
-      "vancouver": "Choi I. The spillover and persistence of firm-specific shocks across stocks linked by Hangul Jamo edit distance. Paper presented at: 2026 Winter Conference of the Korean Statistical Society; 2026 Dec 22.",
-      "korean": "최인수. (2026). 한글 자모 편집거리에 따른 종목 간 기업 고유 충격의 파급과 지속성에 관한 연구. 2026 한국통계학회 동계학술논문발표회 발표논문.",
-      "bibtex": "@inproceedings{choi2026spillover,\n  title = {{The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance}},\n  author = {Choi, I.},\n  booktitle = {2026 Winter Conference of the Korean Statistical Society (KSS)},\n  year = {2026},\n}"
+      "apa": "Choi, I. (2027, January 15). The spillover and persistence of firm-specific shocks across stocks linked by Hangul Jamo edit distance [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
+      "mla": "Choi, Insu. \"The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance.\" 2027 Winter Conference of the Korea Society of Computer and Information, 15 Jan. 2027.",
+      "chicago": "Choi, Insu. \"The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 15, 2027.",
+      "harvard": "Choi, I. (2027) 'The spillover and persistence of firm-specific shocks across stocks linked by Hangul Jamo edit distance', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 15 January.",
+      "vancouver": "Choi I. The spillover and persistence of firm-specific shocks across stocks linked by Hangul Jamo edit distance. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 15.",
+      "korean": "최인수. (2027). 한글 자모 편집거리에 따른 종목 간 기업 고유 충격의 파급과 지속성에 관한 연구. 2027 한국컴퓨터정보학회 동계학술대회 발표논문.",
+      "bibtex": "@inproceedings{choi2027spillover,\n  title = {{The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance}},\n  author = {Choi, I.},\n  booktitle = {2027 Winter Conference of the Korea Society of Computer and Information (KSCI)},\n  year = {2027},\n}"
     },
-    "presentation_type": "oral"
+    "presentation_type": "poster"
   },
   {
     "type": "journal",
@@ -11596,7 +11604,7 @@
     "code_label": "J",
     "published_date": "2027-04-30",
     "year": 2027,
-    "title": "Double Subtraction Bias in Identifying Deficit Households through Household Budget Identity Checks",
+    "title": "Double Subtraction Bias in Identifying Deficit Households Through Household Budget Identity Checks",
     "title_ko": "가계수지 항등식 검증을 통한 적자 가구 판정의 이중 차감 편의 분석",
     "authors": [
       1
@@ -11619,7 +11627,7 @@
       "harvard": "최인수 (2027) '가계수지 항등식 검증을 통한 적자 가구 판정의 이중 차감 편의 분석', <em>한국산학기술학회논문지</em>, 28(4).",
       "vancouver": "Choi I. 가계수지 항등식 검증을 통한 적자 가구 판정의 이중 차감 편의 분석. 한국산학기술학회논문지. 2027;28(4).",
       "korean": "최인수. (2027). 가계수지 항등식 검증을 통한 적자 가구 판정의 이중 차감 편의 분석. 한국산학기술학회논문지, 28(4).",
-      "bibtex": "@article{choi2027double,\n  title = {{Double Subtraction Bias in Identifying Deficit Households through Household Budget Identity Checks}},\n  author = {Choi, I.},\n  journal = {Journal of the Korea Academia-Industrial Cooperation Society},\n  volume = {28},\n  number = {4},\n  year = {2027},\n}"
+      "bibtex": "@article{choi2027double,\n  title = {{Double Subtraction Bias in Identifying Deficit Households Through Household Budget Identity Checks}},\n  author = {Choi, I.},\n  journal = {Journal of the Korea Academia-Industrial Cooperation Society},\n  volume = {28},\n  number = {4},\n  year = {2027},\n}"
     }
   },
   {
@@ -11689,7 +11697,7 @@
     "code_label": "J",
     "published_date": "2026-12-31",
     "year": 2026,
-    "title": "Reorganization of Household Financial Types with Real Estate and Lease Deposits and Reliability Assessment of Post-hoc Explanations",
+    "title": "Reorganization of Household Financial Types With Real Estate and Lease Deposits and Reliability Assessment of Post-hoc Explanations",
     "title_ko": "부동산과 전월세 보증금을 반영한 가계 재무 유형의 재편과 사후 설명 기법의 신뢰성 검증",
     "authors": [
       1
@@ -11712,7 +11720,7 @@
       "harvard": "최인수 (2026) '부동산과 전월세 보증금을 반영한 가계 재무 유형의 재편과 사후 설명 기법의 신뢰성 검증', <em>한국정보기술학회논문지</em>, 24(12).",
       "vancouver": "Choi I. 부동산과 전월세 보증금을 반영한 가계 재무 유형의 재편과 사후 설명 기법의 신뢰성 검증. 한국정보기술학회논문지. 2026;24(12).",
       "korean": "최인수. (2026). 부동산과 전월세 보증금을 반영한 가계 재무 유형의 재편과 사후 설명 기법의 신뢰성 검증. 한국정보기술학회논문지, 24(12).",
-      "bibtex": "@article{choi2026reorganization,\n  title = {{Reorganization of Household Financial Types with Real Estate and Lease Deposits and Reliability Assessment of Post-hoc Explanations}},\n  author = {Choi, I.},\n  journal = {Journal of Korean Institute of Information Technology},\n  volume = {24},\n  number = {12},\n  year = {2026},\n}"
+      "bibtex": "@article{choi2026reorganization,\n  title = {{Reorganization of Household Financial Types With Real Estate and Lease Deposits and Reliability Assessment of Post-hoc Explanations}},\n  author = {Choi, I.},\n  journal = {Journal of Korean Institute of Information Technology},\n  volume = {24},\n  number = {12},\n  year = {2026},\n}"
     }
   },
   {
@@ -11917,7 +11925,7 @@
     "code_label": "J",
     "published_date": "2026-11-30",
     "year": 2026,
-    "title": "Choice of Dependence Measures in Hierarchical Risk Parity: Evidence from Korean-Listed Sector and Macro-Asset ETFs",
+    "title": "Choice of Dependence Measures in Hierarchical Risk Parity: Evidence From Korean-Listed Sector and Macro-Asset ETFs",
     "title_ko": "계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석",
     "authors": [
       1
@@ -11940,7 +11948,7 @@
       "harvard": "최인수 (2026) '계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석', <em>경영연구</em>, 41(4). https://doi.org/10.22903/jbr.2026.41.4.1",
       "vancouver": "Choi I. 계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석. 경영연구. 2026;41(4).",
       "korean": "최인수. (2026). 계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석. 경영연구, 41(4).",
-      "bibtex": "@article{choi2026choice,\n  title = {{Choice of Dependence Measures in Hierarchical Risk Parity: Evidence from Korean-Listed Sector and Macro-Asset ETFs}},\n  author = {Choi, I.},\n  journal = {Journal of Business Research},\n  volume = {41},\n  number = {4},\n  year = {2026},\n  doi = {10.22903/jbr.2026.41.4.1},\n}"
+      "bibtex": "@article{choi2026choice,\n  title = {{Choice of Dependence Measures in Hierarchical Risk Parity: Evidence From Korean-Listed Sector and Macro-Asset ETFs}},\n  author = {Choi, I.},\n  journal = {Journal of Business Research},\n  volume = {41},\n  number = {4},\n  year = {2026},\n  doi = {10.22903/jbr.2026.41.4.1},\n}"
     }
   },
   {
@@ -11957,19 +11965,19 @@
       "1,*"
     ],
     "venue": "Mathematics",
-    "volume": "",
-    "issue": "",
-    "pages": "",
-    "doi": "",
+    "volume": "14",
+    "issue": "23",
+    "pages": "4382",
+    "doi": "10.3390/math14234382",
     "language": "English",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I. (2026). How many distinct return distributions does a sample leave open? An evidence-indexed similarity correction for model-selection entropy. <em>Mathematics</em>.",
-      "mla": "Choi, Insu. \"How Many Distinct Return Distributions Does a Sample Leave Open? An Evidence-Indexed Similarity Correction for Model-Selection Entropy.\" <em>Mathematics</em>, 2026.",
-      "chicago": "Choi, Insu. \"How Many Distinct Return Distributions Does a Sample Leave Open? An Evidence-Indexed Similarity Correction for Model-Selection Entropy.\" <em>Mathematics</em> (2026).",
-      "harvard": "Choi, I. (2026) 'How many distinct return distributions does a sample leave open? An evidence-indexed similarity correction for model-selection entropy', <em>Mathematics</em>.",
-      "vancouver": "Choi I. How many distinct return distributions does a sample leave open? An evidence-indexed similarity correction for model-selection entropy. Mathematics. 2026.",
-      "bibtex": "@article{choi2026how,\n  title = {{How Many Distinct Return Distributions Does a Sample Leave Open? An Evidence-Indexed Similarity Correction for Model-Selection Entropy}},\n  author = {Choi, I.},\n  journal = {Mathematics},\n  year = {2026},\n}"
+      "apa": "Choi, I. (2026). How many distinct return distributions does a sample leave open? An evidence-indexed similarity correction for model-selection entropy. <em>Mathematics</em>, <em>14</em>(23), 4382. https://doi.org/10.3390/math14234382",
+      "mla": "Choi, Insu. \"How Many Distinct Return Distributions Does a Sample Leave Open? An Evidence-Indexed Similarity Correction for Model-Selection Entropy.\" <em>Mathematics</em>, vol. 14, no. 23, 2026, p. 4382. https://doi.org/10.3390/math14234382.",
+      "chicago": "Choi, Insu. \"How Many Distinct Return Distributions Does a Sample Leave Open? An Evidence-Indexed Similarity Correction for Model-Selection Entropy.\" <em>Mathematics</em> 14, no. 23 (2026): 4382. https://doi.org/10.3390/math14234382.",
+      "harvard": "Choi, I. (2026) 'How many distinct return distributions does a sample leave open? An evidence-indexed similarity correction for model-selection entropy', <em>Mathematics</em>, 14(23), p. 4382. https://doi.org/10.3390/math14234382",
+      "vancouver": "Choi I. How many distinct return distributions does a sample leave open? An evidence-indexed similarity correction for model-selection entropy. Mathematics. 2026;14(23):4382.",
+      "bibtex": "@article{choi2026how,\n  title = {{How Many Distinct Return Distributions Does a Sample Leave Open? An Evidence-Indexed Similarity Correction for Model-Selection Entropy}},\n  author = {Choi, I.},\n  journal = {Mathematics},\n  volume = {14},\n  number = {23},\n  pages = {4382},\n  year = {2026},\n  doi = {10.3390/math14234382},\n}"
     }
   },
   {
@@ -12191,6 +12199,110 @@
       "harvard": "Choi, I. (2026) 'Calendar anomalies: Gone or merely undetectable?', <em>Finance Research Letters</em>.",
       "vancouver": "Choi I. Calendar anomalies: Gone or merely undetectable? Finance Research Letters. 2026.",
       "bibtex": "@article{choi2026calendar,\n  title = {{Calendar Anomalies: Gone or Merely Undetectable?}},\n  author = {Choi, I.},\n  journal = {Finance Research Letters},\n  year = {2026},\n}"
+    }
+  },
+  {
+    "type": "journal",
+    "indexing_group": "Scopus",
+    "code_label": "J",
+    "published_date": "2027-02-28",
+    "year": 2027,
+    "title": "Net Share Issuance Measured by Changes in Shares Outstanding and the Cross-Section of Korean Stock Returns",
+    "title_ko": "상장주식수 변화로 측정한 순주식발행과 한국 주식의 횡단면 수익률",
+    "authors": [
+      1
+    ],
+    "author_marks": [
+      "1,*"
+    ],
+    "venue": "Journal of the Korean Data Analysis Society",
+    "venue_ko": "한국자료분석학회논문집",
+    "volume": "29",
+    "issue": "1",
+    "pages": "",
+    "doi": "",
+    "language": "Korean",
+    "awards": 0,
+    "citations": {
+      "apa": "최인수. (2027). 상장주식수 변화로 측정한 순주식발행과 한국 주식의 횡단면 수익률. <em>한국자료분석학회논문집</em>, <em>29</em>(1).",
+      "mla": "최인수. \"상장주식수 변화로 측정한 순주식발행과 한국 주식의 횡단면 수익률.\" <em>한국자료분석학회논문집</em>, vol. 29, no. 1, 2027.",
+      "chicago": "최인수. \"상장주식수 변화로 측정한 순주식발행과 한국 주식의 횡단면 수익률.\" <em>한국자료분석학회논문집</em> 29, no. 1 (2027).",
+      "harvard": "최인수 (2027) '상장주식수 변화로 측정한 순주식발행과 한국 주식의 횡단면 수익률', <em>한국자료분석학회논문집</em>, 29(1).",
+      "vancouver": "Choi I. 상장주식수 변화로 측정한 순주식발행과 한국 주식의 횡단면 수익률. 한국자료분석학회논문집. 2027;29(1).",
+      "korean": "최인수. (2027). 상장주식수 변화로 측정한 순주식발행과 한국 주식의 횡단면 수익률. 한국자료분석학회논문집, 29(1).",
+      "bibtex": "@article{choi2027net,\n  title = {{Net Share Issuance Measured by Changes in Shares Outstanding and the Cross-Section of Korean Stock Returns}},\n  author = {Choi, I.},\n  journal = {Journal of the Korean Data Analysis Society},\n  volume = {29},\n  number = {1},\n  year = {2027},\n}"
+    }
+  },
+  {
+    "type": "journal",
+    "indexing_group": "KCI",
+    "code_label": "J",
+    "published_date": "2026-12-31",
+    "year": 2026,
+    "title": "Heterogeneity and Inferential Robustness of Interest-Rate Pass-Through Across Dwelling-Size Segments: Evidence From Housing Affordability Index Panel Data",
+    "title_ko": "주택구입부담지수 패널 자료를 이용한 평형 구간별 금리 전이의 이질성과 추론 강건성 분석",
+    "authors": [
+      1
+    ],
+    "author_marks": [
+      "1,*"
+    ],
+    "venue": "Journal of the Korea Management Engineers Society",
+    "venue_ko": "한국경영공학회지",
+    "volume": "31",
+    "issue": "4",
+    "pages": "",
+    "doi": "",
+    "language": "Korean",
+    "awards": 0,
+    "citations": {
+      "apa": "최인수. (2026). 주택구입부담지수 패널 자료를 이용한 평형 구간별 금리 전이의 이질성과 추론 강건성 분석. <em>한국경영공학회지</em>, <em>31</em>(4).",
+      "mla": "최인수. \"주택구입부담지수 패널 자료를 이용한 평형 구간별 금리 전이의 이질성과 추론 강건성 분석.\" <em>한국경영공학회지</em>, vol. 31, no. 4, 2026.",
+      "chicago": "최인수. \"주택구입부담지수 패널 자료를 이용한 평형 구간별 금리 전이의 이질성과 추론 강건성 분석.\" <em>한국경영공학회지</em> 31, no. 4 (2026).",
+      "harvard": "최인수 (2026) '주택구입부담지수 패널 자료를 이용한 평형 구간별 금리 전이의 이질성과 추론 강건성 분석', <em>한국경영공학회지</em>, 31(4).",
+      "vancouver": "Choi I. 주택구입부담지수 패널 자료를 이용한 평형 구간별 금리 전이의 이질성과 추론 강건성 분석. 한국경영공학회지. 2026;31(4).",
+      "korean": "최인수. (2026). 주택구입부담지수 패널 자료를 이용한 평형 구간별 금리 전이의 이질성과 추론 강건성 분석. 한국경영공학회지, 31(4).",
+      "bibtex": "@article{choi2026heterogeneity,\n  title = {{Heterogeneity and Inferential Robustness of Interest-Rate Pass-Through Across Dwelling-Size Segments: Evidence From Housing Affordability Index Panel Data}},\n  author = {Choi, I.},\n  journal = {Journal of the Korea Management Engineers Society},\n  volume = {31},\n  number = {4},\n  year = {2026},\n}"
+    }
+  },
+  {
+    "type": "journal",
+    "indexing_group": "KCI",
+    "code_label": "J",
+    "published_date": "2026-12-13",
+    "year": 2026,
+    "title": "Industry Heterogeneity in Market-Adjusted Interest-Rate Exposure",
+    "title_ko": "시장수익률을 통제한 산업별 금리노출의 이질성에 관한 연구",
+    "authors": [
+      173,
+      174,
+      176,
+      175,
+      1
+    ],
+    "author_marks": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "*"
+    ],
+    "venue": "Korean Management Science Review",
+    "venue_ko": "경영과학",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "doi": "",
+    "language": "Korean",
+    "awards": 0,
+    "citations": {
+      "apa": "김지우, 신수현, 이정현, 정연진, 최인수. (2026). 시장수익률을 통제한 산업별 금리노출의 이질성에 관한 연구. <em>경영과학</em>.",
+      "mla": "김지우, 신수현, 이정현, 정연진, 최인수. \"시장수익률을 통제한 산업별 금리노출의 이질성에 관한 연구.\" <em>경영과학</em>, 2026.",
+      "chicago": "김지우, 신수현, 이정현, 정연진, 최인수. \"시장수익률을 통제한 산업별 금리노출의 이질성에 관한 연구.\" <em>경영과학</em> (2026).",
+      "harvard": "김지우, 신수현, 이정현, 정연진 & 최인수 (2026) '시장수익률을 통제한 산업별 금리노출의 이질성에 관한 연구', <em>경영과학</em>.",
+      "vancouver": "Kim J, Shin S, Lee J, Jung Y, Choi I. 시장수익률을 통제한 산업별 금리노출의 이질성에 관한 연구. 경영과학. 2026.",
+      "korean": "김지우, 신수현, 이정현, 정연진, 최인수. (2026). 시장수익률을 통제한 산업별 금리노출의 이질성에 관한 연구. 경영과학.",
+      "bibtex": "@article{kim2026industryheterogeneity,\n  title = {{Industry Heterogeneity in Market-Adjusted Interest-Rate Exposure}},\n  author = {Kim, J. and Shin, S. and Lee, J. and Jung, Y. and Choi, I.},\n  journal = {Korean Management Science Review},\n  year = {2026},\n}"
     }
   }
 ]

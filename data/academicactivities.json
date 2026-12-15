@@ -503,7 +503,7 @@
       "publisher": "Korean Institute of Industrial Engineers (KIIE)",
       "type": "Scopus",
       "since": "2022-03-29",
-      "url": "http://www.iemsjl.org/"
+      "url": "https://www.iemsjl.org/"
     },
     {
       "id": 54,
@@ -590,7 +590,7 @@
       "id": 63,
       "category": "journal",
       "name": "npj Clean Water",
-      "publisher": "Springer Nature",
+      "publisher": "Springer",
       "type": "SCIE",
       "since": "2026-03-23",
       "url": "https://www.nature.com/npjcleanwater/"
@@ -766,7 +766,7 @@
       "id": 85,
       "category": "journal",
       "name": "SN Business & Economics",
-      "publisher": "Springer Nature",
+      "publisher": "Springer",
       "type": "Scopus",
       "since": "2026-06-08",
       "url": "https://www.springer.com/journal/43546"
@@ -1076,6 +1076,33 @@
       "type": "Scopus",
       "since": "2026-12-08",
       "url": "https://www.sciencedirect.com/journal/journal-of-open-innovation-technology-market-and-complexity"
+    },
+    {
+      "id": 124,
+      "category": "journal",
+      "name": "Results in Engineering",
+      "publisher": "Elsevier",
+      "type": "ESCI",
+      "since": "2026-12-08",
+      "url": "https://www.sciencedirect.com/journal/results-in-engineering"
+    },
+    {
+      "id": 125,
+      "category": "journal",
+      "name": "Journal of Advances in Information Technology",
+      "publisher": "Engineering and Technology Publishing",
+      "type": "ESCI",
+      "since": "2026-12-08",
+      "url": "https://www.jait.us/"
+    },
+    {
+      "id": 126,
+      "category": "journal",
+      "name": "Sustainable Energy Research",
+      "publisher": "Springer",
+      "type": "Other International",
+      "since": "2026-12-09",
+      "url": ""
     },
     {
       "id": 115,
