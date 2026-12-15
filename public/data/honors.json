@@ -338,6 +338,20 @@
     {
       "type": "award",
       "icon": "🏆",
+      "title": "우수연구상",
+      "event": "2022 한국산업경영시스템학회 추계학술대회",
+      "organization": "한국산업경영시스템학회",
+      "date": "Nov 4",
+      "winners": [
+        {
+          "name": "최인수",
+          "level": "phd"
+        }
+      ]
+    },
+    {
+      "type": "award",
+      "icon": "🏆",
       "title": "장려상",
       "event": "2022 한국데이터정보과학회 추계학술논문발표회 박사과정 우수논문상",
       "organization": "한국데이터정보과학회",
@@ -1376,11 +1390,68 @@
     {
       "type": "award",
       "icon": "🏆",
+      "title": "우수논문발표상 (데이터 융합분석 부문)",
+      "title_en": "Outstanding Paper Presentation Award (Data Convergence Analysis Session)",
+      "event": "2026 한국산업융합학회 추계학술대회",
+      "organization": "한국산업융합학회",
+      "date": "Nov 27",
+      "winners": [
+        {
+          "name": "이채민",
+          "level": "lab_intern"
+        },
+        {
+          "name": "정유민",
+          "level": "lab_intern"
+        },
+        {
+          "name": "김도이",
+          "level": "lab_intern"
+        },
+        {
+          "name": "최인수",
+          "level": "phd"
+        }
+      ]
+    },
+    {
+      "type": "award",
+      "icon": "🏆",
       "title": "수상작 선정",
       "title_en": "Award-Winning Paper (Selected)",
       "event": "2026 한국지식경영학회 추계학술대회",
       "organization": "한국지식경영학회",
       "date": "Dec 4",
+      "winners": [
+        {
+          "name": "최인수",
+          "level": "phd"
+        }
+      ]
+    },
+    {
+      "type": "award",
+      "icon": "🏆",
+      "title": "교육부장관상",
+      "title_en": "Minister of Education Award",
+      "event": "2026 대한민국 인재상",
+      "organization": "교육부·한국장학재단",
+      "date": "Dec 22",
+      "winners": [
+        {
+          "name": "최인수",
+          "level": "phd"
+        }
+      ]
+    },
+    {
+      "type": "award",
+      "icon": "🏆",
+      "title": "최우수멘토상",
+      "title_en": "Best Mentor Award",
+      "event": "1인 1멘토 평생 멘토링 프로그램",
+      "organization": "경희대학교 공학교육혁신센터",
+      "date": "Dec 22",
       "winners": [
         {
           "name": "최인수",

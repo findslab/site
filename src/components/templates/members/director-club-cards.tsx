@@ -100,7 +100,7 @@ export const ClubCards = ({items}: {items: Club[]}) => {
             <img loading="lazy" decoding="async" src={act.logo} alt={act.name} className="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all"/>
           </div>
           <div className="flex-1 min-w-0 break-words">
-            <h4 className="text-sm font-bold text-primary">{act.name}</h4>
+            <h4 className="text-sm font-bold text-primary leading-snug">{act.name}</h4>
             {act.fullName && <p className="text-xs text-gray-500 mt-2 truncate">{act.fullName}</p>}
             {act.fullNameKo && <p className="text-xs text-gray-500 font-semibold truncate">{act.fullNameKo}</p>}
           </div>

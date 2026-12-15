@@ -1487,7 +1487,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                     </div>
                     <div className="flex-1 md:text-center">
                       <p className="text-[10px] md:text-xs font-bold text-gray-500 mb-2 md:mb-4">ORCID</p>
-                      <p className="text-sm font-semibold text-gray-700 group-hover:text-gray-900 transition-colors">0000-0003-2596-7368</p>
+                      <p className="text-sm font-semibold text-gray-700 leading-snug group-hover:text-gray-900 transition-colors">0000-0003-2596-7368</p>
                     </div>
                     <ExternalLink size={12} className="ml-8 md:ml-0 md:mt-8 text-gray-300 group-hover:text-gray-900 transition-colors shrink-0" />
                   </a>
@@ -1504,7 +1504,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                     </div>
                     <div className="flex-1 md:text-center">
                       <p className="text-[10px] md:text-xs font-bold text-gray-500 mb-2 md:mb-4">Scopus</p>
-                      <p className="text-sm font-semibold text-gray-700 group-hover:text-gray-900 transition-colors">57224825321</p>
+                      <p className="text-sm font-semibold text-gray-700 leading-snug group-hover:text-gray-900 transition-colors">57224825321</p>
                     </div>
                     <ExternalLink size={12} className="ml-8 md:ml-0 md:mt-8 text-gray-300 group-hover:text-gray-900 transition-colors shrink-0" />
                   </a>
@@ -1521,7 +1521,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                     </div>
                     <div className="flex-1 md:text-center">
                       <p className="text-[10px] md:text-xs font-bold text-gray-500 mb-2 md:mb-4">Web of Science</p>
-                      <p className="text-sm font-semibold text-gray-700 group-hover:text-gray-900 transition-colors">EQW-9977-2022</p>
+                      <p className="text-sm font-semibold text-gray-700 leading-snug group-hover:text-gray-900 transition-colors">EQW-9977-2022</p>
                     </div>
                     <ExternalLink size={12} className="ml-8 md:ml-0 md:mt-8 text-gray-300 group-hover:text-gray-900 transition-colors shrink-0" />
                   </a>
@@ -1632,7 +1632,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                         {editorialBoards.map((item) => (
                           <div key={item.id} className="flex flex-col md:flex-row md:items-center md:justify-between p-12 bg-white rounded-lg border border-gray-100 hover:border-gray-300 hover:shadow-md transition-all gap-4 md:gap-12">
                             <div className="flex-1 min-w-0 break-words">
-                              <p className="text-sm font-semibold text-gray-700">{item.name}</p>
+                              <p className="text-sm font-semibold text-gray-700 leading-snug">{item.name}</p>
                               {item.specialIssue && <p className="text-[10px] md:text-xs text-gray-500 mt-1">Special Issue: {item.specialIssue}</p>}
                               <div className="flex items-center gap-6 mt-4 md:hidden">
                                 <span className="px-6 py-1 text-[10px] md:text-[11px] font-bold rounded" style={{backgroundColor: 'rgba(232,136,156,0.15)', color: '#E8889C'}}>{item.type}</span>
@@ -1668,7 +1668,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                         {memberships.map((item) => (
                           <div key={item.id} className="flex flex-col md:flex-row md:items-center md:justify-between p-12 bg-white rounded-lg border border-gray-100 hover:border-gray-300 hover:shadow-md transition-all gap-4 md:gap-12">
                             <div className="flex-1 min-w-0 break-words">
-                              <p className="text-sm font-semibold text-gray-700">{item.name}</p>
+                              <p className="text-sm font-semibold text-gray-700 leading-snug">{item.name}</p>
                               {item.name_ko && (
                                 <p className="text-[10px] md:text-xs text-gray-500 mt-2">{item.name_ko}</p>
                               )}
@@ -1707,7 +1707,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                               <a key={comm.id} href={comm.url || '#'} target="_blank" rel="noopener noreferrer"
                                 className="flex flex-col md:flex-row md:items-center md:justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-4 md:gap-12">
                                 <div className="flex-1 min-w-0 break-words">
-                                  <p className="text-sm font-semibold text-gray-700">{comm.name}</p>
+                                  <p className="text-sm font-semibold text-gray-700 leading-snug">{comm.name}</p>
                                   {comm.name_ko && (
                                     <p className="text-[10px] md:text-xs text-gray-500 mt-2">{comm.name_ko}</p>
                                   )}
@@ -1750,7 +1750,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                               <a key={chair.id} href={chair.url || '#'} target="_blank" rel="noopener noreferrer"
                                 className="flex flex-col md:flex-row md:items-center md:justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-4 md:gap-12">
                                 <div className="flex-1 min-w-0 break-words">
-                                  <p className="text-sm font-semibold text-gray-700">{chair.name}</p>
+                                  <p className="text-sm font-semibold text-gray-700 leading-snug">{chair.name}</p>
                                   {chair.name_ko && (
                                     <p className="text-[10px] md:text-xs text-gray-500 mt-2">{chair.name_ko}</p>
                                   )}
@@ -1787,7 +1787,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                               <a key={d.id} href={d.url || '#'} target="_blank" rel="noopener noreferrer"
                                 className="flex flex-col md:flex-row md:items-center md:justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-4 md:gap-12">
                                 <div className="flex-1 min-w-0 break-words">
-                                  <p className="text-sm font-semibold text-gray-700">{d.name}</p>
+                                  <p className="text-sm font-semibold text-gray-700 leading-snug">{d.name}</p>
                                   {d.name_ko && (
                                     <p className="text-[10px] md:text-xs text-gray-500 mt-2">{d.name_ko}</p>
                                   )}
@@ -1822,7 +1822,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                           {journals.map((journal) => (
                             <a key={journal.id} href={journal.url} target="_blank" rel="noopener noreferrer"
                               className="flex flex-row items-center justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-8">
-                              <p className="flex-1 min-w-0 text-sm font-semibold text-gray-700">{journal.name}</p>
+                              <p className="flex-1 min-w-0 text-sm font-semibold text-gray-700 leading-snug">{journal.name}</p>
                               <span className={`shrink-0 whitespace-nowrap px-6 py-2 rounded text-[10px] md:text-[11px] font-bold ${
                                 journal.type === 'SCIE' || journal.type === 'SSCI' || journal.type === 'A&HCI' ? 'bg-[#D6B14D] text-white' :
                                 journal.type === 'ESCI' || journal.type === 'SCOPUS' || journal.type === 'Scopus' ? 'bg-[#D6C360] text-white' :
@@ -2066,7 +2066,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                                     {/* Title + Period (Desktop: Period on right) */}
                                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-16">
                                       <div className="flex-1 min-w-0 break-words">
-                                        <p className="text-base md:text-md font-bold text-gray-900 leading-relaxed whitespace-pre-line">{project.titleKo}</p>
+                                        <p className="text-base md:text-md font-bold text-gray-900 leading-snug whitespace-pre-line">{project.titleKo}</p>
                                         <p className="text-sm text-gray-600 mt-4 leading-relaxed whitespace-pre-line">{project.titleEn}</p>
                                         <p className="text-sm text-gray-500 mt-3 whitespace-pre-line"><span className="font-bold">{project.language === 'ko' && project.fundingAgencyKo ? project.fundingAgencyKo : project.fundingAgency}</span></p>
                                         {/* Mobile: Period as text */}

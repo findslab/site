@@ -224,7 +224,7 @@ export const MembersAlumniTemplate = () => {
     if (!edu) return <span className="text-gray-500">-</span>
     
     return (
-      <span className="text-sm">
+      <span className="inline-block align-middle text-sm leading-snug">
         <span className="font-bold text-gray-900">{edu.school}</span>
         {' '}
         <span className="font-semibold text-gray-700">{edu.dept}</span>
@@ -244,7 +244,7 @@ export const MembersAlumniTemplate = () => {
       const dept = parts[1] || ''
       const school = parts[2] || ''
       return (
-        <span className="text-sm">
+        <span className="inline-block align-middle text-sm leading-snug">
           <span className="font-bold text-gray-900">{school}</span>
           {' '}
           <span className="font-semibold text-gray-700">{dept}</span>
@@ -256,9 +256,9 @@ export const MembersAlumniTemplate = () => {
     
     // Simple position: 재학생 stays plain; company names bold like school
     if (position === '재학생') {
-      return <span className="text-gray-600 text-sm">{position}</span>
+      return <span className="inline-block align-middle text-gray-600 text-sm leading-snug">{position}</span>
     }
-    return <span className="font-bold text-gray-900 text-sm">{position}</span>
+    return <span className="inline-block align-middle font-bold text-gray-900 text-sm leading-snug">{position}</span>
   }
 
   // Check if alumni has position change (Pre != Post)

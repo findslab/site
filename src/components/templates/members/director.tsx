@@ -776,7 +776,7 @@ export const MembersDirectorTemplate = () => {
                 {researchInterests.map((area, index) => (
                   <div key={index} className="bg-gradient-to-br from-white to-gray-50/50 border border-gray-100 rounded-xl p-20 md:p-24 hover:shadow-lg hover:border-gray-300 transition-all group">
                     <div className="mb-16 pb-12 border-b border-gray-100">
-                      <h4 className="text-sm md:text-base font-bold text-primary">{area.category}</h4>
+                      <h4 className="text-sm md:text-base font-bold text-primary leading-snug">{area.category}</h4>
                     </div>
                     <ul className="space-y-10">
                       {area.items.map((item, idx) => (
@@ -824,8 +824,8 @@ export const MembersDirectorTemplate = () => {
                             </span>
                           )}
                         </div>
-                        <h4 className="text-sm md:text-base font-bold text-gray-900 break-words">{edu.degree.includes("(Ph.D.") ? <>{edu.degree.split(" (")[0]}<br className="md:hidden" /><span className="text-sm md:text-base text-gray-900 font-bold"> ({edu.degree.split(" (")[1]}</span></> : edu.degree}</h4>
-                        <p className="mt-2 text-sm font-bold text-gray-600 break-words">{edu.field}</p>
+                        <h4 className="text-sm md:text-base font-bold text-gray-900 leading-snug break-words">{edu.degree.includes("(Ph.D.") ? <>{edu.degree.split(" (")[0]}<br className="md:hidden" /><span className="text-sm md:text-base text-gray-900 font-bold"> ({edu.degree.split(" (")[1]}</span></> : edu.degree}</h4>
+                        <p className="mt-2 text-sm font-bold text-gray-600 leading-snug break-words">{edu.field}</p>
                         <p className="text-sm text-gray-700 font-bold leading-normal break-words">{edu.school}</p>
                         {educationKo(edu.school, edu.field, edu.degree, 'honorKo' in edu ? edu.honorKo : undefined) && (
                           <p className="mt-3 pt-3 border-t border-gray-100 text-[11px] md:text-xs text-gray-500 break-words">

@@ -693,7 +693,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                 {researchInterests.map((area, index) => (
                   <div key={index} className="bg-gradient-to-br from-white to-gray-50/50 border border-gray-100 rounded-xl p-20 md:p-24 hover:shadow-lg hover:border-gray-300 transition-all group">
                     <div className="mb-16 pb-12 border-b border-gray-100">
-                      <h4 className="text-sm md:text-base font-bold text-primary">{area.category}</h4>
+                      <h4 className="text-sm md:text-base font-bold text-primary leading-snug">{area.category}</h4>
                     </div>
                     <ul className="space-y-10">
                       {area.items.map((item, idx) => (
@@ -754,11 +754,11 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                             )}
                           </div>
                           {/* Degree - Largest */}
-                          <p className="text-sm md:text-base font-bold text-gray-900 leading-normal">{edu.degree.includes("(Ph.D.") ? <>{edu.degree.split(" (")[0]}<br className="md:hidden" /><span className="text-sm md:text-base text-gray-900 font-bold"> ({edu.degree.split(" (")[1]}</span></> : edu.degree}</p>
+                          <p className="text-sm md:text-base font-bold text-gray-900 leading-snug">{edu.degree.includes("(Ph.D.") ? <>{edu.degree.split(" (")[0]}<br className="md:hidden" /><span className="text-sm md:text-base text-gray-900 font-bold"> ({edu.degree.split(" (")[1]}</span></> : edu.degree}</p>
                           {/* Field - Department */}
-                          <p className="text-sm font-bold text-gray-600 mt-2">{edu.field}</p>
+                          <p className="text-sm font-bold text-gray-600 leading-snug mt-2">{edu.field}</p>
                           {/* School */}
-                          <p className="text-sm text-gray-500 font-bold">{edu.school}</p>
+                          <p className="text-sm text-gray-500 font-bold leading-snug">{edu.school}</p>
                         </div>
                       </div>
                       
@@ -778,7 +778,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                               {expandedEduSections.has(`${index}-dissertation`) && (
                                 <div className="p-12">
                                   <div className="bg-white rounded-lg px-12 py-10 border border-gray-100">
-                                    <p className="text-sm font-bold text-gray-800 leading-relaxed">
+                                    <p className="text-sm font-bold text-gray-800 leading-snug">
                                       {edu.dissertation.en.split(' — ')[0]}
                                     </p>
                                     {edu.dissertation.en.includes(' — ') && (
@@ -803,7 +803,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                               {expandedEduSections.has(`${index}-thesis`) && (
                                 <div className="p-12">
                                   <div className="bg-white rounded-lg px-12 py-10 border border-gray-100">
-                                    <p className="text-sm font-bold text-gray-800 leading-relaxed">
+                                    <p className="text-sm font-bold text-gray-800 leading-snug">
                                       {edu.thesis.en.split(' — ')[0]}
                                     </p>
                                     {edu.thesis.en.includes(' — ') && (
@@ -839,7 +839,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                                       </div>
                                       {/* English Title */}
                                       <div>
-                                        <p className="text-sm font-bold text-gray-800 leading-relaxed">
+                                        <p className="text-sm font-bold text-gray-800 leading-snug">
                                           {thesis.en}
                                         </p>
                                       </div>
@@ -872,7 +872,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                                     >
                                       <div className="flex items-center gap-8">
                                         <GraduationCap className="size-14 text-[#D6B14D]" />
-                                        <span className="text-sm font-bold text-gray-800">{adv.name}</span>
+                                        <span className="text-sm font-bold text-gray-800 leading-snug">{adv.name}</span>
                                       </div>
                                       <ExternalLink className="size-12 text-gray-500 group-hover:text-gray-800 transition-colors" />
                                     </a>
@@ -903,7 +903,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                                     <div className="flex items-start gap-8">
                                       <Building className="size-14 text-[#D6B14D] shrink-0 mt-1" />
                                       <div className="flex flex-col">
-                                        <span className="text-sm font-bold text-gray-800">{edu.researchGroup.name}</span>
+                                        <span className="text-sm font-bold text-gray-800 leading-snug">{edu.researchGroup.name}</span>
                                         {edu.researchGroup.department && (
                                           <span className="text-sm text-gray-500 font-medium">{edu.researchGroup.department}</span>
                                         )}
@@ -944,7 +944,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                                       <div className="flex items-start gap-8">
                                         <Users className="size-14 text-[#D6B14D] shrink-0 mt-1" />
                                         <div className="flex flex-col">
-                                          <span className="text-sm font-bold text-gray-800">{l.role}</span>
+                                          <span className="text-sm font-bold text-gray-800 leading-snug">{l.role}</span>
                                           <span className="text-sm text-gray-500 font-medium">{l.context}</span>
                                           <span className="md:hidden mt-2 inline-flex self-start date-badge">{l.period}</span>
                                         </div>
@@ -975,7 +975,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                                       {edu.honors.map((h: any, i: number) => (
                                         <div key={i} className="flex flex-col items-start bg-[#FFF9E6] rounded-lg px-12 py-14">
                                           <Medal className="shrink-0 size-20 mb-10" style={{color: '#D6B14D'}} />
-                                          <span className="text-sm font-bold text-gray-800">{h.title}</span>
+                                          <span className="text-sm font-bold text-gray-800 leading-snug">{h.title}</span>
                                           <span className="text-sm text-gray-500 font-medium mt-4">{h.org}</span>
                                           {h.gpa && (
                                             <div className="flex items-center gap-6 mt-4">
@@ -999,7 +999,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                                       {edu.awards.map((a: any, i: number) => (
                                         <div key={i} className="flex flex-col items-start rounded-lg px-12 py-14" style={{backgroundColor: 'rgba(172, 14, 14, 0.05)'}}>
                                           <Trophy className="shrink-0 size-20 mb-10" style={{color: 'rgb(172, 14, 14)'}} />
-                                          <span className="text-sm font-bold text-gray-800">{a.title}</span>
+                                          <span className="text-sm font-bold text-gray-800 leading-snug">{a.title}</span>
                                           {a.note && <span className="text-sm font-bold mt-2" style={{color: '#D6B14D'}}>{a.note}</span>}
                                           {a.college && a.university ? (
                                             <div className="flex flex-col mt-4">
@@ -1060,7 +1060,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                           }`}>{emp.period}</span>
                         </div>
                         <h4 className="text-sm md:text-base font-bold text-gray-900">{emp.position}</h4>
-                        {emp.organization && <p className="text-sm text-gray-500 font-bold break-words">{emp.organization}</p>}
+                        {emp.organization && <p className="text-sm text-gray-500 font-bold leading-snug break-words">{emp.organization}</p>}
                         {emp.department && emp.department.includes(',') ? (
                           <>
                             <p className="text-sm font-medium text-gray-600 break-words">{emp.department.split(',')[0].trim()}</p>

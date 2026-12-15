@@ -670,9 +670,7 @@ export const ProjectsTemplate = () => {
                                 }}>
                                   <div className="flex items-center gap-8">
                                     {/* Type | Role Label */}
-                                    <span className={`text-[10px] md:text-[11px] font-bold tracking-wide ${
-                                      project.type === 'institution' ? 'text-white' : 'text-white'
-                                    }`}>
+                                    <span className="text-[10px] md:text-[11px] font-bold tracking-wide text-white">
                                       {config?.label || project.type} Project
                                     </span>
                                   </div>
@@ -710,9 +708,7 @@ export const ProjectsTemplate = () => {
                                         project.type === 'institution' ? 'bg-[#E8D688]' :
                                         project.type === 'academic' ? 'bg-[#E8889C]' : 'bg-gray-300'
                                       }`}>
-                                        <span className={`text-[10px] md:text-[11px] font-bold tracking-wide ${
-                                          project.type === 'institution' ? 'text-white' : 'text-white'
-                                        }`}>
+                                        <span className="inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold tracking-wide text-white">
                                           {config?.label || project.type} Project
                                         </span>
                                       </div>
@@ -721,7 +717,7 @@ export const ProjectsTemplate = () => {
                                     <div className={`w-full mt-4 py-4 text-center rounded-md ${
                                       status === 'ongoing' ? 'bg-[#FFF9E6] border border-[#FFEB99]' : 'bg-gray-50 border border-gray-200'
                                     }`}>
-                                      <span className={`text-[10px] md:text-[11px] font-bold ${
+                                      <span className={`inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold ${
                                         status === 'ongoing' ? 'text-[#D6B14D]' : 'text-gray-500'
                                       }`}>
                                         {status === 'ongoing' ? 'Ongoing' : 'Completed'}
@@ -733,7 +729,7 @@ export const ProjectsTemplate = () => {
                                     {/* Title + Period (Desktop: Period on right) */}
                                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8 md:gap-16">
                                       <div className="flex-1 min-w-0">
-                                        <p className="text-base md:text-md font-bold text-gray-900 leading-relaxed whitespace-pre-line">{project.titleKo}</p>
+                                        <p className="text-base md:text-md font-bold text-gray-900 leading-snug whitespace-pre-line">{project.titleKo}</p>
                                         <p className="text-sm text-gray-600 mt-4 leading-relaxed whitespace-pre-line max-w-[80ch]">{project.titleEn}</p>
                                       </div>
                                       {/* Period Badge - white background, right aligned */}

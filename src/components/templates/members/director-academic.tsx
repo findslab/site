@@ -1498,7 +1498,7 @@ export const MembersDirectorAcademicTemplate = () => {
                         {editorialBoards.map((item) => (
                           <div key={item.id} className="flex flex-col md:flex-row md:items-center md:justify-between p-12 bg-white rounded-lg border border-gray-100 hover:border-gray-300 transition-colors gap-4 md:gap-8">
                             <div className="min-w-0 break-words md:flex-1 flex-1">
-                              <p className="text-sm font-semibold text-gray-700">{item.name}</p>
+                              <p className="text-sm font-semibold text-gray-700 leading-snug">{item.name}</p>
                               {item.specialIssue && <p className="text-[10px] md:text-xs text-gray-500 mt-1">Special Issue: {item.specialIssue}</p>}
                             </div>
                             <div className="flex flex-col md:flex-row md:items-center md:justify-end md:gap-8 gap-4 shrink-0 md:flex-none">
@@ -1531,7 +1531,7 @@ export const MembersDirectorAcademicTemplate = () => {
                         {memberships.map((item) => (
                           <div key={item.id} className="flex flex-col md:flex-row md:items-center md:justify-between p-12 bg-white rounded-lg border border-gray-100 hover:border-gray-300 transition-colors gap-4 md:gap-8">
                             <div className="min-w-0 break-words md:flex-1 flex-1">
-                              <p className="text-sm font-semibold text-gray-700">{item.name}</p>
+                              <p className="text-sm font-semibold text-gray-700 leading-snug">{item.name}</p>
                               {item.name_ko && (
                                 <p className="text-[10px] md:text-xs text-gray-500 mt-2">{item.name_ko}</p>
                               )}
@@ -1568,7 +1568,7 @@ export const MembersDirectorAcademicTemplate = () => {
                               <a key={comm.id} href={comm.url || '#'} target="_blank" rel="noopener noreferrer"
                                 className="flex flex-col md:flex-row md:items-center md:justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-4 md:gap-12">
                                 <div className="min-w-0 break-words md:flex-1 flex-1">
-                                  <p className="text-sm font-semibold text-gray-700">{comm.name}</p>
+                                  <p className="text-sm font-semibold text-gray-700 leading-snug">{comm.name}</p>
                                   {comm.name_ko && (
                                     <p className="text-[10px] md:text-xs text-gray-500 mt-2">{comm.name_ko}</p>
                                   )}
@@ -1610,7 +1610,7 @@ export const MembersDirectorAcademicTemplate = () => {
                               <a key={chair.id} href={chair.url || '#'} target="_blank" rel="noopener noreferrer"
                                 className="flex flex-col md:flex-row md:items-center md:justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-4 md:gap-12">
                                 <div className="min-w-0 break-words md:flex-1 flex-1">
-                                  <p className="text-sm font-semibold text-gray-700">{chair.name}</p>
+                                  <p className="text-sm font-semibold text-gray-700 leading-snug">{chair.name}</p>
                                   {chair.name_ko && (
                                     <p className="text-[10px] md:text-xs text-gray-500 mt-2">{chair.name_ko}</p>
                                   )}
@@ -1646,7 +1646,7 @@ export const MembersDirectorAcademicTemplate = () => {
                               <a key={d.id} href={d.url || '#'} target="_blank" rel="noopener noreferrer"
                                 className="flex flex-col md:flex-row md:items-center md:justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-4 md:gap-12">
                                 <div className="min-w-0 break-words md:flex-1 flex-1">
-                                  <p className="text-sm font-semibold text-gray-700">{d.name}</p>
+                                  <p className="text-sm font-semibold text-gray-700 leading-snug">{d.name}</p>
                                   {d.name_ko && (
                                     <p className="text-[10px] md:text-xs text-gray-500 mt-2">{d.name_ko}</p>
                                   )}
@@ -1681,7 +1681,7 @@ export const MembersDirectorAcademicTemplate = () => {
                             <a key={journal.id} href={journal.url} target="_blank" rel="noopener noreferrer"
                               className="flex flex-col md:flex-row md:items-center md:justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-4 md:gap-8">
                               <div className="min-w-0 break-words md:flex-1 flex-1">
-                                <p className="text-sm font-semibold text-gray-700">{journal.name}</p>
+                                <p className="text-sm font-semibold text-gray-700 leading-snug">{journal.name}</p>
                                 {journal.name_ko && (
                                   <p className="text-[10px] md:text-xs text-gray-500 mt-2">{journal.name_ko}</p>
                                 )}
@@ -1927,7 +1927,7 @@ export const MembersDirectorAcademicTemplate = () => {
                                     {/* Title + Period (Desktop: Period on right) */}
                                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-16">
                                       <div className="min-w-0 break-words flex-1">
-                                        <p className="text-sm md:text-base font-bold text-gray-900 whitespace-pre-line">{project.titleKo}</p>
+                                        <p className="text-sm md:text-base font-bold text-gray-900 leading-snug whitespace-pre-line">{project.titleKo}</p>
                                         <p className="text-sm text-gray-600 mt-3 whitespace-pre-line">{project.titleEn}</p>
                                         <p className="text-sm text-gray-500 mt-3 whitespace-pre-line"><span className="font-bold">{project.language === 'ko' && project.fundingAgencyKo ? project.fundingAgencyKo : project.fundingAgency}</span></p>
                                         {/* Mobile: Period as text */}
@@ -2036,7 +2036,7 @@ export const MembersDirectorAcademicTemplate = () => {
                                   </span>
                                 ))}
                               </div>
-                              <p className="text-sm font-semibold text-gray-700">{course.courseNameKo || course.courseName}</p>
+                              <p className="text-sm font-semibold text-gray-700 leading-snug">{course.courseNameKo || course.courseName}</p>
                               {course.courseNameKo && course.courseName !== course.courseNameKo && (
                                 <p className="text-[10px] md:text-xs text-gray-500 mt-2">{course.courseName}</p>
                               )}
@@ -2107,7 +2107,7 @@ export const MembersDirectorAcademicTemplate = () => {
                                   </span>
                                 ))}
                               </div>
-                              <p className="text-sm font-semibold text-gray-700">
+                              <p className="text-sm font-semibold text-gray-700 leading-snug">
                                 {(course.courseNameKo || course.courseName).split('<').map((part, i) => (
                                   i === 0 ? part : <span key={i} className="inline-block">&lt;{part}</span>
                                 ))}

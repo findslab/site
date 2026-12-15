@@ -370,7 +370,7 @@ export const ArchivesNewsTemplate = () => {
                     </>
                   )}
                 </div>
-                <h3 className="text-base md:text-lg font-semibold text-gray-900 transition-colors group-hover:[color:var(--tag-hover-color)]">
+                <h3 className="text-base md:text-lg font-semibold text-gray-900 leading-snug transition-colors group-hover:[color:var(--tag-hover-color)]">
                   {item.title}
                 </h3>
               </div>

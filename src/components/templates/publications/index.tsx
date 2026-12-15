@@ -1153,7 +1153,7 @@ export const PublicationsTemplate = () => {
                                         pub.type === 'book' ? 'bg-[#E8D688]' :
                                         pub.type === 'report' ? 'bg-[#FFBAC4]' : 'bg-gray-500'
                                       }`}>
-                                        <span className={`text-[10px] md:text-[11px] font-bold tracking-wide ${
+                                        <span className={`inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold tracking-wide ${
                                           pub.type === 'book' || pub.type === 'report' ? 'text-gray-800' : 'text-white'
                                         }`}>
                                           {typeLabel}
@@ -1180,7 +1180,7 @@ export const PublicationsTemplate = () => {
                                             pub.indexing_group === 'International Conference' || pub.indexing_group === 'Scopus' ? 'bg-[#AC0E0E]/10 border border-[#AC0E0E]/30' : 
                                             'bg-[#E8889C]/10 border border-[#E8889C]/30'
                                           }`}>
-                                            <span className="text-[10px] md:text-[11px] font-bold" style={{color: pub.indexing_group === 'International Conference' || pub.indexing_group === 'Scopus' ? '#AC0E0E' : '#E8889C'}}>
+                                            <span className="inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold" style={{color: pub.indexing_group === 'International Conference' || pub.indexing_group === 'Scopus' ? '#AC0E0E' : '#E8889C'}}>
                                               {pub.indexing_group === 'Scopus' || pub.indexing_group === 'International Conference' ? 'International' : 'Domestic'}
                                             </span>
                                           </div>
@@ -1188,7 +1188,7 @@ export const PublicationsTemplate = () => {
                                         {/* Scopus 등재 학회: International 과 별도 배지 */}
                                         {pub.indexing_group === 'Scopus' && (
                                           <div className="w-full py-3 text-center rounded-md border" style={{backgroundColor: 'rgba(214,195,96,0.1)', borderColor: 'rgba(214,195,96,0.3)'}}>
-                                            <span className="text-[10px] md:text-[11px] font-bold" style={{color: '#D6C360'}}>Scopus</span>
+                                            <span className="inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold" style={{color: '#D6C360'}}>Scopus</span>
                                           </div>
                                         )}
                                         {/* Row 2: Oral/Poster */}
@@ -1196,7 +1196,7 @@ export const PublicationsTemplate = () => {
                                           <div className={`w-full py-3 text-center rounded-md ${
                                             pub.presentation_type === 'oral' ? 'bg-[#FFBAC4]/20 border border-[#FFBAC4]/40' : 'bg-[#FFE4E9]/60 border border-[#FFE4E9]'
                                           }`}>
-                                            <span className="text-[10px] md:text-[11px] font-bold" style={{color: pub.presentation_type === 'oral' ? '#C41E3A' : '#E8889C'}}>
+                                            <span className="inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold" style={{color: pub.presentation_type === 'oral' ? '#C41E3A' : '#E8889C'}}>
                                               {pub.presentation_type === 'oral' ? 'Oral' : 'Poster'}
                                             </span>
                                           </div>
@@ -1205,7 +1205,7 @@ export const PublicationsTemplate = () => {
                                     )}
                                     {pub.type === 'book' && pub.language && (
                                       <div className="w-full mt-4 py-4 text-center rounded-md border" style={{backgroundColor: 'rgba(232,214,136,0.15)', borderColor: 'rgba(232,214,136,0.4)'}}>
-                                        <span className="text-[10px] md:text-[11px] font-bold" style={{color: '#9A7D1F'}}>{pub.language}</span>
+                                        <span className="inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold" style={{color: '#9A7D1F'}}>{pub.language}</span>
                                       </div>
                                     )}
                                     {pub.type === 'journal' && pub.indexing_group && [pub.indexing_group, ...(pub.indexing_extra ?? [])].map((ix) => (
@@ -1224,7 +1224,7 @@ export const PublicationsTemplate = () => {
                                         }}
                                       >
                                         <span 
-                                          className="text-[10px] md:text-[11px] font-bold"
+                                          className="inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold"
                                           style={{
                                             color: ['SCIE', 'SSCI', 'A&HCI'].includes(ix) ? '#D6B14D' :
                                               ix === 'ESCI' || ix === 'Scopus' ? '#D6C360' :
@@ -1248,7 +1248,7 @@ export const PublicationsTemplate = () => {
                                     return (
                                       <>
                                         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-12 mb-6 md:mb-8">
-                                          <h4 className="text-base md:text-md font-semibold text-gray-800 leading-relaxed flex-1 max-w-[72ch]">
+                                          <h4 className="text-base md:text-md font-semibold text-gray-800 leading-snug flex-1 max-w-[72ch]">
                                             {pub.awards !== undefined && pub.awards !== null && pub.awards > 0 && (
                                               <span className="relative inline-block mr-6 group">
                                                 <span className="cursor-help">🏆</span>
@@ -1295,7 +1295,7 @@ export const PublicationsTemplate = () => {
                                     ))}
                                   </div>
                                   {/* Venue */}
-                                  <p className="text-sm text-gray-700 font-bold">
+                                  <p className="text-sm text-gray-700 font-bold leading-snug">
                                     {(pub.indexing_group?.includes('KCI') || pub.indexing_group?.includes('Domestic') || pub.language?.toLowerCase() === 'korean') && pub.venue_ko 
                                       ? pub.venue_ko 
                                       : pub.venue}
