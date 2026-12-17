@@ -1,6 +1,7 @@
 import {DirectorCardBody} from './director-card'
 import {memo, useState, useEffect, useMemo, useRef} from 'react'
 import {Link} from 'react-router-dom'
+import PubOverviewGrid from '@/components/common/PubOverviewGrid'
 import {
   Mail,
   Phone,
@@ -16,7 +17,7 @@ import {
 } from 'lucide-react'
 import {useStoreModal} from '@/store/modal'
 import type {HonorsData, AcademicActivitiesData} from '@/types/data'
-import {citationStats, citationAsOf, scholarConfig, researchInterests, isDirectorInResearchers, DIRECTOR_NAME_KO, pubIndexStats} from '@/data/director-common'
+import {citationStats, citationAsOf, scholarConfig, researchInterests, isDirectorInResearchers, DIRECTOR_NAME_KO, pubOverview} from '@/data/director-common'
 
 // Scholar data type
 type ScholarData = {
@@ -312,7 +313,7 @@ export const MembersDirectorTemplate = () => {
       return newSet
     })
   }
-  const [pubStats, setPubStats] = useState<{label: string, count: number}[]>(pubIndexStats([]))
+  const [pubGroups, setPubGroups] = useState(pubOverview([]))
   const [totalPubs, setTotalPubs] = useState(0)
   const [scholarData, setScholarData] = useState<ScholarData | null>(null)
   
@@ -349,7 +350,7 @@ export const MembersDirectorTemplate = () => {
       .then(res => res.json())
       .then((pubs: any[]) => {
         setTotalPubs(pubs.length)
-        setPubStats(pubIndexStats(pubs))
+        setPubGroups(pubOverview(pubs))
       })
       .catch(console.error)
     
@@ -965,31 +966,8 @@ export const MembersDirectorTemplate = () => {
                       <span className="text-[10px] md:text-sm font-semibold text-gray-500">Total</span>
                     </div>
                   </div>
-                  <div className="grid grid-cols-3 sm:grid-cols-5 xl:grid-cols-9 gap-8 md:gap-12 mb-16 md:mb-24">
-                    {pubStats.map((stat, index) => {
-                      const getColors = (label: string) => {
-                        switch(label) {
-                          case 'SCIE': case 'SSCI': case 'A&HCI': return { color: '#D6B14D' }
-                          case 'ESCI': case 'Scopus': return { color: '#D6C360' }
-                          case 'Other Int\'l': return { color: '#9A7D1F' }
-                          case 'Int\'l Conf': return { color: '#AC0E0E' }
-                          case 'Dom. Conf': return { color: '#E8889C' }
-                          case 'KCI': return { color: '#475569' }
-                          default: return { color: '#D6B14D' }
-                        }
-                      }
-                      return (
-                      <div key={index} className="group relative bg-white border border-gray-100 rounded-2xl p-12 md:p-16 hover:shadow-lg transition-all duration-300"
-                        onMouseEnter={(e) => { const c = getColors(stat.label).color; e.currentTarget.style.borderColor = c + '66'; e.currentTarget.style.boxShadow = '0 10px 15px -3px ' + c + '1a' }}
-                        onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#f3f4f6'; e.currentTarget.style.boxShadow = 'none' }}
-                      >
-                        <div className="absolute top-0 left-12 right-12 h-[2px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" style={{background: `linear-gradient(to right, ${getColors(stat.label).color}99, transparent)`}} />
-                        <div className="flex flex-col items-center text-center">
-                          <span className="text-lg md:text-xl font-bold mb-2" style={{color: getColors(stat.label).color}}>{stat.count}</span>
-                          <span className="text-[10px] md:text-xs font-medium text-gray-500 whitespace-nowrap">{stat.label}</span>
-                        </div>
-                      </div>
-                    )})}
+                  <div className="mb-16 md:mb-24">
+                    <PubOverviewGrid groups={pubGroups}/>
                   </div>
                   <div className="pt-16 border-t border-gray-100">
                     <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300 mb-8 md:mb-12">

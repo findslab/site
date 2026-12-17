@@ -126,13 +126,14 @@ export const isDirectorInResearchers = (
 }
 
 // ── 연구 실적 집계 (Research Overview 칸) ─────────────────────────────
+// 유형별 묶음(학술지·학회 발표·저서/보고서)으로 나누어, 묶음 안 칸의 합 = 묶음 수, 묶음 수의 합 = Total 이 되게 한다.
 // 학술지는 대표 색인(indexing_group, 가장 높은 등급) 하나로만 센다.
-// Scopus 등재 프로시딩에 실린 국제학회 발표는 국제학회(Int'l Conf)와 Scopus 양쪽에 센다.
-//   (발표와 프로시딩 게재는 별개의 실적이고, 프로시딩이 공식 출판되는 학회는 일부이므로)
-// 그래서 칸의 합은 전체 논문 수와 같지 않을 수 있다.
-export type PubStat = { label: string; count: number }
-export const pubIndexStats = (pubs: { type?: string; indexing_group?: string }[]): PubStat[] => {
-  const c = { scie: 0, ssci: 0, ahci: 0, esci: 0, scopus: 0, otherIntl: 0, kci: 0, intlConf: 0, domConf: 0 }
+// Scopus 등재 프로시딩에 실린 국제학회 발표는 국제학회(Int'l Conf) 칸에 세고, Scopus 칸에는 "+N Proc." 로 함께 표시한다.
+//   (발표와 프로시딩 게재는 별개의 실적이므로 양쪽에 드러내되, 합계는 한 번만 센다)
+export type PubStat = { label: string; count: number; color: string; note?: string }
+export type PubGroup = { label: string; count: number; items: PubStat[] }
+export const pubOverview = (pubs: { type?: string; indexing_group?: string }[]): PubGroup[] => {
+  const c = { scie: 0, ssci: 0, ahci: 0, esci: 0, scopus: 0, otherIntl: 0, kci: 0, intlConf: 0, scopusProc: 0, domConf: 0, book: 0, report: 0 }
   for (const pub of pubs) {
     const ix = pub.indexing_group || ''
     if (pub.type === 'journal') {
@@ -144,20 +145,37 @@ export const pubIndexStats = (pubs: { type?: string; indexing_group?: string }[]
       else if (ix === 'Other International') c.otherIntl++
       else if (ix.includes('KCI')) c.kci++
     } else if (pub.type === 'conference') {
-      if (ix === 'Scopus') { c.intlConf++; c.scopus++ }
+      if (ix === 'Scopus') { c.intlConf++; c.scopusProc++ }
       else if (ix === 'International Conference') c.intlConf++
       else if (ix === 'Domestic Conference') c.domConf++
-    }
+    } else if (pub.type === 'book') c.book++
+    else if (pub.type === 'report') c.report++
   }
+  const proc = c.scopusProc ? `+${c.scopusProc} Proc.` : undefined
+  const journals: PubStat[] = [
+    { label: 'SCIE', count: c.scie, color: '#D6B14D' },
+    { label: 'SSCI', count: c.ssci, color: '#D6B14D' },
+    { label: 'A&HCI', count: c.ahci, color: '#D6B14D' },
+    { label: 'ESCI', count: c.esci, color: '#D6C360' },
+    { label: 'Scopus', count: c.scopus, color: '#D6C360', note: proc },
+    { label: "Other Int'l", count: c.otherIntl, color: '#9A7D1F' },
+    { label: 'KCI', count: c.kci, color: '#475569' },
+  ]
+  const conferences: PubStat[] = [
+    { label: "Int'l Conf", count: c.intlConf, color: '#AC0E0E', note: c.scopusProc ? `${c.scopusProc} Scopus Proc.` : undefined },
+    { label: 'Dom. Conf', count: c.domConf, color: '#E8889C' },
+  ]
+  const others: PubStat[] = [
+    { label: c.book === 1 ? 'Book' : 'Books', count: c.book, color: '#B8962D' },
+    { label: c.report === 1 ? 'Report' : 'Reports', count: c.report, color: '#D6A076' },
+  ]
+  const sum = (xs: PubStat[]) => xs.reduce((n, x) => n + x.count, 0)
   return [
-    { label: 'SCIE', count: c.scie },
-    { label: 'SSCI', count: c.ssci },
-    { label: 'A&HCI', count: c.ahci },
-    { label: 'ESCI', count: c.esci },
-    { label: 'Scopus', count: c.scopus },
-    { label: "Other Int'l", count: c.otherIntl },
-    { label: 'KCI', count: c.kci },
-    { label: "Int'l Conf", count: c.intlConf },
-    { label: 'Dom. Conf', count: c.domConf },
+    { label: 'Journals', count: sum(journals), items: journals },
+    { label: 'Conferences', count: sum(conferences), items: conferences },
+    { label: 'Books & Reports', count: sum(others), items: others },
   ]
 }
+// 칸 목록만 필요할 때 (묶음을 펼친 순서)
+export const pubIndexStats = (pubs: { type?: string; indexing_group?: string }[]): PubStat[] =>
+  pubOverview(pubs).flatMap((g) => g.items)

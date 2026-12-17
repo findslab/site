@@ -58,6 +58,13 @@ function Tip({ open, children }: { open: boolean; children: ReactNode }) {
   )
 }
 
+// JIF 표기: JCR 2022판(2023년 발표)부터 Clarivate 가 소수 첫째 자리로 표기하므로, 그 전 판의 셋째 자리 값도
+// JCR 화면과 같이 첫째 자리로 반올림해 보여 준다 (예: 2.494 → 2.5). 원래 값은 journalmetrics.json 에 그대로 둔다.
+const fmtJif = (v: string) => {
+  const n = Number(v)
+  return Number.isFinite(n) ? (Math.round(n * 10 + 1e-9) / 10).toFixed(1) : v
+}
+
 function getJournalMetric(pub: Publication, data: JournalMetricsData | null) {
   if (!data || pub.type !== 'journal' || !pub.published_date) return null
   if (JCR_GROUPS.includes(pub.indexing_group)) {
@@ -84,16 +91,16 @@ function JcrBadge({ year, m }: { year: string; m: JcrMetric }) {
         type="button"
         onClick={toggle}
         aria-expanded={open}
-        aria-label={`JCR ${year} ${m.q}, JIF ${m.jif}, 상위 ${top}% — ${m.category} ${rankN}위 / ${rankOf}`}
+        aria-label={`JCR ${year} ${m.q}, JIF ${fmtJif(m.jif)}, 상위 ${top}% — ${m.category} ${rankN}위 / ${rankOf}`}
         className={badgeBtn}
       >
         <span className={`${pill} px-6 py-3 font-bold rounded-l-[5px] border-r border-[#E8D688] ${Q_CLASS[m.q] ?? Q_CLASS.Q4}`}>{m.q}</span>
-        <span className={`${pill} px-8 py-3`}><span className={label}>JIF</span> <span className={value}>{m.jif}</span></span>
+        <span className={`${pill} px-8 py-3`}><span className={label}>JIF</span> <span className={value}>{fmtJif(m.jif)}</span></span>
         <span className={`${pill} px-8 py-3 border-l border-[#E8D688]`}><span className={label}>Top</span> <span className={value}>{top}%</span></span>
         <Tip open={open}>
           <span className="flex items-baseline gap-12 whitespace-nowrap">
             <span><span className={tipLabel}>JCR</span> <span className="font-semibold text-white">{year}</span></span>
-            <span><span className={tipLabel}>JIF</span> <span className="text-sm font-bold text-[#D6B14D]">{m.jif}</span></span>
+            <span><span className={tipLabel}>JIF</span> <span className="text-sm font-bold text-[#D6B14D]">{fmtJif(m.jif)}</span></span>
           </span>
           <span className="block my-6 h-px bg-white/10"></span>
           <span className="block font-medium text-white leading-snug">{m.category}</span>

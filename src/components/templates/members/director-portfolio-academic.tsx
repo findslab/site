@@ -1,6 +1,7 @@
 import {DirectorCardBody} from './director-card'
 import {memo, useState, useEffect, useMemo, useRef, useCallback} from 'react'
 import {Link} from 'react-router-dom'
+import PubOverviewGrid from '@/components/common/PubOverviewGrid'
 import {
   Mail,
   MapPin,
@@ -29,7 +30,7 @@ import {
 import {useStoreModal} from '@/store/modal'
 import type {AcademicActivitiesData, Publication} from '@/types/data'
 import type {AuthorsData} from '@/types/data'
-import {citationStats, isDirectorInResearchers, DIRECTOR_NAME_KO, pubIndexStats} from '@/data/director-common'
+import {citationStats, isDirectorInResearchers, DIRECTOR_NAME_KO, pubOverview} from '@/data/director-common'
 
 // Scholar data type
 type ScholarData = {
@@ -1020,7 +1021,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
   const toggleSection = (section: string) => {
     setExpandedSections(prev => ({...prev, [section]: !prev[section as keyof typeof prev]}))
   }
-  const [pubStats, setPubStats] = useState<{label: string, count: number}[]>(pubIndexStats([]))
+  const [pubGroups, setPubGroups] = useState(pubOverview([]))
   const [totalPubs, setTotalPubs] = useState(0)
   const [scholarData, setScholarData] = useState<ScholarData | null>(null)
   
@@ -1065,7 +1066,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
       .then(res => res.json())
       .then((pubs: any[]) => {
         setTotalPubs(pubs.length)
-        setPubStats(pubIndexStats(pubs))
+        setPubGroups(pubOverview(pubs))
       })
       .catch(console.error)
     
@@ -1507,34 +1508,8 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                     </div>
                   </div>
 
-                  {/* Publication Stats Grid - Colored */}
-                  <div className="grid grid-cols-3 sm:grid-cols-5 xl:grid-cols-9 gap-8 md:gap-12">
-                    {pubStats.map((stat, index) => {
-                      const getStatColor = (label: string) => {
-                        switch(label) {
-                          case 'SCIE': case 'SSCI': case 'A&HCI': return '#D6B14D'
-                          case 'ESCI': case 'Scopus': return '#D6C360'
-                          case 'Other Int\'l': return '#9A7D1F'
-                          case 'Int\'l Conf': return '#AC0E0E'
-                          case 'Dom. Conf': return '#E8889C'
-                          case 'KCI': return '#475569'
-                          default: return '#D6B14D'
-                        }
-                      }
-                      const color = getStatColor(stat.label)
-                      return (
-                      <div key={index} className="group relative bg-white border border-gray-100 rounded-2xl p-12 md:p-16 hover:shadow-lg transition-all duration-300"
-                        onMouseEnter={(e) => { e.currentTarget.style.borderColor = color + '66'; e.currentTarget.style.boxShadow = '0 10px 15px -3px ' + color + '1a' }}
-                        onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#f3f4f6'; e.currentTarget.style.boxShadow = 'none' }}
-                      >
-                        <div className="absolute top-0 left-12 right-12 h-[2px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" style={{background: `linear-gradient(to right, ${color}99, transparent)`}} />
-                        <div className="flex flex-col items-center text-center">
-                          <span className="text-lg md:text-xl font-bold mb-2" style={{color}}>{stat.count}</span>
-                          <span className="text-[10px] md:text-xs font-medium text-gray-500">{stat.label}</span>
-                        </div>
-                      </div>
-                    )})}
-                  </div>
+                  {/* Publication Stats - 유형별 묶음 */}
+                  <PubOverviewGrid groups={pubGroups}/>
 
                   <div className="mt-4 text-center">
                     <Link to="/publications?author=Insu Choi" className="inline-flex items-center gap-4 text-sm text-primary font-medium hover:underline">

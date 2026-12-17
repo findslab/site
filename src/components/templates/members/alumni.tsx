@@ -1,7 +1,7 @@
 import React, { memo, useState, useEffect, useMemo } from 'react'
 import {Link} from 'react-router-dom'
 import EmptyNote from '@/components/atoms/empty-note'
-import {SHOW_STUDENT_PHOTOS} from '@/data/member-display'
+import {SHOW_STUDENT_PHOTOS, SHOW_ALUMNI_POST_POSITION} from '@/data/member-display'
 import {Home, GraduationCap, Building2, ChevronDown, ChevronUp, FileText, ExternalLink, BookOpen, Lightbulb, Users, ArrowUpDown, ArrowUp, ArrowDown} from 'lucide-react'
 import bannerAlumni from '@/assets/images/banner/alumni.webp'
 import bannerAlumniM from '@/assets/images/banner/alumni-m.webp'
@@ -110,6 +110,35 @@ const degreeOrder: Record<string, number> = {
   ur: 4,
 }
 
+type UndergradSortKey = 'name' | 'period' | 'preMajor' | 'postPosition'
+
+// 학부연구생 기수: "1기" + "1st Cohort (2025 Winter)" → 번호·영문명·시기
+type CohortInfo = { key: string; num: number; title: string; season: string }
+const parseCohorts = (a: { cohort?: string; cohortName?: string }): CohortInfo[] => {
+  const keys = (a.cohort || '').split(',').map((x) => x.trim()).filter(Boolean)
+  const names = (a.cohortName || '').split(/,\s*(?=\d)/).map((x) => x.trim())
+  return keys.map((key, i) => {
+    const m = (names[i] || '').match(/^(.*?)\s*\(([^)]+)\)\s*$/)
+    return { key, num: parseInt(key.match(/\d+/)?.[0] || '0'), title: m ? m[1] : names[i] || key, season: m ? m[2] : '' }
+  })
+}
+
+// 다른 기수에도 참여한 경우의 칩 ("+1기", 툴팁: 기수명·시기)
+const CohortChip = ({ cohort }: { cohort: CohortInfo }) => (
+  <span className="group/badge relative inline-flex" onClick={(e) => e.stopPropagation()}>
+    <span className="px-8 py-2 text-[10px] md:text-[11px] font-bold rounded-full cursor-default" style={{backgroundColor: 'rgba(255,186,196,0.15)', color: '#C41E3A'}}>
+      +{cohort.key}
+    </span>
+    <span className="absolute left-1/2 -translate-x-1/2 bottom-full mb-6 px-12 py-6 bg-gray-900 text-white text-[10px] md:text-[11px] font-medium rounded-lg whitespace-nowrap opacity-0 invisible group-hover/badge:opacity-100 group-hover/badge:visible transition-all duration-200 z-50 shadow-lg pointer-events-none">
+      Also in {cohort.title}{cohort.season ? ` (${cohort.season})` : ''}
+    </span>
+  </span>
+)
+
+type ProjectItem = string | { en: string; ko?: string }
+const projectName = (p: ProjectItem) => (typeof p === 'object' ? p.en : p)
+const sortProjects = (projects: ProjectItem[]) => [...projects].sort((a, b) => projectName(a).localeCompare(projectName(b)))
+
 export const MembersAlumniTemplate = () => {
   const [data, setData] = useState<AlumniData | null>(null)
   const [loading, setLoading] = useState(true)
@@ -118,11 +147,12 @@ export const MembersAlumniTemplate = () => {
   const [msExpanded, setMsExpanded] = useState(true)
   const [undergradExpanded, setUndergradExpanded] = useState(true)
   const [expandedAlumni, setExpandedAlumni] = useState<Set<string>>(new Set())
-  const [undergradSortKey, setUndergradSortKey] = useState<'name' | 'cohort' | 'period' | 'preMajor' | 'postPosition'>('cohort')
+  const [undergradSortKey, setUndergradSortKey] = useState<UndergradSortKey>('name')
+  const [openCohorts, setOpenCohorts] = useState<Set<string>>(new Set())
   const [undergradSortDir, setUndergradSortDir] = useState<'asc' | 'desc'>('asc')
   const baseUrl = import.meta.env.BASE_URL || '/'
 
-  const handleUndergradSort = (key: 'name' | 'cohort' | 'period' | 'preMajor' | 'postPosition') => {
+  const handleUndergradSort = (key: UndergradSortKey) => {
     if (undergradSortKey === key) {
       setUndergradSortDir(prev => prev === 'asc' ? 'desc' : 'asc')
     } else {
@@ -180,19 +210,11 @@ export const MembersAlumniTemplate = () => {
       let comparison = 0
       switch (undergradSortKey) {
         case 'name':
-          comparison = (a.name || '').localeCompare(b.name || '')
-          break
-        case 'cohort':
-          const aCohort = parseInt(a.cohort?.match(/\d+/)?.[0] || '0')
-          const bCohort = parseInt(b.cohort?.match(/\d+/)?.[0] || '0')
-          comparison = aCohort - bCohort
-          if (comparison === 0) {
-            comparison = (a.name || '').localeCompare(b.name || '', 'ko')
-          }
+          comparison = (a.name || '').localeCompare(b.name || '', 'ko')
           break
         case 'period':
-          const aPeriod = a.periods?.ur?.split(' ~ ')[0] || ''
-          const bPeriod = b.periods?.ur?.split(' ~ ')[0] || ''
+          const aPeriod = a.periods?.ur?.split('–')[0].trim() || ''
+          const bPeriod = b.periods?.ur?.split('–')[0].trim() || ''
           comparison = aPeriod.localeCompare(bPeriod)
           break
         case 'preMajor':
@@ -206,9 +228,31 @@ export const MembersAlumniTemplate = () => {
           comparison = aPost.localeCompare(bPost)
           break
       }
+      if (comparison === 0 && undergradSortKey !== 'name') comparison = (a.name || '').localeCompare(b.name || '', 'ko')
       return undergradSortDir === 'asc' ? comparison : -comparison
     })
   }, [data?.undergradAlumni, undergradSortKey, undergradSortDir])
+
+  // 기수별 묶음 (최근 기수 먼저). 두 기수에 참여한 사람은 각 기수에 모두 나오고, 다른 기수는 "+N기" 칩으로 표시
+  const undergradCohorts = useMemo(() => {
+    const map = new Map<string, CohortInfo & { members: AlumniMember[] }>()
+    for (const a of sortedUndergradAlumni) {
+      for (const c of parseCohorts(a)) {
+        if (!map.has(c.key)) map.set(c.key, { ...c, members: [] })
+        map.get(c.key)!.members.push(a)
+      }
+    }
+    return [...map.values()].sort((x, y) => y.num - x.num)
+  }, [sortedUndergradAlumni])
+
+  const toggleCohort = (key: string) => {
+    setOpenCohorts((prev) => {
+      const next = new Set(prev)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      return next
+    })
+  }
 
   const totalCount = (data?.graduateAlumni?.length || 0) + (data?.undergradAlumni?.length || 0)
   const phdCount = sortedGraduateAlumni.filter(a => a.degrees.includes('phd')).length
@@ -883,212 +927,177 @@ export const MembersAlumniTemplate = () => {
                 </button>
 
                 {undergradExpanded && (
-                  <>
-                    {/* Desktop Table View */}
-                    <div className="hidden lg:block overflow-hidden rounded-2xl border border-gray-100">
-                      <table className="w-full min-w-[800px] table-fixed">
-                        <thead>
-                          <tr className="bg-gray-50/80">
-                            <th className="py-12 px-16 text-left text-sm font-bold text-gray-900 w-[14%] cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleUndergradSort('name')}>
-                              <div className="flex items-center gap-4">
-                                Name
-                                {undergradSortKey === 'name' ? (undergradSortDir === 'asc' ? <ArrowUp size={14} className="text-primary" /> : <ArrowDown size={14} className="text-primary" />) : <ArrowUpDown size={14} className="text-gray-500" />}
-                              </div>
-                            </th>
-                            <th className="py-12 px-16 text-left text-sm font-bold text-gray-900 w-[7%] cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleUndergradSort('cohort')}>
-                              <div className="flex items-center gap-4">
-                                Cohort
-                                {undergradSortKey === 'cohort' ? (undergradSortDir === 'asc' ? <ArrowUp size={14} className="text-primary" /> : <ArrowDown size={14} className="text-primary" />) : <ArrowUpDown size={14} className="text-gray-500" />}
-                              </div>
-                            </th>
-                            <th className="py-12 px-16 text-left text-sm font-bold text-gray-900 w-[21%] cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleUndergradSort('period')}>
-                              <div className="flex items-center gap-4">
-                                Period
-                                {undergradSortKey === 'period' ? (undergradSortDir === 'asc' ? <ArrowUp size={14} className="text-primary" /> : <ArrowDown size={14} className="text-primary" />) : <ArrowUpDown size={14} className="text-gray-500" />}
-                              </div>
-                            </th>
-                            <th className="py-12 px-16 text-left text-sm font-bold text-gray-900 w-[29%] cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleUndergradSort('preMajor')}>
-                              <div className="flex items-center gap-4">
-                                Affiliation (Pre-Internship)
-                                {undergradSortKey === 'preMajor' ? (undergradSortDir === 'asc' ? <ArrowUp size={14} className="text-primary" /> : <ArrowDown size={14} className="text-primary" />) : <ArrowUpDown size={14} className="text-gray-500" />}
-                              </div>
-                            </th>
-                            <th className="py-12 px-16 text-left text-sm font-bold text-gray-900 w-[29%] cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleUndergradSort('postPosition')}>
-                              <div className="flex items-center gap-4">
-                                Affiliation (Post-Internship)
-                                {undergradSortKey === 'postPosition' ? (undergradSortDir === 'asc' ? <ArrowUp size={14} className="text-primary" /> : <ArrowDown size={14} className="text-primary" />) : <ArrowUpDown size={14} className="text-gray-500" />}
-                              </div>
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {sortedUndergradAlumni.map((alumni, idx) => {
-                            const isExpanded = expandedAlumni.has(alumni.name)
-                            const hasProjects = alumni.projects && alumni.projects.length > 0
-                            const hasChange = hasPositionChange(alumni)
-                            
-                            return (
-                              <React.Fragment key={idx}>
-                                <tr 
-                                  className={`border-b border-gray-100 hover:bg-[#FFBAC4]/10 transition-colors group ${hasProjects ? 'cursor-pointer' : ''}`}
-                                  onClick={() => hasProjects && toggleAlumniExpand(alumni.name)}
-                                >
-                                  <td className="py-12 md:py-16 px-12 md:px-16">
-                                    <div className="flex items-center gap-10 md:gap-12">
-                                      <AlumniAvatar />
-                                      <div className="flex items-center gap-8">
-                                        <p className="text-sm md:text-base font-semibold text-gray-900 group-hover:text-gray-950 transition-colors">{alumni.name}</p>
-                                        {hasProjects && (
-                                          <ChevronDown 
-                                            size={14} 
-                                            className={`text-gray-500 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
-                                          />
-                                        )}
-                                      </div>
+                  <div className="flex flex-col gap-12 md:gap-16">
+                    {undergradCohorts.map((cohort) => {
+                      const isOpen = openCohorts.has(cohort.key)
+                      return (
+                        <div key={cohort.key} className="border border-gray-100 rounded-2xl overflow-hidden shadow-sm">
+                          <button
+                            onClick={() => toggleCohort(cohort.key)}
+                            aria-expanded={isOpen}
+                            className="w-full flex items-center justify-between px-20 md:px-24 py-16 md:py-20 transition-colors fbar fbar-past"
+                          >
+                            <div className="flex items-center gap-12 md:gap-[16px] flex-wrap">
+                              <span className="text-lg md:text-[21px] font-bold text-gray-800">{cohort.title}</span>
+                              <span className="inline-flex px-10 md:px-12 py-4 md:py-5 bg-white rounded-full text-[10px] md:text-xs font-medium shadow-sm">
+                                {cohort.season && (<><span className="text-gray-500">{cohort.season}</span><span className="text-gray-300">&nbsp;·&nbsp;</span></>)}
+                                <span className="font-bold" style={{color: '#C41E3A'}}>{cohort.members.length}</span>
+                                <span className="text-gray-500">&nbsp;{pluralize(cohort.members.length, 'Researcher', 'Researchers')}</span>
+                              </span>
+                            </div>
+                            {isOpen ? (
+                              <ChevronUp className="w-16 h-16 md:w-[20px] md:h-[20px] text-gray-500 flex-shrink-0" />
+                            ) : (
+                              <ChevronDown className="w-16 h-16 md:w-[20px] md:h-[20px] text-gray-500 flex-shrink-0" />
+                            )}
+                          </button>
+
+                          {isOpen && (
+                            <>
+                              {/* Desktop Table View */}
+                              <div className="hidden lg:block border-t border-gray-100">
+                                <table className="w-full min-w-[800px] table-fixed">
+                                  <thead>
+                                    <tr className="bg-gray-50/80">
+                                      <th className="py-12 px-16 text-left text-sm font-bold text-gray-900 w-[30%] cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleUndergradSort('name')}>
+                                    <div className="flex items-center gap-4">
+                                      Name
+                                      {undergradSortKey === 'name' ? (undergradSortDir === 'asc' ? <ArrowUp size={14} className="text-primary" /> : <ArrowDown size={14} className="text-primary" />) : <ArrowUpDown size={14} className="text-gray-500" />}
                                     </div>
-                                  </td>
-                                  <td className="py-12 md:py-16 px-12 md:px-16">
-                                    <div className="inline-flex gap-4 flex-wrap">
-                                      {(alumni.cohort || '-').split(', ').map((c: string, ci: number) => {
-                                        const cohortNames = (alumni.cohortName || '').split(', ')
-                                        const thisTooltip = cohortNames[ci]?.match(/\(([^)]+)\)/)?.[1] || cohortNames[ci] || ''
-                                        return (
-                                          <div key={ci} className="group/badge relative">
-                                            <span className="px-10 md:px-12 py-4 md:py-5 text-[10px] md:text-xs font-bold rounded-full inline-block w-fit cursor-default transition-all duration-200 hover:shadow-md" style={{backgroundColor: 'rgba(255,186,196,0.15)', color: '#C41E3A'}}>
-                                              {c}
-                                            </span>
-                                            {thisTooltip && (
-                                              <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-6 px-12 py-6 bg-gray-900 text-white text-[10px] md:text-[11px] font-medium rounded-lg whitespace-nowrap opacity-0 invisible group-hover/badge:opacity-100 group-hover/badge:visible transition-all duration-200 z-50 shadow-lg pointer-events-none">
-                                                {thisTooltip}
-                                                <div className="absolute left-1/2 -translate-x-1/2 top-full w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-900" />
+                                  </th>
+                                      <th className="py-12 px-16 text-left text-sm font-bold text-gray-900 w-[25%] cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleUndergradSort('period')}>
+                                    <div className="flex items-center gap-4">
+                                      Period
+                                      {undergradSortKey === 'period' ? (undergradSortDir === 'asc' ? <ArrowUp size={14} className="text-primary" /> : <ArrowDown size={14} className="text-primary" />) : <ArrowUpDown size={14} className="text-gray-500" />}
+                                    </div>
+                                  </th>
+                                      <th className="py-12 px-16 text-left text-sm font-bold text-gray-900 w-[45%] cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleUndergradSort('preMajor')}>
+                                    <div className="flex items-center gap-4">
+                                      Affiliation
+                                      {undergradSortKey === 'preMajor' ? (undergradSortDir === 'asc' ? <ArrowUp size={14} className="text-primary" /> : <ArrowDown size={14} className="text-primary" />) : <ArrowUpDown size={14} className="text-gray-500" />}
+                                    </div>
+                                  </th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    {cohort.members.map((alumni) => {
+                                      const rowKey = `${cohort.key}:${alumni.name}`
+                                      const isExpanded = expandedAlumni.has(rowKey)
+                                      const hasProjects = alumni.projects && alumni.projects.length > 0
+                                      const others = parseCohorts(alumni).filter((c) => c.key !== cohort.key)
+                                      return (
+                                        <React.Fragment key={rowKey}>
+                                          <tr
+                                            className={`border-b border-gray-100 last:border-b-0 hover:bg-[#FFBAC4]/10 transition-colors group ${hasProjects ? 'cursor-pointer' : ''}`}
+                                            onClick={() => hasProjects && toggleAlumniExpand(rowKey)}
+                                          >
+                                            <td className="py-12 md:py-16 px-12 md:px-16">
+                                              <div className="flex items-center gap-10 md:gap-12">
+                                                <AlumniAvatar />
+                                                <div className="flex items-center gap-8 flex-wrap">
+                                                  <p className="text-sm md:text-base font-semibold text-gray-900 group-hover:text-gray-950 transition-colors">{alumni.name}</p>
+                                                  {others.map((o) => <CohortChip key={o.key} cohort={o} />)}
+                                                  {hasProjects && (
+                                                    <ChevronDown size={14} className={`text-gray-500 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                                                  )}
+                                                </div>
                                               </div>
+                                            </td>
+                                            <td className="py-12 md:py-16 px-12 md:px-16">
+                                              <span className="inline-flex date-badge">{alumni.periods?.ur || '-'}</span>
+                                            </td>
+                                            <td className="py-12 md:py-16 px-12 md:px-16">
+                                              {SHOW_ALUMNI_POST_POSITION && hasPositionChange(alumni) ? renderCurrentPosition(alumni.currentPosition) : getAffiliation(alumni)}
+                                            </td>
+                                          </tr>
+                                          {isExpanded && hasProjects && (
+                                            <tr className="bg-gray-50/50">
+                                              <td colSpan={3} className="py-16 px-16">
+                                                <div className="ml-48 flex items-start gap-16 p-16 rounded-xl bg-white border border-gray-100">
+                                                  <AlumniPhoto nameEn={alumni.nameEn} baseUrl={baseUrl} avatar={alumni.avatar} />
+                                                  <div className="flex-1 min-w-0">
+                                                    <div className="flex items-center gap-8 mb-10">
+                                                      <FileText size={14} className="shrink-0" style={{color: '#FFBAC4'}}/>
+                                                      <p className="text-xs font-bold" style={{color: '#C41E3A'}}>Research Projects</p>
+                                                    </div>
+                                                    <ul className="space-y-4">
+                                                      {sortProjects(alumni.projects!).map((project, pIdx) => (
+                                                        <li key={pIdx} className="text-sm text-gray-700 font-medium leading-relaxed flex items-start gap-6">
+                                                          <span className="text-[#FFBAC4] mt-1">•</span>
+                                                          <span>{typeof project === 'object' ? project.en : project}</span>
+                                                        </li>
+                                                      ))}
+                                                    </ul>
+                                                  </div>
+                                                </div>
+                                              </td>
+                                            </tr>
+                                          )}
+                                        </React.Fragment>
+                                      )
+                                    })}
+                                  </tbody>
+                                </table>
+                              </div>
+
+                              {/* Mobile Card View */}
+                              <div className="lg:hidden flex flex-col gap-8 p-12 border-t border-gray-100">
+                                {cohort.members.map((alumni) => {
+                                  const rowKey = `${cohort.key}:${alumni.name}`
+                                  const isExpanded = expandedAlumni.has(rowKey)
+                                  const hasProjects = alumni.projects && alumni.projects.length > 0
+                                  const others = parseCohorts(alumni).filter((c) => c.key !== cohort.key)
+                                  return (
+                                    <div
+                                      key={rowKey}
+                                      className={`rounded-xl border border-gray-100 bg-white overflow-hidden group ${hasProjects ? 'cursor-pointer' : ''}`}
+                                      onClick={() => hasProjects && toggleAlumniExpand(rowKey)}
+                                    >
+                                      <div className="px-14 py-12 flex items-center gap-10 bg-gradient-to-r from-[#FFE4E9]/70 to-white">
+                                        <AlumniAvatar size="sm" />
+                                        <div className="flex-1 min-w-0">
+                                          <div className="flex items-center gap-6 flex-wrap">
+                                            <p className="text-sm font-bold text-gray-900">{alumni.name}</p>
+                                            {others.map((o) => <CohortChip key={o.key} cohort={o} />)}
+                                            {hasProjects && (
+                                              <ChevronDown size={14} className={`text-gray-500 transition-transform ml-auto ${isExpanded ? 'rotate-180' : ''}`} />
                                             )}
                                           </div>
-                                        )
-                                      })}
-                                    </div>
-                                  </td>
-                                  <td className="py-12 md:py-16 px-12 md:px-16">
-                                    <span className="inline-flex date-badge">
-                                      {alumni.periods?.ur || '-'}
-                                    </span>
-                                  </td>
-                                  <td className="py-12 md:py-16 px-12 md:px-16">
-                                    {getAffiliation(alumni)}
-                                  </td>
-                                  <td className="py-12 md:py-16 px-12 md:px-16">
-                                    {hasChange ? renderCurrentPosition(alumni.currentPosition) : getAffiliation(alumni)}
-                                  </td>
-                                </tr>
-                                {isExpanded && hasProjects && (
-                                  <tr className="bg-gray-50/50">
-                                    <td colSpan={5} className="py-16 px-16">
-                                      <div className="ml-48 flex items-start gap-16 p-16 rounded-xl bg-white border border-gray-100">
-                                        {/* Photo - 3.5:4.5 ratio */}
-                                        <AlumniPhoto nameEn={alumni.nameEn} baseUrl={baseUrl} avatar={alumni.avatar} />
-                                        <div className="flex-1 min-w-0">
-                                          <div className="flex items-center gap-8 mb-10">
-                                            <FileText size={14} className="shrink-0" style={{color: '#FFBAC4'}}/>
-                                            <p className="text-xs font-bold" style={{color: '#C41E3A'}}>
-                                              Research Projects
-                                            </p>
-                                          </div>
-                                          <ul className="space-y-4">
-                                            {[...alumni.projects!].sort((a, b) => {
-                                              const nameA = typeof a === 'object' ? a.en : a
-                                              const nameB = typeof b === 'object' ? b.en : b
-                                              return nameA.localeCompare(nameB)
-                                            }).map((project, pIdx) => {
-                                              const isObject = typeof project === 'object'
-                                              return (
-                                                <li key={pIdx} className="text-sm text-gray-700 font-medium leading-relaxed flex items-start gap-6">
-                                                  <span className="text-[#FFBAC4] mt-1">•</span>
-                                                  <span>{isObject ? project.en : project}</span>
-                                                </li>
-                                              )
-                                            })}
-                                          </ul>
+                                          <p className="text-xs text-gray-500 mt-2">{alumni.periods?.ur || '-'}</p>
+                                          <p className="mt-2">{getAffiliation(alumni)}</p>
                                         </div>
                                       </div>
-                                    </td>
-                                  </tr>
-                                )}
-                              </React.Fragment>
-                            )
-                          })}
-                        </tbody>
-                      </table>
-                    </div>
-
-                    {/* Mobile Card View */}
-                    <div className="lg:hidden flex flex-col gap-8">
-                      {sortedUndergradAlumni.map((alumni, idx) => {
-                        const isExpanded = expandedAlumni.has(alumni.name)
-                        const hasProjects = alumni.projects && alumni.projects.length > 0
-                        
-                        return (
-                          <div 
-                            key={idx}
-                            className={`rounded-xl border border-gray-100 bg-white overflow-hidden group ${hasProjects ? 'cursor-pointer' : ''}`}
-                            onClick={() => hasProjects && toggleAlumniExpand(alumni.name)}
-                          >
-                            {/* Card Header */}
-                            <div className="px-14 py-12 flex items-center gap-10 bg-gradient-to-r from-[#FFE4E9]/70 to-white">
-                              <AlumniAvatar size="sm" />
-                              <div className="flex-1 min-w-0">
-                                <div className="flex items-center gap-6">
-                                  <p className="text-sm font-bold text-gray-900">{alumni.name}</p>
-                                  {(alumni.cohort || '-').split(', ').map((c: string, ci: number) => (
-                                    <span key={ci} className="px-6 py-1 text-[10px] md:text-[11px] font-bold rounded-full" style={{backgroundColor: 'rgba(255,186,196,0.15)', color: '#C41E3A'}}>
-                                      {c}
-                                    </span>
-                                  ))}
-                                  {hasProjects && (
-                                    <ChevronDown 
-                                      size={14} 
-                                      className={`text-gray-500 transition-transform ml-auto ${isExpanded ? 'rotate-180' : ''}`}
-                                    />
-                                  )}
-                                </div>
-                                <p className="text-xs text-gray-500 mt-2">{alumni.periods?.ur || '-'}</p>
-                              </div>
-                            </div>
-
-                            {/* Project Section */}
-                            {isExpanded && hasProjects && (
-                              <div className="px-14 py-12 border-t border-gray-50">
-                                <div className="flex items-start gap-12 p-12 rounded-lg bg-gray-50 border border-gray-100">
-                                  {/* Photo - 3.5:4.5 ratio */}
-                                  <AlumniPhoto nameEn={alumni.nameEn} baseUrl={baseUrl} avatar={alumni.avatar} />
-                                  <div className="flex-1 min-w-0">
-                                    <div className="flex items-center gap-6 mb-8">
-                                      <FileText size={12} className="shrink-0" style={{color: '#FFBAC4'}}/>
-                                      <p className="text-[10px] md:text-[11px] font-bold" style={{color: '#C41E3A'}}>Research Projects</p>
+                                      {isExpanded && hasProjects && (
+                                        <div className="px-14 py-12 border-t border-gray-50">
+                                          <div className="flex items-start gap-12 p-12 rounded-lg bg-gray-50 border border-gray-100">
+                                            <AlumniPhoto nameEn={alumni.nameEn} baseUrl={baseUrl} avatar={alumni.avatar} />
+                                            <div className="flex-1 min-w-0">
+                                              <div className="flex items-center gap-6 mb-8">
+                                                <FileText size={12} className="shrink-0" style={{color: '#FFBAC4'}}/>
+                                                <p className="text-[10px] md:text-[11px] font-bold" style={{color: '#C41E3A'}}>Research Projects</p>
+                                              </div>
+                                              <ul className="space-y-3">
+                                                {sortProjects(alumni.projects!).map((project, pIdx) => (
+                                                  <li key={pIdx} className="text-xs text-gray-700 leading-relaxed flex items-start gap-4">
+                                                    <span className="text-[#FFBAC4] mt-0.5">•</span>
+                                                    <span>{typeof project === 'object' ? project.en : project}</span>
+                                                  </li>
+                                                ))}
+                                              </ul>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      )}
                                     </div>
-                                    <ul className="space-y-3">
-                                      {[...alumni.projects!].sort((a, b) => {
-                                        const nameA = typeof a === 'object' ? a.en : a
-                                        const nameB = typeof b === 'object' ? b.en : b
-                                        return nameA.localeCompare(nameB)
-                                      }).map((project, pIdx) => {
-                                        const isObject = typeof project === 'object'
-                                        return (
-                                          <li key={pIdx} className="text-xs text-gray-700 leading-relaxed flex items-start gap-4">
-                                            <span className="text-[#FFBAC4] mt-0.5">•</span>
-                                            <span>{isObject ? project.en : project}</span>
-                                          </li>
-                                        )
-                                      })}
-                                    </ul>
-                                  </div>
-                                </div>
+                                  )
+                                })}
                               </div>
-                            )}
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </>
+                            </>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </div>
                 )}
               </div>
             )}
