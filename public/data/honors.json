@@ -1390,8 +1390,8 @@
     {
       "type": "award",
       "icon": "🏆",
-      "title": "우수논문발표상 (데이터 융합분석 부문)",
-      "title_en": "Outstanding Paper Presentation Award (Data Convergence Analysis Session)",
+      "title": "우수논문발표상 (포스터 발표 부문)",
+      "title_en": "Outstanding Paper Presentation Award (Poster Presentation Session)",
       "event": "2026 한국산업융합학회 추계학술대회",
       "organization": "한국산업융합학회",
       "date": "Nov 27",
@@ -1417,8 +1417,8 @@
     {
       "type": "award",
       "icon": "🏆",
-      "title": "수상작 선정",
-      "title_en": "Award-Winning Paper (Selected)",
+      "title": "장려논문상",
+      "title_en": "Encouragement Paper Award",
       "event": "2026 한국지식경영학회 추계학술대회",
       "organization": "한국지식경영학회",
       "date": "Dec 4",

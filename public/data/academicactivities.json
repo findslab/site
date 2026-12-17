@@ -1105,6 +1105,15 @@
       "url": ""
     },
     {
+      "id": 127,
+      "category": "journal",
+      "name": "Journal of Banking & Finance",
+      "publisher": "Elsevier",
+      "type": "SSCI",
+      "since": "2026-12-17",
+      "url": "https://www.sciencedirect.com/journal/journal-of-banking-and-finance"
+    },
+    {
       "id": 115,
       "category": "chair",
       "name": "2026 Fall Conference of the Korean Institute of Information Technology, Session 1-OF",

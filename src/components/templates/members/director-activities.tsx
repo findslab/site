@@ -215,6 +215,7 @@ const employment = [
 
 // affiliations imported from @/data/director-common.ts
 
+// 교내 활동: 학교 소속 동아리 (DAM 지도교수, CAPTIMA·KFAC 회원)
 const onCampusActivities = [
   {
     name: 'DAM',
@@ -230,9 +231,6 @@ const onCampusActivities = [
     url: '#',
     instagram: 'https://www.instagram.com/gcu_dam/'
   },
-]
-
-const activities = [
   {
     name: 'CAPTIMA',
     logo: logoCaptima,
@@ -267,6 +265,10 @@ const activities = [
     url: '#',
     instagram: 'https://www.instagram.com/kaist_kfac/'
   },
+]
+
+// 교외 활동: 학교 밖 단체·연합동아리·연합 학회 (Mensa Korea, FIELD, FBA)
+const activities = [
   {
     name: 'Mensa Korea',
     hidden: false,

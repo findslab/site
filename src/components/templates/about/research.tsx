@@ -8,6 +8,10 @@ import bannerIntroM from '@/assets/images/banner/intro-m.webp'
 import fdsImg from '@/assets/images/icons/fds.webp'
 import baImg from '@/assets/images/icons/ba.webp'
 import dimImg from '@/assets/images/icons/dim.webp'
+import fdsDepth from '@/assets/images/icons/fds_depth.webp'
+import baDepth from '@/assets/images/icons/ba_depth.webp'
+import dimDepth from '@/assets/images/icons/dim_depth.webp'
+import HoloImage from '@/components/common/HoloImage'
 
 // 연구 분야 데이터
 const researchAreas = [
@@ -17,6 +21,7 @@ const researchAreas = [
     titleEn: 'Financial Data Science',
     titleKo: '금융 데이터 사이언스',
     image: fdsImg,
+    depth: fdsDepth,
     items: [
       {
         en: 'Data-driven advanced asset allocation strategies',
@@ -38,6 +43,7 @@ const researchAreas = [
     titleEn: 'Business Analytics',
     titleKo: '비즈니스 애널리틱스',
     image: baImg,
+    depth: baDepth,
     items: [
       {
         en: 'Data-driven value through industrial convergence',
@@ -59,6 +65,7 @@ const researchAreas = [
     titleEn: 'Data-Informed Decision Making',
     titleKo: '데이터 기반 의사결정',
     image: dimImg,
+    depth: dimDepth,
     items: [
       {
         en: 'Trustworthy intelligent decision system design',
@@ -230,10 +237,11 @@ export const AboutResearchTemplate = () => {
                     ${index % 2 === 1 ? 'md:order-1' : ''}
                   `}
                 >
-                  <img loading="lazy" decoding="async"
+                  <HoloImage
                     src={area.image}
+                    depthSrc={area.depth}
                     alt={area.titleEn}
-                    className="w-full h-auto max-w-[240px] md:max-w-[360px] object-contain group-hover:scale-105 transition-transform duration-500"
+                    className="w-full max-w-[240px] md:max-w-[360px]"
                   />
                 </div>
               </div>
