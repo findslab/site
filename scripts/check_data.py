@@ -55,10 +55,14 @@ for p in pubs:
         E(f"[pubs] {short(p)}: 수상 표시만 있고 상세(award_details) 없음")
     if p.get("award_details") and not p.get("awards"):
         E(f"[pubs] {short(p)}: 상세는 있는데 수상 표시(awards) 0")
-    ad = p.get("award_details") or {}
-    for k in ("prize", "prize_ko", "organization", "organization_ko"):
-        if ad and not ad.get(k):
-            E(f"[pubs] {short(p)}: award_details.{k} 비어 있음")
+    ads = p.get("award_details") or []
+    ads = ads if isinstance(ads, list) else [ads]
+    if ads and p.get("awards") != len(ads):
+        E(f"[pubs] {short(p)}: 수상 수(awards) {p.get('awards')} ≠ 상세(award_details) {len(ads)}건")
+    for ad in ads:
+        for k in ("prize", "prize_ko", "organization", "organization_ko"):
+            if not ad.get(k):
+                E(f"[pubs] {short(p)}: award_details.{k} 비어 있음")
     doi = p.get("doi", "")
     if doi and not re.match(r"^10\.\d{4,9}/\S+$", doi):
         E(f"[pubs] {short(p)}: DOI 형식 '{doi}'")
@@ -178,13 +182,12 @@ for y, items in honors.items():
     for e in items:
         hk[(y, e.get("organization", ""))].append(e)
 for p in pubs:
-    ad = p.get("award_details")
-    if not ad:
-        continue
-    y = p["published_date"][:4]
-    orgs = [o for o in re.split(r"[·;]\s*", ad.get("organization_ko", ""))]
-    if not any(hk.get((y, o)) or hk.get((y, ad.get("organization_ko", ""))) for o in orgs):
-        W(f"[honors] {y} 논문 수상 '{ad.get('prize_ko')}' ({ad.get('organization_ko')}) 에 맞는 Honors 항목 없음: {short(p)}")
+    ads = p.get("award_details") or []
+    for ad in (ads if isinstance(ads, list) else [ads]):
+        y = p["published_date"][:4]
+        orgs = [o for o in re.split(r"[·;]\s*", ad.get("organization_ko", ""))]
+        if not any(hk.get((y, o)) or hk.get((y, ad.get("organization_ko", ""))) for o in orgs):
+            W(f"[honors] {y} 논문 수상 '{ad.get('prize_ko')}' ({ad.get('organization_ko')}) 에 맞는 Honors 항목 없음: {short(p)}")
 
 # ---------------- news ----------------
 idx = load("news/index.json")["files"]

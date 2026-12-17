@@ -40,6 +40,15 @@ export type IndexingData = {
 }
 
 // Publications data types
+export type AwardDetail = {
+  prize?: string
+  prize_ko?: string
+  category?: string
+  category_ko?: string
+  organization?: string
+  organization_ko?: string
+}
+
 export type Publication = {
   year: number
   code_label: string
@@ -56,14 +65,8 @@ export type Publication = {
   venue_ko: string
   published_date: string
   awards: number
-  award_details?: {
-    prize?: string
-    prize_ko?: string
-    category?: string
-    category_ko?: string
-    organization?: string
-    organization_ko?: string
-  }
+  // 상이 하나면 객체, 둘 이상이면 배열(수상 순서대로). 개수는 awards 와 같아야 한다.
+  award_details?: AwardDetail | AwardDetail[]
   citations: {
     apa: string
     mla: string
@@ -78,6 +81,14 @@ export type Publication = {
   edition?: number
   edition_year?: number
   original_year?: number
+  // 프로시딩에도 실린 학회 발표: 기본 표시·인용은 발표, 프로시딩 인용문은 citations_proceedings (scripts/conf_citations.py)
+  citations_proceedings?: Publication['citations']
+  proceedings?: string
+  publisher?: string
+  editors?: string[]
+  proceedings_year?: number
+  series?: string // 예: CEUR Workshop Proceedings
+  series_volume?: string
 }
 
 export type AuthorsData = {

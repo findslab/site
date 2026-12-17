@@ -40,10 +40,14 @@
       "ssci": 25,
       "ahci": 0,
       "esci": 1,
-      "scopus": 7,
+      "scopus": 11,
+      "scopusJournals": 7,
+      "scopusProceedings": 4,
       "otherInternational": 1,
       "kci": 38,
-      "webOfScience": 46
+      "webOfScience": 46,
+      "internationalConferences": 8,
+      "domesticConferences": 255
     },
     "firstPubYear": 2017,
     "publicationsByYear": {

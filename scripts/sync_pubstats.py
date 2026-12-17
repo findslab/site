@@ -44,10 +44,15 @@ def build_pub_stats(pubs: list) -> dict:
             "ssci": journal_idx.get("SSCI", 0),
             "ahci": journal_idx.get("A&HCI", 0),
             "esci": journal_idx.get("ESCI", 0),
-            "scopus": journal_idx.get("Scopus", 0),  # 학술지만 (Scopus 프로시딩은 학술대회로 집계)
+            # Scopus = Scopus 대표 학술지 + Scopus 등재 프로시딩 학회 발표 (발표는 국제학회에도 함께 센다, director-common.ts pubIndexStats 와 같은 규칙)
+            "scopus": journal_idx.get("Scopus", 0) + conf_idx.get("Scopus", 0),
+            "scopusJournals": journal_idx.get("Scopus", 0),
+            "scopusProceedings": conf_idx.get("Scopus", 0),
             "otherInternational": journal_idx.get("Other International", 0),
             "kci": journal_idx.get("KCI", 0),
             "webOfScience": wos,
+            "internationalConferences": conf_idx.get("International Conference", 0) + conf_idx.get("Scopus", 0),
+            "domesticConferences": conf_idx.get("Domestic Conference", 0),
         },
         "firstPubYear": min((p["year"] for p in pubs if p.get("year")), default=None),
         "publicationsByYear": {y: by_year[y] for y in sorted(by_year, reverse=True)},

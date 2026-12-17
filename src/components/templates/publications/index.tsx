@@ -16,7 +16,7 @@ import {
   Calendar,
 } from 'lucide-react'
 import { useStoreModal } from '@/store/modal'
-import type { Publication, AuthorsData, JournalMetricsData, IndexingData } from '@/types/data'
+import type { Publication, AuthorsData, JournalMetricsData, IndexingData, AwardDetail } from '@/types/data'
 import JournalMetricBadge from './JournalMetricBadge'
 
 // Image Imports
@@ -157,8 +157,11 @@ const FilterModal = ({
 }
 
 // 인용 모달 컴포넌트
-const CitationModal = ({ citation }: { citation: Publication['citations'] }) => {
+// 프로시딩에도 실린 학회 발표는 인용 형식을 발표(기본)·프로시딩 중에서 고른다
+const CitationModal = ({ citation: presentation, proceedings }: { citation: Publication['citations']; proceedings?: Publication['citations'] }) => {
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
+  const [mode, setMode] = useState<'presentation' | 'proceedings'>('presentation')
+  const citation = mode === 'proceedings' && proceedings ? proceedings : presentation
 
   const handleCopy = async (text: string, key: string) => {
     // For BibTeX, just copy plain text
@@ -198,6 +201,22 @@ const CitationModal = ({ citation }: { citation: Publication['citations'] }) => 
 
   return (
     <div className="flex flex-col gap-24 p-24">
+      {proceedings && (
+        <div className="flex items-center gap-4 px-6 py-4 rounded-full bg-gray-100 w-fit" role="tablist" aria-label="Citation source">
+          {([['presentation', 'Presentation'], ['proceedings', 'Proceedings']] as const).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={mode === key}
+              onClick={() => { setMode(key); setCopiedKey(null) }}
+              className={`px-12 py-6 rounded-full text-xs font-bold transition-all ${mode === key ? 'bg-[#D6B14D] text-white' : 'text-gray-500 hover:text-gray-800'}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       {formats.map((format) => {
         const text = citation[format.key as keyof typeof citation]
         if (!text) return null
@@ -452,7 +471,8 @@ export const PublicationsTemplate = () => {
       const term = searchTerm.toLowerCase()
       result = result.filter((pub) => {
         const titleMatch = pub.title?.toLowerCase().includes(term) || pub.title_ko?.toLowerCase().includes(term)
-        const venueMatch = pub.venue?.toLowerCase().includes(term) || pub.venue_ko?.toLowerCase().includes(term)
+        // 발표 학회명뿐 아니라 프로시딩 제목·총서·출판사로도 찾는다 (예: CEUR, IEEE, Springer)
+        const venueMatch = [pub.venue, pub.venue_ko, pub.proceedings, pub.series, pub.publisher].some((v) => v?.toLowerCase().includes(term))
         const authorMatch = pub.authors?.some((id) => {
           const author = authors[String(id)]
           return author && (author.en.toLowerCase().includes(term) || author.ko.toLowerCase().includes(term))
@@ -1162,7 +1182,7 @@ export const PublicationsTemplate = () => {
                                   onClick={() => showModal({
                                     title: 'Citation Formats',
                                     maxWidth: '600px',
-                                    children: <CitationModal citation={pub.citations} />
+                                    children: <CitationModal citation={pub.citations} proceedings={pub.citations_proceedings} />
                                   })}
                                   className="px-10 py-5 bg-white/90 rounded text-[10px] md:text-[11px] font-bold text-gray-700 hover:bg-white transition-colors"
                                 >
@@ -1285,15 +1305,17 @@ export const PublicationsTemplate = () => {
                                                 <span className="absolute left-0 top-full mt-2 hidden group-hover:block z-50 w-max max-w-[280px] px-12 py-8 bg-gray-900 text-white text-xs rounded-lg shadow-lg whitespace-normal">
                                                   <span className="absolute left-4 bottom-full border-4 border-transparent border-b-gray-900"></span>
                                                   {pub.award_details ? (
-                                                    <>
-                                                      <span className="font-bold text-[#D6B14D]">
-                                                        {pub.award_details.prize_ko || pub.award_details.prize}
-                                                        {(pub.award_details.category_ko || pub.award_details.category)
-                                                          ? ` (${pub.award_details.category_ko || pub.award_details.category})`
-                                                          : ''}
+                                                    ([] as AwardDetail[]).concat(pub.award_details).map((ad, ai) => (
+                                                      <span key={ai} className={`block${ai > 0 ? ' mt-6 pt-6 border-t border-white/10' : ''}`}>
+                                                        <span className="font-bold text-[#D6B14D]">
+                                                          {ad.prize_ko || ad.prize}
+                                                          {(ad.category_ko || ad.category)
+                                                            ? ` (${ad.category_ko || ad.category})`
+                                                            : ''}
+                                                        </span>
+                                                        <span className="block text-gray-400 mt-1 text-[10px] md:text-[11px]">{ad.organization_ko || ad.organization}</span>
                                                       </span>
-                                                      <span className="block text-gray-500 mt-1 text-[10px] md:text-[11px]">{pub.award_details.organization_ko || pub.award_details.organization}</span>
-                                                    </>
+                                                    ))
                                                   ) : (
                                                     <span>Award-winning paper</span>
                                                   )}
@@ -1371,6 +1393,22 @@ export const PublicationsTemplate = () => {
                                       </span>
                                     </a>
                                   )}
+                                  {/* 프로시딩에도 실린 발표: 총서·권(없으면 프로시딩 제목). 원문 주소가 있으면 링크 */}
+                                  {pub.type === 'conference' && pub.proceedings && (() => {
+                                    const label = pub.series ? `${pub.series}${pub.series_volume ? ` ${pub.series_volume}` : ''}` : pub.proceedings
+                                    const inner = (
+                                      <>
+                                        <span className="shrink-0 px-6 py-2 bg-gray-100 rounded text-[10px] md:text-[11px] font-semibold text-gray-500 uppercase tracking-wide">
+                                          proc.
+                                        </span>
+                                        <span className={`text-xs text-gray-500 ${pub.url ? 'group-hover/proc:text-primary transition-colors' : ''}`}>{label}</span>
+                                      </>
+                                    )
+                                    const cls = 'flex w-fit max-w-full items-center gap-6 mt-6 group/proc'
+                                    return pub.url
+                                      ? <a href={pub.url} target="_blank" rel="noopener noreferrer" className={cls} title={pub.proceedings}>{inner}</a>
+                                      : <span className={cls} title={pub.proceedings}>{inner}</span>
+                                  })()}
                                 </div>
 
                                 {/* Right: Cite button only - PC only */}
@@ -1379,7 +1417,7 @@ export const PublicationsTemplate = () => {
                                     onClick={() => showModal({
                                       title: 'Citation Formats',
                                       maxWidth: '600px',
-                                      children: <CitationModal citation={pub.citations} />
+                                      children: <CitationModal citation={pub.citations} proceedings={pub.citations_proceedings} />
                                     })}
                                     className="flex items-center gap-4 md:gap-6 px-10 md:px-12 py-4 md:py-6 bg-gray-50 border border-gray-100 rounded-lg text-[10px] md:text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-800 transition-colors"
                                   >

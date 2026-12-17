@@ -124,3 +124,40 @@ export const isDirectorInResearchers = (
     typeof r === 'string' ? r === DIRECTOR_NAME_KO : r?.name === DIRECTOR_NAME_KO
   )
 }
+
+// ── 연구 실적 집계 (Research Overview 칸) ─────────────────────────────
+// 학술지는 대표 색인(indexing_group, 가장 높은 등급) 하나로만 센다.
+// Scopus 등재 프로시딩에 실린 국제학회 발표는 국제학회(Int'l Conf)와 Scopus 양쪽에 센다.
+//   (발표와 프로시딩 게재는 별개의 실적이고, 프로시딩이 공식 출판되는 학회는 일부이므로)
+// 그래서 칸의 합은 전체 논문 수와 같지 않을 수 있다.
+export type PubStat = { label: string; count: number }
+export const pubIndexStats = (pubs: { type?: string; indexing_group?: string }[]): PubStat[] => {
+  const c = { scie: 0, ssci: 0, ahci: 0, esci: 0, scopus: 0, otherIntl: 0, kci: 0, intlConf: 0, domConf: 0 }
+  for (const pub of pubs) {
+    const ix = pub.indexing_group || ''
+    if (pub.type === 'journal') {
+      if (ix === 'SCIE') c.scie++
+      else if (ix === 'SSCI') c.ssci++
+      else if (ix === 'A&HCI') c.ahci++
+      else if (ix === 'ESCI') c.esci++
+      else if (ix === 'Scopus') c.scopus++
+      else if (ix === 'Other International') c.otherIntl++
+      else if (ix.includes('KCI')) c.kci++
+    } else if (pub.type === 'conference') {
+      if (ix === 'Scopus') { c.intlConf++; c.scopus++ }
+      else if (ix === 'International Conference') c.intlConf++
+      else if (ix === 'Domestic Conference') c.domConf++
+    }
+  }
+  return [
+    { label: 'SCIE', count: c.scie },
+    { label: 'SSCI', count: c.ssci },
+    { label: 'A&HCI', count: c.ahci },
+    { label: 'ESCI', count: c.esci },
+    { label: 'Scopus', count: c.scopus },
+    { label: "Other Int'l", count: c.otherIntl },
+    { label: 'KCI', count: c.kci },
+    { label: "Int'l Conf", count: c.intlConf },
+    { label: 'Dom. Conf', count: c.domConf },
+  ]
+}

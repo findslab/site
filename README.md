@@ -124,7 +124,14 @@ pnpm run preview
   "venue_ko": "국문 학회·학술지명",
   "language": "Korean",            // 저서는 번호 아래 언어 배지로 표시
   "doi": "10.xxxx/xxxxx",
-  "awards": 1, "award_details": { "prize_ko": "우수논문상", "...": "..." },
+  "proceedings": "2024 IEEE International Conference on ...", // (학회 발표, 선택) 프로시딩에 실렸으면 공식 프로시딩 제목. 있으면 인용문이 "In 프로시딩 (pp. 쪽). 출판사. DOI" 형식이 된다
+  "publisher": "IEEE", "editors": ["Pui Mun Lee"],              // (선택) 프로시딩 출판사·편집자 (Crossref 값 그대로)
+  "series": "CEUR Workshop Proceedings", "series_volume": "3827", // (선택) 프로시딩이 속한 총서와 권
+  "url": "https://ceur-ws.org/Vol-3827/paper3.pdf",             // (선택) 프로시딩 원문 주소. 있으면 인용문 링크로 DOI 보다 우선 (DOI 가 arXiv 사전 공개본일 때)
+  // 프로시딩에도 실린 학회 발표: 기본은 발표(날짜 = 발표일, 학회명, 기본 인용문 citations = 발표형).
+  // conf_citations.py 가 프로시딩 인용문을 citations_proceedings 에 따로 만들고, Cite 창에서 Presentation(기본)/Proceedings 로 고른다.
+  // 카드에는 DOI 아래 "PROC." 줄(총서·권, 없으면 프로시딩 제목)이 나오고, 검색은 학회명·프로시딩 제목·총서·출판사 어느 것으로도 된다.
+  "awards": 1, "award_details": { "prize_ko": "우수논문상", "...": "..." },  // 상이 둘 이상이면 award_details 를 배열로(수상 순서대로), awards = 배열 길이
   "citations": { }                 // 비워 두면 scripts/*_citations.py --write 가 생성
 }
 ```
@@ -148,6 +155,7 @@ pnpm run preview
 #### `indexing.json` - 학술지 추가 색인 (필터용)
 
 **개수와 필터를 나눕니다.**
+- **학회 발표 + Scopus 프로시딩**: 프로시딩이 공식 출판되는 학회는 일부이고 발표와 게재는 별개의 실적이므로, Scopus 등재 프로시딩에 실린 국제학회 발표(`type: conference`, `indexing_group: Scopus`)는 **국제학회(Int'l Conf)와 Scopus 양쪽**에 셉니다. 연구 실적 칸(Director 페이지 Research Overview)은 `src/data/director-common.ts`의 `pubIndexStats` 한 곳에서 세고, `scholar.json`(`sync_pubstats.py`)도 같은 규칙입니다(`scopus` = 학술지 + 프로시딩, `scopusJournals`·`scopusProceedings` 따로 기록). 그래서 칸들의 합은 전체 논문 수와 다를 수 있습니다. 유형별 개수(학술지·학회·저서·보고서)는 각 논문을 한 번만 셉니다.
 - **개수**는 `pubs.json`의 `indexing_group` 하나, 곧 그 논문의 **가장 높은 등급**으로만 셉니다. 순서는 `SCIE = SSCI > A&HCI > ESCI > Scopus > Other International`(국내는 KCI)입니다. 예: SSCI·A&HCI인 HSSC는 SSCI로, SCIE이면서 Scopus에도 있는 학술지는 SCIE로 셉니다.
 - **필터**(논문 목록의 Indexing)는 그 논문이 실린 **모든 색인**으로 고릅니다. `indexing_group` + `indexing_extra` + 이 파일의 `scopus`·`kci` 목록입니다. 그래서 Scopus 필터에는 Scopus 대표 학술지뿐 아니라 Scopus에도 있는 SCIE·SSCI·ESCI 학술지와 Scopus 등재 학회 발표(INMIC, BigComp 등)가 함께 나옵니다.
 - 카드에는 대표 색인과 `indexing_extra`만 배지로 보이고, Scopus·KCI 추가 색인은 필터에만 씁니다(최고 등급 정보는 JIF·CiteScore 배지로 이미 보임).
@@ -188,7 +196,7 @@ pnpm run preview
   "titleKo": "국문 과제명",
   "titleEn": "English Title",
   "period": "2026-09-01 – 2029-08-31",
-  "type": "government",            // government, industry, institution, academic
+  "type": "government",            // government, industry, institution, academic (아래 분류 기준)
   "fundingAgency": "National Research Foundation of Korea",
   "fundingAgencyKo": "한국연구재단",
   "programName": "사업명", "programNameEn": "Program Name",
@@ -201,6 +209,14 @@ pnpm run preview
   "language": "ko"
 }
 ```
+
+- **`type` 분류 기준 (재원)**: 통계청 「연구개발활동조사」의 재원 구분을 따릅니다. `government` = 정부재원(중앙부처·지자체, 국공립대·국공립연구기관, 정부·지자체 출연기관 — 한국연구재단, 정부출연연구기관, KAIST 등), `industry` = 민간재원(기업체), `institution` = 공공재원(기타 비영리법인·공익법인, 사립대학 — 교내과제 포함), `academic` = 연구비를 받지 않고 참여한 공동연구(Research). 한국은행처럼 목록에 딱 맞지 않는 공적 기관은 `government`로 둡니다. `status`·금액 필드는 쓰지 않습니다(진행 여부는 `period`로 계산).
+
+#### `academicactivities.json` - 학술 활동 (심사·좌장·위원 등)
+
+- 심사 학술지의 `type`은 **현재** 등재 상태를 적습니다(논문의 `indexing_group`은 게재 당시 기준이라 다를 수 있음). 등급이 여럿이면 SCIE = SSCI > A&HCI > ESCI > Scopus > Other International 중 가장 높은 것 하나.
+- 확인 출처: Web of Science 등재는 Clarivate Master Journal List(mjl.clarivate.com), Scopus·그 밖의 색인은 각 학술지 홈페이지의 "Abstracted and indexed in"/"Indexing" 항목. 마지막 확인 2026-12-18.
+- `url`은 학술지 홈페이지. Springer `Discover` 계열은 번호가 비슷해 잘못 연결되기 쉬우니 페이지 제목을 확인하세요.
 
 #### `honors.json` - 수상 내역 (연도별 그룹)
 

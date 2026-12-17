@@ -25,7 +25,7 @@ import {
 } from 'lucide-react'
 import {useStoreModal} from '@/store/modal'
 import type {HonorsData} from '@/types/data'
-import {researchInterests, isDirectorInResearchers, DIRECTOR_NAME_KO} from '@/data/director-common'
+import {researchInterests, isDirectorInResearchers, DIRECTOR_NAME_KO, pubIndexStats} from '@/data/director-common'
 
 // Format date from "Dec 5" to "MM-DD" format
 const formatHonorDate = (dateStr: string): string => {
@@ -281,11 +281,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
     })
   }
   
-  const [pubStats, setPubStats] = useState<{label: string, count: number}[]>([
-    {label: 'SCIE', count: 0}, {label: 'SSCI', count: 0}, {label: 'A&HCI', count: 0}, 
-    {label: 'ESCI', count: 0}, {label: 'Scopus', count: 0}, {label: 'Other Int\'l', count: 0},
-    {label: 'Int\'l Conf', count: 0}, {label: 'KCI', count: 0}, {label: 'Dom. Conf', count: 0}
-  ])
+  const [pubStats, setPubStats] = useState<{label: string, count: number}[]>(pubIndexStats([]))
   const {showModal} = useStoreModal()
   const directorEmail = 'ischoi@gachon.ac.kr'
 
@@ -297,43 +293,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
     fetch(`${baseUrl}data/pubs.json`)
       .then(res => res.json())
       .then((pubs: any[]) => {
-        const stats = {
-          scie: 0, ssci: 0, ahci: 0, esci: 0, scopus: 0, otherIntl: 0,
-          intlConf: 0, kci: 0, domConf: 0
-        }
-        
-        pubs.forEach(pub => {
-          const indexing = pub.indexing_group || ''
-          const type = pub.type || ''
-          
-          if (type === 'journal') {
-            if (indexing === 'SCIE') stats.scie++
-            else if (indexing === 'SSCI') stats.ssci++
-            else if (indexing === 'A&HCI') stats.ahci++
-            else if (indexing === 'ESCI') stats.esci++
-            else if (indexing === 'Scopus') stats.scopus++
-            else if (indexing === 'Other International') stats.otherIntl++
-            else if (indexing.includes('KCI')) stats.kci++
-          } else if (type === 'conference') {
-            if (indexing === 'Scopus') {
-              // Scopus 등재 프로시딩은 학술대회(Int'l Conf)로만 센다. Scopus 칸은 학술지만 (목록에는 Scopus 배지로 표시)
-              stats.intlConf++
-            } else if (indexing === 'International Conference') stats.intlConf++
-            else if (indexing === 'Domestic Conference') stats.domConf++
-          }
-        })
-        
-        setPubStats([
-          {label: 'SCIE', count: stats.scie},
-          {label: 'SSCI', count: stats.ssci},
-          {label: 'A&HCI', count: stats.ahci},
-          {label: 'ESCI', count: stats.esci},
-          {label: 'Scopus', count: stats.scopus},
-          {label: 'Other Int\'l', count: stats.otherIntl},
-          {label: 'Int\'l Conf', count: stats.intlConf},
-          {label: 'KCI', count: stats.kci},
-          {label: 'Dom. Conf', count: stats.domConf}
-        ])
+        setPubStats(pubIndexStats(pubs))
       })
       .catch(console.error)
     

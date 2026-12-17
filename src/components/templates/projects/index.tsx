@@ -3,7 +3,7 @@ import { FilterPopover, SearchClear } from '@/components/common/FilterPopover'
 import { toggleIn } from '@/components/common/filterUtils'
 import { DIRECTOR_NAME_KO } from '@/data/director-common'
 import {Link} from 'react-router-dom'
-import {Home, School, Landmark, FlaskConical, Briefcase, ChevronDown, ChevronUp, Folder, TrendingUp, X, Search, CheckCircle, Factory} from 'lucide-react'
+import {Home, School, Landmark, Building, Briefcase, ChevronDown, ChevronUp, Folder, TrendingUp, X, Search, CheckCircle} from 'lucide-react'
 import bannerProjects from '@/assets/images/banner/projects.webp'
 import bannerProjectsM from '@/assets/images/banner/projects-m.webp'
 
@@ -37,7 +37,7 @@ const typeConfig = {
     textColor: 'text-[#9A7D1F]',
   },
   industry: {
-    icon: School,
+    icon: Building,
     label: 'Industry',
     labelShort: 'Ind.',
     labelPlural: 'Industry Projects',
@@ -398,7 +398,7 @@ export const ProjectsTemplate = () => {
               <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#AC0E0E]/30 hover:shadow-lg hover:shadow-[#AC0E0E]/10 transition-all duration-300">
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#AC0E0E]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center text-center">
-                  <Factory className="size-16 md:size-20 mb-6" style={{color: '#AC0E0E'}} />
+                  <Building className="size-16 md:size-20 mb-6" style={{color: '#AC0E0E'}} />
                   <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#AC0E0E'}}>{stats.industry}</span>
                   <span className="text-sm font-medium text-gray-600">Industry</span>
                 </div>
@@ -414,7 +414,7 @@ export const ProjectsTemplate = () => {
               <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#E8889C]/50 hover:shadow-lg hover:shadow-[#E8889C]/10 transition-all duration-300">
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#E8889C]/80 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center text-center">
-                  <FlaskConical className="size-16 md:size-20 mb-6" style={{color: '#E8889C'}} />
+                  <Briefcase className="size-16 md:size-20 mb-6" style={{color: '#E8889C'}} />
                   <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#E8889C'}}>{stats.academic}</span>
                   <span className="text-sm font-medium text-gray-600">Research</span>
                 </div>
