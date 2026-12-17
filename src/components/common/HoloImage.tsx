@@ -37,11 +37,12 @@ void main(){
   float band=.5+.5*sin((v.x*1.15+v.y*.85)*22.+t.x*5.-t.y*3.5);
   vec3 holo=pal(v.x*.8+v.y*.55+t.x*.55+t.y*.35);
   float k=(.26+.50*band)*(.55+.45*min(tl,1.));
+  float lum=dot(c.rgb,vec3(.299,.587,.114));float keep=.35+.65*lum;
   vec3 col=mix(c.rgb,c.rgb*(.40+1.20*holo),k);
-  col=1.-(1.-col)*(1.-holo*.22*band);
+  col=1.-(1.-col)*(1.-holo*.22*band*keep);
   vec2 lp=vec2(.5+t.x*.45,.42+t.y*.45);
   float g=pow(max(0.,1.-distance(v,lp)/.75),2.2);
-  col+=vec3(1.,.96,.86)*g*.22;
+  col+=vec3(1.,.96,.86)*g*.22*keep;
   gl_FragColor=vec4(min(col,1.),c.a);
 }`
 
@@ -51,9 +52,11 @@ interface HoloImageProps {
   alt: string
   /** 바깥 래퍼 크기 지정용(기존 <img>에 쓰던 폭 클래스 그대로) */
   className?: string
+  /** 첫 화면에 바로 보이는 그림이면 true (기존 <img loading="eager">와 같은 뜻) */
+  eager?: boolean
 }
 
-function HoloImage({src, depthSrc, alt, className = ''}: HoloImageProps) {
+function HoloImage({src, depthSrc, alt, className = '', eager = false}: HoloImageProps) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const tiltRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -65,165 +68,206 @@ function HoloImage({src, depthSrc, alt, className = ''}: HoloImageProps) {
     const cv = canvasRef.current
     if (!wrap || !tiltEl || !cv) return
 
-    const gl = cv.getContext('webgl', {premultipliedAlpha: false, alpha: true, antialias: false})
-    if (!gl) return
+    // 처음 화면에 들어올 때 WebGL을 켠다(모바일에서 숨긴 영역·아직 안 내린 그림은 컨텍스트를 만들지 않는다)
+    let teardown: (() => void) | undefined
+    const setup = (): (() => void) | undefined => {
+      const gl = cv.getContext('webgl', {premultipliedAlpha: false, alpha: true, antialias: false})
+      if (!gl) return
 
-    const sh = (type: number, code: string) => {
-      const o = gl.createShader(type)!
-      gl.shaderSource(o, code)
-      gl.compileShader(o)
-      return o
-    }
-    const pr = gl.createProgram()!
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS))
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS))
-    gl.linkProgram(pr)
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return
-    gl.useProgram(pr)
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
-    const loc = gl.getAttribLocation(pr, 'p')
-    gl.enableVertexAttribArray(loc)
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
-    const uT = gl.getUniformLocation(pr, 't')
-    gl.uniform1i(gl.getUniformLocation(pr, 'img'), 0)
-    gl.uniform1i(gl.getUniformLocation(pr, 'dep'), 1)
-    gl.uniform1f(gl.getUniformLocation(pr, 's'), PARALLAX)
-    const mkTex = (unit: number) => {
-      const x = gl.createTexture()
-      gl.activeTexture(gl.TEXTURE0 + unit)
-      gl.bindTexture(gl.TEXTURE_2D, x)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
-      return x
-    }
-    const tImg = mkTex(0)
-    const tDep = mkTex(1)
-    gl.enable(gl.BLEND)
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
-
-    let disposed = false
-    let ready = false
-    let raf = 0
-    let visible = false
-    let pointerActive = false
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const cur = {x: 0, y: 0}
-    const target = {x: 0, y: 0}
-    const t0 = performance.now() + Math.random() * 4000
-
-    const draw = () => {
-      if (!ready) return
-      gl.clearColor(0, 0, 0, 0)
-      gl.clear(gl.COLOR_BUFFER_BIT)
-      gl.uniform2f(uT, cur.x, cur.y)
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
-      tiltEl.style.transform = `perspective(900px) rotateY(${cur.x * MAX_TILT_DEG}deg) rotateX(${-cur.y * MAX_TILT_DEG}deg)`
-    }
-
-    const tick = (now: number) => {
-      raf = 0
-      if (disposed) return
-      if (!pointerActive && !reduce) {
-        const s = (now - t0) / 1000
-        target.x = Math.sin(s * 0.7) * IDLE_AMP
-        target.y = Math.sin(s * 0.9 + 1) * IDLE_AMP * 0.65
+      const sh = (type: number, code: string) => {
+        const o = gl.createShader(type)!
+        gl.shaderSource(o, code)
+        gl.compileShader(o)
+        return o
       }
-      cur.x += (target.x - cur.x) * 0.14
-      cur.y += (target.y - cur.y) * 0.14
-      draw()
-      const settling = Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) > 0.002
-      if (visible && (pointerActive || !reduce || settling)) raf = requestAnimationFrame(tick)
-    }
-    const kick = () => {
-      if (!raf && !disposed) raf = requestAnimationFrame(tick)
-    }
+      const pr = gl.createProgram()!
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS))
+      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS))
+      gl.linkProgram(pr)
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return
+      gl.useProgram(pr)
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
+      const loc = gl.getAttribLocation(pr, 'p')
+      gl.enableVertexAttribArray(loc)
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+      const uT = gl.getUniformLocation(pr, 't')
+      gl.uniform1i(gl.getUniformLocation(pr, 'img'), 0)
+      gl.uniform1i(gl.getUniformLocation(pr, 'dep'), 1)
+      gl.uniform1f(gl.getUniformLocation(pr, 's'), PARALLAX)
+      const mkTex = (unit: number) => {
+        const x = gl.createTexture()
+        gl.activeTexture(gl.TEXTURE0 + unit)
+        gl.bindTexture(gl.TEXTURE_2D, x)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+        return x
+      }
+      const tImg = mkTex(0)
+      const tDep = mkTex(1)
+      gl.enable(gl.BLEND)
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
 
-    const resize = () => {
-      const r = cv.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      cv.width = Math.max(1, Math.round(r.width * dpr))
-      cv.height = Math.max(1, Math.round(r.height * dpr))
-      gl.viewport(0, 0, cv.width, cv.height)
-      draw()
-    }
-    const ro = new ResizeObserver(resize)
-    ro.observe(cv)
+      let disposed = false
+      let ready = false
+      let raf = 0
+      let visible = false
+      let pointerActive = false
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const cur = {x: 0, y: 0}
+      const target = {x: 0, y: 0}
+      const t0 = performance.now() + Math.random() * 4000
 
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting
-      if (visible) kick()
-    })
-    io.observe(wrap)
+      const draw = () => {
+        if (!ready) return
+        gl.clearColor(0, 0, 0, 0)
+        gl.clear(gl.COLOR_BUFFER_BIT)
+        gl.uniform2f(uT, cur.x, cur.y)
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+        tiltEl.style.transform = `perspective(900px) rotateY(${cur.x * MAX_TILT_DEG}deg) rotateX(${-cur.y * MAX_TILT_DEG}deg)`
+      }
 
-    const load = (u: string) =>
-      new Promise<HTMLImageElement>((res, rej) => {
-        const i = new Image()
-        i.decoding = 'async'
-        i.onload = () => res(i)
-        i.onerror = rej
-        i.src = u
-      })
-    Promise.all([load(src), load(depthSrc)])
-      .then(([a, b]) => {
+      const tick = (now: number) => {
+        raf = 0
         if (disposed) return
+        if (!pointerActive && !reduce) {
+          const s = (now - t0) / 1000
+          target.x = Math.sin(s * 0.7) * IDLE_AMP
+          target.y = Math.sin(s * 0.9 + 1) * IDLE_AMP * 0.65
+        }
+        cur.x += (target.x - cur.x) * 0.14
+        cur.y += (target.y - cur.y) * 0.14
+        draw()
+        const settling = Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) > 0.002
+        if (visible && (pointerActive || !reduce || settling)) raf = requestAnimationFrame(tick)
+      }
+      const kick = () => {
+        if (!raf && !disposed) raf = requestAnimationFrame(tick)
+      }
+
+      // 원본을 캔버스 크기로 미리 줄여 올린다(WebGL1은 2의 거듭제곱이 아닌 그림에 밉맵을 못 써서, 크게 줄이면 흐려지고 계단이 생긴다)
+      let srcImg: HTMLImageElement | null = null
+      let uploaded = ''
+      const scratch = document.createElement('canvas')
+      const upload = () => {
+        if (!srcImg) return
+        const w = Math.min(cv.width, srcImg.naturalWidth)
+        const h = Math.min(cv.height, srcImg.naturalHeight)
+        const key = `${w}x${h}`
+        if (key === uploaded) return
+        uploaded = key
+        let source: TexImageSource = srcImg
+        const ctx = scratch.getContext('2d')
+        if (ctx && w < srcImg.naturalWidth) {
+          scratch.width = w
+          scratch.height = h
+          ctx.imageSmoothingEnabled = true
+          ctx.imageSmoothingQuality = 'high'
+          ctx.clearRect(0, 0, w, h)
+          ctx.drawImage(srcImg, 0, 0, w, h)
+          source = scratch
+        }
         gl.activeTexture(gl.TEXTURE0)
         gl.bindTexture(gl.TEXTURE_2D, tImg)
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, a)
-        gl.activeTexture(gl.TEXTURE1)
-        gl.bindTexture(gl.TEXTURE_2D, tDep)
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b)
-        ready = true
-        resize()
-        setGlReady(true)
-        kick()
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source)
+      }
+
+      const resize = () => {
+        const r = cv.getBoundingClientRect()
+        const dpr = Math.min(window.devicePixelRatio || 1, 2)
+        cv.width = Math.max(1, Math.round(r.width * dpr))
+        cv.height = Math.max(1, Math.round(r.height * dpr))
+        gl.viewport(0, 0, cv.width, cv.height)
+        upload()
+        draw()
+      }
+      const ro = new ResizeObserver(resize)
+      ro.observe(cv)
+
+      const io = new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting
+        if (visible) kick()
       })
-      .catch(() => undefined)
+      io.observe(wrap)
 
-    const onMove = (e: PointerEvent) => {
-      const r = wrap.getBoundingClientRect()
-      target.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1))
-      target.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1))
-      pointerActive = true
-      kick()
-    }
-    const onLeave = () => {
-      pointerActive = false
-      target.x = 0
-      target.y = 0
-      kick()
-    }
-    const onUp = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') onLeave()
-    }
-    wrap.addEventListener('pointermove', onMove)
-    wrap.addEventListener('pointerdown', onMove)
-    wrap.addEventListener('pointerleave', onLeave)
-    wrap.addEventListener('pointercancel', onLeave)
-    wrap.addEventListener('pointerup', onUp)
+      const load = (u: string) =>
+        new Promise<HTMLImageElement>((res, rej) => {
+          const i = new Image()
+          i.decoding = 'async'
+          i.onload = () => res(i)
+          i.onerror = rej
+          i.src = u
+        })
+      Promise.all([load(src), load(depthSrc)])
+        .then(([a, b]) => {
+          if (disposed) return
+          srcImg = a
+          gl.activeTexture(gl.TEXTURE1)
+          gl.bindTexture(gl.TEXTURE_2D, tDep)
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b)
+          ready = true
+          resize()
+          setGlReady(true)
+          kick()
+        })
+        .catch(() => undefined)
 
-    const onLost = (e: Event) => {
-      e.preventDefault()
-      ready = false
-      setGlReady(false)
-      tiltEl.style.transform = ''
+      const onMove = (e: PointerEvent) => {
+        const r = wrap.getBoundingClientRect()
+        target.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1))
+        target.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1))
+        pointerActive = true
+        kick()
+      }
+      const onLeave = () => {
+        pointerActive = false
+        target.x = 0
+        target.y = 0
+        kick()
+      }
+      const onUp = (e: PointerEvent) => {
+        if (e.pointerType !== 'mouse') onLeave()
+      }
+      wrap.addEventListener('pointermove', onMove)
+      wrap.addEventListener('pointerdown', onMove)
+      wrap.addEventListener('pointerleave', onLeave)
+      wrap.addEventListener('pointercancel', onLeave)
+      wrap.addEventListener('pointerup', onUp)
+
+      const onLost = (e: Event) => {
+        e.preventDefault()
+        ready = false
+        setGlReady(false)
+        tiltEl.style.transform = ''
+      }
+      cv.addEventListener('webglcontextlost', onLost)
+
+      return () => {
+        disposed = true
+        if (raf) cancelAnimationFrame(raf)
+        ro.disconnect()
+        io.disconnect()
+        wrap.removeEventListener('pointermove', onMove)
+        wrap.removeEventListener('pointerdown', onMove)
+        wrap.removeEventListener('pointerleave', onLeave)
+        wrap.removeEventListener('pointercancel', onLeave)
+        wrap.removeEventListener('pointerup', onUp)
+        cv.removeEventListener('webglcontextlost', onLost)
+        gl.getExtension('WEBGL_lose_context')?.loseContext()
+      }
     }
-    cv.addEventListener('webglcontextlost', onLost)
+    const gate = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || teardown) return
+      gate.disconnect()
+      teardown = setup() ?? (() => undefined)
+    }, {rootMargin: '200px'})
+    gate.observe(wrap)
 
     return () => {
-      disposed = true
-      if (raf) cancelAnimationFrame(raf)
-      ro.disconnect()
-      io.disconnect()
-      wrap.removeEventListener('pointermove', onMove)
-      wrap.removeEventListener('pointerdown', onMove)
-      wrap.removeEventListener('pointerleave', onLeave)
-      wrap.removeEventListener('pointercancel', onLeave)
-      wrap.removeEventListener('pointerup', onUp)
-      cv.removeEventListener('webglcontextlost', onLost)
-      gl.getExtension('WEBGL_lose_context')?.loseContext()
+      gate.disconnect()
+      teardown?.()
     }
   }, [src, depthSrc])
 
@@ -231,7 +275,7 @@ function HoloImage({src, depthSrc, alt, className = ''}: HoloImageProps) {
     <div ref={wrapRef} className={`relative select-none [touch-action:pan-y] ${className}`}>
       <div ref={tiltRef} className="relative will-change-transform">
         <img
-          loading="lazy"
+          loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           src={src}
           alt={alt}

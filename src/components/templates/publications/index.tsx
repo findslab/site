@@ -16,7 +16,8 @@ import {
   Calendar,
 } from 'lucide-react'
 import { useStoreModal } from '@/store/modal'
-import type { Publication, AuthorsData } from '@/types/data'
+import type { Publication, AuthorsData, JournalMetricsData } from '@/types/data'
+import JournalMetricBadge from './JournalMetricBadge'
 
 // Image Imports
 import bannerPublications from '@/assets/images/banner/publications.webp'
@@ -241,6 +242,7 @@ export const PublicationsTemplate = () => {
   const [searchParams] = useSearchParams()
   const [publications, setPublications] = useState<Publication[]>([])
   const [authors, setAuthors] = useState<AuthorsData>({})
+  const [journalMetrics, setJournalMetrics] = useState<JournalMetricsData | null>(null)
   const [expandedYears, setExpandedYears] = useState<Set<number>>(new Set())
   const [searchTerm, setSearchTerm] = useState(() => searchParams.get('author') || '')
   const [statsExpanded, setStatsExpanded] = useState(true)
@@ -309,6 +311,10 @@ export const PublicationsTemplate = () => {
     }
 
     const baseUrl = import.meta.env.BASE_URL || '/'
+    // 학술지 지표는 목록 표시를 막지 않도록 따로 받는다 (실패하면 배지만 빠진다)
+    safeJsonFetch(`${baseUrl}data/journalmetrics.json`)
+      .then((d) => setJournalMetrics(d))
+      .catch((err) => console.error('Failed to load journal metrics:', err))
     Promise.all([
       safeJsonFetch(`${baseUrl}data/pubs.json`),
       safeJsonFetch(`${baseUrl}data/authors.json`),
@@ -1300,6 +1306,8 @@ export const PublicationsTemplate = () => {
                                       ? pub.venue_ko 
                                       : pub.venue}
                                   </p>
+                                  {/* 학술지 지표: 공개일 당시 JCR(SCIE·SSCI) 또는 CiteScore(ESCI·Scopus) */}
+                                  <JournalMetricBadge key={`${pub.venue}|${pub.published_date}|${pub.title}`} pub={pub} data={journalMetrics} />
                                   {/* Edition info for books - only show for 2nd edition and above */}
                                   {pub.type === 'book' && pub.edition && pub.edition >= 2 && (
                                     <>

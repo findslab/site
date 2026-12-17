@@ -5,13 +5,15 @@ import Slider from '@/components/atoms/slider'
 import { parseMarkdown } from '@/utils/parseMarkdown'
 
 // Image Imports
-import icon8 from '@/assets/images/icons/8.png'
-import icon9 from '@/assets/images/icons/9.png'
 import hero1 from '@/assets/images/hero/1.webp'
 import hero2 from '@/assets/images/hero/2.webp'
 import hero3 from '@/assets/images/hero/3.webp'
+import hero1Depth from '@/assets/images/hero/1_depth.webp'
+import hero2Depth from '@/assets/images/hero/2_depth.webp'
+import hero3Depth from '@/assets/images/hero/3_depth.webp'
 import hero4 from '@/assets/images/hero/4.webp'
 import logoFinds from '@/assets/images/brand/logo-finds.png'
+import HoloImage from '@/components/common/HoloImage'
 
 // 슬라이드 데이터
 const heroSlides = [
@@ -21,6 +23,7 @@ const heroSlides = [
     verb: 'Illuminate',
     title: 'Data-Illuminated\nFinancial Innovation',
     image: hero1,
+    depth: hero1Depth,
     buttons: [
       { label: 'Introduction', path: '/about/introduction' },
       { label: 'Honors & Awards', path: '/about/honors' },
@@ -32,6 +35,7 @@ const heroSlides = [
     verb: 'Highlight',
     title: 'Research &\nAccomplishments',
     image: hero2,
+    depth: hero2Depth,
     buttons: [
       { label: 'Publications', path: '/publications' },
       { label: 'Projects', path: '/projects' },
@@ -43,6 +47,7 @@ const heroSlides = [
     verb: 'Flash',
     title: 'News &\nAnnouncements',
     image: hero3,
+    depth: hero3Depth,
     buttons: [
       { label: 'News', path: '/archives/news' },
       { label: 'Notice', path: '/archives/notice' },
@@ -405,7 +410,7 @@ export const HomeTemplate = () => {
                   </div>
                 </div>
                 <div className="hidden md:block md:flex-1 md:max-w-350 lg:max-w-450 xl:max-w-650">
-                  <img loading="eager" src={slide.image} alt="Hero Illustration" className="w-full h-full object-contain object-right md:rounded-r-3xl" />
+                  <HoloImage eager src={slide.image} depthSrc={slide.depth} alt="Hero Illustration" className="w-full" />
                 </div>
               </div>
             ))}

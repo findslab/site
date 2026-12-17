@@ -203,6 +203,41 @@ for f in files:
     if fm.get("date") and fm["date"] != f[:10]:
         E(f"[news] {f}: date {fm['date']} ≠ 파일명")
 
+# ---------------- 학술지 지표 (journalmetrics.json) ----------------
+jm = load("journalmetrics.json")
+def _edition(rel, d):
+    best = None
+    for y, r in rel.items():
+        if r <= d and (best is None or y > best):
+            best = y
+    return best
+used = set()
+for p in pubs:
+    if p["type"] != "journal":
+        continue
+    g, v, d = p.get("indexing_group"), p.get("venue"), p.get("published_date", "")
+    if g in ("SCIE", "SSCI", "A&HCI"):
+        y = _edition(jm["jcr_releases"], d)
+        if y and not jm["jcr"].get(v, {}).get(y):
+            W(f"[metrics] JCR {y} 지표 없음: {v} ({d}) — 배지가 안 나옵니다")
+        used.add(("jcr", v, y))
+    elif g in ("ESCI", "Scopus", "Other International"):
+        used.add(("citescore", v, _edition(jm["citescore_releases"], d)))
+for kind in ("jcr", "citescore"):
+    for v, years in jm[kind].items():
+        for y, m_ in years.items():
+            if (kind, v, y) not in used:
+                W(f"[metrics] 쓰이지 않는 {kind} {y}: {v}")
+            if kind == "jcr":
+                for k in ("jif", "q", "pct", "rank", "category"):
+                    if m_.get(k) in (None, ""):
+                        E(f"[metrics] {v} {y}: '{k}' 없음")
+                if m_.get("q") not in ("Q1", "Q2", "Q3", "Q4"):
+                    E(f"[metrics] {v} {y}: Q 값 {m_.get('q')}")
+                for c in m_.get("categories", []):
+                    if c[3] > m_["pct"]:
+                        E(f"[metrics] {v} {y}: 대표 분야보다 백분위 높은 분야 {c[0]}")
+
 # ---------------- README ----------------
 rd = (ROOT / "README.md").read_text(encoding="utf-8")
 tc = Counter(p["type"] for p in pubs)

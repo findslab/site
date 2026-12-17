@@ -63,6 +63,7 @@ pnpm run preview
 ├── public/
 │   ├── data/                    # 데이터 파일 (JSON, Markdown)
 │   │   ├── pubs.json           # 논문 목록
+│   │   ├── journalmetrics.json # 학술지 지표 (JCR·CiteScore)
 │   │   ├── projects.json       # 프로젝트 목록
 │   │   ├── honors.json         # 수상 내역
 │   │   ├── lectures.json       # 강의 목록
@@ -128,6 +129,25 @@ pnpm run preview
 ```
 
 학회 인용문은 `python3 scripts/conf_citations.py --write`, 학술지 인용문은 `python3 scripts/journal_citations.py --write`로 만듭니다. `--check`로 바뀔 항목만 미리 볼 수 있습니다.
+
+#### `journalmetrics.json` - 학술지 지표
+
+논문 목록의 학술지 배지(Q · JIF · 상위 %)가 이 파일을 읽습니다. 논문마다 **공개일(published_date) 당시 이미 발표된 가장 최근 판**을 고릅니다. 예를 들어 2025-06-18 JCR 발표 전에 공개된 논문은 JIF 2023, 그 뒤면 JIF 2024를 씁니다.
+
+```json
+"jcr_releases": { "2025": "2026-06-17" },
+"jcr": {
+  "International Review of Financial Analysis": {
+    "2025": { "jif": "10.2", "q": "Q1", "pct": 98.6, "rank": "4/243", "category": "Business, Finance" }
+  }
+}
+```
+
+- 학술지 이름은 `pubs.json`의 `venue`와 글자까지 같아야 합니다.
+- SCIE·SSCI(·A&HCI)는 `jcr`, ESCI·Scopus는 `citescore`에 씁니다.
+- 여러 분야에 속하면 백분위가 가장 높은 분야를 `category`에 넣습니다. 전체 분야는 `categories`에 `[분야, 순위, Q, 백분위]`로 높은 순서대로 적습니다(배지에 마우스를 올리면 보입니다).
+- `jif`는 JCR 표기 그대로 문자열입니다(2021년판까지 소수 셋째 자리, 2022년판부터 첫째 자리).
+- 매년 6월 새 판이 나오면 `jcr_releases`에 발표일을 더하고, 그 뒤 공개된 논문의 학술지 값을 넣습니다. 값이 빠진 논문은 `check_data.py`가 '확인 필요'로 알려 줍니다.
 
 #### `projects.json` - 프로젝트 목록
 
@@ -223,7 +243,7 @@ python3 scripts/update_scholar.py 붙여넣은파일.txt --date 2026-10-22
 
 ### 데이터 전체 점검
 
-데이터를 고친 뒤에는 `python3 scripts/check_data.py` 를 돌린다. 논문(필수 필드, 연도, 저자 id·표시, 수상 상세, DOI 중복, 같은 학술지·학회 이름과 색인 통일, 같은 호의 권·호, 같은 학회 발표 날짜), 저자, 학술 활동(중복, 날짜 형식, 색인 값), Honors(날짜 형식, 수상자 등급, 논문 수상과의 짝), 뉴스(index.json 과 파일, 머리말, 순서), README 숫자를 한 번에 확인한다. 오류가 있으면 종료 코드 1, '확인 필요'는 사람이 판단할 항목이다. 위 항목과 멤버 상태 불일치를 모두 잡는다.
+데이터를 고친 뒤에는 `python3 scripts/check_data.py` 를 돌린다. 논문(필수 필드, 연도, 저자 id·표시, 수상 상세, DOI 중복, 같은 학술지·학회 이름과 색인 통일, 같은 호의 권·호, 같은 학회 발표 날짜), 저자, 학술 활동(중복, 날짜 형식, 색인 값), Honors(날짜 형식, 수상자 등급, 논문 수상과의 짝), 뉴스(index.json 과 파일, 머리말, 순서), 학술지 지표(논문마다 적용 판 값이 있는지, 필수 칸, Q 값), README 숫자를 한 번에 확인한다. 오류가 있으면 종료 코드 1, '확인 필요'는 사람이 판단할 항목이다. 위 항목과 멤버 상태 불일치를 모두 잡는다.
 
 ### News / Notice 작성
 
@@ -407,7 +427,8 @@ pnpm run build
 | 사진·어두운 배경 위 글자 | 감싸는 요소에 `ink-keep` | 팔레트 원색(밝은 금색 등)을 그대로 유지합니다. |
 | 줄바꿈되는 제목·배지 | 카드 제목 `leading-snug`, 작은 배지 글자(`text-[10px]`·`text-[11px]`) `inline-block align-middle leading-tight` | 작은 글자는 부모 줄 높이를 물려받아 두 줄이 되면 간격이 크게 벌어집니다. 한 줄일 때 높이는 그대로이고, 두 줄일 때만 촘촘해집니다. 본문 문단은 테마 줄 간격(1.6–1.65), 긴 소개 글은 `leading-[1.85]`를 씁니다. |
 | 목록 필터 | `src/components/common/FilterPopover` 의 `<FilterPopover applied onApply countFor>` (공용 함수는 `filterUtils.ts`) | 팝업에서 고른 값은 **Apply**를 눌러야 목록에 반영됩니다. 버튼에 적용 시 결과 수가 미리 나오고, 0건이면 누를 수 없습니다. X·Esc·Cancel·바깥 클릭은 고른 값을 버립니다. 필터 버튼에는 적용 중인 개수가 숫자로 붙습니다. 검색창 옆 지우기 버튼은 `<SearchClear>`입니다. |
-| 연구 분야 일러스트 입체 효과 | `src/components/common/HoloImage` 의 `<HoloImage src depthSrc alt className>` (깊이 지도는 `python3 scripts/make_depth.py 그림.webp`로 만든 `*_depth.webp`) | Research Areas·Introduction의 세 일러스트에 씁니다. 마우스·손가락을 따라 최대 14° 기울고, 깊이 지도에 따라 앞부분이 더 움직이며, 기본색 `rgb(214,177,77)`·`rgb(172,14,14)`를 섞은 홀로 광택이 흐릅니다. 화면에 보일 때만 그리고, 움직임 줄이기 설정에서는 자동 흔들림이 꺼집니다. WebGL이 안 되면 원래 이미지가 그대로 보입니다. 그림을 바꾸면 같은 스크립트로 깊이 지도도 다시 만듭니다. |
+| 일러스트 입체 효과 | `src/components/common/HoloImage` 의 `<HoloImage src depthSrc alt className eager?>` (깊이 지도는 `python3 scripts/make_depth.py 그림.webp`로 만든 `*_depth.webp`, 첫 화면 그림은 `eager`) | 홈 첫 화면 슬라이드 세 그림(`hero/1~3`)과 Research Areas·Introduction의 세 일러스트에 씁니다. 마우스·손가락을 따라 최대 14° 기울고, 깊이 지도에 따라 앞부분이 더 움직이며, 기본색 `rgb(214,177,77)`·`rgb(172,14,14)`를 섞은 홀로 광택이 흐릅니다(어두운 부분은 덜 밝혀 윤곽을 살립니다). 처음 화면에 들어올 때 WebGL을 켜고(모바일에서 숨긴 홈 슬라이드는 켜지 않음), 원본을 캔버스 크기로 미리 줄여 올려 선명도를 유지합니다. 화면에 보일 때만 그리고, 움직임 줄이기 설정에서는 자동 흔들림이 꺼집니다. WebGL이 안 되면 원래 이미지가 그대로 보입니다. 그림을 바꾸면 같은 스크립트로 깊이 지도도 다시 만듭니다. |
+| 학술지 지표 배지 | `src/components/templates/publications/JournalMetricBadge` (데이터는 `journalmetrics.json`) | 학술지 이름 아래 한 줄. SCIE·SSCI는 `Q칸 · JIF · Top %` 묶음 배지와 회색 글씨 `대표 분야 순위 · JCR 연도`, ESCI·Scopus는 `CiteScore` 배지. Q칸 색은 Q1 `#D6B14D`(흰 글씨), Q2 `#FFF3CC`(Oak 글씨), Q3·Q4는 KCI 계열 회색. 마우스를 올리거나(데스크톱) 탭하면(모바일·태블릿) 적용한 판의 발표일과 모든 분야 순위가 위쪽에 뜹니다. 바깥을 누르거나 Esc로 닫힙니다(카드가 overflow-hidden이라 위로 띄움). |
 
 **마우스 오버 원칙: 자기 색에서 한 단계만 진하게**
 - 마우스를 올리면 그 요소의 평소 색 계열 안에서 한 단계만 진해집니다. 다른 색 계열로 바뀌지 않습니다.
@@ -541,7 +562,7 @@ desktop (1440px)
 
 2026-10-16 기준 세 차례 점검 결과 (숫자는 2026-10-19 갱신):
 - **데이터:** 인용문 변경 0건, 오탈자 검사와 인용 검사는 알려진 오탐(국문 제목만 있는 저서·보고서)만 남았습니다.
-- **화면 숫자:** 논문 360편(학술지 91·학회 263·저서 4·보고서 2), 프로젝트 21건(연구실 출범 후 7건), 디렉터 수상 92건(연구실 출범 후 18건), 학술 활동 126건(학술지 리뷰 88곳), 강의 강사 12학기·조교 12학기, 인용 지표 373/h 12(2026-12-12 기준)이 모든 페이지와 데이터에서 일치합니다.
+- **화면 숫자:** 논문 361편(학술지 92·학회 263·저서 4·보고서 2), 프로젝트 21건(연구실 출범 후 7건), 디렉터 수상 92건(연구실 출범 후 18건), 학술 활동 126건(학술지 리뷰 88곳), 강의 강사 12학기·조교 12학기, 인용 지표 373/h 12(2026-12-12 기준)이 모든 페이지와 데이터에서 일치합니다.
 - **중복 내용 (2026-10-21):** 디렉터 카드 6곳 통일(이름·국문 표기·사무실 국문 주소·전화번호·버튼 이름), Resume 창의 "20+ journal articles"를 실제 수(67편)로, 데이터에 없는 리뷰 학술지 2곳을 실제 리뷰 기록으로 교체, 포트폴리오 경력에 빠진 KAIST 전문연구요원 추가, `directorInfo` 이메일 오기 수정.
 - **글:** 영문 철자 오류 0건, 학회명 표기 흔들림 0건, 깨진 링크·이미지 0건, 요일 표기 10곳 모두 정확합니다.
 

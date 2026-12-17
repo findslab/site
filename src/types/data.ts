@@ -13,6 +13,25 @@ export type HonorsData = {
   [year: string]: HonorItem[]
 }
 
+// 학술지 지표 (public/data/journalmetrics.json). 논문 공개일 당시 최신 판을 적용한다.
+export type JcrMetric = {
+  jif: string
+  q: string
+  pct: number
+  rank: string
+  category: string
+  // 여러 분야에 속한 학술지: [분야, 순위, Q, 백분위] (백분위 높은 순)
+  categories?: [string, string, string, number][]
+}
+
+export type JournalMetricsData = {
+  updated: string
+  jcr_releases: Record<string, string>
+  citescore_releases: Record<string, string>
+  jcr: Record<string, Record<string, JcrMetric>>
+  citescore: Record<string, Record<string, { citescore: string }>>
+}
+
 // Publications data types
 export type Publication = {
   year: number
