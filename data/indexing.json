@@ -1,0 +1,190 @@
+{
+  "_설명": "학술지별 추가 색인(필터용). 논문 개수는 pubs.json 의 indexing_group 하나(가장 높은 등급: SCIE = SSCI > A&HCI > ESCI > Scopus > Other International, 국내는 KCI)로만 센다. 여기 적힌 색인은 논문 목록 필터에서만 쓴다. 예: SCIE 학술지가 Scopus 에도 있으면 Scopus 필터에서도 보인다. from = 그 색인에 들어간 해(이 해부터 낸 논문만 해당, 없으면 전부).",
+  "checked": {
+    "scopus": "Scopus Source Title List (Elsevier 공개본, 2024-11) — ISSN 으로 대조",
+    "kci": "KCI 논문 상세의 등재 표시 (2026-12-17 확인)"
+  },
+  "scopus": {
+    "Annals of Operations Research": {
+      "from": 1984,
+      "scopus_title": "Annals of Operations Research",
+      "coverage": "1984-2024"
+    },
+    "Applied Intelligence": {
+      "from": 1991,
+      "scopus_title": "Applied Intelligence",
+      "coverage": "1991-2024"
+    },
+    "Asian Journal of Social Science": {
+      "from": 2000,
+      "scopus_title": "Asian Journal of Social Science",
+      "coverage": "2000-2024; 1973-1995"
+    },
+    "Communications in Nonlinear Science and Numerical Simulation": {
+      "from": 1996,
+      "scopus_title": "Communications in Nonlinear Science and Numerical Simulation",
+      "coverage": "1996-2025"
+    },
+    "Complexity": {
+      "from": 1995,
+      "scopus_title": "Complexity",
+      "coverage": "1995-2024"
+    },
+    "Digital Signal Processing": {
+      "from": 1991,
+      "scopus_title": "Digital Signal Processing: A Review Journal",
+      "coverage": "1991-2025"
+    },
+    "Empirica": {
+      "from": 1974,
+      "scopus_title": "Empirica",
+      "coverage": "1974-2024"
+    },
+    "Engineering Applications of Artificial Intelligence": {
+      "from": 1988,
+      "scopus_title": "Engineering Applications of Artificial Intelligence",
+      "coverage": "1988-2024"
+    },
+    "Entropy": {
+      "from": 1999,
+      "scopus_title": "Entropy",
+      "coverage": "1999-2024"
+    },
+    "Finance Research Letters": {
+      "from": 2004,
+      "scopus_title": "Finance Research Letters",
+      "coverage": "2004-2024"
+    },
+    "Financial Innovation": {
+      "from": 2015,
+      "scopus_title": "Financial Innovation",
+      "coverage": "2015-2024"
+    },
+    "Frontiers in Nutrition": {
+      "from": 2014,
+      "scopus_title": "Frontiers in Nutrition",
+      "coverage": "2014-2024"
+    },
+    "Frontiers in Physics": {
+      "from": 2013,
+      "scopus_title": "Frontiers in Physics",
+      "coverage": "2013-2024"
+    },
+    "Humanities and Social Sciences Communications": {
+      "from": 2020,
+      "scopus_title": "Humanities and Social Sciences Communications",
+      "coverage": "2020-2024"
+    },
+    "Industrial Engineering & Management Systems": {
+      "from": 2014,
+      "scopus_title": "Industrial Engineering and Management Systems",
+      "coverage": "2014-2023"
+    },
+    "International Finance": {
+      "from": 1998,
+      "scopus_title": "International Finance",
+      "coverage": "1998-2024"
+    },
+    "International Journal of Computational Intelligence Systems": {
+      "from": 2008,
+      "scopus_title": "International Journal of Computational Intelligence Systems",
+      "coverage": "2008-2024"
+    },
+    "International Journal of Strategic Property Management": {
+      "from": 2004,
+      "scopus_title": "International Journal of Strategic Property Management",
+      "coverage": "2004-2024"
+    },
+    "International Review of Economics & Finance": {
+      "from": 1992,
+      "scopus_title": "International Review of Economics and Finance",
+      "coverage": "1992-2024"
+    },
+    "International Review of Financial Analysis": {
+      "from": 1992,
+      "scopus_title": "International Review of Financial Analysis",
+      "coverage": "1992-2024"
+    },
+    "Journal of Economic Interaction and Coordination": {
+      "from": 2006,
+      "scopus_title": "Journal of Economic Interaction and Coordination",
+      "coverage": "2006-2024"
+    },
+    "Journal of Forecasting": {
+      "from": 1982,
+      "scopus_title": "Journal of Forecasting",
+      "coverage": "1982-2024"
+    },
+    "Journal of Theoretical and Applied Electronic Commerce Research": {
+      "from": 2006,
+      "scopus_title": "Journal of Theoretical and Applied Electronic Commerce Research",
+      "coverage": "2006-2024"
+    },
+    "Knowledge-Based Systems": {
+      "from": 1987,
+      "scopus_title": "Knowledge-Based Systems",
+      "coverage": "1987-2024"
+    },
+    "Mathematics": {
+      "from": 2013,
+      "scopus_title": "Mathematics",
+      "coverage": "2013-2024"
+    },
+    "Nutrients": {
+      "from": 2009,
+      "scopus_title": "Nutrients",
+      "coverage": "2009-2024"
+    },
+    "Pacific-Basin Finance Journal": {
+      "from": 1993,
+      "scopus_title": "Pacific Basin Finance Journal",
+      "coverage": "1993-2024"
+    },
+    "Physica A: Statistical Mechanics and its Applications": {
+      "from": 1975,
+      "scopus_title": "Physica A: Statistical Mechanics and its Applications",
+      "coverage": "1975-2024"
+    },
+    "Research in International Business and Finance": {
+      "from": 2004,
+      "scopus_title": "Research in International Business and Finance",
+      "coverage": "2004-2025"
+    },
+    "Symmetry": {
+      "from": 2009,
+      "scopus_title": "Symmetry",
+      "coverage": "2009-2024"
+    },
+    "Systems": {
+      "from": 2013,
+      "scopus_title": "Systems",
+      "coverage": "2013-2024"
+    },
+    "The International Journal of Management Education": {
+      "from": 2012,
+      "scopus_title": "International Journal of Management Education",
+      "coverage": "2012-2024; 1970"
+    },
+    "The North American Journal of Economics and Finance": {
+      "from": 1992,
+      "scopus_title": "North American Journal of Economics and Finance",
+      "coverage": "1992-2025"
+    },
+    "The Quarterly Review of Economics and Finance": {
+      "from": 1992,
+      "scopus_title": "Quarterly Review of Economics and Finance",
+      "coverage": "1992-2024"
+    }
+  },
+  "kci": {
+    "Industrial Engineering & Management Systems": {
+      "status": "KCI 등재"
+    },
+    "Journal of the Korean Data Analysis Society": {
+      "status": "KCI 등재"
+    },
+    "Korean Management Review": {
+      "status": "KCI 우수등재"
+    }
+  }
+}
