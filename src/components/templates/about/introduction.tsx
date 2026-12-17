@@ -93,7 +93,7 @@ const LangToggle = ({ lang, setLang, variant = 'dark' }: { lang: 'ko' | 'en'; se
         className={`px-12 py-6 rounded-full text-xs font-bold transition-all ${
           lang === 'ko'
             ? isDark ? 'bg-[#D6B14D] text-white' : 'bg-[#D6B14D] text-white'
-            : isDark ? 'text-gray-500 hover:text-white' : 'text-gray-500 hover:text-gray-800'
+            : isDark ? 'text-gray-400 hover:text-white' : 'text-gray-500 hover:text-gray-800'
         }`}
       >
         KOR
@@ -103,7 +103,7 @@ const LangToggle = ({ lang, setLang, variant = 'dark' }: { lang: 'ko' | 'en'; se
         className={`px-12 py-6 rounded-full text-xs font-bold transition-all ${
           lang === 'en'
             ? isDark ? 'bg-[#D6B14D] text-white' : 'bg-[#D6B14D] text-white'
-            : isDark ? 'text-gray-500 hover:text-white' : 'text-gray-500 hover:text-gray-800'
+            : isDark ? 'text-gray-400 hover:text-white' : 'text-gray-500 hover:text-gray-800'
         }`}
       >
         ENG
@@ -235,7 +235,7 @@ export const AboutIntroductionTemplate = () => {
             </div>
 
             {/* Card Content with mouse-following light */}
-            <div className="relative p-24 md:p-40 lg:p-56 h-[680px] md:h-[580px] flex flex-col justify-start pt-32 md:pt-40 lg:pt-56 overflow-hidden">
+            <div className="relative p-24 md:p-40 lg:p-56 flex flex-col justify-start pt-32 md:pt-40 lg:pt-56 overflow-hidden">
               {/* Mouse-following light effect */}
               <div 
                 className="absolute w-[600px] h-[600px] rounded-full blur-3xl pointer-events-none transition-all duration-500 ease-out"
@@ -256,15 +256,15 @@ export const AboutIntroductionTemplate = () => {
 
               <div className="relative z-10">
                 {/* Title with Quote Icon */}
-                <div className="text-center mb-32 md:mb-40 h-[100px] md:h-[100px] flex flex-col justify-start">
+                <div className="text-center mb-32 md:mb-40 flex flex-col justify-start">
                   <div className="flex items-center justify-center gap-8 md:gap-16 mb-16">
                     <Quote size={32} className="text-[#D6B14D]/50 rotate-180 hidden md:block" />
                     <h2 className="text-xl md:text-3xl lg:text-4xl font-bold text-white" style={{ textShadow: '0 0 40px rgba(255, 255, 255, 0.15)' }}>
-                      {goalLang === 'ko' ? (
-                        <><span className="font-bold" style={{ color: '#D6B14D', textShadow: '0 0 30px rgba(214, 177, 77, 0.4)' }}>데이터로 밝히는</span>{' '}<span style={{ whiteSpace: 'nowrap' }}>더 나은 내일</span></>
-                      ) : (
-                        <>Towards Our <span className="font-bold" style={{ color: '#D6B14D', textShadow: '0 0 30px rgba(214, 177, 77, 0.4)' }}>Data-Illuminated</span>{' '}<span style={{ whiteSpace: 'nowrap' }}>Brighter Future</span></>
-                      )}
+                      {/* 두 언어를 같은 칸에 겹쳐 두어 높이가 긴 쪽에 맞는다(전환 시 흔들림·잘림 없음) */}
+                      <span className="grid">
+                        <span className={`[grid-area:1/1] ${goalLang === 'ko' ? '' : 'invisible'}`} aria-hidden={goalLang !== 'ko'}><><span className="font-bold" style={{ color: '#D6B14D', textShadow: '0 0 30px rgba(214, 177, 77, 0.4)' }}>데이터로 밝히는</span>{' '}<span style={{ whiteSpace: 'nowrap' }}>더 나은 내일</span></></span>
+                        <span className={`[grid-area:1/1] ${goalLang === 'en' ? '' : 'invisible'}`} aria-hidden={goalLang !== 'en'}><>Towards Our <span className="font-bold" style={{ color: '#D6B14D', textShadow: '0 0 30px rgba(214, 177, 77, 0.4)', whiteSpace: 'nowrap' }}>Data-Illuminated</span>{' '}<span style={{ whiteSpace: 'nowrap' }}>Brighter Future</span></></span>
+                      </span>
                     </h2>
                     <Quote size={32} className="text-[#D6B14D]/50 hidden md:block" />
                   </div>
@@ -276,9 +276,9 @@ export const AboutIntroductionTemplate = () => {
                 </div>
 
                 {/* Description */}
-                <div className="max-w-3xl md:max-w-5xl mx-auto space-y-24 text-center">
-                  {goalLang === 'ko' ? (
-                    <>
+                <div className="max-w-3xl md:max-w-5xl mx-auto grid text-center">
+                  {/* 두 언어를 같은 칸에 겹쳐 두어 카드 높이가 긴 쪽에 맞는다(고정 높이 대신, 어떤 폭에서도 잘리지 않음) */}
+                  <div className={`[grid-area:1/1] space-y-24 ${goalLang === 'ko' ? '' : 'invisible'}`} aria-hidden={goalLang !== 'ko'}>
                       <p className="text-sm md:text-lg leading-[1.85] text-gray-400">
                         가천대학교 경영대학 금융·빅데이터학부 빅데이터경영전공 <span className="font-bold" style={{color: '#D6B14D'}}>금융데이터인텔리전스</span> 연구실(<span className="font-bold" style={{color: '#D6B14D'}}>FINDS</span> Lab)은 <span className="font-semibold text-white">데이터 중심</span>으로 급변하는 <span className="font-semibold text-white">경영 환경</span>과 <span className="font-semibold text-white">금융 시장</span>을 비롯한 산업 현장에서 <span className="font-bold" style={{color: '#D6B14D', whiteSpace: 'nowrap'}}>실질적인 가치 창출</span>을 목표로 합니다.
                       </p>
@@ -288,11 +288,10 @@ export const AboutIntroductionTemplate = () => {
                       <p className="text-sm md:text-lg leading-[1.85] text-gray-400">
                         특히 <span className="font-bold text-white">지식과 정보의 비대칭</span>으로 발생하는 <span className="font-bold" style={{ color: 'rgb(214, 177, 77)', textShadow: '0 0 20px rgba(214, 177, 77, 0.3)' }}>사회적 비효율을 극복</span>하고, 데이터를 <span className="font-bold" style={{ color: 'rgb(214, 177, 77)', textShadow: '0 0 20px rgba(214, 177, 77, 0.3)' }}>전략적 인사이트</span>로 전환함으로써 <span className="font-semibold text-white">경영 효율성</span>을 제고하여 <span className="font-bold" style={{ color: 'rgb(214, 177, 77)', textShadow: '0 0 20px rgba(214, 177, 77, 0.3)', whiteSpace: 'nowrap' }}>더 나은 내일</span>을 만드는 데 앞장서겠습니다.
                       </p>
-                    </>
-                  ) : (
-                    <>
+                  </div>
+                  <div className={`[grid-area:1/1] space-y-24 ${goalLang === 'en' ? '' : 'invisible'}`} aria-hidden={goalLang !== 'en'}>
                       <p className="text-sm md:text-lg leading-[1.85] text-gray-400">
-                        The <span className="font-bold" style={{color: '#D6B14D'}}>Financial Data Intelligence</span> & Solutions Laboratory (<span className="font-bold" style={{color: '#D6B14D'}}>FINDS</span> Lab) at Gachon University conducts research that aims for <span className="font-bold" style={{color: '#D6B14D', whiteSpace: 'nowrap'}}>tangible value creation</span> in the rapidly evolving, <span className="font-semibold text-white">data-informed</span> <span className="font-semibold text-white">business environments</span> and <span className="font-semibold text-white">financial markets</span>.
+                        The <span className="font-bold" style={{color: '#D6B14D'}}>Financial Data Intelligence</span> & Solutions Laboratory (<span className="font-bold" style={{color: '#D6B14D'}}>FINDS</span> Lab) at Gachon University conducts research that aims for <span className="font-bold" style={{color: '#D6B14D', whiteSpace: 'nowrap'}}>tangible value creation</span> in the rapidly evolving, <span className="font-semibold text-white whitespace-nowrap">data-informed</span> <span className="font-semibold text-white">business environments</span> and <span className="font-semibold text-white">financial markets</span>.
                       </p>
                       <p className="text-sm md:text-lg leading-[1.85] text-gray-400">
                         Our <span className="font-semibold text-white">FINDS Lab</span> utilizes <span className="font-bold" style={{ color: '#D6B14D', textShadow: '0 0 20px rgba(214, 177, 77, 0.3)' }}>data science</span> and <span className="font-bold" style={{ color: '#D6B14D', textShadow: '0 0 20px rgba(214, 177, 77, 0.3)' }}>business analytics</span> to derive meaningful <span className="font-bold" style={{color: '#D6B14D'}}>finds</span> from complex data, contributing to the <span className="font-bold" style={{color: '#D6B14D'}}>iridescent insights</span> of <span className="font-semibold text-white">business environments</span> and <span className="font-semibold text-white">industrial sectors</span>.
@@ -300,8 +299,7 @@ export const AboutIntroductionTemplate = () => {
                       <p className="text-sm md:text-lg leading-[1.85] text-gray-400">
                         In particular, we strive to <span className="font-bold" style={{ color: 'rgb(214, 177, 77)', textShadow: '0 0 20px rgba(214, 177, 77, 0.3)' }}>overcome social inefficiencies</span> arising from <span className="font-bold text-white">asymmetries in knowledge and information</span>. By transforming data into <span className="font-bold" style={{ color: 'rgb(214, 177, 77)', textShadow: '0 0 20px rgba(214, 177, 77, 0.3)' }}>strategic insights</span>, we will lead the way in <span className="font-semibold text-white">enhancing management efficiency</span> to build a <span className="font-bold" style={{ color: 'rgb(214, 177, 77)', textShadow: '0 0 20px rgba(214, 177, 77, 0.3)', whiteSpace: 'nowrap' }}>better tomorrow</span>.
                       </p>
-                    </>
-                  )}
+                  </div>
                 </div>
               </div>
             </div>

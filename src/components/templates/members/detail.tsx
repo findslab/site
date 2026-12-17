@@ -12,8 +12,10 @@ import {
   Copy,
   Check,
   ExternalLink,
+  UserRound,
 } from 'lucide-react'
 import type {MemberData} from '@/types/data'
+import {SHOW_STUDENT_PHOTOS, SHOW_STUDENT_EMAIL} from '@/data/member-display'
 
 // Image Imports
 import bannerCurrent from '@/assets/images/banner/current.webp'
@@ -186,52 +188,81 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
     undergrad: 'bg-[#FFBAC4] text-white',
   }
 
+  // 수료생은 Alumni 로, 재학생은 Current Members 로 돌아간다
+  const isAlumni = member.status === 'alumni'
+  const backTo = isAlumni ? '/members/alumni' : '/members/current'
+  const backLabel = isAlumni ? 'Alumni' : 'Current Members'
+  const hasContact = !!((SHOW_STUDENT_EMAIL && member.contact?.email) || member.social?.personal_website)
+  const hasSocial = !!(member.social?.github || member.social?.linkedin || member.social?.google_scholar)
+
   return (
     <div className="flex flex-col bg-white">
-      {/* Banner */}
-      <div className="relative w-full h-200 md:h-332 overflow-hidden">
+      {/* Banner - 통일된 스타일 (current·alumni 와 같음) */}
+      <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center md:hidden"
           style={{ backgroundImage: `url(${bannerCurrentM})`, backgroundPosition: '50% 30%' }}
         />
         <div
-          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center"
+          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]"
           style={{ backgroundImage: `url(${bannerCurrent})`, backgroundPosition: '50% 36%' }}
         />
-        <div className="absolute inset-0 bg-black/40"/>
-          <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
-        <div className="relative h-full flex items-center justify-center">
-          <h1 className="text-2xl md:text-[33px] font-semibold text-white text-center">
-            {member.name.en}
+        <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
+        <div className="absolute inset-0" style={{background: 'radial-gradient(ellipse 55% 70% at 50% 50%, rgba(0,0,0,0.34) 0%, transparent 70%)'}} />
+        <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#D6B14D]/50 to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
+        <div className="relative h-full flex flex-col items-center justify-center px-20">
+          <div className="flex items-center gap-8 mb-16 md:mb-20">
+            <div className="w-8 md:w-12 h-px bg-gradient-to-r from-transparent to-[#D6B14D]/80" />
+            <span className="text-[#FFEB99] text-[10px] md:text-xs font-semibold tracking-[0.3em] uppercase [text-shadow:0_1px_10px_rgba(0,0,0,0.6)]">
+              Members
+            </span>
+            <div className="w-8 md:w-12 h-px bg-gradient-to-l from-transparent to-[#D6B14D]/80" />
+          </div>
+
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white text-center tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] mb-16 md:mb-20">
+            {member.name.en || member.name.ko}
           </h1>
+
+          {/* Divider - < . > style */}
+          <div className="flex items-center justify-center gap-8 md:gap-12">
+            <div className="w-16 md:w-24 h-px bg-gradient-to-r from-transparent via-[#D6C360]/50 to-[#D6C360]" />
+            <div className="w-2 h-2 rounded-full bg-primary shadow-sm shadow-primary/50" />
+            <div className="w-16 md:w-24 h-px bg-gradient-to-l from-transparent via-[#D6C360]/50 to-[#D6C360]" />
+          </div>
         </div>
       </div>
 
-      {/* Breadcrumb */}
-      <div className="max-w-1480 mx-auto w-full px-16 md:px-20 py-20 md:py-40">
-        <div className="flex items-center gap-8 md:gap-10 flex-wrap">
-          <Link to="/" className="p-6 -m-6 text-gray-500 hover:text-gray-800 transition-colors">
-            <Home size={16}/>
-          </Link>
-          <span className="text-[#cdcdcd]">›</span>
-          <Link to="/members/current" className="text-sm md:text-base text-gray-500 hover:text-gray-800 transition-colors">
-            Members
-          </Link>
-          <span className="text-[#cdcdcd]">›</span>
-          <span className="text-sm md:text-base text-primary font-medium">{member.name.ko}</span>
+      {/* Breadcrumb - 통일된 스타일 */}
+      <div className="max-w-1480 mx-auto w-full px-16 md:px-20">
+        <div className="py-20 md:py-32 border-b border-gray-100">
+          <div className="flex items-center gap-8 md:gap-12 flex-wrap">
+            <Link to="/" className="p-6 -m-6 text-gray-500 hover:text-gray-800 transition-all duration-300 hover:scale-110">
+              <Home size={16} />
+            </Link>
+            <span className="text-gray-200">—</span>
+            <span className="text-sm text-gray-500 font-medium">Members</span>
+            <span className="text-gray-200">—</span>
+            <Link to={backTo} className="text-sm text-gray-500 font-medium hover:text-gray-800 transition-colors">{backLabel}</Link>
+            <span className="text-gray-200">—</span>
+            <span className="text-sm text-primary font-semibold">{member.name.ko}</span>
+          </div>
         </div>
         {/* Mobile Back Button - Top */}
         <Link
-          to="/members/current"
+          to={backTo}
           className="lg:hidden flex items-center gap-8 mt-16 py-10 px-16 bg-gray-50 text-gray-600 text-sm font-medium rounded-xl hover:bg-gray-100 transition-colors w-fit"
         >
           <ArrowLeft size={16}/>
-          Back to Members
+          Back to {backLabel}
         </Link>
       </div>
 
       {/* Content */}
-      <section className="max-w-1480 mx-auto w-full px-16 md:px-20 pb-60 md:pb-100">
+      <section className="max-w-1480 mx-auto w-full px-16 md:px-20 py-40 md:py-60 pb-60 md:pb-100">
         <div className="flex flex-col lg:flex-row gap-32 md:gap-60">
           {/* Left Sidebar - Profile Card */}
           <div className="w-full lg:w-320 shrink-0">
@@ -242,7 +273,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                   className="w-[140px] h-[180px] md:w-[154px] md:h-[198px] bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden mb-20 border-4 border-gray-50 shadow-lg relative select-none"
                   onContextMenu={(e) => e.preventDefault()}
                 >
-                  {member.avatar ? (
+                  {SHOW_STUDENT_PHOTOS && member.avatar ? (
                     <img
                       src={member.avatar.replace('/assets/img/', `${baseUrl}images/`).replace('/website/', `${baseUrl}`)}
                       alt={member.name.ko}
@@ -251,10 +282,10 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                       onContextMenu={(e) => e.preventDefault()}
                     />
                   ) : (
-                    <span className="text-[60px] md:text-[80px]">👤</span>
+                    <UserRound className="size-56 md:size-64 text-gray-300" strokeWidth={1.5} aria-hidden="true" />
                   )}
                   {/* Transparent overlay to prevent image interaction */}
-                  {member.avatar && <div className="absolute inset-0" />}
+                  {SHOW_STUDENT_PHOTOS && member.avatar && <div className="absolute inset-0" />}
                 </div>
                 <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">{member.name.ko}</h2>
                 <p className="text-sm md:text-base text-gray-500 mb-12">{member.name.en}</p>
@@ -271,12 +302,13 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                 </span>
               </div>
 
+              {/* Contact (값이 있을 때만 — 학생 이메일은 공개하지 않으므로 대개 비어 있음) */}
+              {hasContact && <>
               {/* Divider */}
               <div className="border-t border-gray-100 my-20"/>
 
-              {/* Contact */}
               <div className="flex flex-col gap-12">
-                {member.contact.email && (
+                {SHOW_STUDENT_EMAIL && member.contact?.email && (
                   <div className="relative">
                     <button
                       onClick={() => setShowEmailPopup(!showEmailPopup)}
@@ -306,8 +338,10 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                   </a>
                 )}
               </div>
+              </>}
 
               {/* Social Links */}
+              {hasSocial && (
               <div className="flex items-center justify-center gap-12 mt-20 pt-20 border-t border-gray-100">
                 {member.social?.github && (
                   <a
@@ -341,14 +375,15 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                   </a>
                 )}
               </div>
+              )}
 
               {/* Back Button - PC only */}
               <Link
-                to="/members/current"
+                to={backTo}
                 className="hidden lg:flex items-center justify-center gap-8 w-full mt-24 py-12 bg-gray-50 text-gray-600 text-sm font-medium rounded-xl hover:bg-gray-100 transition-colors"
               >
                 <ArrowLeft size={16}/>
-                Back to Members
+                Back to {backLabel}
               </Link>
             </div>
           </div>

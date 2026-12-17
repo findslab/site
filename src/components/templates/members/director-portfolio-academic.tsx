@@ -2000,8 +2000,8 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                             }
                             const roleColor: Record<string, string> = {
                               'Principal Investigator': 'bg-gray-900 text-white',
-                              'Lead Researcher': 'bg-gray-600 text-white',
-                              'Researcher': 'bg-gray-400 text-white'
+                              'Lead Researcher': 'bg-gray-700 text-white',
+                              'Researcher': 'bg-gray-500 text-white'
                             }
                             const directorRole = getDirectorRole()
                             return (
@@ -2059,7 +2059,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                                   
                                   <div className="flex-1 min-w-0 break-words">
                                     {/* Role badge - Desktop only */}
-                                    <span className={`hidden md:inline-flex px-6 py-2 text-[10px] md:text-xs font-bold rounded-full mb-6 ${roleColor[directorRole] || 'bg-gray-500 text-white'}`}>
+                                    <span className={`hidden md:inline-flex px-6 py-2 text-[10px] md:text-xs font-bold rounded-full mb-6 ${roleColor[directorRole] || 'bg-gray-600 text-white'}`}>
                                       {directorRole}
                                     </span>
                                     

@@ -769,7 +769,7 @@ export const ProjectsTemplate = () => {
                                           {/* Lead Researcher - only show lab members */}
                                           {leadResearcherNames.length > 0 && (
                                             <div className="flex items-center gap-6 flex-wrap">
-                                              <span className="shrink-0 px-8 py-3 bg-gray-600 text-white text-[10px] md:text-[11px] font-bold rounded-md">
+                                              <span className="shrink-0 px-8 py-3 bg-gray-700 text-white text-[10px] md:text-[11px] font-bold rounded-md">
                                                 Lead Researcher
                                               </span>
                                               {leadResearcherNames.map((name, ni) => (
@@ -783,7 +783,7 @@ export const ProjectsTemplate = () => {
                                           {/* Visiting Researcher - only show if exists */}
                                           {project.roles.visitingResearcher && (
                                             <div className="flex items-center gap-6">
-                                              <span className="shrink-0 px-8 py-3 bg-gray-500 text-white text-[10px] md:text-[11px] font-bold rounded-md">
+                                              <span className="shrink-0 px-8 py-3 bg-gray-600 text-white text-[10px] md:text-[11px] font-bold rounded-md">
                                                 Visiting Researcher
                                               </span>
                                               <span className="shrink-0 px-8 py-3 bg-gray-100 text-gray-700 text-[10px] md:text-[11px] font-bold rounded-md">
@@ -795,7 +795,7 @@ export const ProjectsTemplate = () => {
                                           {/* Researchers - only show if non-empty filtered list */}
                                           {filteredResearchers.length > 0 && (
                                             <div className="flex items-center gap-6 flex-wrap">
-                                              <span className="shrink-0 px-8 py-3 bg-gray-400 text-white text-[10px] md:text-[11px] font-bold rounded-md">
+                                              <span className="shrink-0 px-8 py-3 bg-gray-500 text-white text-[10px] md:text-[11px] font-bold rounded-md">
                                                 Researcher
                                               </span>
                                               {filteredResearchers.map((r, ri) => (

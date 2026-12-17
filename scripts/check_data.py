@@ -36,8 +36,12 @@ for p in pubs:
     for k in REQ:
         if k not in p:
             E(f"[pubs] {short(p)}: '{k}' 없음")
-    if str(p.get("year")) != p["published_date"][:4]:
-        E(f"[pubs] {short(p)}: year {p.get('year')} ≠ 날짜 {p['published_date']}")
+    # year = 인용 연도. 권이 배정된 학술지는 권의 연도라 온라인 공개 연도보다 늦을 수 있다(README "날짜와 연도")
+    dy = int(p["published_date"][:4])
+    if str(p.get("year")) != str(dy):
+        late_volume = p["type"] == "journal" and (p.get("volume") or "").strip() and isinstance(p.get("year"), int) and dy < p["year"] <= dy + 3
+        if not late_volume:
+            E(f"[pubs] {short(p)}: year {p.get('year')} ≠ 날짜 {p['published_date']}")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", p["published_date"]):
         E(f"[pubs] {short(p)}: 날짜 형식 {p['published_date']}")
     if len(p["authors"]) != len(p["author_marks"]):

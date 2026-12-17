@@ -72,10 +72,14 @@ ul {
   list-style: none;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
+/* base 레이어에 둬야 링크에 준 색·hover 클래스(text-gray-500 hover:text-gray-800 등)가 적용된다.
+   레이어 밖에 두면 Tailwind 유틸리티보다 우선해 모든 링크가 부모 색으로 고정된다. */
+@layer base {
+  a {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+  }
 }
 
 svg {

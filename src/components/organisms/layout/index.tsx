@@ -441,14 +441,14 @@ const LayoutOrganisms = ({ children }: props) => {
       <footer className="w-full bg-gradient-to-b from-white to-gray-50/80 border-t border-gray-100" role="contentinfo" aria-label="사이트 정보">
         <div className="max-w-1480 mx-auto px-16 md:px-20 py-28 md:py-36">
           {/* Links Row - Each link with unique palette color */}
-          <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 mb-20 md:mb-24">
+          <div className="flex flex-wrap items-center justify-center gap-2 md:gap-10 mb-20 md:mb-24">
             {footerLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative px-12 py-6 text-xs text-gray-500 transition-all duration-300 font-medium tracking-wide"
+                className="group relative px-6 md:px-12 py-6 text-xs text-gray-500 transition-all duration-300 font-medium tracking-wide"
                 style={{ '--link-hover-color': link.hoverColor, '--link-hover-bg': `${link.hoverBg}10` } as React.CSSProperties}
               >
                 <span className="relative z-10 transition-colors duration-300 group-hover:[color:var(--link-hover-color)]">{link.name}</span>

@@ -1,6 +1,7 @@
 import React, { memo, useState, useEffect, useMemo } from 'react'
 import {Link} from 'react-router-dom'
 import EmptyNote from '@/components/atoms/empty-note'
+import {SHOW_STUDENT_PHOTOS} from '@/data/member-display'
 import {Home, GraduationCap, Building2, ChevronDown, ChevronUp, FileText, ExternalLink, BookOpen, Lightbulb, Users, ArrowUpDown, ArrowUp, ArrowDown} from 'lucide-react'
 import bannerAlumni from '@/assets/images/banner/alumni.webp'
 import bannerAlumniM from '@/assets/images/banner/alumni-m.webp'
@@ -37,7 +38,7 @@ const AlumniPhoto = ({ nameEn, baseUrl, avatar }: { nameEn?: string, baseUrl: st
   const initials = getInitialsFromEnglishName(nameEn)
   const imgPath = avatar ? `${baseUrl}images/members/${avatar}.webp` : (initials ? `${baseUrl}images/members/${initials}-1.webp` : '')
   
-  if (!initials || imgError) return null
+  if (!SHOW_STUDENT_PHOTOS || !initials || imgError) return null
   
   return (
     <div 

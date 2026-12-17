@@ -128,6 +128,20 @@ pnpm run preview
 }
 ```
 
+**날짜와 연도** — 두 값을 구분합니다.
+
+| 필드 | 뜻 | 쓰이는 곳 |
+|------|------|------|
+| `published_date` | 처음 공식 공개된 날 | 목록 정렬, J/C 번호, 그 시점의 JCR·CiteScore 판 |
+| `year` | 인용 연도 = 논문이 실린 권·호의 연도 | 인용문, 연도별 묶음·통계 |
+
+- 해외 학술지(권·호 배정): 공개일 = 온라인 게재일, 연도 = 권의 연도. 예) IJME 25권(2027년 3월호)은 2026-10-21 공개라도 `year: 2027`.
+- 권·호 없는 온라인 선공개: 공개일 = 온라인 게재일, 연도 = 그 해. 권·호가 배정되면 위 규칙으로 갱신합니다.
+- 게재 확정·미공개: 공개일 = 게재 확정일(정렬용), 연도 = 게재 예정 호의 연도.
+- 국내 학술지: 공개일 = 해당 호 발행일, 연도 = 해당 호의 연도.
+- 학회 발표: 공개일 = 발표일, 연도 = 발표 연도. 저서: 공개일 = 초판 발행일.
+- `check_data.py`는 `year`가 공개 연도와 다르면 오류로 보되, 권이 배정된 학술지에서 1–3년 늦은 경우(권의 연도)만 허용합니다.
+
 학회 인용문은 `python3 scripts/conf_citations.py --write`, 학술지 인용문은 `python3 scripts/journal_citations.py --write`로 만듭니다. `--check`로 바뀔 항목만 미리 볼 수 있습니다.
 
 #### `journalmetrics.json` - 학술지 지표
@@ -145,7 +159,7 @@ pnpm run preview
 
 - 학술지 이름은 `pubs.json`의 `venue`와 글자까지 같아야 합니다.
 - SCIE·SSCI(·A&HCI)는 `jcr`, ESCI·Scopus는 `citescore`에 씁니다.
-- 여러 분야에 속하면 백분위가 가장 높은 분야를 `category`에 넣습니다. 전체 분야는 `categories`에 `[분야, 순위, Q, 백분위]`로 높은 순서대로 적습니다(배지에 마우스를 올리면 보입니다).
+- 여러 분야에 속하면 백분위가 가장 높은 분야를 `category`에 넣습니다. 전체 분야는 `categories`에 `[분야, 순위, Q, 백분위]`로 높은 순서대로 적습니다(화면에는 대표 분야 하나만 보입니다).
 - `jif`는 JCR 표기 그대로 문자열입니다(2021년판까지 소수 셋째 자리, 2022년판부터 첫째 자리).
 - 매년 6월 새 판이 나오면 `jcr_releases`에 발표일을 더하고, 그 뒤 공개된 논문의 학술지 값을 넣습니다. 값이 빠진 논문은 `check_data.py`가 '확인 필요'로 알려 줍니다.
 
@@ -202,7 +216,7 @@ pnpm run preview
 
 예: 2026-05-15 한국데이터정보과학회 장려상 — 임소영·이태경 `lab_intern`(분홍), 안형민(2025 멘티)·김가연(2021–2022 멘티) `former_mentee`(연한 분홍), 임성훈 `undergrad`(검은 글씨).
 
-#### `members/*.json` - 현재 멤버
+#### `members/*.json` - 멤버 (재학·수료)
 
 각 멤버별 개별 JSON 파일로 관리됩니다.
 
@@ -220,6 +234,9 @@ pnpm run preview
   "education": [...]
 }
 ```
+
+- **학생 사진·이메일은 데이터에 두고 화면에서만 숨깁니다.** 표시 여부는 `src/data/member-display.ts`의 `SHOW_STUDENT_PHOTOS`·`SHOW_STUDENT_EMAIL`(기본 `false`) 한 곳에서 정합니다. 사진 자리에는 사람 아이콘이 나오고, 이메일 버튼은 나오지 않습니다. 단, `public/` 아래 JSON·이미지 파일은 주소를 알면 누구나 직접 열어 볼 수 있습니다.
+- 상세 페이지(`/members/detail/{id}`)는 다른 페이지와 같은 배너·경로 표시를 씁니다. 수료생(`status: "alumni"`)은 Alumni로, 재학생은 Current Members로 돌아갑니다. 보여 줄 연락처·링크가 없으면 그 칸은 나오지 않습니다.
 
 ### 인용 지표 (Google Scholar) 갱신
 
@@ -428,7 +445,9 @@ pnpm run build
 | 줄바꿈되는 제목·배지 | 카드 제목 `leading-snug`, 작은 배지 글자(`text-[10px]`·`text-[11px]`) `inline-block align-middle leading-tight` | 작은 글자는 부모 줄 높이를 물려받아 두 줄이 되면 간격이 크게 벌어집니다. 한 줄일 때 높이는 그대로이고, 두 줄일 때만 촘촘해집니다. 본문 문단은 테마 줄 간격(1.6–1.65), 긴 소개 글은 `leading-[1.85]`를 씁니다. |
 | 목록 필터 | `src/components/common/FilterPopover` 의 `<FilterPopover applied onApply countFor>` (공용 함수는 `filterUtils.ts`) | 팝업에서 고른 값은 **Apply**를 눌러야 목록에 반영됩니다. 버튼에 적용 시 결과 수가 미리 나오고, 0건이면 누를 수 없습니다. X·Esc·Cancel·바깥 클릭은 고른 값을 버립니다. 필터 버튼에는 적용 중인 개수가 숫자로 붙습니다. 검색창 옆 지우기 버튼은 `<SearchClear>`입니다. |
 | 일러스트 입체 효과 | `src/components/common/HoloImage` 의 `<HoloImage src depthSrc alt className eager?>` (깊이 지도는 `python3 scripts/make_depth.py 그림.webp`로 만든 `*_depth.webp`, 첫 화면 그림은 `eager`) | 홈 첫 화면 슬라이드 세 그림(`hero/1~3`)과 Research Areas·Introduction의 세 일러스트에 씁니다. 마우스·손가락을 따라 최대 14° 기울고, 깊이 지도에 따라 앞부분이 더 움직이며, 기본색 `rgb(214,177,77)`·`rgb(172,14,14)`를 섞은 홀로 광택이 흐릅니다(어두운 부분은 덜 밝혀 윤곽을 살립니다). 처음 화면에 들어올 때 WebGL을 켜고(모바일에서 숨긴 홈 슬라이드는 켜지 않음), 원본을 캔버스 크기로 미리 줄여 올려 선명도를 유지합니다. 화면에 보일 때만 그리고, 움직임 줄이기 설정에서는 자동 흔들림이 꺼집니다. WebGL이 안 되면 원래 이미지가 그대로 보입니다. 그림을 바꾸면 같은 스크립트로 깊이 지도도 다시 만듭니다. |
-| 학술지 지표 배지 | `src/components/templates/publications/JournalMetricBadge` (데이터는 `journalmetrics.json`) | 학술지 이름 아래 한 줄. SCIE·SSCI는 `Q칸 · JIF · Top %` 묶음 배지와 회색 글씨 `대표 분야 순위 · JCR 연도`, ESCI·Scopus는 `CiteScore` 배지. Q칸 색은 Q1 `#D6B14D`(흰 글씨), Q2 `#FFF3CC`(Oak 글씨), Q3·Q4는 KCI 계열 회색. 마우스를 올리거나(데스크톱) 탭하면(모바일·태블릿) 적용한 판의 발표일과 모든 분야 순위가 위쪽에 뜹니다. 바깥을 누르거나 Esc로 닫힙니다(카드가 overflow-hidden이라 위로 띄움). |
+| 학술지 지표 배지 | `src/components/templates/publications/JournalMetricBadge` (데이터는 `journalmetrics.json`) | 학술지 이름 아래 배지 하나만 둡니다(옆에 글씨 없음). SCIE·SSCI는 `Q칸 · JIF · Top %`, ESCI·Scopus는 `CiteScore`. 라벨(JIF·Top)은 회색 보통 굵기, 값은 Oak 굵게, 상위 %는 항상 소수 첫째 자리(42.0%)까지. Q칸은 팔레트 금색 단계: Q1 FINDS Gold `#D6B14D` · Q2 Cream `#E8D688`(둘 다 진회색 글씨) · Q3 Vanilla `#FFF3CC` · Q4 Buttercream `#FFF9E6`(둘 다 Oak 글씨). 마우스를 올리거나(데스크톱) 탭하면(모바일·태블릿) 위쪽 말풍선에 `JCR 연도`·`JIF 값`, 대표 분야 하나와 `순위 / 전체`·Q칸·Top %가 나옵니다. 바깥을 누르거나 Esc로 닫힙니다(카드가 overflow-hidden이라 위로 띄움). |
+| 프로젝트 역할 배지 | Projects·Director(Academics, 포트폴리오) 공통 | 흰 글씨 + 회색 단계: Principal Investigator `gray-900` · Lead Researcher `gray-700` · Visiting Researcher `gray-600` · Researcher `gray-500`. 가장 옅은 단계도 흰 글씨 대비 4.8:1 이상을 지킵니다. |
+| KOR/ENG 전환 카드 | Introduction의 목표 카드 | 두 언어 문단을 같은 칸에 겹쳐 두고(`grid` + `[grid-area:1/1]`), 안 보이는 쪽은 `invisible`·`aria-hidden`. 카드 높이가 늘 긴 쪽에 맞아 전환해도 흔들리지 않고, 고정 높이처럼 어떤 폭에서 글이 잘리지도 않습니다. |
 
 **마우스 오버 원칙: 자기 색에서 한 단계만 진하게**
 - 마우스를 올리면 그 요소의 평소 색 계열 안에서 한 단계만 진해집니다. 다른 색 계열로 바뀌지 않습니다.

@@ -1,7 +1,8 @@
 import { memo, useState, useEffect, useMemo, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { Users, GraduationCap, BookOpen, Lightbulb, ChevronRight, ChevronDown, Home, Mail, Github, Linkedin, Globe, Copy, Check, ExternalLink, Sparkles} from 'lucide-react'
+import { Users, GraduationCap, BookOpen, Lightbulb, ChevronRight, ChevronDown, Home, Mail, Github, Linkedin, Globe, Copy, Check, ExternalLink, Sparkles, UserRound} from 'lucide-react'
 import type { MemberData } from '@/types/data'
+import { SHOW_STUDENT_PHOTOS, SHOW_STUDENT_EMAIL } from '@/data/member-display'
 
 // Members to exclude from Current Members (moved to Alumni)
 const EXCLUDED_MEMBERS = [
@@ -425,10 +426,10 @@ export const MembersCurrentTemplate = () => {
                           <div className="flex items-start gap-12 md:gap-[16px]">
                             <div 
                               className="w-[56px] h-[72px] md:w-[70px] md:h-[90px] rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden relative select-none bg-white" 
-                              style={{background: member.avatar ? '#ffffff' : 'linear-gradient(135deg, rgba(232,136,156,0.15) 0%, rgba(255,186,196,0.2) 100%)'}}
+                              style={{background: SHOW_STUDENT_PHOTOS && member.avatar ? '#ffffff' : 'linear-gradient(135deg, rgba(232,136,156,0.15) 0%, rgba(255,186,196,0.2) 100%)'}}
                               onContextMenu={(e) => e.preventDefault()}
                             >
-                              {member.avatar ? (
+                              {SHOW_STUDENT_PHOTOS && member.avatar ? (
                                 <img
                                   src={member.avatar.replace('/assets/img/', `${baseUrl}images/`).replace('/website/', `${baseUrl}`)}
                                   alt={member.name.ko}
@@ -441,9 +442,9 @@ export const MembersCurrentTemplate = () => {
                                   }}
                                 />
                               ) : null}
-                              <span className={`text-[28px] md:text-[40px] ${member.avatar ? 'hidden' : ''}`}>👤</span>
+                              <UserRound className={`size-28 md:size-36 text-[#E8889C] ${SHOW_STUDENT_PHOTOS && member.avatar ? 'hidden' : ''}`} strokeWidth={1.5} aria-hidden="true" />
                               {/* Transparent overlay to prevent image interaction */}
-                              {member.avatar && <div className="absolute inset-0" />}
+                              {SHOW_STUDENT_PHOTOS && member.avatar && <div className="absolute inset-0" />}
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex flex-wrap items-center gap-6 md:gap-[8px] mb-4 md:mb-[4px]">
@@ -488,7 +489,7 @@ export const MembersCurrentTemplate = () => {
                           {/* Research interests hidden from card - visible in profile page */}
 
                           <div className="mt-12 md:mt-[16px] pt-12 md:pt-[16px] border-t border-gray-100 flex items-center gap-8 md:gap-[12px]">
-                            {member.contact.email && (
+                            {SHOW_STUDENT_EMAIL && member.contact?.email && (
                               <div className="relative flex items-center justify-center">
                                 <button
                                   onClick={() => setOpenEmailPopup(openEmailPopup === member.id ? null : member.id)}

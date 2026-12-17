@@ -101,8 +101,8 @@ export type MemberData = {
     expected_graduation?: string
     end?: string
   }
-  contact: {
-    email: string
+  contact?: {
+    email?: string // 학생은 비움 (개인정보 공개 금지, check_data 가 검사)
   }
   research: {
     interests: string[]
