@@ -10710,8 +10710,8 @@
     },
     "presentation_type": "oral",
     "award_details": {
-      "prize": "Award-Winning Paper (Selected; prize announced Dec 4)",
-      "prize_ko": "수상작 선정 (시상 내역 12월 4일 발표)",
+      "prize": "Encouragement Paper Award",
+      "prize_ko": "장려논문상",
       "category": "",
       "category_ko": "",
       "organization": "Knowledge Management Society of Korea",
@@ -10884,8 +10884,8 @@
     "award_details": {
       "prize": "Outstanding Paper Presentation Award",
       "prize_ko": "우수논문발표상",
-      "category": "Data Convergence Analysis Session (P-II-B)",
-      "category_ko": "데이터 융합분석 부문 (P-II-B)",
+      "category": "Poster Presentation Session",
+      "category_ko": "포스터 발표 부문",
       "organization": "Korean Society of Industry Convergence",
       "organization_ko": "한국산업융합학회"
     }
@@ -12303,6 +12303,78 @@
       "vancouver": "Kim J, Shin S, Lee J, Jung Y, Choi I. 시장수익률을 통제한 산업별 금리노출의 이질성에 관한 연구. 경영과학. 2026.",
       "korean": "김지우, 신수현, 이정현, 정연진, 최인수. (2026). 시장수익률을 통제한 산업별 금리노출의 이질성에 관한 연구. 경영과학.",
       "bibtex": "@article{kim2026industryheterogeneity,\n  title = {{Industry Heterogeneity in Market-Adjusted Interest-Rate Exposure}},\n  author = {Kim, J. and Shin, S. and Lee, J. and Jung, Y. and Choi, I.},\n  journal = {Korean Management Science Review},\n  year = {2026},\n}"
+    }
+  },
+  {
+    "type": "journal",
+    "indexing_group": "KCI",
+    "code_label": "J",
+    "published_date": "2026-12-31",
+    "year": 2026,
+    "title": "Crisis-Period Yield Curve Transmission of Exchange Rate Volatility and Recession Predictability Under Label Confirmation Timing",
+    "title_ko": "환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가",
+    "authors": [
+      183,
+      184,
+      181,
+      182,
+      1
+    ],
+    "author_marks": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "*"
+    ],
+    "venue": "Korean Management Science Review",
+    "venue_ko": "경영과학",
+    "volume": "43",
+    "issue": "4",
+    "pages": "",
+    "doi": "",
+    "language": "Korean",
+    "awards": 0,
+    "citations": {
+      "apa": "정하원, 방채원, 오지원, 황예은, 최인수. (2026). 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. <em>경영과학</em>, <em>43</em>(4).",
+      "mla": "정하원, 방채원, 오지원, 황예은, 최인수. \"환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가.\" <em>경영과학</em>, vol. 43, no. 4, 2026.",
+      "chicago": "정하원, 방채원, 오지원, 황예은, 최인수. \"환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가.\" <em>경영과학</em> 43, no. 4 (2026).",
+      "harvard": "정하원, 방채원, 오지원, 황예은 & 최인수 (2026) '환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가', <em>경영과학</em>, 43(4).",
+      "vancouver": "Joung H, Bang C, Oh J, Hwang YE, Choi I. 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. 경영과학. 2026;43(4).",
+      "korean": "정하원, 방채원, 오지원, 황예은, 최인수. (2026). 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. 경영과학, 43(4).",
+      "bibtex": "@article{joung2026crisis,\n  title = {{Crisis-Period Yield Curve Transmission of Exchange Rate Volatility and Recession Predictability Under Label Confirmation Timing}},\n  author = {Joung, H. and Bang, C. and Oh, J. and Hwang, Y. E. and Choi, I.},\n  journal = {Korean Management Science Review},\n  volume = {43},\n  number = {4},\n  year = {2026},\n}"
+    }
+  },
+  {
+    "type": "journal",
+    "indexing_group": "KCI",
+    "code_label": "J",
+    "published_date": "2027-01-31",
+    "year": 2027,
+    "title": "Evaluating the Predictive Power of Pre-Release Public Information for Early Album Shipments of K-Pop Groups",
+    "title_ko": "K-pop 그룹 음반 발매 초기 출고량에 대한 발매 전 공개 정보의 예측력 검증",
+    "authors": [
+      1
+    ],
+    "author_marks": [
+      "1,*"
+    ],
+    "venue": "Journal of The Korea Society of Computer and Information",
+    "venue_ko": "한국컴퓨터정보학회논문지",
+    "volume": "32",
+    "issue": "1",
+    "pages": "",
+    "doi": "",
+    "language": "Korean",
+    "awards": 0,
+    "citations": {
+      "apa": "최인수. (2027). K-pop 그룹 음반 발매 초기 출고량에 대한 발매 전 공개 정보의 예측력 검증. <em>한국컴퓨터정보학회논문지</em>, <em>32</em>(1).",
+      "mla": "최인수. \"K-pop 그룹 음반 발매 초기 출고량에 대한 발매 전 공개 정보의 예측력 검증.\" <em>한국컴퓨터정보학회논문지</em>, vol. 32, no. 1, 2027.",
+      "chicago": "최인수. \"K-pop 그룹 음반 발매 초기 출고량에 대한 발매 전 공개 정보의 예측력 검증.\" <em>한국컴퓨터정보학회논문지</em> 32, no. 1 (2027).",
+      "harvard": "최인수 (2027) 'K-pop 그룹 음반 발매 초기 출고량에 대한 발매 전 공개 정보의 예측력 검증', <em>한국컴퓨터정보학회논문지</em>, 32(1).",
+      "vancouver": "Choi I. K-pop 그룹 음반 발매 초기 출고량에 대한 발매 전 공개 정보의 예측력 검증. 한국컴퓨터정보학회논문지. 2027;32(1).",
+      "korean": "최인수. (2027). K-pop 그룹 음반 발매 초기 출고량에 대한 발매 전 공개 정보의 예측력 검증. 한국컴퓨터정보학회논문지, 32(1).",
+      "bibtex": "@article{choi2027evaluating,\n  title = {{Evaluating the Predictive Power of Pre-Release Public Information for Early Album Shipments of K-Pop Groups}},\n  author = {Choi, I.},\n  journal = {Journal of The Korea Society of Computer and Information},\n  volume = {32},\n  number = {1},\n  year = {2027},\n}"
     }
   }
 ]
