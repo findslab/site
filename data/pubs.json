@@ -790,7 +790,7 @@
     "indexing_group": "SSCI",
     "code_label": "J",
     "published_date": "2026-10-21",
-    "year": 2026,
+    "year": 2027,
     "title": "Integrating AI Into Business School Curricula: Patterns of Curriculum Change and Pedagogical Implications From Korean Business Schools",
     "authors": [
       1
@@ -806,12 +806,12 @@
     "language": "English",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I. (2026). Integrating AI into business school curricula: Patterns of curriculum change and pedagogical implications from Korean business schools. <em>The International Journal of Management Education</em>, <em>25</em>(1), 101562. https://doi.org/10.1016/j.ijme.2026.101562",
-      "mla": "Choi, Insu. \"Integrating AI Into Business School Curricula: Patterns of Curriculum Change and Pedagogical Implications From Korean Business Schools.\" <em>The International Journal of Management Education</em>, vol. 25, no. 1, 2026, p. 101562. https://doi.org/10.1016/j.ijme.2026.101562.",
-      "chicago": "Choi, Insu. \"Integrating AI Into Business School Curricula: Patterns of Curriculum Change and Pedagogical Implications From Korean Business Schools.\" <em>The International Journal of Management Education</em> 25, no. 1 (2026): 101562. https://doi.org/10.1016/j.ijme.2026.101562.",
-      "harvard": "Choi, I. (2026) 'Integrating AI into business school curricula: Patterns of curriculum change and pedagogical implications from Korean business schools', <em>The International Journal of Management Education</em>, 25(1), p. 101562. https://doi.org/10.1016/j.ijme.2026.101562",
-      "vancouver": "Choi I. Integrating AI into business school curricula: Patterns of curriculum change and pedagogical implications from Korean business schools. The International Journal of Management Education. 2026;25(1):101562.",
-      "bibtex": "@article{choi2026integrating,\n  title = {{Integrating AI Into Business School Curricula: Patterns of Curriculum Change and Pedagogical Implications From Korean Business Schools}},\n  author = {Choi, I.},\n  journal = {The International Journal of Management Education},\n  volume = {25},\n  number = {1},\n  pages = {101562},\n  year = {2026},\n  doi = {10.1016/j.ijme.2026.101562},\n}"
+      "apa": "Choi, I. (2027). Integrating AI into business school curricula: Patterns of curriculum change and pedagogical implications from Korean business schools. <em>The International Journal of Management Education</em>, <em>25</em>(1), 101562. https://doi.org/10.1016/j.ijme.2026.101562",
+      "mla": "Choi, Insu. \"Integrating AI Into Business School Curricula: Patterns of Curriculum Change and Pedagogical Implications From Korean Business Schools.\" <em>The International Journal of Management Education</em>, vol. 25, no. 1, 2027, p. 101562. https://doi.org/10.1016/j.ijme.2026.101562.",
+      "chicago": "Choi, Insu. \"Integrating AI Into Business School Curricula: Patterns of Curriculum Change and Pedagogical Implications From Korean Business Schools.\" <em>The International Journal of Management Education</em> 25, no. 1 (2027): 101562. https://doi.org/10.1016/j.ijme.2026.101562.",
+      "harvard": "Choi, I. (2027) 'Integrating AI into business school curricula: Patterns of curriculum change and pedagogical implications from Korean business schools', <em>The International Journal of Management Education</em>, 25(1), p. 101562. https://doi.org/10.1016/j.ijme.2026.101562",
+      "vancouver": "Choi I. Integrating AI into business school curricula: Patterns of curriculum change and pedagogical implications from Korean business schools. The International Journal of Management Education. 2027;25(1):101562.",
+      "bibtex": "@article{choi2027integrating,\n  title = {{Integrating AI Into Business School Curricula: Patterns of Curriculum Change and Pedagogical Implications From Korean Business Schools}},\n  author = {Choi, I.},\n  journal = {The International Journal of Management Education},\n  volume = {25},\n  number = {1},\n  pages = {101562},\n  year = {2027},\n  doi = {10.1016/j.ijme.2026.101562},\n}"
     }
   },
   {
@@ -1013,7 +1013,7 @@
     "type": "journal",
     "indexing_group": "SCIE",
     "code_label": "J",
-    "published_date": "2026-05-25",
+    "published_date": "2026-05-27",
     "year": 2026,
     "title": "Wasserstein Distance-Based Feature Engineering for Enhancing Forecasting and Asset Allocation Insights",
     "title_ko": "",
@@ -1087,19 +1087,19 @@
     ],
     "venue": "Journal of Forecasting",
     "venue_ko": "",
-    "volume": "",
-    "issue": "",
-    "pages": "",
+    "volume": "45",
+    "issue": "7",
+    "pages": "3263-3277",
     "doi": "10.1002/for.70176",
     "language": "English",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I. (2026). Efficient computation of lead-lag signature features for financial time series forecasting. <em>Journal of Forecasting</em>. https://doi.org/10.1002/for.70176",
-      "mla": "Choi, Insu. \"Efficient Computation of Lead-Lag Signature Features for Financial Time Series Forecasting.\" <em>Journal of Forecasting</em>, 2026. https://doi.org/10.1002/for.70176.",
-      "chicago": "Choi, Insu. \"Efficient Computation of Lead-Lag Signature Features for Financial Time Series Forecasting.\" <em>Journal of Forecasting</em> (2026). https://doi.org/10.1002/for.70176.",
-      "harvard": "Choi, I. (2026) 'Efficient computation of lead-lag signature features for financial time series forecasting', <em>Journal of Forecasting</em>. https://doi.org/10.1002/for.70176",
-      "vancouver": "Choi I. Efficient computation of lead-lag signature features for financial time series forecasting. Journal of Forecasting. 2026.",
-      "bibtex": "@article{choi2026efficientcomputationlead,\n  title = {{Efficient Computation of Lead-Lag Signature Features for Financial Time Series Forecasting}},\n  author = {Choi, I.},\n  journal = {Journal of Forecasting},\n  year = {2026},\n  doi = {10.1002/for.70176},\n}"
+      "apa": "Choi, I. (2026). Efficient computation of lead-lag signature features for financial time series forecasting. <em>Journal of Forecasting</em>, <em>45</em>(7), 3263-3277. https://doi.org/10.1002/for.70176",
+      "mla": "Choi, Insu. \"Efficient Computation of Lead-Lag Signature Features for Financial Time Series Forecasting.\" <em>Journal of Forecasting</em>, vol. 45, no. 7, 2026, pp. 3263-3277. https://doi.org/10.1002/for.70176.",
+      "chicago": "Choi, Insu. \"Efficient Computation of Lead-Lag Signature Features for Financial Time Series Forecasting.\" <em>Journal of Forecasting</em> 45, no. 7 (2026): 3263-3277. https://doi.org/10.1002/for.70176.",
+      "harvard": "Choi, I. (2026) 'Efficient computation of lead-lag signature features for financial time series forecasting', <em>Journal of Forecasting</em>, 45(7), pp. 3263-3277. https://doi.org/10.1002/for.70176",
+      "vancouver": "Choi I. Efficient computation of lead-lag signature features for financial time series forecasting. Journal of Forecasting. 2026;45(7):3263-77.",
+      "bibtex": "@article{choi2026efficientcomputationlead,\n  title = {{Efficient Computation of Lead-Lag Signature Features for Financial Time Series Forecasting}},\n  author = {Choi, I.},\n  journal = {Journal of Forecasting},\n  volume = {45},\n  number = {7},\n  pages = {3263--3277},\n  year = {2026},\n  doi = {10.1002/for.70176},\n}"
     }
   },
   {
@@ -1108,7 +1108,7 @@
     "code_label": "J",
     "published_date": "2026-07-28",
     "year": 2026,
-    "title": "Structural Change Analysis of K-Defense Stock Correlation Networks in Response to Geopolitical Events",
+    "title": "An Empirical Analysis of Structural Changes in Correlation Networks of Korean Defense Industry Stocks Across Geopolitical Regime Shifts",
     "title_ko": "지정학적 이벤트에 따른 K-방산 주가 상관 네트워크의 구조적 변화 분석",
     "authors": [
       156,
@@ -1133,7 +1133,7 @@
       "harvard": "하승민 & 최인수 (2026) '지정학적 이벤트에 따른 K-방산 주가 상관 네트워크의 구조적 변화 분석', <em>산업융합연구</em>, 24(7), pp. 1-12. https://doi.org/10.22678/JIC.2026.24.07.001",
       "vancouver": "Ha SM, Choi I. 지정학적 이벤트에 따른 K-방산 주가 상관 네트워크의 구조적 변화 분석. 산업융합연구. 2026;24(7):1-12.",
       "korean": "하승민, 최인수. (2026). 지정학적 이벤트에 따른 K-방산 주가 상관 네트워크의 구조적 변화 분석. 산업융합연구, 24(7), 1-12.",
-      "bibtex": "@article{ha2026structural,\n  title = {{Structural Change Analysis of K-Defense Stock Correlation Networks in Response to Geopolitical Events}},\n  author = {Ha, S.-M. and Choi, I.},\n  journal = {Journal of Industrial Convergence},\n  volume = {24},\n  number = {7},\n  pages = {1--12},\n  year = {2026},\n  doi = {10.22678/JIC.2026.24.07.001},\n}"
+      "bibtex": "@article{ha2026empirical,\n  title = {{An Empirical Analysis of Structural Changes in Correlation Networks of Korean Defense Industry Stocks Across Geopolitical Regime Shifts}},\n  author = {Ha, S.-M. and Choi, I.},\n  journal = {Journal of Industrial Convergence},\n  volume = {24},\n  number = {7},\n  pages = {1--12},\n  year = {2026},\n  doi = {10.22678/JIC.2026.24.07.001},\n}"
     }
   },
   {
@@ -1142,7 +1142,7 @@
     "code_label": "J",
     "published_date": "2026-06-30",
     "year": 2026,
-    "title": "Dynamic Analysis of Directional Spillover Networks Between Asian and Oceanian Stock Markets Based on TVP-VAR",
+    "title": "Dynamic Analysis of Directional Spillover Networks Among Asian and Oceanian Stock Markets Based on TVP-VAR",
     "title_ko": "TVP-VAR 기반 아시아 및 오세아니아 주식시장 간 방향성 스필오버 네트워크의 동태적 분석",
     "authors": [
       40,
@@ -1167,7 +1167,7 @@
       "harvard": "장소은 & 최인수 (2026) 'TVP-VAR 기반 아시아 및 오세아니아 주식시장 간 방향성 스필오버 네트워크의 동태적 분석', <em>경영과학</em>, 43(2), pp. 97-110. https://doi.org/10.7737/KMSR.2026.43.2.097",
       "vancouver": "Jang S, Choi I. TVP-VAR 기반 아시아 및 오세아니아 주식시장 간 방향성 스필오버 네트워크의 동태적 분석. 경영과학. 2026;43(2):97-110.",
       "korean": "장소은, 최인수. (2026). TVP-VAR 기반 아시아 및 오세아니아 주식시장 간 방향성 스필오버 네트워크의 동태적 분석. 경영과학, 43(2), 97-110.",
-      "bibtex": "@article{jang2026dynamic,\n  title = {{Dynamic Analysis of Directional Spillover Networks Between Asian and Oceanian Stock Markets Based on TVP-VAR}},\n  author = {Jang, S. and Choi, I.},\n  journal = {Korean Management Science Review},\n  volume = {43},\n  number = {2},\n  pages = {97--110},\n  year = {2026},\n  doi = {10.7737/KMSR.2026.43.2.097},\n}"
+      "bibtex": "@article{jang2026dynamic,\n  title = {{Dynamic Analysis of Directional Spillover Networks Among Asian and Oceanian Stock Markets Based on TVP-VAR}},\n  author = {Jang, S. and Choi, I.},\n  journal = {Korean Management Science Review},\n  volume = {43},\n  number = {2},\n  pages = {97--110},\n  year = {2026},\n  doi = {10.7737/KMSR.2026.43.2.097},\n}"
     }
   },
   {
@@ -1176,7 +1176,7 @@
     "code_label": "J",
     "published_date": "2026-06-30",
     "year": 2026,
-    "title": "Analyzing Diversification Effects of Graph-Based Asset Selection",
+    "title": "Diversification Effects of Graph-Based Asset Selection",
     "title_ko": "그래프 기반 자산선택의 분산효과 분석",
     "authors": [
       1
@@ -1199,7 +1199,7 @@
       "harvard": "최인수 (2026) '그래프 기반 자산선택의 분산효과 분석', <em>경영학연구</em>, 55(3), pp. 1391-1408. https://doi.org/10.17287/kmr.2026.55.3.1391",
       "vancouver": "Choi I. 그래프 기반 자산선택의 분산효과 분석. 경영학연구. 2026;55(3):1391-408.",
       "korean": "최인수. (2026). 그래프 기반 자산선택의 분산효과 분석. 경영학연구, 55(3), 1391-1408.",
-      "bibtex": "@article{choi2026analyzingdiversification,\n  title = {{Analyzing Diversification Effects of Graph-Based Asset Selection}},\n  author = {Choi, I.},\n  journal = {Korean Management Review},\n  volume = {55},\n  number = {3},\n  pages = {1391--1408},\n  year = {2026},\n  doi = {10.17287/kmr.2026.55.3.1391},\n}"
+      "bibtex": "@article{choi2026diversification,\n  title = {{Diversification Effects of Graph-Based Asset Selection}},\n  author = {Choi, I.},\n  journal = {Korean Management Review},\n  volume = {55},\n  number = {3},\n  pages = {1391--1408},\n  year = {2026},\n  doi = {10.17287/kmr.2026.55.3.1391},\n}"
     }
   },
   {
@@ -1219,18 +1219,18 @@
     "venue": "Empirica",
     "venue_ko": "",
     "volume": "53",
-    "issue": "",
+    "issue": "3",
     "pages": "711-738",
     "doi": "10.1007/s10663-026-09686-2",
     "language": "English",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I. (2026). Regime-dependent savings retention across emerging markets — Rolling-window adaptive elastic net evidence from a cross-country panel. <em>Empirica</em>, <em>53</em>, 711-738. https://doi.org/10.1007/s10663-026-09686-2",
-      "mla": "Choi, Insu. \"Regime-Dependent Savings Retention Across Emerging Markets — Rolling-Window Adaptive Elastic Net Evidence From a Cross-Country Panel.\" <em>Empirica</em>, vol. 53, 2026, pp. 711-738. https://doi.org/10.1007/s10663-026-09686-2.",
-      "chicago": "Choi, Insu. \"Regime-Dependent Savings Retention Across Emerging Markets — Rolling-Window Adaptive Elastic Net Evidence From a Cross-Country Panel.\" <em>Empirica</em> 53 (2026): 711-738. https://doi.org/10.1007/s10663-026-09686-2.",
-      "harvard": "Choi, I. (2026) 'Regime-dependent savings retention across emerging markets — Rolling-window adaptive elastic net evidence from a cross-country panel', <em>Empirica</em>, 53, pp. 711-738. https://doi.org/10.1007/s10663-026-09686-2",
-      "vancouver": "Choi I. Regime-dependent savings retention across emerging markets — Rolling-window adaptive elastic net evidence from a cross-country panel. Empirica. 2026;53:711-38.",
-      "bibtex": "@article{choi2026regime,\n  title = {{Regime-Dependent Savings Retention Across Emerging Markets — Rolling-Window Adaptive Elastic Net Evidence From a Cross-Country Panel}},\n  author = {Choi, I.},\n  journal = {Empirica},\n  volume = {53},\n  pages = {711--738},\n  year = {2026},\n  doi = {10.1007/s10663-026-09686-2},\n}"
+      "apa": "Choi, I. (2026). Regime-dependent savings retention across emerging markets — Rolling-window adaptive elastic net evidence from a cross-country panel. <em>Empirica</em>, <em>53</em>(3), 711-738. https://doi.org/10.1007/s10663-026-09686-2",
+      "mla": "Choi, Insu. \"Regime-Dependent Savings Retention Across Emerging Markets — Rolling-Window Adaptive Elastic Net Evidence From a Cross-Country Panel.\" <em>Empirica</em>, vol. 53, no. 3, 2026, pp. 711-738. https://doi.org/10.1007/s10663-026-09686-2.",
+      "chicago": "Choi, Insu. \"Regime-Dependent Savings Retention Across Emerging Markets — Rolling-Window Adaptive Elastic Net Evidence From a Cross-Country Panel.\" <em>Empirica</em> 53, no. 3 (2026): 711-738. https://doi.org/10.1007/s10663-026-09686-2.",
+      "harvard": "Choi, I. (2026) 'Regime-dependent savings retention across emerging markets — Rolling-window adaptive elastic net evidence from a cross-country panel', <em>Empirica</em>, 53(3), pp. 711-738. https://doi.org/10.1007/s10663-026-09686-2",
+      "vancouver": "Choi I. Regime-dependent savings retention across emerging markets — Rolling-window adaptive elastic net evidence from a cross-country panel. Empirica. 2026;53(3):711-38.",
+      "bibtex": "@article{choi2026regime,\n  title = {{Regime-Dependent Savings Retention Across Emerging Markets — Rolling-Window Adaptive Elastic Net Evidence From a Cross-Country Panel}},\n  author = {Choi, I.},\n  journal = {Empirica},\n  volume = {53},\n  number = {3},\n  pages = {711--738},\n  year = {2026},\n  doi = {10.1007/s10663-026-09686-2},\n}"
     }
   },
   {
@@ -2405,7 +2405,7 @@
     "indexing_group": "SSCI",
     "code_label": "J",
     "published_date": "2024-11-22",
-    "year": 2024,
+    "year": 2025,
     "title": "A Multifaceted Graph-Wise Network Analysis of Sector-Based Financial Instruments' Price-Based Discrepancies With Diverse Statistical Interdependencies",
     "authors": [
       1,
@@ -2422,13 +2422,14 @@
     "language": "English",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I., & Kim, W. C. (2024). A multifaceted graph-wise network analysis of sector-based financial instruments' price-based discrepancies with diverse statistical interdependencies. <em>The North American Journal of Economics and Finance</em>, <em>75</em>, 102316. https://doi.org/10.1016/j.najef.2024.102316",
-      "mla": "Choi, Insu, and Woo Chang Kim. \"A Multifaceted Graph-Wise Network Analysis of Sector-Based Financial Instruments' Price-Based Discrepancies With Diverse Statistical Interdependencies.\" <em>The North American Journal of Economics and Finance</em>, vol. 75, 2024, p. 102316. https://doi.org/10.1016/j.najef.2024.102316.",
-      "chicago": "Choi, Insu, and Woo Chang Kim. \"A Multifaceted Graph-Wise Network Analysis of Sector-Based Financial Instruments' Price-Based Discrepancies With Diverse Statistical Interdependencies.\" <em>The North American Journal of Economics and Finance</em> 75 (2024): 102316. https://doi.org/10.1016/j.najef.2024.102316.",
-      "harvard": "Choi, I. & Kim, W.C. (2024) 'A multifaceted graph-wise network analysis of sector-based financial instruments' price-based discrepancies with diverse statistical interdependencies', <em>The North American Journal of Economics and Finance</em>, 75, p. 102316. https://doi.org/10.1016/j.najef.2024.102316",
-      "vancouver": "Choi I, Kim WC. A multifaceted graph-wise network analysis of sector-based financial instruments' price-based discrepancies with diverse statistical interdependencies. The North American Journal of Economics and Finance. 2024;75:102316.",
-      "bibtex": "@article{choi2024multifaceted,\n  title = {{A Multifaceted Graph-Wise Network Analysis of Sector-Based Financial Instruments' Price-Based Discrepancies With Diverse Statistical Interdependencies}},\n  author = {Choi, I. and Kim, W. C.},\n  journal = {The North American Journal of Economics and Finance},\n  volume = {75},\n  pages = {102316},\n  year = {2024},\n  doi = {10.1016/j.najef.2024.102316},\n}"
-    }
+      "apa": "Choi, I., & Kim, W. C. (2025). A multifaceted graph-wise network analysis of sector-based financial instruments' price-based discrepancies with diverse statistical interdependencies. <em>The North American Journal of Economics and Finance</em>, <em>75</em>, 102316. https://doi.org/10.1016/j.najef.2024.102316",
+      "mla": "Choi, Insu, and Woo Chang Kim. \"A Multifaceted Graph-Wise Network Analysis of Sector-Based Financial Instruments' Price-Based Discrepancies With Diverse Statistical Interdependencies.\" <em>The North American Journal of Economics and Finance</em>, vol. 75, 2025, p. 102316. https://doi.org/10.1016/j.najef.2024.102316.",
+      "chicago": "Choi, Insu, and Woo Chang Kim. \"A Multifaceted Graph-Wise Network Analysis of Sector-Based Financial Instruments' Price-Based Discrepancies With Diverse Statistical Interdependencies.\" <em>The North American Journal of Economics and Finance</em> 75 (2025): 102316. https://doi.org/10.1016/j.najef.2024.102316.",
+      "harvard": "Choi, I. & Kim, W.C. (2025) 'A multifaceted graph-wise network analysis of sector-based financial instruments' price-based discrepancies with diverse statistical interdependencies', <em>The North American Journal of Economics and Finance</em>, 75, p. 102316. https://doi.org/10.1016/j.najef.2024.102316",
+      "vancouver": "Choi I, Kim WC. A multifaceted graph-wise network analysis of sector-based financial instruments' price-based discrepancies with diverse statistical interdependencies. The North American Journal of Economics and Finance. 2025;75:102316.",
+      "bibtex": "@article{choi2025multifaceted,\n  title = {{A Multifaceted Graph-Wise Network Analysis of Sector-Based Financial Instruments' Price-Based Discrepancies With Diverse Statistical Interdependencies}},\n  author = {Choi, I. and Kim, W. C.},\n  journal = {The North American Journal of Economics and Finance},\n  volume = {75},\n  pages = {102316},\n  year = {2025},\n  doi = {10.1016/j.najef.2024.102316},\n}"
+    },
+    "issue": "Part B"
   },
   {
     "type": "conference",
@@ -2899,7 +2900,7 @@
     ],
     "venue": "International Review of Economics & Finance",
     "volume": "96",
-    "issue": "Part B",
+    "issue": "Part A",
     "pages": "103562",
     "doi": "10.1016/j.iref.2024.103562",
     "language": "English",
@@ -3813,7 +3814,7 @@
     "indexing_group": "SCIE",
     "code_label": "J",
     "published_date": "2023-12-03",
-    "year": 2023,
+    "year": 2024,
     "title": "Network-Based Exploratory Data Analysis and Explainable Three-Stage Deep Clustering for Financial Customer Profiling",
     "authors": [
       1,
@@ -3834,12 +3835,12 @@
     "language": "English",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I., Koh, W., Koo, B., & Kim, W. C. (2023). Network-based exploratory data analysis and explainable three-stage deep clustering for financial customer profiling. <em>Engineering Applications of Artificial Intelligence</em>, <em>128</em>, 107378. https://doi.org/10.1016/j.engappai.2023.107378",
-      "mla": "Choi, Insu, et al. \"Network-Based Exploratory Data Analysis and Explainable Three-Stage Deep Clustering for Financial Customer Profiling.\" <em>Engineering Applications of Artificial Intelligence</em>, vol. 128, 2023, p. 107378. https://doi.org/10.1016/j.engappai.2023.107378.",
-      "chicago": "Choi, Insu, Woosung Koh, Bonwoo Koo, and Woo Chang Kim. \"Network-Based Exploratory Data Analysis and Explainable Three-Stage Deep Clustering for Financial Customer Profiling.\" <em>Engineering Applications of Artificial Intelligence</em> 128 (2023): 107378. https://doi.org/10.1016/j.engappai.2023.107378.",
-      "harvard": "Choi, I., Koh, W., Koo, B. & Kim, W.C. (2023) 'Network-based exploratory data analysis and explainable three-stage deep clustering for financial customer profiling', <em>Engineering Applications of Artificial Intelligence</em>, 128, p. 107378. https://doi.org/10.1016/j.engappai.2023.107378",
-      "vancouver": "Choi I, Koh W, Koo B, Kim WC. Network-based exploratory data analysis and explainable three-stage deep clustering for financial customer profiling. Engineering Applications of Artificial Intelligence. 2023;128:107378.",
-      "bibtex": "@article{choi2023network,\n  title = {{Network-Based Exploratory Data Analysis and Explainable Three-Stage Deep Clustering for Financial Customer Profiling}},\n  author = {Choi, I. and Koh, W. and Koo, B. and Kim, W. C.},\n  journal = {Engineering Applications of Artificial Intelligence},\n  volume = {128},\n  pages = {107378},\n  year = {2023},\n  doi = {10.1016/j.engappai.2023.107378},\n}"
+      "apa": "Choi, I., Koh, W., Koo, B., & Kim, W. C. (2024). Network-based exploratory data analysis and explainable three-stage deep clustering for financial customer profiling. <em>Engineering Applications of Artificial Intelligence</em>, <em>128</em>, 107378. https://doi.org/10.1016/j.engappai.2023.107378",
+      "mla": "Choi, Insu, et al. \"Network-Based Exploratory Data Analysis and Explainable Three-Stage Deep Clustering for Financial Customer Profiling.\" <em>Engineering Applications of Artificial Intelligence</em>, vol. 128, 2024, p. 107378. https://doi.org/10.1016/j.engappai.2023.107378.",
+      "chicago": "Choi, Insu, Woosung Koh, Bonwoo Koo, and Woo Chang Kim. \"Network-Based Exploratory Data Analysis and Explainable Three-Stage Deep Clustering for Financial Customer Profiling.\" <em>Engineering Applications of Artificial Intelligence</em> 128 (2024): 107378. https://doi.org/10.1016/j.engappai.2023.107378.",
+      "harvard": "Choi, I., Koh, W., Koo, B. & Kim, W.C. (2024) 'Network-based exploratory data analysis and explainable three-stage deep clustering for financial customer profiling', <em>Engineering Applications of Artificial Intelligence</em>, 128, p. 107378. https://doi.org/10.1016/j.engappai.2023.107378",
+      "vancouver": "Choi I, Koh W, Koo B, Kim WC. Network-based exploratory data analysis and explainable three-stage deep clustering for financial customer profiling. Engineering Applications of Artificial Intelligence. 2024;128:107378.",
+      "bibtex": "@article{choi2024network,\n  title = {{Network-Based Exploratory Data Analysis and Explainable Three-Stage Deep Clustering for Financial Customer Profiling}},\n  author = {Choi, I. and Koh, W. and Koo, B. and Kim, W. C.},\n  journal = {Engineering Applications of Artificial Intelligence},\n  volume = {128},\n  pages = {107378},\n  year = {2024},\n  doi = {10.1016/j.engappai.2023.107378},\n}"
     }
   },
   {
@@ -4054,7 +4055,8 @@
       "harvard": "Choi, I. & Kim, W.C. (2023) 'Comparing interconnected dynamics: An edge-based analysis of sector ETFs via non-directional dependencies', paper presented at the 25th IEEE International Multi Topic Conference (INMIC 2023), 17 November.",
       "vancouver": "Choi I, Kim WC. Comparing interconnected dynamics: An edge-based analysis of sector ETFs via non-directional dependencies. Paper presented at: 25th IEEE International Multi Topic Conference (INMIC 2023); 2023 Nov 17.",
       "bibtex": "@inproceedings{choi2023comparing,\n  title = {{Comparing Interconnected Dynamics: An Edge-Based Analysis of Sector ETFs via Non-Directional Dependencies}},\n  author = {Choi, I. and Kim, W. C.},\n  booktitle = {25th IEEE International Multi Topic Conference (INMIC 2023)},\n  year = {2023},\n}"
-    }
+    },
+    "pages": "1-5"
   },
   {
     "type": "conference",
@@ -5550,7 +5552,7 @@
     "indexing_group": "SCIE",
     "code_label": "J",
     "published_date": "2022-12-13",
-    "year": 2022,
+    "year": 2025,
     "title": "Improving Data Efficiency for Analyzing Global Exchange Rate Fluctuations Based on Nonlinear Causal Network-Based Clustering",
     "authors": [
       1,
@@ -5570,12 +5572,12 @@
     "language": "English",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I., Yun, W., & Kim, W. C. (2022). Improving data efficiency for analyzing global exchange rate fluctuations based on nonlinear causal network-based clustering. <em>Annals of Operations Research</em>, <em>352</em>(3), 745-780. https://doi.org/10.1007/s10479-022-05101-8",
-      "mla": "Choi, Insu, et al. \"Improving Data Efficiency for Analyzing Global Exchange Rate Fluctuations Based on Nonlinear Causal Network-Based Clustering.\" <em>Annals of Operations Research</em>, vol. 352, no. 3, 2022, pp. 745-780. https://doi.org/10.1007/s10479-022-05101-8.",
-      "chicago": "Choi, Insu, Wonje Yun, and Woo Chang Kim. \"Improving Data Efficiency for Analyzing Global Exchange Rate Fluctuations Based on Nonlinear Causal Network-Based Clustering.\" <em>Annals of Operations Research</em> 352, no. 3 (2022): 745-780. https://doi.org/10.1007/s10479-022-05101-8.",
-      "harvard": "Choi, I., Yun, W. & Kim, W.C. (2022) 'Improving data efficiency for analyzing global exchange rate fluctuations based on nonlinear causal network-based clustering', <em>Annals of Operations Research</em>, 352(3), pp. 745-780. https://doi.org/10.1007/s10479-022-05101-8",
-      "vancouver": "Choi I, Yun W, Kim WC. Improving data efficiency for analyzing global exchange rate fluctuations based on nonlinear causal network-based clustering. Annals of Operations Research. 2022;352(3):745-80.",
-      "bibtex": "@article{choi2022improvingdata,\n  title = {{Improving Data Efficiency for Analyzing Global Exchange Rate Fluctuations Based on Nonlinear Causal Network-Based Clustering}},\n  author = {Choi, I. and Yun, W. and Kim, W. C.},\n  journal = {Annals of Operations Research},\n  volume = {352},\n  number = {3},\n  pages = {745--780},\n  year = {2022},\n  doi = {10.1007/s10479-022-05101-8},\n}"
+      "apa": "Choi, I., Yun, W., & Kim, W. C. (2025). Improving data efficiency for analyzing global exchange rate fluctuations based on nonlinear causal network-based clustering. <em>Annals of Operations Research</em>, <em>352</em>(3), 745-780. https://doi.org/10.1007/s10479-022-05101-8",
+      "mla": "Choi, Insu, et al. \"Improving Data Efficiency for Analyzing Global Exchange Rate Fluctuations Based on Nonlinear Causal Network-Based Clustering.\" <em>Annals of Operations Research</em>, vol. 352, no. 3, 2025, pp. 745-780. https://doi.org/10.1007/s10479-022-05101-8.",
+      "chicago": "Choi, Insu, Wonje Yun, and Woo Chang Kim. \"Improving Data Efficiency for Analyzing Global Exchange Rate Fluctuations Based on Nonlinear Causal Network-Based Clustering.\" <em>Annals of Operations Research</em> 352, no. 3 (2025): 745-780. https://doi.org/10.1007/s10479-022-05101-8.",
+      "harvard": "Choi, I., Yun, W. & Kim, W.C. (2025) 'Improving data efficiency for analyzing global exchange rate fluctuations based on nonlinear causal network-based clustering', <em>Annals of Operations Research</em>, 352(3), pp. 745-780. https://doi.org/10.1007/s10479-022-05101-8",
+      "vancouver": "Choi I, Yun W, Kim WC. Improving data efficiency for analyzing global exchange rate fluctuations based on nonlinear causal network-based clustering. Annals of Operations Research. 2025;352(3):745-80.",
+      "bibtex": "@article{choi2025improving,\n  title = {{Improving Data Efficiency for Analyzing Global Exchange Rate Fluctuations Based on Nonlinear Causal Network-Based Clustering}},\n  author = {Choi, I. and Yun, W. and Kim, W. C.},\n  journal = {Annals of Operations Research},\n  volume = {352},\n  number = {3},\n  pages = {745--780},\n  year = {2025},\n  doi = {10.1007/s10479-022-05101-8},\n}"
     }
   },
   {
@@ -10018,18 +10020,18 @@
     "venue_ko": "한국정보기술학회논문지",
     "volume": "24",
     "issue": "11",
-    "pages": "",
-    "doi": "",
+    "pages": "67-79",
+    "doi": "10.14801/jkiit.2026.24.11.67",
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "최인수. (2026). 설명 가능한 기계학습을 이용한 평형 구간별 주택구입부담지수 예측과 세분화 정보의 기여도 평가. <em>한국정보기술학회논문지</em>, <em>24</em>(11).",
-      "mla": "최인수. \"설명 가능한 기계학습을 이용한 평형 구간별 주택구입부담지수 예측과 세분화 정보의 기여도 평가.\" <em>한국정보기술학회논문지</em>, vol. 24, no. 11, 2026.",
-      "chicago": "최인수. \"설명 가능한 기계학습을 이용한 평형 구간별 주택구입부담지수 예측과 세분화 정보의 기여도 평가.\" <em>한국정보기술학회논문지</em> 24, no. 11 (2026).",
-      "harvard": "최인수 (2026) '설명 가능한 기계학습을 이용한 평형 구간별 주택구입부담지수 예측과 세분화 정보의 기여도 평가', <em>한국정보기술학회논문지</em>, 24(11).",
-      "vancouver": "Choi I. 설명 가능한 기계학습을 이용한 평형 구간별 주택구입부담지수 예측과 세분화 정보의 기여도 평가. 한국정보기술학회논문지. 2026;24(11).",
-      "korean": "최인수. (2026). 설명 가능한 기계학습을 이용한 평형 구간별 주택구입부담지수 예측과 세분화 정보의 기여도 평가. 한국정보기술학회논문지, 24(11).",
-      "bibtex": "@article{choi2026forecasting,\n  title = {{Forecasting Dwelling-Size-Specific Housing Affordability With Explainable Machine Learning: Assessing the Predictive Contribution of Disaggregated Information}},\n  author = {Choi, I.},\n  journal = {Journal of Korean Institute of Information Technology},\n  volume = {24},\n  number = {11},\n  year = {2026},\n}"
+      "apa": "최인수. (2026). 설명 가능한 기계학습을 이용한 평형 구간별 주택구입부담지수 예측과 세분화 정보의 기여도 평가. <em>한국정보기술학회논문지</em>, <em>24</em>(11), 67-79. https://doi.org/10.14801/jkiit.2026.24.11.67",
+      "mla": "최인수. \"설명 가능한 기계학습을 이용한 평형 구간별 주택구입부담지수 예측과 세분화 정보의 기여도 평가.\" <em>한국정보기술학회논문지</em>, vol. 24, no. 11, 2026, pp. 67-79. https://doi.org/10.14801/jkiit.2026.24.11.67.",
+      "chicago": "최인수. \"설명 가능한 기계학습을 이용한 평형 구간별 주택구입부담지수 예측과 세분화 정보의 기여도 평가.\" <em>한국정보기술학회논문지</em> 24, no. 11 (2026): 67-79. https://doi.org/10.14801/jkiit.2026.24.11.67.",
+      "harvard": "최인수 (2026) '설명 가능한 기계학습을 이용한 평형 구간별 주택구입부담지수 예측과 세분화 정보의 기여도 평가', <em>한국정보기술학회논문지</em>, 24(11), pp. 67-79. https://doi.org/10.14801/jkiit.2026.24.11.67",
+      "vancouver": "Choi I. 설명 가능한 기계학습을 이용한 평형 구간별 주택구입부담지수 예측과 세분화 정보의 기여도 평가. 한국정보기술학회논문지. 2026;24(11):67-79.",
+      "korean": "최인수. (2026). 설명 가능한 기계학습을 이용한 평형 구간별 주택구입부담지수 예측과 세분화 정보의 기여도 평가. 한국정보기술학회논문지, 24(11), 67-79.",
+      "bibtex": "@article{choi2026forecasting,\n  title = {{Forecasting Dwelling-Size-Specific Housing Affordability With Explainable Machine Learning: Assessing the Predictive Contribution of Disaggregated Information}},\n  author = {Choi, I.},\n  journal = {Journal of Korean Institute of Information Technology},\n  volume = {24},\n  number = {11},\n  pages = {67--79},\n  year = {2026},\n  doi = {10.14801/jkiit.2026.24.11.67},\n}"
     }
   },
   {
@@ -11069,7 +11071,7 @@
     ],
     "venue": "Digital Signal Processing",
     "volume": "184",
-    "issue": "",
+    "issue": "Part C",
     "pages": "106517",
     "doi": "10.1016/j.dsp.2026.106517",
     "language": "English",
@@ -11416,7 +11418,7 @@
     "type": "journal",
     "indexing_group": "KCI",
     "code_label": "J",
-    "published_date": "2026-12-31",
+    "published_date": "2026-11-30",
     "year": 2026,
     "title": "The Temporal Ordering of Explanation Drift and Forecast Degradation: Testing SHAP Attributions as a Model Monitoring Instrument",
     "title_ko": "설명 드리프트와 예측성능 저하의 시간적 선후관계: 기계학습 모형 감시 지표로서의 SHAP 기여도 검정",
@@ -11428,20 +11430,20 @@
     ],
     "venue": "Information Systems Review",
     "venue_ko": "경영정보학연구",
-    "volume": "",
-    "issue": "",
-    "pages": "",
-    "doi": "",
+    "volume": "28",
+    "issue": "4",
+    "pages": "273-289",
+    "doi": "10.14329/isr.2026.28.4.273",
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "최인수. (2026). 설명 드리프트와 예측성능 저하의 시간적 선후관계: 기계학습 모형 감시 지표로서의 SHAP 기여도 검정. <em>경영정보학연구</em>.",
-      "mla": "최인수. \"설명 드리프트와 예측성능 저하의 시간적 선후관계: 기계학습 모형 감시 지표로서의 SHAP 기여도 검정.\" <em>경영정보학연구</em>, 2026.",
-      "chicago": "최인수. \"설명 드리프트와 예측성능 저하의 시간적 선후관계: 기계학습 모형 감시 지표로서의 SHAP 기여도 검정.\" <em>경영정보학연구</em> (2026).",
-      "harvard": "최인수 (2026) '설명 드리프트와 예측성능 저하의 시간적 선후관계: 기계학습 모형 감시 지표로서의 SHAP 기여도 검정', <em>경영정보학연구</em>.",
-      "vancouver": "Choi I. 설명 드리프트와 예측성능 저하의 시간적 선후관계: 기계학습 모형 감시 지표로서의 SHAP 기여도 검정. 경영정보학연구. 2026.",
-      "korean": "최인수. (2026). 설명 드리프트와 예측성능 저하의 시간적 선후관계: 기계학습 모형 감시 지표로서의 SHAP 기여도 검정. 경영정보학연구.",
-      "bibtex": "@article{choi2026temporalordering,\n  title = {{The Temporal Ordering of Explanation Drift and Forecast Degradation: Testing SHAP Attributions as a Model Monitoring Instrument}},\n  author = {Choi, I.},\n  journal = {Information Systems Review},\n  year = {2026},\n}"
+      "apa": "최인수. (2026). 설명 드리프트와 예측성능 저하의 시간적 선후관계: 기계학습 모형 감시 지표로서의 SHAP 기여도 검정. <em>경영정보학연구</em>, <em>28</em>(4), 273-289. https://doi.org/10.14329/isr.2026.28.4.273",
+      "mla": "최인수. \"설명 드리프트와 예측성능 저하의 시간적 선후관계: 기계학습 모형 감시 지표로서의 SHAP 기여도 검정.\" <em>경영정보학연구</em>, vol. 28, no. 4, 2026, pp. 273-289. https://doi.org/10.14329/isr.2026.28.4.273.",
+      "chicago": "최인수. \"설명 드리프트와 예측성능 저하의 시간적 선후관계: 기계학습 모형 감시 지표로서의 SHAP 기여도 검정.\" <em>경영정보학연구</em> 28, no. 4 (2026): 273-289. https://doi.org/10.14329/isr.2026.28.4.273.",
+      "harvard": "최인수 (2026) '설명 드리프트와 예측성능 저하의 시간적 선후관계: 기계학습 모형 감시 지표로서의 SHAP 기여도 검정', <em>경영정보학연구</em>, 28(4), pp. 273-289. https://doi.org/10.14329/isr.2026.28.4.273",
+      "vancouver": "Choi I. 설명 드리프트와 예측성능 저하의 시간적 선후관계: 기계학습 모형 감시 지표로서의 SHAP 기여도 검정. 경영정보학연구. 2026;28(4):273-89.",
+      "korean": "최인수. (2026). 설명 드리프트와 예측성능 저하의 시간적 선후관계: 기계학습 모형 감시 지표로서의 SHAP 기여도 검정. 경영정보학연구, 28(4), 273-289.",
+      "bibtex": "@article{choi2026temporalordering,\n  title = {{The Temporal Ordering of Explanation Drift and Forecast Degradation: Testing SHAP Attributions as a Model Monitoring Instrument}},\n  author = {Choi, I.},\n  journal = {Information Systems Review},\n  volume = {28},\n  number = {4},\n  pages = {273--289},\n  year = {2026},\n  doi = {10.14329/isr.2026.28.4.273},\n}"
     }
   },
   {
@@ -11509,7 +11511,7 @@
     "type": "journal",
     "indexing_group": "SCIE",
     "code_label": "J",
-    "published_date": "2026-10-06",
+    "published_date": "2026-11-06",
     "year": 2026,
     "title": "Testing Detailed Balance in Daily Cryptocurrency Markets: Irreversibility in Range-Volume Dynamics, and None Detectable in Candlestick Shape",
     "authors": [
@@ -11522,16 +11524,16 @@
     "volume": "14",
     "issue": "",
     "pages": "1977979",
-    "doi": "",
+    "doi": "10.3389/fphy.2026.1977979",
     "language": "English",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I. (2026). Testing detailed balance in daily cryptocurrency markets: Irreversibility in range-volume dynamics, and none detectable in candlestick shape. <em>Frontiers in Physics</em>, <em>14</em>, 1977979.",
-      "mla": "Choi, Insu. \"Testing Detailed Balance in Daily Cryptocurrency Markets: Irreversibility in Range-Volume Dynamics, and None Detectable in Candlestick Shape.\" <em>Frontiers in Physics</em>, vol. 14, 2026, p. 1977979.",
-      "chicago": "Choi, Insu. \"Testing Detailed Balance in Daily Cryptocurrency Markets: Irreversibility in Range-Volume Dynamics, and None Detectable in Candlestick Shape.\" <em>Frontiers in Physics</em> 14 (2026): 1977979.",
-      "harvard": "Choi, I. (2026) 'Testing detailed balance in daily cryptocurrency markets: Irreversibility in range-volume dynamics, and none detectable in candlestick shape', <em>Frontiers in Physics</em>, 14, p. 1977979.",
+      "apa": "Choi, I. (2026). Testing detailed balance in daily cryptocurrency markets: Irreversibility in range-volume dynamics, and none detectable in candlestick shape. <em>Frontiers in Physics</em>, <em>14</em>, 1977979. https://doi.org/10.3389/fphy.2026.1977979",
+      "mla": "Choi, Insu. \"Testing Detailed Balance in Daily Cryptocurrency Markets: Irreversibility in Range-Volume Dynamics, and None Detectable in Candlestick Shape.\" <em>Frontiers in Physics</em>, vol. 14, 2026, p. 1977979. https://doi.org/10.3389/fphy.2026.1977979.",
+      "chicago": "Choi, Insu. \"Testing Detailed Balance in Daily Cryptocurrency Markets: Irreversibility in Range-Volume Dynamics, and None Detectable in Candlestick Shape.\" <em>Frontiers in Physics</em> 14 (2026): 1977979. https://doi.org/10.3389/fphy.2026.1977979.",
+      "harvard": "Choi, I. (2026) 'Testing detailed balance in daily cryptocurrency markets: Irreversibility in range-volume dynamics, and none detectable in candlestick shape', <em>Frontiers in Physics</em>, 14, p. 1977979. https://doi.org/10.3389/fphy.2026.1977979",
       "vancouver": "Choi I. Testing detailed balance in daily cryptocurrency markets: Irreversibility in range-volume dynamics, and none detectable in candlestick shape. Frontiers in Physics. 2026;14:1977979.",
-      "bibtex": "@article{choi2026testingdetailed,\n  title = {{Testing Detailed Balance in Daily Cryptocurrency Markets: Irreversibility in Range-Volume Dynamics, and None Detectable in Candlestick Shape}},\n  author = {Choi, I.},\n  journal = {Frontiers in Physics},\n  volume = {14},\n  pages = {1977979},\n  year = {2026},\n}"
+      "bibtex": "@article{choi2026testingdetailed,\n  title = {{Testing Detailed Balance in Daily Cryptocurrency Markets: Irreversibility in Range-Volume Dynamics, and None Detectable in Candlestick Shape}},\n  author = {Choi, I.},\n  journal = {Frontiers in Physics},\n  volume = {14},\n  pages = {1977979},\n  year = {2026},\n  doi = {10.3389/fphy.2026.1977979},\n}"
     }
   },
   {
@@ -11666,7 +11668,7 @@
     "type": "journal",
     "indexing_group": "SCIE",
     "code_label": "J",
-    "published_date": "2026-10-30",
+    "published_date": "2026-12-15",
     "year": 2026,
     "title": "Range Domination: What Langton's Ant Measures on Gramian Angular Fields of Financial Returns",
     "authors": [
@@ -11676,19 +11678,19 @@
       "1,*"
     ],
     "venue": "Frontiers in Physics",
-    "volume": "",
+    "volume": "14",
     "issue": "",
-    "pages": "",
-    "doi": "",
+    "pages": "1977984",
+    "doi": "10.3389/fphy.2026.1977984",
     "language": "English",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I. (2026). Range domination: What Langton's ant measures on Gramian angular fields of financial returns. <em>Frontiers in Physics</em>.",
-      "mla": "Choi, Insu. \"Range Domination: What Langton's Ant Measures on Gramian Angular Fields of Financial Returns.\" <em>Frontiers in Physics</em>, 2026.",
-      "chicago": "Choi, Insu. \"Range Domination: What Langton's Ant Measures on Gramian Angular Fields of Financial Returns.\" <em>Frontiers in Physics</em> (2026).",
-      "harvard": "Choi, I. (2026) 'Range domination: What Langton's ant measures on Gramian angular fields of financial returns', <em>Frontiers in Physics</em>.",
-      "vancouver": "Choi I. Range domination: What Langton's ant measures on Gramian angular fields of financial returns. Frontiers in Physics. 2026.",
-      "bibtex": "@article{choi2026range,\n  title = {{Range Domination: What Langton's Ant Measures on Gramian Angular Fields of Financial Returns}},\n  author = {Choi, I.},\n  journal = {Frontiers in Physics},\n  year = {2026},\n}"
+      "apa": "Choi, I. (2026). Range domination: What Langton's ant measures on Gramian angular fields of financial returns. <em>Frontiers in Physics</em>, <em>14</em>, 1977984. https://doi.org/10.3389/fphy.2026.1977984",
+      "mla": "Choi, Insu. \"Range Domination: What Langton's Ant Measures on Gramian Angular Fields of Financial Returns.\" <em>Frontiers in Physics</em>, vol. 14, 2026, p. 1977984. https://doi.org/10.3389/fphy.2026.1977984.",
+      "chicago": "Choi, Insu. \"Range Domination: What Langton's Ant Measures on Gramian Angular Fields of Financial Returns.\" <em>Frontiers in Physics</em> 14 (2026): 1977984. https://doi.org/10.3389/fphy.2026.1977984.",
+      "harvard": "Choi, I. (2026) 'Range domination: What Langton's ant measures on Gramian angular fields of financial returns', <em>Frontiers in Physics</em>, 14, p. 1977984. https://doi.org/10.3389/fphy.2026.1977984",
+      "vancouver": "Choi I. Range domination: What Langton's ant measures on Gramian angular fields of financial returns. Frontiers in Physics. 2026;14:1977984.",
+      "bibtex": "@article{choi2026range,\n  title = {{Range Domination: What Langton's Ant Measures on Gramian Angular Fields of Financial Returns}},\n  author = {Choi, I.},\n  journal = {Frontiers in Physics},\n  volume = {14},\n  pages = {1977984},\n  year = {2026},\n  doi = {10.3389/fphy.2026.1977984},\n}"
     }
   },
   {
@@ -11742,17 +11744,17 @@
     "volume": "31",
     "issue": "11",
     "pages": "437-444",
-    "doi": "",
+    "doi": "10.9708/jksci.2026.31.11.437",
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "최인수. (2026). 미국 인공지능 컴퓨팅 관련 정보의 유가증권시장과 코스닥시장 전이 분석. <em>한국컴퓨터정보학회논문지</em>, <em>31</em>(11), 437-444.",
-      "mla": "최인수. \"미국 인공지능 컴퓨팅 관련 정보의 유가증권시장과 코스닥시장 전이 분석.\" <em>한국컴퓨터정보학회논문지</em>, vol. 31, no. 11, 2026, pp. 437-444.",
-      "chicago": "최인수. \"미국 인공지능 컴퓨팅 관련 정보의 유가증권시장과 코스닥시장 전이 분석.\" <em>한국컴퓨터정보학회논문지</em> 31, no. 11 (2026): 437-444.",
-      "harvard": "최인수 (2026) '미국 인공지능 컴퓨팅 관련 정보의 유가증권시장과 코스닥시장 전이 분석', <em>한국컴퓨터정보학회논문지</em>, 31(11), pp. 437-444.",
+      "apa": "최인수. (2026). 미국 인공지능 컴퓨팅 관련 정보의 유가증권시장과 코스닥시장 전이 분석. <em>한국컴퓨터정보학회논문지</em>, <em>31</em>(11), 437-444. https://doi.org/10.9708/jksci.2026.31.11.437",
+      "mla": "최인수. \"미국 인공지능 컴퓨팅 관련 정보의 유가증권시장과 코스닥시장 전이 분석.\" <em>한국컴퓨터정보학회논문지</em>, vol. 31, no. 11, 2026, pp. 437-444. https://doi.org/10.9708/jksci.2026.31.11.437.",
+      "chicago": "최인수. \"미국 인공지능 컴퓨팅 관련 정보의 유가증권시장과 코스닥시장 전이 분석.\" <em>한국컴퓨터정보학회논문지</em> 31, no. 11 (2026): 437-444. https://doi.org/10.9708/jksci.2026.31.11.437.",
+      "harvard": "최인수 (2026) '미국 인공지능 컴퓨팅 관련 정보의 유가증권시장과 코스닥시장 전이 분석', <em>한국컴퓨터정보학회논문지</em>, 31(11), pp. 437-444. https://doi.org/10.9708/jksci.2026.31.11.437",
       "vancouver": "Choi I. 미국 인공지능 컴퓨팅 관련 정보의 유가증권시장과 코스닥시장 전이 분석. 한국컴퓨터정보학회논문지. 2026;31(11):437-44.",
       "korean": "최인수. (2026). 미국 인공지능 컴퓨팅 관련 정보의 유가증권시장과 코스닥시장 전이 분석. 한국컴퓨터정보학회논문지, 31(11), 437-444.",
-      "bibtex": "@article{choi2026transmission,\n  title = {{Transmission of U.S. AI-Infrastructure Information to KOSPI and KOSDAQ}},\n  author = {Choi, I.},\n  journal = {Journal of The Korea Society of Computer and Information},\n  volume = {31},\n  number = {11},\n  pages = {437--444},\n  year = {2026},\n}"
+      "bibtex": "@article{choi2026transmission,\n  title = {{Transmission of U.S. AI-Infrastructure Information to KOSPI and KOSDAQ}},\n  author = {Choi, I.},\n  journal = {Journal of The Korea Society of Computer and Information},\n  volume = {31},\n  number = {11},\n  pages = {437--444},\n  year = {2026},\n  doi = {10.9708/jksci.2026.31.11.437},\n}"
     }
   },
   {
@@ -11833,7 +11835,7 @@
     "type": "journal",
     "indexing_group": "SSCI",
     "code_label": "J",
-    "published_date": "2026-11-14",
+    "published_date": "2026-11-20",
     "year": 2026,
     "title": "BLOOM: Bounded Learning of Optimal Observation Margins for Label Construction in Financial Machine Learning",
     "authors": [
@@ -11843,19 +11845,19 @@
       "1,*"
     ],
     "venue": "International Review of Financial Analysis",
-    "volume": "",
+    "volume": "120",
     "issue": "",
     "pages": "105532",
-    "doi": "",
+    "doi": "10.1016/j.irfa.2026.105532",
     "language": "English",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I. (2026). BLOOM: Bounded learning of optimal observation margins for label construction in financial machine learning. <em>International Review of Financial Analysis</em>, 105532.",
-      "mla": "Choi, Insu. \"BLOOM: Bounded Learning of Optimal Observation Margins for Label Construction in Financial Machine Learning.\" <em>International Review of Financial Analysis</em>, 2026, p. 105532.",
-      "chicago": "Choi, Insu. \"BLOOM: Bounded Learning of Optimal Observation Margins for Label Construction in Financial Machine Learning.\" <em>International Review of Financial Analysis</em> (2026): 105532.",
-      "harvard": "Choi, I. (2026) 'BLOOM: Bounded learning of optimal observation margins for label construction in financial machine learning', <em>International Review of Financial Analysis</em>, p. 105532.",
-      "vancouver": "Choi I. BLOOM: Bounded learning of optimal observation margins for label construction in financial machine learning. International Review of Financial Analysis. 2026:105532.",
-      "bibtex": "@article{choi2026bloom,\n  title = {{BLOOM: Bounded Learning of Optimal Observation Margins for Label Construction in Financial Machine Learning}},\n  author = {Choi, I.},\n  journal = {International Review of Financial Analysis},\n  pages = {105532},\n  year = {2026},\n}"
+      "apa": "Choi, I. (2026). BLOOM: Bounded learning of optimal observation margins for label construction in financial machine learning. <em>International Review of Financial Analysis</em>, <em>120</em>, 105532. https://doi.org/10.1016/j.irfa.2026.105532",
+      "mla": "Choi, Insu. \"BLOOM: Bounded Learning of Optimal Observation Margins for Label Construction in Financial Machine Learning.\" <em>International Review of Financial Analysis</em>, vol. 120, 2026, p. 105532. https://doi.org/10.1016/j.irfa.2026.105532.",
+      "chicago": "Choi, Insu. \"BLOOM: Bounded Learning of Optimal Observation Margins for Label Construction in Financial Machine Learning.\" <em>International Review of Financial Analysis</em> 120 (2026): 105532. https://doi.org/10.1016/j.irfa.2026.105532.",
+      "harvard": "Choi, I. (2026) 'BLOOM: Bounded learning of optimal observation margins for label construction in financial machine learning', <em>International Review of Financial Analysis</em>, 120, p. 105532. https://doi.org/10.1016/j.irfa.2026.105532",
+      "vancouver": "Choi I. BLOOM: Bounded learning of optimal observation margins for label construction in financial machine learning. International Review of Financial Analysis. 2026;120:105532.",
+      "bibtex": "@article{choi2026bloom,\n  title = {{BLOOM: Bounded Learning of Optimal Observation Margins for Label Construction in Financial Machine Learning}},\n  author = {Choi, I.},\n  journal = {International Review of Financial Analysis},\n  volume = {120},\n  pages = {105532},\n  year = {2026},\n  doi = {10.1016/j.irfa.2026.105532},\n}"
     }
   },
   {
@@ -11937,25 +11939,25 @@
     "venue_ko": "경영연구",
     "volume": "41",
     "issue": "4",
-    "pages": "",
-    "doi": "10.22903/jbr.2026.41.4.1",
+    "pages": "149-165",
+    "doi": "10.22903/jbr.2026.41.4.149",
     "language": "Korean",
     "awards": 0,
     "citations": {
-      "apa": "최인수. (2026). 계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석. <em>경영연구</em>, <em>41</em>(4). https://doi.org/10.22903/jbr.2026.41.4.1",
-      "mla": "최인수. \"계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석.\" <em>경영연구</em>, vol. 41, no. 4, 2026. https://doi.org/10.22903/jbr.2026.41.4.1.",
-      "chicago": "최인수. \"계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석.\" <em>경영연구</em> 41, no. 4 (2026). https://doi.org/10.22903/jbr.2026.41.4.1.",
-      "harvard": "최인수 (2026) '계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석', <em>경영연구</em>, 41(4). https://doi.org/10.22903/jbr.2026.41.4.1",
-      "vancouver": "Choi I. 계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석. 경영연구. 2026;41(4).",
-      "korean": "최인수. (2026). 계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석. 경영연구, 41(4).",
-      "bibtex": "@article{choi2026choice,\n  title = {{Choice of Dependence Measures in Hierarchical Risk Parity: Evidence From Korean-Listed Sector and Macro-Asset ETFs}},\n  author = {Choi, I.},\n  journal = {Journal of Business Research},\n  volume = {41},\n  number = {4},\n  year = {2026},\n  doi = {10.22903/jbr.2026.41.4.1},\n}"
+      "apa": "최인수. (2026). 계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석. <em>경영연구</em>, <em>41</em>(4), 149-165. https://doi.org/10.22903/jbr.2026.41.4.149",
+      "mla": "최인수. \"계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석.\" <em>경영연구</em>, vol. 41, no. 4, 2026, pp. 149-165. https://doi.org/10.22903/jbr.2026.41.4.149.",
+      "chicago": "최인수. \"계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석.\" <em>경영연구</em> 41, no. 4 (2026): 149-165. https://doi.org/10.22903/jbr.2026.41.4.149.",
+      "harvard": "최인수 (2026) '계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석', <em>경영연구</em>, 41(4), pp. 149-165. https://doi.org/10.22903/jbr.2026.41.4.149",
+      "vancouver": "Choi I. 계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석. 경영연구. 2026;41(4):149-65.",
+      "korean": "최인수. (2026). 계층적 리스크 패리티에서 의존성 척도의 선택: 국내 상장 섹터 및 거시자산 ETF 실증분석. 경영연구, 41(4), 149-165.",
+      "bibtex": "@article{choi2026choice,\n  title = {{Choice of Dependence Measures in Hierarchical Risk Parity: Evidence From Korean-Listed Sector and Macro-Asset ETFs}},\n  author = {Choi, I.},\n  journal = {Journal of Business Research},\n  volume = {41},\n  number = {4},\n  pages = {149--165},\n  year = {2026},\n  doi = {10.22903/jbr.2026.41.4.149},\n}"
     }
   },
   {
     "type": "journal",
     "indexing_group": "SCIE",
     "code_label": "J",
-    "published_date": "2026-11-17",
+    "published_date": "2026-11-28",
     "year": 2026,
     "title": "How Many Distinct Return Distributions Does a Sample Leave Open? An Evidence-Indexed Similarity Correction for Model-Selection Entropy",
     "authors": [
@@ -12208,8 +12210,8 @@
     "type": "journal",
     "indexing_group": "SSCI",
     "code_label": "J",
-    "published_date": "2026-12-05",
-    "year": 2026,
+    "published_date": "2026-12-12",
+    "year": 2027,
     "title": "Calendar Anomalies: Gone or Merely Undetectable?",
     "authors": [
       1
@@ -12218,19 +12220,19 @@
       "1,*"
     ],
     "venue": "Finance Research Letters",
-    "volume": "",
+    "volume": "115",
     "issue": "",
-    "pages": "",
-    "doi": "",
+    "pages": "111209",
+    "doi": "10.1016/j.frl.2026.111209",
     "language": "English",
     "awards": 0,
     "citations": {
-      "apa": "Choi, I. (2026). Calendar anomalies: Gone or merely undetectable? <em>Finance Research Letters</em>.",
-      "mla": "Choi, Insu. \"Calendar Anomalies: Gone or Merely Undetectable?\" <em>Finance Research Letters</em>, 2026.",
-      "chicago": "Choi, Insu. \"Calendar Anomalies: Gone or Merely Undetectable?\" <em>Finance Research Letters</em> (2026).",
-      "harvard": "Choi, I. (2026) 'Calendar anomalies: Gone or merely undetectable?', <em>Finance Research Letters</em>.",
-      "vancouver": "Choi I. Calendar anomalies: Gone or merely undetectable? Finance Research Letters. 2026.",
-      "bibtex": "@article{choi2026calendar,\n  title = {{Calendar Anomalies: Gone or Merely Undetectable?}},\n  author = {Choi, I.},\n  journal = {Finance Research Letters},\n  year = {2026},\n}"
+      "apa": "Choi, I. (2027). Calendar anomalies: Gone or merely undetectable? <em>Finance Research Letters</em>, <em>115</em>, 111209. https://doi.org/10.1016/j.frl.2026.111209",
+      "mla": "Choi, Insu. \"Calendar Anomalies: Gone or Merely Undetectable?\" <em>Finance Research Letters</em>, vol. 115, 2027, p. 111209. https://doi.org/10.1016/j.frl.2026.111209.",
+      "chicago": "Choi, Insu. \"Calendar Anomalies: Gone or Merely Undetectable?\" <em>Finance Research Letters</em> 115 (2027): 111209. https://doi.org/10.1016/j.frl.2026.111209.",
+      "harvard": "Choi, I. (2027) 'Calendar anomalies: Gone or merely undetectable?', <em>Finance Research Letters</em>, 115, p. 111209. https://doi.org/10.1016/j.frl.2026.111209",
+      "vancouver": "Choi I. Calendar anomalies: Gone or merely undetectable? Finance Research Letters. 2027;115:111209.",
+      "bibtex": "@article{choi2027calendar,\n  title = {{Calendar Anomalies: Gone or Merely Undetectable?}},\n  author = {Choi, I.},\n  journal = {Finance Research Letters},\n  volume = {115},\n  pages = {111209},\n  year = {2027},\n  doi = {10.1016/j.frl.2026.111209},\n}"
     }
   },
   {
