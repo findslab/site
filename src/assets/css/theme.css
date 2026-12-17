@@ -421,3 +421,9 @@ button > :is(h2, h3, h4) { text-align: left; }
 @media (prefers-reduced-motion: reduce) {
   .fbar, .fbar::before { transition: none; }
 }
+
+/* ── 목록 제목 폭 (논문·프로젝트): 국문 제목과 영문 부제가 같은 폭에서 줄바꿈되어 오른쪽 끝이 맞는다.
+   넓은 화면에서는 함께 넓어진다. 가독성을 위해 1120px 를 넘기지 않는다. */
+.title-measure { max-width: min(100%, 780px); }
+@media (min-width: 1600px) { .title-measure { max-width: min(100%, 960px); } }
+@media (min-width: 2200px) { .title-measure { max-width: min(100%, 1120px); } }

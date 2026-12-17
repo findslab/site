@@ -16,7 +16,7 @@ import {
   Calendar,
 } from 'lucide-react'
 import { useStoreModal } from '@/store/modal'
-import type { Publication, AuthorsData, JournalMetricsData } from '@/types/data'
+import type { Publication, AuthorsData, JournalMetricsData, IndexingData } from '@/types/data'
 import JournalMetricBadge from './JournalMetricBadge'
 
 // Image Imports
@@ -27,6 +27,20 @@ import bannerPublicationsM from '@/assets/images/banner/publications-m.webp'
 // 학술지 색인 표기: 주 색인 + 추가 색인 (예: "SSCI · A&HCI")
 const indexingLabel = (pub: Publication) =>
   [pub.indexing_group, ...(pub.indexing_extra ?? [])].filter(Boolean).join(' · ')
+
+// 필터용 색인 목록: 대표 색인(개수 기준) + 추가 색인 + 학술지별 Scopus 등재(indexing.json).
+// 개수는 대표 색인(indexing_group) 하나로만 세고, 필터는 이 목록 중 하나라도 맞으면 보여 준다.
+// 예) SCIE 학술지가 Scopus 에도 있으면 SCIE·Scopus 필터 모두에서 보인다. Scopus 등재 학회 발표는 Scopus 필터에서도 보인다.
+const EXTRA_INDEX_LABEL = { scopus: 'Scopus', kci: 'KCI' } as const
+const filterIndexes = (pub: Publication, ix: IndexingData | null): string[] => {
+  const list = [pub.indexing_group, ...(pub.indexing_extra ?? [])].filter(Boolean)
+  if (pub.type !== 'journal' || !ix) return list
+  for (const [key, label] of Object.entries(EXTRA_INDEX_LABEL) as [keyof typeof EXTRA_INDEX_LABEL, string][]) {
+    const e = ix[key]?.[pub.venue]
+    if (e && pub.year >= (e.from ?? 0) && !list.includes(label)) list.push(label)
+  }
+  return list
+}
 
 const niceAxis = (raw: number) => {
   const target = Math.max(raw, 10)
@@ -79,7 +93,7 @@ const FilterModal = ({
     },
     {
       key: 'indexing' as const,
-      label: 'Journal Indexing',
+      label: 'Indexing',
       options: ['SCIE', 'SSCI', 'A&HCI', 'ESCI', 'Scopus', 'Other International', 'KCI', 'Other Domestic', 'Preprint']
     },
     {
@@ -243,6 +257,7 @@ export const PublicationsTemplate = () => {
   const [publications, setPublications] = useState<Publication[]>([])
   const [authors, setAuthors] = useState<AuthorsData>({})
   const [journalMetrics, setJournalMetrics] = useState<JournalMetricsData | null>(null)
+  const [indexingData, setIndexingData] = useState<IndexingData | null>(null)
   const [expandedYears, setExpandedYears] = useState<Set<number>>(new Set())
   const [searchTerm, setSearchTerm] = useState(() => searchParams.get('author') || '')
   const [statsExpanded, setStatsExpanded] = useState(true)
@@ -315,6 +330,9 @@ export const PublicationsTemplate = () => {
     safeJsonFetch(`${baseUrl}data/journalmetrics.json`)
       .then((d) => setJournalMetrics(d))
       .catch((err) => console.error('Failed to load journal metrics:', err))
+    safeJsonFetch(`${baseUrl}data/indexing.json`)
+      .then((d) => setIndexingData(d))
+      .catch((err) => console.error('Failed to load indexing data:', err))
     Promise.all([
       safeJsonFetch(`${baseUrl}data/pubs.json`),
       safeJsonFetch(`${baseUrl}data/authors.json`),
@@ -449,19 +467,25 @@ export const PublicationsTemplate = () => {
       result = result.filter((pub) => filters.type.some(t => t.toLowerCase() === pub.type.toLowerCase()))
     }
 
-    // 인덱싱(학술지) · 컨퍼런스 필터링
-    // - Journal Indexing 은 학술지에만, Conference 는 학회 발표에만 적용한다.
-    // - 둘 다 고르면 합집합(예: SCIE + International Conference → SCIE 학술지와 국제학회 모두).
-    // - Scopus 등재 학회 발표는 International Conference 로 센다.
-    // - 복수 등재 학술지(indexing_extra)는 추가 색인으로 골라도 나온다 (예: SSCI·A&HCI 논문은 A&HCI 필터에도 포함).
+    // 색인(Indexing) · 학회(Conference) 필터링 — 개수와 별개
+    // - 개수는 대표 색인(indexing_group, 가장 높은 등급) 하나로만 센다. 필터는 그 논문이 실린 모든 색인으로 고른다(filterIndexes).
+    //   예) SCIE·Scopus 학술지는 SCIE 와 Scopus 필터 모두에서, Scopus 등재 학회 발표(INMIC 등)는 Scopus 필터에서도 보인다.
+    // - Conference 필터는 학회 발표에만 적용한다. 둘 다 고르면 합집합.
+    // - 학회 발표에 해당하지 않는 색인(SCIE 등)만 골랐을 때는, 학회 발표는 Publication Type 에서 직접 고른 경우에만 남는다.
     if (filters.indexing.length > 0 || filters.conference.length > 0) {
       const confGroup = (g: string) => (g === 'Scopus' ? 'International Conference' : g)
+      const CONF_INDEXES = ['Scopus']
       result = result.filter((pub) => {
         const g = pub.indexing_group || ''
         // 세부 조건이 없는 유형은 Publication Type 에서 직접 고른 경우에만 통과
         const typePicked = (t: string) => filters.type.some(x => x.toLowerCase() === t)
-        if (pub.type === 'journal') return filters.indexing.length > 0 ? [g, ...(pub.indexing_extra ?? [])].some(x => filters.indexing.includes(x)) : typePicked('journal')
-        if (pub.type === 'conference') return filters.conference.length > 0 ? filters.conference.includes(confGroup(g)) : typePicked('conference')
+        const byIndex = filters.indexing.length > 0 && filterIndexes(pub, indexingData).some(x => filters.indexing.includes(x))
+        if (pub.type === 'journal') return filters.indexing.length > 0 ? byIndex : typePicked('journal')
+        if (pub.type === 'conference') {
+          const byConf = filters.conference.length > 0 && filters.conference.includes(confGroup(g))
+          const indexAppliesToConf = filters.indexing.some(x => CONF_INDEXES.includes(x))
+          return byConf || byIndex || (filters.conference.length === 0 && !indexAppliesToConf && typePicked('conference'))
+        }
         return typePicked(pub.type)
       })
     }
@@ -475,7 +499,7 @@ export const PublicationsTemplate = () => {
     }
 
     return result
-  }, [publications, searchTerm, authors])
+  }, [publications, searchTerm, authors, indexingData])
 
   const filteredPublications = useMemo(() => filterPublications(filters), [filterPublications, filters])
 
@@ -1254,7 +1278,7 @@ export const PublicationsTemplate = () => {
                                     return (
                                       <>
                                         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-12 mb-6 md:mb-8">
-                                          <h4 className="text-base md:text-md font-semibold text-gray-800 leading-snug flex-1 max-w-[72ch]">
+                                          <h4 className="text-base md:text-md font-semibold text-gray-800 leading-snug flex-1 title-measure">
                                             {pub.awards !== undefined && pub.awards !== null && pub.awards > 0 && (
                                               <span className="relative inline-block mr-6 group">
                                                 <span className="cursor-help">🏆</span>
@@ -1284,7 +1308,7 @@ export const PublicationsTemplate = () => {
                                           </span>
                                         </div>
                                         {subTitle && (
-                                          <p className="text-sm text-gray-600 mb-6 md:mb-8 max-w-[80ch]">{subTitle}</p>
+                                          <p className="text-sm text-gray-600 mb-6 md:mb-8 title-measure">{subTitle}</p>
                                         )}
                                       </>
                                     )

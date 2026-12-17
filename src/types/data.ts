@@ -32,6 +32,13 @@ export type JournalMetricsData = {
   citescore: Record<string, Record<string, { citescore: string }>>
 }
 
+// 학술지별 추가 색인 (public/data/indexing.json). 필터에만 쓰고 개수는 indexing_group 으로 센다.
+export type IndexingData = {
+  checked: Record<string, string>
+  scopus: Record<string, { from: number; scopus_title: string; coverage: string }>
+  kci: Record<string, { status: string; from?: number }>
+}
+
 // Publications data types
 export type Publication = {
   year: number

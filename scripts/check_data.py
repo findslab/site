@@ -12,6 +12,8 @@ python3 scripts/check_data.py
   [activities] id 중복, 같은 학술지 중복, 날짜 형식, 색인 값, 발행처 표기 변형
   [honors] 날짜 형식·순서, 수상자 등급 값, 논문 수상 표시와 Honors 짝
   [news]   index.json 과 파일 일치, 머리말 필드, 파일명 날짜 = date
+  [indexing] indexing.json 의 학술지가 실제 논문에 있는지, 대표 색인(indexing_group)이 그 논문의 색인 중 최고 등급인지
+             (SCIE = SSCI > A&HCI > ESCI > Scopus > Other International), SCIE·SSCI 학술지가 Scopus 대조를 거쳤는지
   [readme] README 의 논문·학술 활동·디렉터 수상 숫자
 """
 import glob, json, re, sys
@@ -206,6 +208,29 @@ for f in files:
             E(f"[news] {f}: 머리말 '{k}' 없음")
     if fm.get("date") and fm["date"] != f[:10]:
         E(f"[news] {f}: date {fm['date']} ≠ 파일명")
+
+# ---------------- 색인: 개수(대표 색인)와 필터(모든 색인) ----------------
+ixd = load("indexing.json")
+RANK = {"SCIE": 1, "SSCI": 1, "A&HCI": 2, "ESCI": 3, "Scopus": 4, "Other International": 5}
+journal_venues = {p["venue"] for p in pubs if p["type"] == "journal"}
+for sec in ("scopus", "kci"):
+    for v in ixd.get(sec, {}):
+        if v not in journal_venues:
+            E(f"[indexing] indexing.json {sec}: '{v}' 학술지 논문이 없음")
+for p in pubs:
+    if p["type"] != "journal":
+        continue
+    g = p["indexing_group"]
+    allix = [g] + p.get("indexing_extra", [])
+    sc = ixd.get("scopus", {}).get(p["venue"])
+    if sc and p["year"] >= sc.get("from", 0):
+        allix.append("Scopus")
+    ranked = [x for x in allix if x in RANK]
+    if g in RANK and ranked and RANK[g] > min(RANK[x] for x in ranked):
+        E(f"[indexing] {short(p)}: 대표 색인 {g} 보다 높은 색인 {sorted(ranked, key=RANK.get)[0]} 이 있음")
+for v in sorted({p["venue"] for p in pubs if p["type"] == "journal" and p["indexing_group"] in ("SCIE", "SSCI")}):
+    if v not in ixd.get("scopus", {}):
+        W(f"[indexing] SCIE·SSCI 학술지 '{v}' 의 Scopus 등재 여부가 indexing.json 에 없음 (Scopus 목록으로 확인 후 추가)")
 
 # ---------------- 학술지 지표 (journalmetrics.json) ----------------
 jm = load("journalmetrics.json")

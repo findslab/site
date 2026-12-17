@@ -64,6 +64,7 @@ pnpm run preview
 │   ├── data/                    # 데이터 파일 (JSON, Markdown)
 │   │   ├── pubs.json           # 논문 목록
 │   │   ├── journalmetrics.json # 학술지 지표 (JCR·CiteScore)
+│   │   ├── indexing.json       # 학술지 추가 색인 (필터용, 개수와 별개)
 │   │   ├── projects.json       # 프로젝트 목록
 │   │   ├── honors.json         # 수상 내역
 │   │   ├── lectures.json       # 강의 목록
@@ -143,6 +144,23 @@ pnpm run preview
 - `check_data.py`는 `year`가 공개 연도와 다르면 오류로 보되, 권이 배정된 학술지에서 1–3년 늦은 경우(권의 연도)만 허용합니다.
 
 학회 인용문은 `python3 scripts/conf_citations.py --write`, 학술지 인용문은 `python3 scripts/journal_citations.py --write`로 만듭니다. `--check`로 바뀔 항목만 미리 볼 수 있습니다.
+
+#### `indexing.json` - 학술지 추가 색인 (필터용)
+
+**개수와 필터를 나눕니다.**
+- **개수**는 `pubs.json`의 `indexing_group` 하나, 곧 그 논문의 **가장 높은 등급**으로만 셉니다. 순서는 `SCIE = SSCI > A&HCI > ESCI > Scopus > Other International`(국내는 KCI)입니다. 예: SSCI·A&HCI인 HSSC는 SSCI로, SCIE이면서 Scopus에도 있는 학술지는 SCIE로 셉니다.
+- **필터**(논문 목록의 Indexing)는 그 논문이 실린 **모든 색인**으로 고릅니다. `indexing_group` + `indexing_extra` + 이 파일의 `scopus`·`kci` 목록입니다. 그래서 Scopus 필터에는 Scopus 대표 학술지뿐 아니라 Scopus에도 있는 SCIE·SSCI·ESCI 학술지와 Scopus 등재 학회 발표(INMIC, BigComp 등)가 함께 나옵니다.
+- 카드에는 대표 색인과 `indexing_extra`만 배지로 보이고, Scopus·KCI 추가 색인은 필터에만 씁니다(최고 등급 정보는 JIF·CiteScore 배지로 이미 보임).
+
+```json
+{
+  "scopus": { "Finance Research Letters": { "from": 2004, "scopus_title": "...", "coverage": "2004-2024" } },
+  "kci":    { "Korean Management Review": { "status": "KCI 우수등재" } }
+}
+```
+- `from`: 그 색인에 들어간 해. 이 해 이후 권호의 논문만 해당합니다(없으면 전부).
+- Scopus 여부는 Elsevier 공개 Scopus Source Title List(현재 2024-11판)와 **ISSN**으로 대조합니다. Crossref의 학술지 정보가 틀린 경우가 있어(예: 경영정보학연구에 APJIS의 ISSN이 붙어 있음) 이름이 아니라 ISSN으로 확인합니다.
+- 새 SCIE·SSCI 학술지가 생기면 `check_data.py`가 "Scopus 등재 여부가 없음"으로 알려 줍니다. 대표 색인보다 높은 색인이 있으면 오류로 알립니다.
 
 #### `journalmetrics.json` - 학술지 지표
 
@@ -446,6 +464,7 @@ pnpm run build
 | 목록 필터 | `src/components/common/FilterPopover` 의 `<FilterPopover applied onApply countFor>` (공용 함수는 `filterUtils.ts`) | 팝업에서 고른 값은 **Apply**를 눌러야 목록에 반영됩니다. 버튼에 적용 시 결과 수가 미리 나오고, 0건이면 누를 수 없습니다. X·Esc·Cancel·바깥 클릭은 고른 값을 버립니다. 필터 버튼에는 적용 중인 개수가 숫자로 붙습니다. 검색창 옆 지우기 버튼은 `<SearchClear>`입니다. |
 | 일러스트 입체 효과 | `src/components/common/HoloImage` 의 `<HoloImage src depthSrc alt className eager?>` (깊이 지도는 `python3 scripts/make_depth.py 그림.webp`로 만든 `*_depth.webp`, 첫 화면 그림은 `eager`) | 홈 첫 화면 슬라이드 세 그림(`hero/1~3`)과 Research Areas·Introduction의 세 일러스트에 씁니다. 마우스·손가락을 따라 최대 14° 기울고, 깊이 지도에 따라 앞부분이 더 움직이며, 기본색 `rgb(214,177,77)`·`rgb(172,14,14)`를 섞은 홀로 광택이 흐릅니다(어두운 부분은 덜 밝혀 윤곽을 살립니다). 처음 화면에 들어올 때 WebGL을 켜고(모바일에서 숨긴 홈 슬라이드는 켜지 않음), 원본을 캔버스 크기로 미리 줄여 올려 선명도를 유지합니다. 화면에 보일 때만 그리고, 움직임 줄이기 설정에서는 자동 흔들림이 꺼집니다. WebGL이 안 되면 원래 이미지가 그대로 보입니다. 그림을 바꾸면 같은 스크립트로 깊이 지도도 다시 만듭니다. |
 | 학술지 지표 배지 | `src/components/templates/publications/JournalMetricBadge` (데이터는 `journalmetrics.json`) | 학술지 이름 아래 배지 하나만 둡니다(옆에 글씨 없음). SCIE·SSCI는 `Q칸 · JIF · Top %`, ESCI·Scopus는 `CiteScore`. 라벨(JIF·Top)은 회색 보통 굵기, 값은 Oak 굵게, 상위 %는 항상 소수 첫째 자리(42.0%)까지. Q칸은 팔레트 금색 단계: Q1 FINDS Gold `#D6B14D` · Q2 Cream `#E8D688`(둘 다 진회색 글씨) · Q3 Vanilla `#FFF3CC` · Q4 Buttercream `#FFF9E6`(둘 다 Oak 글씨). 마우스를 올리거나(데스크톱) 탭하면(모바일·태블릿) 위쪽 말풍선에 `JCR 연도`·`JIF 값`, 대표 분야 하나와 `순위 / 전체`·Q칸·Top %가 나옵니다. 바깥을 누르거나 Esc로 닫힙니다(카드가 overflow-hidden이라 위로 띄움). |
+| 목록 제목 폭 | 논문·프로젝트 제목과 영문 부제에 `title-measure` | 국문 제목과 영문 부제를 같은 폭에서 줄바꿈해 오른쪽 끝을 맞춥니다. 780px, 화면 1600px 이상 960px, 2200px 이상 1120px(그 이상은 가독성 때문에 넓히지 않음). |
 | 프로젝트 역할 배지 | Projects·Director(Academics, 포트폴리오) 공통 | 흰 글씨 + 회색 단계: Principal Investigator `gray-900` · Lead Researcher `gray-700` · Visiting Researcher `gray-600` · Researcher `gray-500`. 가장 옅은 단계도 흰 글씨 대비 4.8:1 이상을 지킵니다. |
 | KOR/ENG 전환 카드 | Introduction의 목표 카드 | 두 언어 문단을 같은 칸에 겹쳐 두고(`grid` + `[grid-area:1/1]`), 안 보이는 쪽은 `invisible`·`aria-hidden`. 카드 높이가 늘 긴 쪽에 맞아 전환해도 흔들리지 않고, 고정 높이처럼 어떤 폭에서 글이 잘리지도 않습니다. |
 

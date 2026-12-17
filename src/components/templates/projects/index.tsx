@@ -729,8 +729,8 @@ export const ProjectsTemplate = () => {
                                     {/* Title + Period (Desktop: Period on right) */}
                                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8 md:gap-16">
                                       <div className="flex-1 min-w-0">
-                                        <p className="text-base md:text-md font-bold text-gray-900 leading-snug whitespace-pre-line">{project.titleKo}</p>
-                                        <p className="text-sm text-gray-600 mt-4 leading-relaxed whitespace-pre-line max-w-[80ch]">{project.titleEn}</p>
+                                        <p className="text-base md:text-md font-bold text-gray-900 leading-snug whitespace-pre-line title-measure">{project.titleKo}</p>
+                                        <p className="text-sm text-gray-600 mt-4 leading-relaxed whitespace-pre-line title-measure">{project.titleEn}</p>
                                       </div>
                                       {/* Period Badge - white background, right aligned */}
                                       <span className="hidden md:inline-flex date-badge">
