@@ -120,10 +120,22 @@
       "scopus_title": "Journal of Theoretical and Applied Electronic Commerce Research",
       "coverage": "2006-2024"
     },
+    "Journal of the Korean Data Analysis Society": {
+      "from": 2022,
+      "scopus_title": "Journal of the Korean Data Analysis Society",
+      "coverage": "2022-",
+      "note": "2026-10-03 등재 확정. 2022년 권부터 수록(교수님 확인, Scopus 공개 목록 갱신 시 재확인)"
+    },
     "Knowledge-Based Systems": {
       "from": 1987,
       "scopus_title": "Knowledge-Based Systems",
       "coverage": "1987-2024"
+    },
+    "Korean Management Review": {
+      "from": 2022,
+      "scopus_title": "Korean Management Review",
+      "coverage": "2022-",
+      "note": "2026-09-12 등재 확정. 2022년 권부터 수록(교수님 확인, Scopus 공개 목록 갱신 시 재확인)"
     },
     "Mathematics": {
       "from": 2013,

@@ -50,9 +50,9 @@
       "category": "journal",
       "name": "Discover Computing",
       "publisher": "Springer",
-      "type": "Scopus",
+      "type": "SCIE",
       "since": "2025-12-31",
-      "url": "https://link.springer.com/journal/44245"
+      "url": "https://link.springer.com/journal/10791"
     },
     {
       "id": 6,
@@ -80,7 +80,7 @@
       "publisher": "Springer",
       "type": "Scopus",
       "since": "2025-11-10",
-      "url": ""
+      "url": "https://link.springer.com/journal/43069"
     },
     {
       "id": 7,
@@ -114,7 +114,7 @@
       "category": "journal",
       "name": "Data Science in Finance and Economics",
       "publisher": "American Institute of Mathematical Sciences Press",
-      "type": "Scopus",
+      "type": "ESCI",
       "since": "2025-09-18",
       "url": "https://www.aimspress.com/journal/dsfe"
     },
@@ -141,7 +141,7 @@
       "category": "journal",
       "name": "Information",
       "publisher": "Multidisciplinary Digital Publishing Institute (MDPI)",
-      "type": "SCIE",
+      "type": "ESCI",
       "since": "2025-08-13",
       "url": "https://www.mdpi.com/journal/information"
     },
@@ -159,16 +159,16 @@
       "category": "journal",
       "name": "Nonlinear Science",
       "publisher": "Elsevier",
-      "type": "SCIE",
+      "type": "Other International",
       "since": "2025-08-05",
-      "url": ""
+      "url": "https://www.sciencedirect.com/journal/nonlinear-science"
     },
     {
       "id": 16,
       "category": "journal",
       "name": "Computers",
       "publisher": "Multidisciplinary Digital Publishing Institute (MDPI)",
-      "type": "SCIE",
+      "type": "ESCI",
       "since": "2025-07-28",
       "url": "https://www.mdpi.com/journal/computers"
     },
@@ -186,7 +186,7 @@
       "category": "journal",
       "name": "Machine Learning with Applications",
       "publisher": "Elsevier",
-      "type": "Scopus",
+      "type": "ESCI",
       "since": "2025-07-28",
       "url": "https://www.sciencedirect.com/journal/machine-learning-with-applications"
     },
@@ -195,7 +195,7 @@
       "category": "journal",
       "name": "Big Data and Cognitive Computing",
       "publisher": "Multidisciplinary Digital Publishing Institute (MDPI)",
-      "type": "SCIE",
+      "type": "ESCI",
       "since": "2025-07-11",
       "url": "https://www.mdpi.com/journal/BDCC"
     },
@@ -204,7 +204,7 @@
       "category": "journal",
       "name": "Future Internet",
       "publisher": "Multidisciplinary Digital Publishing Institute (MDPI)",
-      "type": "SCIE",
+      "type": "ESCI",
       "since": "2025-06-27",
       "url": "https://www.mdpi.com/journal/futureinternet"
     },
@@ -339,7 +339,7 @@
       "category": "journal",
       "name": "Biophysical Economics and Sustainability",
       "publisher": "Springer",
-      "type": "Scopus",
+      "type": "Other International",
       "since": "2025-01-13",
       "url": "https://link.springer.com/journal/41247"
     },
@@ -348,7 +348,7 @@
       "category": "journal",
       "name": "Discover Applied Sciences",
       "publisher": "Springer",
-      "type": "Scopus",
+      "type": "ESCI",
       "since": "2024-12-24",
       "url": "https://link.springer.com/journal/42452"
     },
@@ -357,7 +357,7 @@
       "category": "journal",
       "name": "Discover Analytics",
       "publisher": "Springer",
-      "type": "Scopus",
+      "type": "Other International",
       "since": "2024-12-21",
       "url": "https://link.springer.com/journal/44257"
     },
@@ -366,9 +366,9 @@
       "category": "journal",
       "name": "Discover Networks",
       "publisher": "Springer",
-      "type": "Scopus",
+      "type": "Other International",
       "since": "2024-12-21",
-      "url": "https://link.springer.com/journal/44256"
+      "url": "https://link.springer.com/journal/44354"
     },
     {
       "id": 39,
@@ -384,7 +384,7 @@
       "category": "journal",
       "name": "International Journal of Data Science and Analytics",
       "publisher": "Springer",
-      "type": "Scopus",
+      "type": "ESCI",
       "since": "2024-12-14",
       "url": "https://link.springer.com/journal/41060"
     },
@@ -411,7 +411,7 @@
       "category": "journal",
       "name": "Neural Computing and Applications",
       "publisher": "Springer",
-      "type": "SCIE",
+      "type": "Scopus",
       "since": "2024-11-30",
       "url": "https://link.springer.com/journal/521"
     },
@@ -501,7 +501,7 @@
       "category": "journal",
       "name": "Industrial Engineering & Management Systems",
       "publisher": "Korean Institute of Industrial Engineers (KIIE)",
-      "type": "Scopus",
+      "type": "ESCI",
       "since": "2022-03-29",
       "url": "https://www.iemsjl.org/"
     },
@@ -699,7 +699,7 @@
       "category": "journal",
       "name": "Frontiers in Computer Science",
       "publisher": "Frontiers Media",
-      "type": "SCIE",
+      "type": "ESCI",
       "since": "2026-04-08",
       "url": "https://www.frontiersin.org/journals/computer-science"
     },
@@ -738,7 +738,7 @@
       "category": "journal",
       "name": "Emission Control Science and Technology",
       "publisher": "Springer",
-      "type": "Scopus",
+      "type": "ESCI",
       "since": "2026-05-20",
       "url": "https://www.springer.com/journal/40825"
     },
@@ -965,7 +965,7 @@
       "publisher": "Springer",
       "type": "Other International",
       "since": "2026-10-24",
-      "url": ""
+      "url": "https://link.springer.com/journal/44585"
     },
     {
       "id": 107,
@@ -1102,7 +1102,7 @@
       "publisher": "Springer",
       "type": "Other International",
       "since": "2026-12-09",
-      "url": ""
+      "url": "https://link.springer.com/journal/40807"
     },
     {
       "id": 127,

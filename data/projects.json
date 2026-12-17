@@ -3,14 +3,13 @@
         "titleKo": "금융시장 위험 정보의 생성·전이·구조 변화에 관한 다층적 실증 연구",
         "titleEn": "A Multi-layered Empirical Study on the Generation, Transmission, and Structural Dynamics of Risk Information in Financial Markets",
         "period": "2026-05-15 – 2027-05-14",
-        "status": "ongoing",
         "fundingAgency": "Gachon University",
         "fundingAgencyKo": "가천대학교",
         "programName": "2026학년도 가천대학교 인문사회연구자과제",
         "programNameEn": "2026 Gachon University Humanities and Social Sciences Research Grant",
         "roles": {
             "principalInvestigator": "최인수",
-            "leadResearcher": "",
+            "leadResearcher": [],
             "researchers": []
         },
         "type": "institution",
@@ -20,14 +19,13 @@
         "titleKo": "경험을 설계하다 / 경험을 증명하다 — 공학 포트폴리오의 이론·제작 및 활용",
         "titleEn": "Designing and Proving Experience: A Two-Volume Guide to Engineering Portfolio Development and Application",
         "period": "2026-05-15 – 2027-05-14",
-        "status": "ongoing",
         "fundingAgency": "Gachon University",
         "fundingAgencyKo": "가천대학교",
         "programName": "2026학년도 제1차 가천대학교 저술출판과제",
         "programNameEn": "2026 Gachon University Publication Grant (1st Round)",
         "roles": {
             "principalInvestigator": "최인수",
-            "leadResearcher": "",
+            "leadResearcher": [],
             "researchers": []
         },
         "type": "institution",
@@ -39,12 +37,11 @@
         "period": "2026-03-01 – 2027-02-28",
         "fundingAgency": "Gachon University",
         "fundingAgencyKo": "가천대학교",
-        "amount": "",
         "type": "institution",
         "language": "ko",
         "roles": {
             "principalInvestigator": "최인수",
-            "leadResearcher": "",
+            "leadResearcher": [],
             "researchers": []
         }
     },
@@ -59,7 +56,7 @@
         "language": "ko",
         "roles": {
             "principalInvestigator": "최인수",
-            "leadResearcher": "",
+            "leadResearcher": [],
             "researchers": []
         }
     },
@@ -99,7 +96,6 @@
         "period": "2023-11-01 – 2024-07-30",
         "fundingAgency": "Bank of Korea",
         "fundingAgencyKo": "한국은행",
-        "amount": "N/A",
         "type": "government",
         "language": "ko",
         "roles": {
@@ -119,7 +115,6 @@
         "period": "2023-01-01 – 2024-12-31",
         "fundingAgency": "National Research Foundation of Korea (NRF)\nScientific and Technological Research Council of Türkiye\nKorea Advanced Institute of Science and Technology (KAIST)\nÖzyeğin University",
         "fundingAgencyKo": "한국연구재단\n튀르키예과학기술연구위원회\n한국과학기술원 (KAIST)\n외즈예인대학교",
-        "amount": "N/A",
         "type": "government",
         "language": "ko",
         "roles": {
@@ -139,8 +134,7 @@
         "period": "2022-12-01 – 2022-12-22",
         "fundingAgency": "Federation of Intellectual Property Societies",
         "fundingAgencyKo": "지식재산단체총연합회",
-        "amount": "N/A",
-        "type": "industry",
+        "type": "institution",
         "language": "ko",
         "roles": {
             "principalInvestigator": "박성필",
@@ -174,8 +168,7 @@
         "period": "2021-12-16 – 2023-12-31",
         "fundingAgency": "Korea Credit Information Services",
         "fundingAgencyKo": "한국신용정보원",
-        "amount": "N/A",
-        "type": "industry",
+        "type": "institution",
         "language": "ko",
         "roles": {
             "principalInvestigator": "김우창",
@@ -194,7 +187,6 @@
         "period": "2021-08-02 – 2023-12-31",
         "fundingAgency": "Shinhan Bank",
         "fundingAgencyKo": "신한은행",
-        "amount": "N/A",
         "type": "industry",
         "language": "ko",
         "roles": {
@@ -229,7 +221,6 @@
         "period": "2021-03-01 – 2023-12-31",
         "fundingAgency": "National Research Foundation of Korea (NRF)",
         "fundingAgencyKo": "한국연구재단",
-        "amount": "N/A",
         "type": "government",
         "language": "ko",
         "roles": {
@@ -244,8 +235,7 @@
         "period": "2019-09-01 – 2019-10-31",
         "fundingAgency": "Korea Advanced Institute of Science and Technology (KAIST)",
         "fundingAgencyKo": "한국과학기술원 (KAIST)",
-        "amount": "N/A",
-        "type": "institution",
+        "type": "government",
         "language": "ko",
         "roles": {
             "principalInvestigator": "박성필",
@@ -263,7 +253,6 @@
         "period": "2019-08-16 – 2019-12-31",
         "fundingAgency": "Maeil Broadcasting Network (MBN)",
         "fundingAgencyKo": "매일방송 (MBN)",
-        "amount": "N/A",
         "type": "industry",
         "language": "ko",
         "roles": {
@@ -282,7 +271,6 @@
         "period": "2023-09-01 – 2025-05-31",
         "fundingAgency": "Konkuk University",
         "fundingAgencyKo": "건국대학교",
-        "amount": "N/A",
         "type": "academic",
         "language": "ko",
         "roles": {
@@ -297,7 +285,6 @@
         "period": "2024-07-01 – 2025-11-30",
         "fundingAgency": "Konkuk University",
         "fundingAgencyKo": "건국대학교",
-        "amount": "N/A",
         "type": "academic",
         "language": "ko",
         "roles": {
@@ -310,12 +297,11 @@
         "titleKo": "보험산업의 금융시장 안정화 기능과 시스템적 위험 전이 구조에 관한 실증분석 — 선형 계량모형과 비선형 인과지표의 교차확인을 통한 한·미 비교",
         "titleEn": "Empirical Analysis of the Financial Market Stabilization Function and Systemic Risk Transmission Structure of the Insurance Industry: A Korea-U.S. Comparison via Cross-Validation of Linear Econometric Models and Nonlinear Causal Indicators",
         "period": "2026-06-01 – 2027-06-01",
-        "status": "ongoing",
         "fundingAgency": "Daesan Shin Yong-Ho Memorial Foundation",
         "fundingAgencyKo": "대산신용호기념사업회",
         "programName": "2026년 대산신용호기념사업회 보험학연구지원 연구과제",
         "programNameEn": "2026 Daesan Shin Yong-Ho Memorial Foundation Insurance Research Grant",
-        "type": "industry",
+        "type": "institution",
         "language": "ko",
         "roles": {
             "principalInvestigator": "최인수"
@@ -325,7 +311,6 @@
         "titleKo": "순위 기반 앙상블 K-평균 군집분석을 이용한 가계 재정건전성의 다차원적 유형화",
         "titleEn": "A Multidimensional Typology of Household Financial Health Using Rank-Ensemble K-Means Clustering",
         "period": "2026-05-19 – 2026-09-18",
-        "status": "ongoing",
         "fundingAgency": "Korea Institute of Public Finance",
         "fundingAgencyKo": "한국조세재정연구원",
         "type": "government",
@@ -342,7 +327,6 @@
         "fundingAgencyKo": "한국연구재단",
         "programName": "개인기초연구(과기정통부) 우수연구-핵심연구(기본연구A)",
         "programNameEn": "Basic Research Program (Ministry of Science and ICT) — Excellent Research / Core Research (Basic Research A)",
-        "amount": "",
         "type": "government",
         "language": "ko",
         "roles": {
