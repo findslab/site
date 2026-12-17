@@ -12112,6 +12112,38 @@
     "type": "journal",
     "indexing_group": "KCI",
     "code_label": "J",
+    "published_date": "2027-06-30",
+    "year": 2027,
+    "title": "Information Content of BVC-Based Order Imbalance Measures Assessed With Investor-Type Net Buying in the Korean Stock Market",
+    "title_ko": "투자자 유형별 순매수를 이용한 BVC 기반 주문 불균형 지표의 정보 내용 분석",
+    "authors": [
+      1
+    ],
+    "author_marks": [
+      "1,*"
+    ],
+    "venue": "Journal of the Korea Academia-Industrial Cooperation Society",
+    "venue_ko": "한국산학기술학회논문지",
+    "volume": "28",
+    "issue": "6",
+    "pages": "",
+    "doi": "",
+    "language": "Korean",
+    "awards": 0,
+    "citations": {
+      "apa": "최인수. (2027). 투자자 유형별 순매수를 이용한 BVC 기반 주문 불균형 지표의 정보 내용 분석. <em>한국산학기술학회논문지</em>, <em>28</em>(6).",
+      "mla": "최인수. \"투자자 유형별 순매수를 이용한 BVC 기반 주문 불균형 지표의 정보 내용 분석.\" <em>한국산학기술학회논문지</em>, vol. 28, no. 6, 2027.",
+      "chicago": "최인수. \"투자자 유형별 순매수를 이용한 BVC 기반 주문 불균형 지표의 정보 내용 분석.\" <em>한국산학기술학회논문지</em> 28, no. 6 (2027).",
+      "harvard": "최인수 (2027) '투자자 유형별 순매수를 이용한 BVC 기반 주문 불균형 지표의 정보 내용 분석', <em>한국산학기술학회논문지</em>, 28(6).",
+      "vancouver": "Choi I. 투자자 유형별 순매수를 이용한 BVC 기반 주문 불균형 지표의 정보 내용 분석. 한국산학기술학회논문지. 2027;28(6).",
+      "korean": "최인수. (2027). 투자자 유형별 순매수를 이용한 BVC 기반 주문 불균형 지표의 정보 내용 분석. 한국산학기술학회논문지, 28(6).",
+      "bibtex": "@article{choi2027information,\n  title = {{Information Content of BVC-Based Order Imbalance Measures Assessed With Investor-Type Net Buying in the Korean Stock Market}},\n  author = {Choi, I.},\n  journal = {Journal of the Korea Academia-Industrial Cooperation Society},\n  volume = {28},\n  number = {6},\n  year = {2027},\n}"
+    }
+  },
+  {
+    "type": "journal",
+    "indexing_group": "KCI",
+    "code_label": "J",
     "published_date": "2027-05-31",
     "year": 2027,
     "title": "Effects of Tax Omission and Income Misclassification on Korean Equity ETF Backtests",

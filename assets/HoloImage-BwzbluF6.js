@@ -1,0 +1,32 @@
+import{j as T}from"./query-Bq8WcfNt.js";import{r as m}from"./vendor-CCJnzKah.js";const Y=14,re=.07,z=.32,oe="attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}",ae=`precision mediump float;
+varying vec2 v;uniform sampler2D img,dep;uniform vec2 t;uniform float s;
+vec3 pal(float x){
+  vec3 gold=vec3(.839,.694,.302),pale=vec3(1.,.93,.70),red=vec3(.675,.055,.055),
+       rose=vec3(.93,.42,.40),sky=vec3(.62,.86,.98),lilac=vec3(.80,.68,.98);
+  x=fract(x)*6.;
+  if(x<1.)return mix(gold,pale,x);
+  if(x<2.)return mix(pale,sky,x-1.);
+  if(x<3.)return mix(sky,lilac,x-2.);
+  if(x<4.)return mix(lilac,rose,x-3.);
+  if(x<5.)return mix(rose,red,x-4.);
+  return mix(red,gold,x-5.);
+}
+void main(){
+  const int N=28;vec2 d=t*s/float(N);vec2 uv=v;float layer=1.;float h=texture2D(dep,uv).r;
+  for(int i=0;i<N;i++){if(h>=layer)break;uv-=d;layer-=1./float(N);h=texture2D(dep,uv).r;}
+  vec2 pv=uv+d;float a=h-layer,b=texture2D(dep,pv).r-(layer+1./float(N));
+  uv=mix(uv,pv,clamp(a/(a-b+1e-5),0.,1.));
+  vec4 c=texture2D(img,uv);
+  if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)c=vec4(0.);
+  float tl=length(t);
+  float band=.5+.5*sin((v.x*1.15+v.y*.85)*22.+t.x*5.-t.y*3.5);
+  vec3 holo=pal(v.x*.8+v.y*.55+t.x*.55+t.y*.35);
+  float k=(.26+.50*band)*(.55+.45*min(tl,1.));
+  float lum=dot(c.rgb,vec3(.299,.587,.114));float keep=.35+.65*lum;
+  vec3 col=mix(c.rgb,c.rgb*(.40+1.20*holo),k);
+  col=1.-(1.-col)*(1.-holo*.22*band*keep);
+  vec2 lp=vec2(.5+t.x*.45,.42+t.y*.45);
+  float g=pow(max(0.,1.-distance(v,lp)/.75),2.2);
+  col+=vec3(1.,.96,.86)*g*.22*keep;
+  gl_FragColor=vec4(min(col,1.),c.a);
+}`;function ie({src:R,depthSrc:w,alt:V,className:q="",eager:K=!1}){const D=m.useRef(null),U=m.useRef(null),I=m.useRef(null),[M,P]=m.useState(!1);return m.useEffect(()=>{const r=D.current,y=U.current,o=I.current;if(!r||!y||!o)return;let A;const Q=()=>{const e=o.getContext("webgl",{premultipliedAlpha:!1,alpha:!0,antialias:!1});if(!e)return;const N=(t,n)=>{const a=e.createShader(t);return e.shaderSource(a,n),e.compileShader(a),a},i=e.createProgram();if(e.attachShader(i,N(e.VERTEX_SHADER,oe)),e.attachShader(i,N(e.FRAGMENT_SHADER,ae)),e.linkProgram(i),!e.getProgramParameter(i,e.LINK_STATUS))return;e.useProgram(i),e.bindBuffer(e.ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),e.STATIC_DRAW);const S=e.getAttribLocation(i,"p");e.enableVertexAttribArray(S),e.vertexAttribPointer(S,2,e.FLOAT,!1,0,0);const J=e.getUniformLocation(i,"t");e.uniform1i(e.getUniformLocation(i,"img"),0),e.uniform1i(e.getUniformLocation(i,"dep"),1),e.uniform1f(e.getUniformLocation(i,"s"),re);const X=t=>{const n=e.createTexture();return e.activeTexture(e.TEXTURE0+t),e.bindTexture(e.TEXTURE_2D,n),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_S,e.CLAMP_TO_EDGE),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_T,e.CLAMP_TO_EDGE),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,e.LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MAG_FILTER,e.LINEAR),n},Z=X(0),ee=X(1);e.enable(e.BLEND),e.blendFunc(e.SRC_ALPHA,e.ONE_MINUS_SRC_ALPHA);let x=!1,b=!1,d=0,L=!1,p=!1;const F=window.matchMedia("(prefers-reduced-motion: reduce)").matches,c={x:0,y:0},s={x:0,y:0},te=performance.now()+Math.random()*4e3,k=()=>{b&&(e.clearColor(0,0,0,0),e.clear(e.COLOR_BUFFER_BIT),e.uniform2f(J,c.x,c.y),e.drawArrays(e.TRIANGLE_STRIP,0,4),y.style.transform=`perspective(900px) rotateY(${c.x*Y}deg) rotateX(${-c.y*Y}deg)`)},B=t=>{if(d=0,x)return;if(!p&&!F){const a=(t-te)/1e3;s.x=Math.sin(a*.7)*z,s.y=Math.sin(a*.9+1)*z*.65}c.x+=(s.x-c.x)*.14,c.y+=(s.y-c.y)*.14,k();const n=Math.abs(s.x-c.x)+Math.abs(s.y-c.y)>.002;L&&(p||!F||n)&&(d=requestAnimationFrame(B))},E=()=>{!d&&!x&&(d=requestAnimationFrame(B))};let u=null,G="";const g=document.createElement("canvas"),ne=()=>{if(!u)return;const t=Math.min(o.width,u.naturalWidth),n=Math.min(o.height,u.naturalHeight),a=`${t}x${n}`;if(a===G)return;G=a;let l=u;const f=g.getContext("2d");f&&t<u.naturalWidth&&(g.width=t,g.height=n,f.imageSmoothingEnabled=!0,f.imageSmoothingQuality="high",f.clearRect(0,0,t,n),f.drawImage(u,0,0,t,n),l=g),e.activeTexture(e.TEXTURE0),e.bindTexture(e.TEXTURE_2D,Z),e.texImage2D(e.TEXTURE_2D,0,e.RGBA,e.RGBA,e.UNSIGNED_BYTE,l)},C=()=>{const t=o.getBoundingClientRect(),n=Math.min(window.devicePixelRatio||1,2);o.width=Math.max(1,Math.round(t.width*n)),o.height=Math.max(1,Math.round(t.height*n)),e.viewport(0,0,o.width,o.height),ne(),k()},O=new ResizeObserver(C);O.observe(o);const H=new IntersectionObserver(([t])=>{L=t.isIntersecting,L&&E()});H.observe(r);const $=t=>new Promise((n,a)=>{const l=new Image;l.decoding="async",l.onload=()=>n(l),l.onerror=a,l.src=t});Promise.all([$(R),$(w)]).then(([t,n])=>{x||(u=t,e.activeTexture(e.TEXTURE1),e.bindTexture(e.TEXTURE_2D,ee),e.texImage2D(e.TEXTURE_2D,0,e.RGBA,e.RGBA,e.UNSIGNED_BYTE,n),b=!0,C(),P(!0),E())}).catch(()=>{});const h=t=>{const n=r.getBoundingClientRect();s.x=Math.max(-1,Math.min(1,(t.clientX-n.left)/n.width*2-1)),s.y=Math.max(-1,Math.min(1,(t.clientY-n.top)/n.height*2-1)),p=!0,E()},v=()=>{p=!1,s.x=0,s.y=0,E()},j=t=>{t.pointerType!=="mouse"&&v()};r.addEventListener("pointermove",h),r.addEventListener("pointerdown",h),r.addEventListener("pointerleave",v),r.addEventListener("pointercancel",v),r.addEventListener("pointerup",j);const W=t=>{t.preventDefault(),b=!1,P(!1),y.style.transform=""};return o.addEventListener("webglcontextlost",W),()=>{x=!0,d&&cancelAnimationFrame(d),O.disconnect(),H.disconnect(),r.removeEventListener("pointermove",h),r.removeEventListener("pointerdown",h),r.removeEventListener("pointerleave",v),r.removeEventListener("pointercancel",v),r.removeEventListener("pointerup",j),o.removeEventListener("webglcontextlost",W),e.getExtension("WEBGL_lose_context")?.loseContext()}},_=new IntersectionObserver(([e])=>{!e.isIntersecting||A||(_.disconnect(),A=Q()??(()=>{}))},{rootMargin:"200px"});return _.observe(r),()=>{_.disconnect(),A?.()}},[R,w]),T.jsx("div",{ref:D,className:`relative select-none [touch-action:pan-y] ${q}`,children:T.jsxs("div",{ref:U,className:"relative will-change-transform",children:[T.jsx("img",{loading:K?"eager":"lazy",decoding:"async",src:R,alt:V,draggable:!1,className:`block w-full h-auto object-contain transition-opacity duration-300 ${M?"opacity-0":"opacity-100"}`}),T.jsx("canvas",{ref:I,"aria-hidden":"true",className:`absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-300 ${M?"opacity-100":"opacity-0"}`})]})})}const le=m.memo(ie);export{le as H};
