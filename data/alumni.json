@@ -442,9 +442,9 @@
             "degrees": [
                 "ur"
             ],
-            "cohort": "1기",
+            "cohort": "1기, 2기",
             "periods": {
-                "ur": "2025-12-22 – 2026-03-01"
+                "ur": "2025-12-22 – 2026-11-30"
             },
             "education": [
                 {
@@ -457,7 +457,7 @@
                     "year": ""
                 }
             ],
-            "cohortName": "1st Cohort (2025 Winter)",
+            "cohortName": "1st Cohort (2025 Winter), 2nd Cohort (2026 Summer)",
             "currentPosition": "석사과정\n기술경영전문대학원\n고려대학교",
             "currentPositionEn": "M.S. Student\nGraduate School of Technology Management\nKorea University",
             "projects": [
@@ -467,7 +467,14 @@
                 "Fundamental-Driven Sub-Universe Construction for Portfolio Optimization: Evidence from the Korean Equity Market",
                 "Dynamic Risk Budgeting via Large Language Models: A Context-Aware Framework for Adaptive Portfolio Allocation"
             ],
-            "avatar": "LTK-1"
+            "avatar": "LTK-1",
+            "projectCohorts": [
+                "1기",
+                "1기",
+                "1기",
+                "1기",
+                "2기"
+            ]
         },
         {
             "name": "임소영",
@@ -499,7 +506,7 @@
             "avatar": "LSY-1",
             "currentPositionEn": "Rebellions",
             "projectCohorts": [
-                "1기",
+                "2기",
                 "1기"
             ]
         },
