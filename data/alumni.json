@@ -169,7 +169,11 @@
                 "Calibrated Multimodal Fusion for Quality Risk Estimation in Resistance Spot Welding: Dempster–Shafer versus Voting",
                 "Analysis of OHT Transport Performance and Layout Bottlenecks in Semiconductor FABs Using Integrated AMHS Simulation"
             ],
-            "avatar": "KJY-1"
+            "avatar": "KJY-1",
+            "projectCohorts": [
+                "3기",
+                "1기"
+            ]
         },
         {
             "name": "박성수",
@@ -228,7 +232,11 @@
                 "Deciphering the Impact of COVID-19 on Korean Sector ETFs: Insights From an ARIMAX and Granger Causality",
                 "Persistence and Transitions of Korean Household Financial Portfolio Types: Differences in Household Characteristics by Transition Status and Direction"
             ],
-            "avatar": "SKS-2"
+            "avatar": "SKS-2",
+            "projectCohorts": [
+                "1기",
+                "2기"
+            ]
         },
         {
             "name": "신정윤",
@@ -396,7 +404,7 @@
             "cohortName": "1st Cohort (2025 Winter)",
             "currentPosition": "재학생",
             "projects": [
-                "Mitigating Backtest Overfitting via Time-Series Data Augmentation"
+                "Effects of Generative-Model-Based Synthetic Time-Series Data Augmentation on Backtest Overfitting Evaluation"
             ],
             "avatar": "LYS-1"
         },
@@ -424,7 +432,7 @@
             "cohortName": "1st Cohort (2025 Winter)",
             "currentPosition": "재학생",
             "projects": [
-                "Analysis of Survival Duration and Business Closure Risk Factors in Seoul Cafe Market"
+                "Survival Analysis and Closure Prediction Model for Seoul’s Café Market Based on Brand Capital and Competition Density"
             ],
             "avatar": "LCE-1"
         },
@@ -489,7 +497,11 @@
                 "Metric-Based Technical Indicators for Yield Forecasting"
             ],
             "avatar": "LSY-1",
-            "currentPositionEn": "Rebellions"
+            "currentPositionEn": "Rebellions",
+            "projectCohorts": [
+                "1기",
+                "1기"
+            ]
         },
         {
             "name": "정유진",
@@ -516,7 +528,7 @@
             "currentPosition": "석사과정\n산업경영공학과\n경희대학교",
             "currentPositionEn": "M.S. Student\nIndustrial and Management Systems Engineering\nKyung Hee University",
             "projects": [
-                "Personalized Travel Policy Recommendation System Using Individual Demand Function Modeling: A Decision Support Framework for Tourism Policy Optimization"
+                "Behavioral Feature-Based Relevance Ranking for Tourism-Policy Recommendation: A Decision-Support Framework"
             ],
             "avatar": "JYJ-1"
         },
@@ -1561,7 +1573,7 @@
             "cohortName": "3rd Cohort (2026 Summer)",
             "currentPosition": "재학생",
             "projects": [
-                "Beyond the Term Spread: Exchange Rate Volatility and Out-of-Sample Prediction of Korean Recessions"
+                "Crisis-Period Yield Curve Transmission of Exchange Rate Volatility and Recession Predictability Under Label Confirmation Timing"
             ],
             "avatar": "OJW-1"
         },
@@ -1589,7 +1601,7 @@
             "cohortName": "3rd Cohort (2026 Summer)",
             "currentPosition": "재학생",
             "projects": [
-                "Beyond the Term Spread: Exchange Rate Volatility and Out-of-Sample Prediction of Korean Recessions"
+                "Crisis-Period Yield Curve Transmission of Exchange Rate Volatility and Recession Predictability Under Label Confirmation Timing"
             ],
             "avatar": "HYE-1"
         },
@@ -1617,7 +1629,7 @@
             "cohortName": "3rd Cohort (2026 Summer)",
             "currentPosition": "재학생",
             "projects": [
-                "Beyond the Term Spread: Exchange Rate Volatility and Out-of-Sample Prediction of Korean Recessions"
+                "Crisis-Period Yield Curve Transmission of Exchange Rate Volatility and Recession Predictability Under Label Confirmation Timing"
             ],
             "avatar": "BCW-1"
         },
@@ -1645,7 +1657,7 @@
             "cohortName": "3rd Cohort (2026 Summer)",
             "currentPosition": "재학생",
             "projects": [
-                "Beyond the Term Spread: Exchange Rate Volatility and Out-of-Sample Prediction of Korean Recessions"
+                "Crisis-Period Yield Curve Transmission of Exchange Rate Volatility and Recession Predictability Under Label Confirmation Timing"
             ],
             "avatar": "JHW-1"
         }
