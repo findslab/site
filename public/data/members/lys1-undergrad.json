@@ -25,8 +25,8 @@
             "Data Augmentation"
         ],
         "project": {
-            "ko": "시계열 데이터 증강을 통한 백테스트 과적합 완화",
-            "en": "Mitigating Backtest Overfitting via Time-Series Data Augmentation"
+            "ko": "생성모형 기반 합성 시계열 자료 증강이 백테스팅 과적합 평가에 미치는 영향",
+            "en": "Effects of Generative-Model-Based Synthetic Time-Series Data Augmentation on Backtest Overfitting Evaluation"
         }
     },
     "education": [

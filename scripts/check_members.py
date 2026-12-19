@@ -11,7 +11,7 @@ python3 scripts/check_members.py
   - 멤버 파일(members/*.json)과 상태 일치: alumni.json 에 있는데 active/removed 이거나, 그 반대
   - 같은 avatar 를 두 사람이 쓰는지
 """
-import glob, json, os, sys
+import glob, json, os, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,6 +35,12 @@ for a in alumni:
         errs.append(f"{n}: 과제 없음 (행이 펼쳐지지 않음)")
     if any("수료 시" in (p if isinstance(p, str) else p.get("en", "")) for p in pr):
         errs.append(f"{n}: 자리표시 과제가 남아 있음")
+    if any(re.search(r"[가-힣]", p if isinstance(p, str) else p.get("en", "")) for p in pr):
+        errs.append(f"{n}: 과제명은 영어로 (출판 논문이면 그 논문의 공식 영문 제목)")
+    ck = [c.strip() for c in (a.get("cohort") or "").split(",") if c.strip()]
+    pc = a.get("projectCohorts")
+    if pc is not None and (len(pc) != len(pr) or any(c not in ck for c in pc)):
+        errs.append(f"{n}: projectCohorts {pc} 가 과제 수·참여 기수({ck})와 맞지 않음")
     av = a.get("avatar")
     if not av:
         errs.append(f"{n}: avatar 없음")

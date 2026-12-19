@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12",
+  "lastUpdated": "2026-12-19",
   "scholarId": "p9JwRLwAAAAJ",
   "scholarUrl": "https://scholar.google.com/citations?user=p9JwRLwAAAAJ&hl=en",
   "name": "Insu Choi",
@@ -10,16 +10,16 @@
     "Machine Learning"
   ],
   "metrics": {
-    "totalCitations": 373,
-    "citations5y": 373,
-    "hIndex": 12,
-    "hIndex5y": 12,
+    "totalCitations": 379,
+    "citations5y": 379,
+    "hIndex": 13,
+    "hIndex5y": 13,
     "i10Index": 15,
     "i10Index5y": 15,
     "i5Index": 19,
     "gIndex": 18,
-    "eIndex": 11.0,
-    "mQuotient": 1.71
+    "eIndex": 10.54,
+    "mQuotient": 1.86
   },
   "citationsByYear": {
     "2026": 172,

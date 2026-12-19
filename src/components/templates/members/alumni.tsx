@@ -1,4 +1,5 @@
 import React, { memo, useState, useEffect, useMemo } from 'react'
+import CountUp from '@/components/common/CountUp'
 import {Link} from 'react-router-dom'
 import EmptyNote from '@/components/atoms/empty-note'
 import {SHOW_STUDENT_PHOTOS, SHOW_ALUMNI_POST_POSITION} from '@/data/member-display'
@@ -86,6 +87,7 @@ type AlumniMember = {
   education: Education[]
   thesis?: Record<string, Thesis>
   projects?: (string | { ko: string; en: string })[]
+  projectCohorts?: string[]
   company?: string
   avatar?: string
 }
@@ -94,13 +96,6 @@ type AlumniData = {
   graduateAlumni: AlumniMember[]
   undergradAlumni: AlumniMember[]
   sinceDate: string
-}
-
-const degreeLabels: Record<string, string> = {
-  phd: 'Ph.D.',
-  ms: 'M.S.',
-  bs: 'B.S.',
-  ur: 'Undergraduate Researcher',
 }
 
 const degreeOrder: Record<string, number> = {
@@ -123,21 +118,31 @@ const parseCohorts = (a: { cohort?: string; cohortName?: string }): CohortInfo[]
   })
 }
 
-// 다른 기수에도 참여한 경우의 칩 ("+1기", 툴팁: 기수명·시기)
-const CohortChip = ({ cohort }: { cohort: CohortInfo }) => (
-  <span className="group/badge relative inline-flex" onClick={(e) => e.stopPropagation()}>
-    <span className="px-8 py-2 text-[10px] md:text-[11px] font-bold rounded-full cursor-default" style={{backgroundColor: 'rgba(255,186,196,0.15)', color: '#C41E3A'}}>
-      +{cohort.key}
-    </span>
-    <span className="absolute left-1/2 -translate-x-1/2 bottom-full mb-6 px-12 py-6 bg-gray-900 text-white text-[10px] md:text-[11px] font-medium rounded-lg whitespace-nowrap opacity-0 invisible group-hover/badge:opacity-100 group-hover/badge:visible transition-all duration-200 z-50 shadow-lg pointer-events-none">
-      Also in {cohort.title}{cohort.season ? ` (${cohort.season})` : ''}
-    </span>
+// 기수 배지. 지금 보고 있는 기수는 채운 배지, 그 사람이 참여한 다른 기수는 테두리 배지
+const CohortBadge = ({ label, active = true, className = '' }: { label: string; active?: boolean; className?: string }) => (
+  <span
+    className={`inline-flex items-center justify-center px-8 py-2 rounded-full text-[10px] md:text-[11px] font-bold whitespace-nowrap border ${className}`}
+    style={active
+      ? {backgroundColor: '#FFE4E9', borderColor: '#FFE4E9', color: '#AC0E0E'}
+      : {backgroundColor: '#FFFFFF', borderColor: '#FFBAC4', color: '#C41E3A'}}
+  >
+    {label}
   </span>
 )
 
 type ProjectItem = string | { en: string; ko?: string }
 const projectName = (p: ProjectItem) => (typeof p === 'object' ? p.en : p)
-const sortProjects = (projects: ProjectItem[]) => [...projects].sort((a, b) => projectName(a).localeCompare(projectName(b)))
+// 과제마다 기수: 한 기수만 참여했으면 그 기수, 여러 기수면 alumni.json 의 projectCohorts(과제와 같은 순서)로.
+// 기수를 알 수 없는 과제는 배지 없이 점으로 표시. 기수 순 → 제목 순으로 정렬
+const projectsWithCohort = (a: { projects?: ProjectItem[]; projectCohorts?: string[]; cohort?: string; cohortName?: string }) => {
+  const cohorts = parseCohorts(a)
+  return (a.projects || [])
+    .map((p, i) => {
+      const key = cohorts.length === 1 ? cohorts[0].key : a.projectCohorts?.[i]
+      return { name: projectName(p), cohort: cohorts.find((c) => c.key === key) }
+    })
+    .sort((x, y) => (x.cohort?.num ?? 99) - (y.cohort?.num ?? 99) || x.name.localeCompare(y.name))
+}
 
 export const MembersAlumniTemplate = () => {
   const [data, setData] = useState<AlumniData | null>(null)
@@ -212,26 +217,27 @@ export const MembersAlumniTemplate = () => {
         case 'name':
           comparison = (a.name || '').localeCompare(b.name || '', 'ko')
           break
-        case 'period':
+        case 'period': {
           const aPeriod = a.periods?.ur?.split('–')[0].trim() || ''
           const bPeriod = b.periods?.ur?.split('–')[0].trim() || ''
           comparison = aPeriod.localeCompare(bPeriod)
           break
-        case 'preMajor':
-          const aPreMajor = a.education?.[0]?.school || ''
-          const bPreMajor = b.education?.[0]?.school || ''
-          comparison = aPreMajor.localeCompare(bPreMajor)
+        }
+        case 'preMajor': {
+          // 화면의 Affiliation(학교 + 학과)과 같은 기준으로
+          const aff = (x: AlumniMember) => `${x.education?.[0]?.school || ''} ${x.education?.[0]?.dept || ''}`
+          comparison = aff(a).localeCompare(aff(b), 'ko')
           break
-        case 'postPosition':
-          const aPost = a.currentPosition || ''
-          const bPost = b.currentPosition || ''
-          comparison = aPost.localeCompare(bPost)
+        }
+        case 'postPosition': {
+          comparison = (a.currentPosition || '').localeCompare(b.currentPosition || '', 'ko')
           break
+        }
       }
       if (comparison === 0 && undergradSortKey !== 'name') comparison = (a.name || '').localeCompare(b.name || '', 'ko')
       return undergradSortDir === 'asc' ? comparison : -comparison
     })
-  }, [data?.undergradAlumni, undergradSortKey, undergradSortDir])
+  }, [data, undergradSortKey, undergradSortDir])
 
   // 기수별 묶음 (최근 기수 먼저). 두 기수에 참여한 사람은 각 기수에 모두 나오고, 다른 기수는 "+N기" 칩으로 표시
   const undergradCohorts = useMemo(() => {
@@ -325,11 +331,6 @@ export const MembersAlumniTemplate = () => {
     return period
   }
 
-  // Get graduation period (for undergrad - full period)
-  const getPeriod = (alumni: AlumniMember) => {
-    const highestDegree = alumni.degrees.sort((a, b) => (degreeOrder[a] || 99) - (degreeOrder[b] || 99))[0]
-    return alumni.periods[highestDegree] || Object.values(alumni.periods)[0] || '-'
-  }
 
   return (
     <div className="flex flex-col bg-white">
@@ -462,7 +463,7 @@ export const MembersAlumniTemplate = () => {
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center justify-center">
                   <Users className="size-20 md:size-24 mb-6" style={{color: '#D6B14D'}} />
-                  <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}>{totalCount}</span>
+                  <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={totalCount}/></span>
                   <span className="text-[10px] md:text-sm font-semibold text-gray-500">Total Alumni</span>
                 </div>
               </div>
@@ -473,7 +474,7 @@ export const MembersAlumniTemplate = () => {
                   <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="flex flex-col items-center h-full justify-start pt-8">
                     <GraduationCap className="size-16 md:size-20 mb-6" style={{color: '#D6B14D'}} />
-                    <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#D6B14D'}}>{phdCount}</span>
+                    <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#D6B14D'}}><CountUp value={phdCount}/></span>
                     <span className="text-[10px] md:text-xs font-medium text-gray-500 text-center leading-normal">Ph.D. Graduates</span>
                   </div>
                 </div>
@@ -481,7 +482,7 @@ export const MembersAlumniTemplate = () => {
                   <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#C41E3A]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="flex flex-col items-center h-full justify-start pt-8">
                     <BookOpen className="size-16 md:size-20 mb-6" style={{color: '#C41E3A'}} />
-                    <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#C41E3A'}}>{msCount}</span>
+                    <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#C41E3A'}}><CountUp value={msCount}/></span>
                     <span className="text-[10px] md:text-xs font-medium text-gray-500 text-center leading-normal">M.S. Graduates</span>
                   </div>
                 </div>
@@ -489,7 +490,7 @@ export const MembersAlumniTemplate = () => {
                   <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#FFBAC4]/80 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="flex flex-col items-center h-full justify-start pt-8">
                     <Lightbulb className="size-16 md:size-20 mb-6" style={{color: '#FFBAC4'}} />
-                    <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#FFBAC4'}}>{undergradCount}</span>
+                    <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#FFBAC4'}}><CountUp value={undergradCount}/></span>
                     <span className="text-[10px] md:text-xs font-medium text-gray-500 text-center leading-normal">Former Undergraduate Researchers</span>
                   </div>
                 </div>
@@ -955,7 +956,7 @@ export const MembersAlumniTemplate = () => {
                           {isOpen && (
                             <>
                               {/* Desktop Table View */}
-                              <div className="hidden lg:block border-t border-gray-100">
+                              <div className="hidden lg:block border-t border-gray-100 soft-in">
                                 <table className="w-full min-w-[800px] table-fixed">
                                   <thead>
                                     <tr className="bg-gray-50/80">
@@ -984,7 +985,7 @@ export const MembersAlumniTemplate = () => {
                                       const rowKey = `${cohort.key}:${alumni.name}`
                                       const isExpanded = expandedAlumni.has(rowKey)
                                       const hasProjects = alumni.projects && alumni.projects.length > 0
-                                      const others = parseCohorts(alumni).filter((c) => c.key !== cohort.key)
+                                      const allCohorts = parseCohorts(alumni)
                                       return (
                                         <React.Fragment key={rowKey}>
                                           <tr
@@ -994,9 +995,9 @@ export const MembersAlumniTemplate = () => {
                                             <td className="py-12 md:py-16 px-12 md:px-16">
                                               <div className="flex items-center gap-10 md:gap-12">
                                                 <AlumniAvatar />
-                                                <div className="flex items-center gap-8 flex-wrap">
+                                                <div className="flex items-center gap-8 min-w-0">
                                                   <p className="text-sm md:text-base font-semibold text-gray-900 group-hover:text-gray-950 transition-colors">{alumni.name}</p>
-                                                  {others.map((o) => <CohortChip key={o.key} cohort={o} />)}
+                                                  {allCohorts.length > 1 && <span className="inline-flex gap-4">{allCohorts.map((c) => <CohortBadge key={c.key} label={c.key} active={c.key === cohort.key} />)}</span>}
                                                   {hasProjects && (
                                                     <ChevronDown size={14} className={`text-gray-500 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
                                                   )}
@@ -1021,10 +1022,12 @@ export const MembersAlumniTemplate = () => {
                                                       <p className="text-xs font-bold" style={{color: '#C41E3A'}}>Research Projects</p>
                                                     </div>
                                                     <ul className="space-y-4">
-                                                      {sortProjects(alumni.projects!).map((project, pIdx) => (
-                                                        <li key={pIdx} className="text-sm text-gray-700 font-medium leading-relaxed flex items-start gap-6">
-                                                          <span className="text-[#FFBAC4] mt-1">•</span>
-                                                          <span>{typeof project === 'object' ? project.en : project}</span>
+                                                      {projectsWithCohort(alumni).map((project, pIdx) => (
+                                                        <li key={pIdx} className="text-sm text-gray-700 font-medium leading-relaxed flex items-start gap-10">
+                                                          {project.cohort
+                                                            ? <CohortBadge label={project.cohort.key} active={project.cohort.key === cohort.key} className="shrink-0 w-[36px] mt-[2px]" />
+                                                            : <span className="text-[#FFBAC4] mt-1">•</span>}
+                                                          <span>{project.name}</span>
                                                         </li>
                                                       ))}
                                                     </ul>
@@ -1041,12 +1044,12 @@ export const MembersAlumniTemplate = () => {
                               </div>
 
                               {/* Mobile Card View */}
-                              <div className="lg:hidden flex flex-col gap-8 p-12 border-t border-gray-100">
+                              <div className="lg:hidden flex flex-col gap-8 p-12 border-t border-gray-100 soft-in">
                                 {cohort.members.map((alumni) => {
                                   const rowKey = `${cohort.key}:${alumni.name}`
                                   const isExpanded = expandedAlumni.has(rowKey)
                                   const hasProjects = alumni.projects && alumni.projects.length > 0
-                                  const others = parseCohorts(alumni).filter((c) => c.key !== cohort.key)
+                                  const allCohorts = parseCohorts(alumni)
                                   return (
                                     <div
                                       key={rowKey}
@@ -1058,7 +1061,7 @@ export const MembersAlumniTemplate = () => {
                                         <div className="flex-1 min-w-0">
                                           <div className="flex items-center gap-6 flex-wrap">
                                             <p className="text-sm font-bold text-gray-900">{alumni.name}</p>
-                                            {others.map((o) => <CohortChip key={o.key} cohort={o} />)}
+                                            {allCohorts.length > 1 && <span className="inline-flex gap-4">{allCohorts.map((c) => <CohortBadge key={c.key} label={c.key} active={c.key === cohort.key} />)}</span>}
                                             {hasProjects && (
                                               <ChevronDown size={14} className={`text-gray-500 transition-transform ml-auto ${isExpanded ? 'rotate-180' : ''}`} />
                                             )}
@@ -1077,10 +1080,12 @@ export const MembersAlumniTemplate = () => {
                                                 <p className="text-[10px] md:text-[11px] font-bold" style={{color: '#C41E3A'}}>Research Projects</p>
                                               </div>
                                               <ul className="space-y-3">
-                                                {sortProjects(alumni.projects!).map((project, pIdx) => (
-                                                  <li key={pIdx} className="text-xs text-gray-700 leading-relaxed flex items-start gap-4">
-                                                    <span className="text-[#FFBAC4] mt-0.5">•</span>
-                                                    <span>{typeof project === 'object' ? project.en : project}</span>
+                                                {projectsWithCohort(alumni).map((project, pIdx) => (
+                                                  <li key={pIdx} className="text-xs text-gray-700 leading-relaxed flex items-start gap-8">
+                                                    {project.cohort
+                                                      ? <CohortBadge label={project.cohort.key} active={project.cohort.key === cohort.key} className="shrink-0 w-[34px]" />
+                                                      : <span className="text-[#FFBAC4] mt-0.5">•</span>}
+                                                    <span>{project.name}</span>
                                                   </li>
                                                 ))}
                                               </ul>

@@ -1,4 +1,5 @@
 import { memo, useState, useEffect } from 'react'
+import CountUp from '@/components/common/CountUp'
 import { FilterPopover, SearchClear } from '@/components/common/FilterPopover'
 import { toggleIn } from '@/components/common/filterUtils'
 import { DIRECTOR_NAME_KO } from '@/data/director-common'
@@ -379,7 +380,7 @@ export const ProjectsTemplate = () => {
               <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="flex flex-col items-center justify-center">
                 <Folder className="size-20 md:size-24 mb-6" style={{color: '#D6B14D'}} />
-                <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}>{stats.total}</span>
+                <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={stats.total}/></span>
                 <span className="text-sm font-medium text-gray-600">Total</span>
               </div>
             </div>
@@ -391,7 +392,7 @@ export const ProjectsTemplate = () => {
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center text-center">
                   <Landmark className="size-16 md:size-20 mb-6" style={{color: '#D6B14D'}} />
-                  <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#D6B14D'}}>{stats.government}</span>
+                  <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#D6B14D'}}><CountUp value={stats.government}/></span>
                   <span className="text-sm font-medium text-gray-600">Government</span>
                 </div>
               </div>
@@ -399,7 +400,7 @@ export const ProjectsTemplate = () => {
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#AC0E0E]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center text-center">
                   <Building className="size-16 md:size-20 mb-6" style={{color: '#AC0E0E'}} />
-                  <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#AC0E0E'}}>{stats.industry}</span>
+                  <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#AC0E0E'}}><CountUp value={stats.industry}/></span>
                   <span className="text-sm font-medium text-gray-600">Industry</span>
                 </div>
               </div>
@@ -407,7 +408,7 @@ export const ProjectsTemplate = () => {
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#E8D688]/80 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center text-center">
                   <School className="size-16 md:size-20 mb-6" style={{color: '#E8D688'}} />
-                  <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#E8D688'}}>{stats.institution}</span>
+                  <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#E8D688'}}><CountUp value={stats.institution}/></span>
                   <span className="text-sm font-medium text-gray-600">Institutional</span>
                 </div>
               </div>
@@ -415,7 +416,7 @@ export const ProjectsTemplate = () => {
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#E8889C]/80 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center text-center">
                   <Briefcase className="size-16 md:size-20 mb-6" style={{color: '#E8889C'}} />
-                  <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#E8889C'}}>{stats.academic}</span>
+                  <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#E8889C'}}><CountUp value={stats.academic}/></span>
                   <span className="text-sm font-medium text-gray-600">Research</span>
                 </div>
               </div>
@@ -428,7 +429,7 @@ export const ProjectsTemplate = () => {
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-gray-400/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center text-center">
                   <TrendingUp className="size-16 md:size-20 mb-6 text-gray-600" />
-                  <span className="text-2xl md:text-3xl font-bold mb-4 text-gray-900 transition-all duration-300">{stats.ongoing}</span>
+                  <span className="text-2xl md:text-3xl font-bold mb-4 text-gray-900 transition-all duration-300"><CountUp value={stats.ongoing}/></span>
                   <span className="text-sm font-medium text-gray-600">Ongoing</span>
                 </div>
               </div>
@@ -436,7 +437,7 @@ export const ProjectsTemplate = () => {
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-gray-300/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center text-center">
                   <CheckCircle className="size-16 md:size-20 mb-6 text-gray-500" />
-                  <span className="text-2xl md:text-3xl font-bold mb-4 text-gray-500 transition-all duration-300">{stats.completed}</span>
+                  <span className="text-2xl md:text-3xl font-bold mb-4 text-gray-500 transition-all duration-300"><CountUp value={stats.completed}/></span>
                   <span className="text-sm font-medium text-gray-500">Completed</span>
                 </div>
               </div>
@@ -616,7 +617,7 @@ export const ProjectsTemplate = () => {
                       </button>
                       
                       {isExpanded && (
-                        <div className="flex flex-col">
+                        <div className="flex flex-col soft-in">
                           {yearProjects.length === 0 ? (
                             <div className="p-32 md:p-40 text-center bg-white border-t border-gray-100">
                               <p className="text-sm md:text-base text-gray-500">아직 등록된 프로젝트가 없습니다.</p>

@@ -592,7 +592,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                 <ChevronDown size={20} className={`text-gray-500 transition-transform duration-300 ${expandedSections.introduction ? 'rotate-180' : ''}`}/>
               </button>
               {expandedSections.introduction && (
-              <div className="bg-gradient-to-br from-gray-50 to-white p-20 md:p-32 border-t border-gray-100">
+              <div className="bg-gradient-to-br from-gray-50 to-white p-20 md:p-32 border-t border-gray-100 soft-in">
                 <p className="text-gray-600 leading-relaxed text-sm md:text-base mb-20">
                   I am an <span className="font-bold text-gray-900">assistant professor</span> at <span className="font-bold text-gray-900">Gachon University</span> and the <span className="font-bold text-gray-900">director</span> of <span className="font-bold text-gray-900">FINDS Lab</span>, with research interests spanning{' '}
                   <span className="font-bold text-primary">Financial Data Science</span>,{' '}
@@ -648,7 +648,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                 <ChevronDown size={20} className={`text-gray-500 transition-transform duration-300 ${expandedSections.researchInterests ? 'rotate-180' : ''}`}/>
               </button>
               {expandedSections.researchInterests && (
-              <div className="p-20 md:p-24 border-t border-gray-100">
+              <div className="p-20 md:p-24 border-t border-gray-100 soft-in">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
                 {researchInterests.map((area, index) => (
                   <div key={index} className="bg-gradient-to-br from-white to-gray-50/50 border border-gray-100 rounded-xl p-20 md:p-24 hover:shadow-lg hover:border-gray-300 transition-all group">
@@ -682,7 +682,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                 <ChevronDown size={20} className={`text-gray-500 transition-transform duration-300 ${expandedSections.education ? 'rotate-180' : ''}`}/>
               </button>
               {expandedSections.education && (
-              <div className="p-20 md:p-24 border-t border-gray-100">
+              <div className="p-20 md:p-24 border-t border-gray-100 soft-in">
               <div className="relative border-l-2 border-primary/20 ml-6 md:ml-8">
                 {education.map((edu, index) => (
                   <div key={index} className="relative pb-32 last:pb-0 group pl-24 md:pl-32">
@@ -997,7 +997,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                 <ChevronDown size={20} className={`text-gray-500 transition-transform duration-300 ${expandedSections.employment ? 'rotate-180' : ''}`}/>
               </button>
               {expandedSections.employment && (
-              <div className="p-20 md:p-24 border-t border-gray-100">
+              <div className="p-20 md:p-24 border-t border-gray-100 soft-in">
               <div className="relative border-l-2 border-primary/20 ml-6 md:ml-8">
                 {employment.map((emp, index) => (
                   <div key={index} className="relative pb-16 md:pb-24 last:pb-0 group pl-24 md:pl-32">

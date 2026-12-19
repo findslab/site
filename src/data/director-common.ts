@@ -4,15 +4,15 @@
 // Citation Statistics (Google Scholar) - Fallback values
 // 실제 값은 /data/scholar.json 에서 읽음. 자동 갱신 없음 — scripts/update_scholar.py 로 수동 갱신
 // citationAsOf: 사이트에 "YYYY-MM-DD 기준"으로 표시되는 날짜 (갱신을 요청한 날)
-export const citationAsOf = '2026-12-12'
+export const citationAsOf = '2026-12-19'
 export const citationStats = [
-  { label: 'Citations', count: 373, key: 'totalCitations' },
-  { label: 'h-index', count: 12, key: 'hIndex' },
+  { label: 'Citations', count: 379, key: 'totalCitations' },
+  { label: 'h-index', count: 13, key: 'hIndex' },
   { label: 'i10-index', count: 15, key: 'i10Index' },
   { label: 'i5-index', count: 19, key: 'i5Index' },
   { label: 'g-index', count: 18, key: 'gIndex' },
-  { label: 'e-index', count: 11.0, key: 'eIndex' },
-  { label: 'm-quotient', count: 1.71, key: 'mQuotient' },
+  { label: 'e-index', count: 10.54, key: 'eIndex' },
+  { label: 'm-quotient', count: 1.86, key: 'mQuotient' },
 ]
 
 // Google Scholar configuration
@@ -128,12 +128,12 @@ export const isDirectorInResearchers = (
 // ── 연구 실적 집계 (Research Overview 칸) ─────────────────────────────
 // 유형별 묶음(학술지·학회 발표·저서/보고서)으로 나누어, 묶음 안 칸의 합 = 묶음 수, 묶음 수의 합 = Total 이 되게 한다.
 // 학술지는 대표 색인(indexing_group, 가장 높은 등급) 하나로만 센다.
-// Scopus 등재 프로시딩에 실린 국제학회 발표는 국제학회(Int'l Conf) 칸에 세고, Scopus 칸에는 "+N Proc." 로 함께 표시한다.
-//   (발표와 프로시딩 게재는 별개의 실적이므로 양쪽에 드러내되, 합계는 한 번만 센다)
-export type PubStat = { label: string; count: number; color: string; note?: string }
+// Scopus 등재 프로시딩에 실린 국제학회 발표는 국제학회(Int'l Conf) 칸에 한 번만 센다
+//   (Scopus 칸은 학술지만. 프로시딩의 Scopus 등재는 Publications 필터와 scholar.json scopusProceedings 에 있다)
+export type PubStat = { label: string; count: number; color: string }
 export type PubGroup = { label: string; count: number; items: PubStat[] }
 export const pubOverview = (pubs: { type?: string; indexing_group?: string }[]): PubGroup[] => {
-  const c = { scie: 0, ssci: 0, ahci: 0, esci: 0, scopus: 0, otherIntl: 0, kci: 0, intlConf: 0, scopusProc: 0, domConf: 0, book: 0, report: 0 }
+  const c = { scie: 0, ssci: 0, ahci: 0, esci: 0, scopus: 0, otherIntl: 0, kci: 0, intlConf: 0, domConf: 0, book: 0, report: 0 }
   for (const pub of pubs) {
     const ix = pub.indexing_group || ''
     if (pub.type === 'journal') {
@@ -145,24 +145,22 @@ export const pubOverview = (pubs: { type?: string; indexing_group?: string }[]):
       else if (ix === 'Other International') c.otherIntl++
       else if (ix.includes('KCI')) c.kci++
     } else if (pub.type === 'conference') {
-      if (ix === 'Scopus') { c.intlConf++; c.scopusProc++ }
-      else if (ix === 'International Conference') c.intlConf++
+      if (ix === 'Scopus' || ix === 'International Conference') c.intlConf++
       else if (ix === 'Domestic Conference') c.domConf++
     } else if (pub.type === 'book') c.book++
     else if (pub.type === 'report') c.report++
   }
-  const proc = c.scopusProc ? `+${c.scopusProc} Proc.` : undefined
   const journals: PubStat[] = [
     { label: 'SCIE', count: c.scie, color: '#D6B14D' },
     { label: 'SSCI', count: c.ssci, color: '#D6B14D' },
     { label: 'A&HCI', count: c.ahci, color: '#D6B14D' },
     { label: 'ESCI', count: c.esci, color: '#D6C360' },
-    { label: 'Scopus', count: c.scopus, color: '#D6C360', note: proc },
+    { label: 'Scopus', count: c.scopus, color: '#D6C360' },
     { label: "Other Int'l", count: c.otherIntl, color: '#9A7D1F' },
     { label: 'KCI', count: c.kci, color: '#475569' },
   ]
   const conferences: PubStat[] = [
-    { label: "Int'l Conf", count: c.intlConf, color: '#AC0E0E', note: c.scopusProc ? `${c.scopusProc} Scopus Proc.` : undefined },
+    { label: "Int'l Conf", count: c.intlConf, color: '#AC0E0E' },
     { label: 'Dom. Conf', count: c.domConf, color: '#E8889C' },
   ]
   const others: PubStat[] = [

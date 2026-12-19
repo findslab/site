@@ -65,6 +65,20 @@ def parse(text: str) -> dict:
         if m:
             papers.append((0, int(m.group(1))))
     m = re.search(r"Articles\s+1\s*[–-]\s*(\d+)", text)
+    # 연도·인용수 줄이 아예 없는 논문(갓 등록된 것)은 제목·저자·학술지 3줄만 있다 → 인용 0, 연도 없음으로 센다
+    if m and int(m.group(1)) != len(papers):
+        lines = [l.strip() for l in text.splitlines()]
+        try:
+            start = next(i for i in range(len(lines) - 2)
+                         if lines[i:i + 3] == ["Title", "Cited by", "Year"]) + 3
+            end = next(i for i in range(start, len(lines)) if re.match(r"Articles\s+1\s*[–-]", lines[i]))
+            body = [l for l in lines[start:end] if l]
+            stat = [l for l in body if re.fullmatch(r"(\d+\*?\s+)?(19|20)\d{2}", l)]
+            rest = len(body) - len(stat)
+            if rest % 3 == 0 and rest // 3 == int(m.group(1)):
+                papers += [(0, 0)] * (rest // 3 - len(papers))
+        except StopIteration:
+            pass
     if m and int(m.group(1)) != len(papers):
         raise SystemExit(f"논문 수가 맞지 않습니다: 페이지 {m.group(1)}편, 읽은 것 {len(papers)}편. "
                          "'Show more'로 전체 목록을 펼친 뒤 다시 복사해 주세요.")
@@ -72,7 +86,7 @@ def parse(text: str) -> dict:
         raise SystemExit("논문 목록을 읽지 못했습니다.")
 
     cites = [c for c, _ in papers]
-    first_year = min(y for _, y in papers)
+    first_year = min(y for _, y in papers if y)
     return {
         "metrics": {
             "totalCitations": total, "citations5y": total5,

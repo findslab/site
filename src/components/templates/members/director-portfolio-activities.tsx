@@ -1,4 +1,5 @@
 import {DirectorCardBody} from './director-card'
+import CountUp from '@/components/common/CountUp'
 import {memo, useState, useEffect, useMemo, useCallback, useRef} from 'react'
 import {Link} from 'react-router-dom'
 import {
@@ -1539,7 +1540,7 @@ export const MembersDirectorPortfolioActivitiesTemplate = () => {
               </button>
 
               {expandedSections.honorsAwards && (
-                <div className="border-t border-gray-100 p-20 md:p-24">
+                <div className="border-t border-gray-100 p-20 md:p-24 soft-in">
                   <div className="space-y-12">
                     {Object.keys(honorsData).sort((a, b) => Number(b) - Number(a)).map((year) => {
                       const items = honorsData[year]
@@ -1576,7 +1577,7 @@ export const MembersDirectorPortfolioActivitiesTemplate = () => {
                           </button>
 
                           {isExpanded && (
-                            <div className="flex flex-col">
+                            <div className="flex flex-col soft-in">
                               {sortHonorItems(items).map((item, idx) => (
                                 <div
                                   key={idx}
@@ -1663,12 +1664,12 @@ export const MembersDirectorPortfolioActivitiesTemplate = () => {
               </button>
 
               {expandedSections.mentoringProgram && (
-                <div className="border-t border-gray-100">
+                <div className="border-t border-gray-100 soft-in">
                 {/* Header with Stats */}
                 <div className="bg-gray-50/50 px-20 md:px-32 py-24 border-b border-gray-100">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
                     <div className="text-center">
-                      <p className="text-2xl md:text-3xl font-bold text-primary">{mentees.length}</p>
+                      <p className="text-2xl md:text-3xl font-bold text-primary"><CountUp value={mentees.length}/></p>
                       <p className="text-[10px] md:text-xs font-bold text-gray-500 mt-4">Total Mentees & Tutees</p>
                     </div>
                     <div className="text-center">

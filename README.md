@@ -155,7 +155,7 @@ pnpm run preview
 #### `indexing.json` - 학술지 추가 색인 (필터용)
 
 **개수와 필터를 나눕니다.**
-- **학회 발표 + Scopus 프로시딩**: 프로시딩이 공식 출판되는 학회는 일부이고 발표와 게재는 별개의 실적이므로, Scopus 등재 프로시딩에 실린 국제학회 발표(`type: conference`, `indexing_group: Scopus`)는 **국제학회(Int'l Conf) 칸에 세고, Scopus 칸에도 `+N Proc.`로 함께 표시**합니다(Int'l Conf 칸 아래에는 `N Scopus Proc.`). 연구 실적 칸(Director 페이지 Research Overview·포트폴리오 Publications)은 `src/data/director-common.ts`의 `pubOverview` 한 곳에서 세고 `src/components/common/PubOverviewGrid.tsx`가 그립니다. 칸은 Journals·Conferences·Books & Reports 묶음으로 나뉘며, **묶음 안 칸의 합 = 묶음 수, 묶음 수의 합 = Total** 이 되도록 각 논문은 한 번만 셉니다. `scholar.json`(`sync_pubstats.py`)의 `scopus`는 학술지 + 프로시딩이고 `scopusJournals`·`scopusProceedings`를 따로 기록합니다.
+- **학회 발표 + Scopus 프로시딩**: Scopus 등재 프로시딩에 실린 국제학회 발표(`type: conference`, `indexing_group: Scopus`)는 Publications 페이지에서 Scopus 필터와 International Conference 필터 양쪽에 나옵니다. 연구 실적 칸(Director 페이지 Research Overview·포트폴리오 Publications)에서는 **국제학회(Int'l Conf) 칸에 한 번만** 세고, Scopus 칸은 학술지만 셉니다. 칸은 `src/data/director-common.ts`의 `pubOverview`가 세고 `src/components/common/PubOverviewGrid.tsx`가 그립니다(Project Overview와 같은 모양: `JOURNALS` 7칸, `CONFERENCES, BOOKS & REPORTS` 4칸). 각 논문을 한 번만 세므로 **모든 칸의 합 = Total**. `scholar.json`(`sync_pubstats.py`)의 `scopus`는 학술지 + 프로시딩이고 `scopusJournals`·`scopusProceedings`를 따로 기록합니다.
 - **개수**는 `pubs.json`의 `indexing_group` 하나, 곧 그 논문의 **가장 높은 등급**으로만 셉니다. 순서는 `SCIE = SSCI > A&HCI > ESCI > Scopus > Other International`(국내는 KCI)입니다. 예: SSCI·A&HCI인 HSSC는 SSCI로, SCIE이면서 Scopus에도 있는 학술지는 SCIE로 셉니다.
 - **필터**(논문 목록의 Indexing)는 그 논문이 실린 **모든 색인**으로 고릅니다. `indexing_group` + `indexing_extra` + 이 파일의 `scopus`·`kci` 목록입니다. 그래서 Scopus 필터에는 Scopus 대표 학술지뿐 아니라 Scopus에도 있는 SCIE·SSCI·ESCI 학술지와 Scopus 등재 학회 발표(INMIC, BigComp 등)가 함께 나옵니다.
 - 카드에는 대표 색인과 `indexing_extra`만 배지로 보이고, Scopus·KCI 추가 색인은 필터에만 씁니다(최고 등급 정보는 JIF·CiteScore 배지로 이미 보임).
@@ -211,6 +211,12 @@ pnpm run preview
 ```
 
 - **`type` 분류 기준 (재원)**: 통계청 「연구개발활동조사」의 재원 구분을 따릅니다. `government` = 정부재원(중앙부처·지자체, 국공립대·국공립연구기관, 정부·지자체 출연기관 — 한국연구재단, 정부출연연구기관, KAIST 등), `industry` = 민간재원(기업체), `institution` = 공공재원(기타 비영리법인·공익법인, 사립대학 — 교내과제 포함), `academic` = 연구비를 받지 않고 참여한 공동연구(Research). 한국은행처럼 목록에 딱 맞지 않는 공적 기관은 `government`로 둡니다. `status`·금액 필드는 쓰지 않습니다(진행 여부는 `period`로 계산).
+
+#### 숫자 칸 모션
+
+- 통계 숫자(Total·색인별 칸·Citations·Project/Service/Teaching Overview·Projects·Publications·Alumni·Honors 등)는 `src/components/common/CountUp.tsx`로 그립니다. 칸이 화면에 들어오면 0.9초 동안 지금 값에서 목표 값까지 올라가고(ease-out), 데이터가 늦게 도착해 값이 바뀌어도 그 값까지 이어서 올라갑니다. 소수(1.71)는 자릿수를 유지하고, 숫자가 아닌 값은 그대로 보입니다. 새 숫자 칸을 만들 때도 `<CountUp value={...}/>`를 쓰세요.
+- 접힌 칸(Overview 묶음, 프로젝트 연도, 학부연구생 기수)을 펼치면 내용이 살짝 떠오르며 나타납니다(`.soft-in`, `theme.css`).
+- 기기에서 "동작 줄이기"를 켠 방문자에게는 둘 다 꺼지고 최종 값이 바로 보입니다.
 
 #### `academicactivities.json` - 학술 활동 (심사·좌장·위원 등)
 
@@ -271,19 +277,19 @@ pnpm run preview
 
 - **학생 사진·이메일은 데이터에 두고 화면에서만 숨깁니다.** 표시 여부는 `src/data/member-display.ts`의 `SHOW_STUDENT_PHOTOS`·`SHOW_STUDENT_EMAIL`(기본 `false`) 한 곳에서 정합니다. 사진 자리에는 사람 아이콘이 나오고, 이메일 버튼은 나오지 않습니다. 단, `public/` 아래 JSON·이미지 파일은 주소를 알면 누구나 직접 열어 볼 수 있습니다.
 - **학부연구생 수료 후 소속**(`alumni.json`의 `currentPosition`·`currentPositionEn`)도 데이터에만 두고, 화면에는 인턴 당시 소속(`education`)만 보입니다. 표시 여부는 같은 파일의 `SHOW_ALUMNI_POST_POSITION`(기본 `false`).
-- **Former Undergraduate Researchers**는 기수별로 접힌 묶음(최근 기수 먼저)이고, 머리에 시기와 인원이 나옵니다. 두 기수에 참여한 사람은 각 기수 명단에 모두 들어가고 이름 옆 `+N기` 칩(툴팁: 다른 기수명·시기)으로 표시합니다. 그래서 기수별 인원의 합은 전체 인원(고유 인원)보다 클 수 있습니다.
+- **Former Undergraduate Researchers**는 기수별로 접힌 묶음(최근 기수 먼저)이고, 머리에 시기와 인원이 나옵니다. 두 기수에 참여한 사람은 각 기수 명단에 모두 들어가고 이름 옆에 참여한 기수 배지가 모두 붙습니다(지금 보는 기수는 채운 배지, 다른 기수는 테두리 배지). 펼친 과제 목록에서는 과제마다 앞에 기수 배지가 붙습니다. 한 기수만 참여했으면 그 기수, 여러 기수면 `alumni.json`의 `projectCohorts`(과제와 같은 순서, 예: `["3기", "1기"]`)로 정하고, 없으면 점(•)으로 표시합니다. `check_members.py`가 `projectCohorts`의 개수·기수를 검사합니다. 그래서 기수별 인원의 합은 전체 인원(고유 인원)보다 클 수 있습니다.
 - 상세 페이지(`/members/detail/{id}`)는 다른 페이지와 같은 배너·경로 표시를 씁니다. 수료생(`status: "alumni"`)은 Alumni로, 재학생은 Current Members로 돌아갑니다. 보여 줄 연락처·링크가 없으면 그 칸은 나오지 않습니다.
 
 ### 인용 지표 (Google Scholar) 갱신
 
-자동 갱신은 없습니다. 필요할 때 손으로 갱신하고, 사이트의 Research Overview 아래에 **"Google Scholar · YYYY-MM-DD 기준"**으로 그 날짜가 표시됩니다.
+자동 갱신은 없습니다. 필요할 때 손으로 갱신하고, 사이트의 Research Overview 아래에 **"Google Scholar · as of YYYY-MM-DD"**으로 그 날짜가 표시됩니다.
 
 1. Google Scholar 프로필에서 **Show more**로 논문을 모두 펼친 뒤 페이지 전체를 복사해 텍스트 파일로 저장합니다 (채팅에 붙여넣어 요청해도 됩니다).
 2. 아래 명령을 실행합니다. `--date`는 기준일이며, 생략하면 오늘 날짜입니다.
 ```bash
 python3 scripts/update_scholar.py 붙여넣은파일.txt --date 2026-10-22
 ```
-3. Citations·h-index·i10-index는 요약표 값을 그대로 쓰고, i5·g·e-index와 m-quotient는 논문별 인용수로 계산합니다. `scholar.json`과 `director-common.ts`(기본값, 기준일)가 함께 바뀝니다.
+3. 연도·인용수 줄이 없는 갓 등록된 논문(제목·저자·학술지 3줄만 있음)은 인용 0으로 셉니다. Citations·h-index·i10-index는 요약표 값을 그대로 쓰고, i5·g·e-index와 m-quotient는 논문별 인용수로 계산합니다. `scholar.json`과 `director-common.ts`(기본값, 기준일)가 함께 바뀝니다.
 
 ### 학부연구생 수료 처리와 무결성 검사
 
@@ -291,6 +297,8 @@ python3 scripts/update_scholar.py 붙여넣은파일.txt --date 2026-10-22
 - `avatar`: 멤버 파일 사진 이름(예: `KDW-2`)을 그대로 쓴다. 비워 두면 영문 이니셜로 사진을 찾아서 이니셜이 같은 다른 사람 사진이 뜬다.
 - `nameEn`: `authors.json` 의 영문 표기와 같게 쓴다.
 - `projects`: 비어 있으면 행이 펼쳐지지 않는다.
+- 과제명은 모두 영어로 쓴다. 과제가 학술지 논문으로 출판(게재 확정 포함)되면 그 논문의 공식 영문 제목으로 바꾼다(KCI 논문도 `pubs.json`의 영문 `title`). 멤버 파일의 `research.project`도 같이 맞춘다.
+- 여러 기수에 참여했으면 `projectCohorts`에 과제별 기수를 과제와 같은 순서로 적는다(예: `["1기", "2기"]`).
 
 수정한 뒤에는 `python3 scripts/check_members.py` 를 돌린다.
 

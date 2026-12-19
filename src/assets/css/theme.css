@@ -427,3 +427,13 @@ button > :is(h2, h3, h4) { text-align: left; }
 .title-measure { max-width: min(100%, 780px); }
 @media (min-width: 1600px) { .title-measure { max-width: min(100%, 960px); } }
 @media (min-width: 2200px) { .title-measure { max-width: min(100%, 1120px); } }
+
+/* 접힌 칸을 펼칠 때 내용이 살짝 떠오르며 나타남 (움직임 줄이기 설정이면 끔) */
+@keyframes softIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.soft-in { animation: softIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .soft-in { animation: none; }
+}

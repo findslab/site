@@ -1401,7 +1401,7 @@ export const MembersDirectorAcademicTemplate = () => {
                 <ChevronDown size={20} className={`text-gray-500 transition-transform duration-300 ${expandedSections.publications ? 'rotate-180' : ''}`}/>
               </button>
               {expandedSections.publications && (
-                <div className="border-t border-gray-100 p-20 md:p-24">
+                <div className="border-t border-gray-100 p-20 md:p-24 soft-in">
                   <div className="text-center">
                     <Link to="/publications?author=Insu Choi" className="inline-flex items-center gap-6 px-20 py-10 rounded-full border border-[#D6B14D]/30 text-sm font-semibold hover:bg-gray-50 hover:border-[#D6B14D]/60 transition-all duration-300" style={{color: '#9A7D1F'}}>
                       View All Publications <ChevronRight size={14}/>
@@ -1421,7 +1421,7 @@ export const MembersDirectorAcademicTemplate = () => {
                 <ChevronDown size={20} className={`text-gray-500 transition-transform duration-300 ${expandedSections.collaborationNetwork ? 'rotate-180' : ''}`}/>
               </button>
               {expandedSections.collaborationNetwork && (
-                <div className="border-t border-gray-100 p-20 md:p-24">
+                <div className="border-t border-gray-100 p-20 md:p-24 soft-in">
                   <CollaborationNetwork />
                 </div>
               )}
@@ -1438,7 +1438,7 @@ export const MembersDirectorAcademicTemplate = () => {
                 <ChevronDown size={20} className={`text-gray-500 transition-transform duration-300 ${expandedSections.academicService ? 'rotate-180' : ''}`}/>
               </button>
               {expandedSections.academicService && (
-                <div className="border-t border-gray-100">
+                <div className="border-t border-gray-100 soft-in">
                   {/* Editorial Service */}
                   <div className="border-b border-gray-100">
                     <button
@@ -1451,7 +1451,7 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${expandedSections.editorialBoard ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.editorialBoard && (
-                      <div className="px-16 md:px-20 pb-16 md:pb-20 space-y-8">
+                      <div className="px-16 md:px-20 pb-16 md:pb-20 space-y-8 soft-in">
                         {editorialBoards.map((item) => (
                           <div key={item.id} className="flex flex-col md:flex-row md:items-center md:justify-between p-12 bg-white rounded-lg border border-gray-100 hover:border-gray-300 transition-colors gap-4 md:gap-8">
                             <div className="min-w-0 break-words md:flex-1 flex-1">
@@ -1484,7 +1484,7 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${expandedSections.academicMemberships ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.academicMemberships && (
-                      <div className="px-16 md:px-20 pb-16 md:pb-20 space-y-8">
+                      <div className="px-16 md:px-20 pb-16 md:pb-20 space-y-8 soft-in">
                         {memberships.map((item) => (
                           <div key={item.id} className="flex flex-col md:flex-row md:items-center md:justify-between p-12 bg-white rounded-lg border border-gray-100 hover:border-gray-300 transition-colors gap-4 md:gap-8">
                             <div className="min-w-0 break-words md:flex-1 flex-1">
@@ -1518,7 +1518,7 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${expandedSections.programCommittee ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.programCommittee && (
-                      <div className="px-16 md:px-20 pb-16 md:pb-20">
+                      <div className="px-16 md:px-20 pb-16 md:pb-20 soft-in">
                         {committees.length > 0 ? (
                           <div className="flex flex-col gap-6">
                             {committees.map((comm) => (
@@ -1560,7 +1560,7 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${expandedSections.sessionChair ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.sessionChair && (
-                      <div className="px-16 md:px-20 pb-16 md:pb-20">
+                      <div className="px-16 md:px-20 pb-16 md:pb-20 soft-in">
                         {sessionChairs.length > 0 ? (
                           <div className="flex flex-col gap-6">
                             {sessionChairs.map((chair) => (
@@ -1596,7 +1596,7 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${expandedSections.discussant ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.discussant && (
-                      <div className="px-16 md:px-20 pb-16 md:pb-20">
+                      <div className="px-16 md:px-20 pb-16 md:pb-20 soft-in">
                         {discussants.length > 0 ? (
                           <div className="flex flex-col gap-6">
                             {discussants.map((d) => (
@@ -1632,7 +1632,7 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${expandedSections.journalReviewer ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.journalReviewer && (
-                      <div className="px-16 md:px-20 pb-16 md:pb-20">
+                      <div className="px-16 md:px-20 pb-16 md:pb-20 soft-in">
                         <div className="flex flex-col gap-6">
                           {journals.map((journal) => (
                             <a key={journal.id} href={journal.url} target="_blank" rel="noopener noreferrer"
@@ -1668,7 +1668,7 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${expandedSections.conferenceReviewer ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.conferenceReviewer && (
-                      <div className="px-16 md:px-20 pb-16 md:pb-20">
+                      <div className="px-16 md:px-20 pb-16 md:pb-20 soft-in">
                         <div className="flex flex-col gap-6">
                           {conferenceReviewers.map((conf) => (
                             <a key={conf.id} href={conf.url || '#'} target="_blank" rel="noopener noreferrer"
@@ -1702,7 +1702,7 @@ export const MembersDirectorAcademicTemplate = () => {
                   <ChevronDown size={20} className={`text-gray-500 transition-transform duration-300 ${expandedSections.projects ? 'rotate-180' : ''}`}/>
                 </button>
                 {expandedSections.projects && (
-                <div className="p-20 md:p-24 border-t border-gray-100">
+                <div className="p-20 md:p-24 border-t border-gray-100 soft-in">
                 {/* Search */}
                 <div className="relative mb-16">
                   <Search size={16} className="absolute left-12 top-1/2 -translate-y-1/2 text-gray-500" />
@@ -1923,7 +1923,7 @@ export const MembersDirectorAcademicTemplate = () => {
                   <ChevronDown size={20} className={`text-gray-500 transition-transform duration-300 ${expandedSections.teaching ? 'rotate-180' : ''}`}/>
                 </button>
                 {expandedSections.teaching && (
-                <div className="p-20 md:p-24 border-t border-gray-100">
+                <div className="p-20 md:p-24 border-t border-gray-100 soft-in">
 
                 {/* Search */}
                 <div className="relative mb-16">
@@ -1951,7 +1951,7 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={18} className={`text-gray-500 transition-transform duration-200 ${expandedSections.lecturer ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.lecturer && (
-                    <div className="space-y-12 p-16">
+                    <div className="space-y-12 p-16 soft-in">
                       {lecturerCourses.map((course, index) => {
                         // Get school logo
                         const getSchoolLogo = (school: string) => {
@@ -2022,7 +2022,7 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={18} className={`text-gray-500 transition-transform duration-200 ${expandedSections.teachingAssistant ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.teachingAssistant && (
-                    <div className="space-y-12 p-16">
+                    <div className="space-y-12 p-16 soft-in">
                       {taCourses.map((course, index) => {
                         // Get school logo
                         const getSchoolLogo = (school: string) => {
