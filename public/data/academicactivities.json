@@ -516,6 +516,17 @@
       "url": "https://www.youtube.com/watch?v=KGd4DGsfKS8"
     },
     {
+      "id": 128,
+      "category": "editorial",
+      "name": "Frontiers in Psychology",
+      "name_ko": "Frontiers in Psychology",
+      "publisher": "Frontiers Media",
+      "type": "SSCI",
+      "role": "Handling Editor",
+      "since": "2026-12-20",
+      "url": "https://www.frontiersin.org/journals/psychology"
+    },
+    {
       "id": 55,
       "category": "editorial",
       "name": "Mathematics",
