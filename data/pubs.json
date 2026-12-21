@@ -10847,13 +10847,13 @@
         },
         "presentation_type": "poster",
         "citations": {
-            "apa": "Joung, H., Bang, C., Oh, J., Hwang, Y. E., & Choi, I. (2026, November 6). Exchange rate volatility transmission to interest rates and the disconnect in business cycle predictability [Poster presentation]. 2026 Fall Conference of the Korean Data and Information Science Society.",
-            "mla": "Joung, Hawon, et al. \"Exchange Rate Volatility Transmission to Interest Rates and the Disconnect in Business Cycle Predictability.\" 2026 Fall Conference of the Korean Data and Information Science Society, 6 Nov. 2026.",
-            "chicago": "Joung, Hawon, Chaewon Bang, Jiwon Oh, Ye Eun Hwang, and Insu Choi. \"Exchange Rate Volatility Transmission to Interest Rates and the Disconnect in Business Cycle Predictability.\" Poster presented at the 2026 Fall Conference of the Korean Data and Information Science Society, November 6, 2026.",
-            "harvard": "Joung, H., Bang, C., Oh, J., Hwang, Y.E. & Choi, I. (2026) 'Exchange rate volatility transmission to interest rates and the disconnect in business cycle predictability', poster presented at the 2026 Fall Conference of the Korean Data and Information Science Society, 6 November.",
-            "vancouver": "Joung H, Bang C, Oh J, Hwang YE, Choi I. Exchange rate volatility transmission to interest rates and the disconnect in business cycle predictability. Poster presented at: 2026 Fall Conference of the Korean Data and Information Science Society; 2026 Nov 6.",
+            "apa": "Joung, H., Bang, C., Oh, J., Hwang, Y., & Choi, I. (2026, November 6). Exchange rate volatility transmission to interest rates and the disconnect in business cycle predictability [Poster presentation]. 2026 Fall Conference of the Korean Data and Information Science Society.",
+            "mla": "Joung, Haweon, et al. \"Exchange Rate Volatility Transmission to Interest Rates and the Disconnect in Business Cycle Predictability.\" 2026 Fall Conference of the Korean Data and Information Science Society, 6 Nov. 2026.",
+            "chicago": "Joung, Haweon, Chaewon Bang, Jiwon Oh, Yeeun Hwang, and Insu Choi. \"Exchange Rate Volatility Transmission to Interest Rates and the Disconnect in Business Cycle Predictability.\" Poster presented at the 2026 Fall Conference of the Korean Data and Information Science Society, November 6, 2026.",
+            "harvard": "Joung, H., Bang, C., Oh, J., Hwang, Y. & Choi, I. (2026) 'Exchange rate volatility transmission to interest rates and the disconnect in business cycle predictability', poster presented at the 2026 Fall Conference of the Korean Data and Information Science Society, 6 November.",
+            "vancouver": "Joung H, Bang C, Oh J, Hwang Y, Choi I. Exchange rate volatility transmission to interest rates and the disconnect in business cycle predictability. Poster presented at: 2026 Fall Conference of the Korean Data and Information Science Society; 2026 Nov 6.",
             "korean": "정하원, 방채원, 오지원, 황예은, 최인수. (2026). 환율변동성의 금리시장 전달과 경기 예측력의 단절에 관한 연구. 2026 한국데이터정보과학회 추계학술논문발표회 발표논문.",
-            "bibtex": "@inproceedings{joung2026exchange,\n  title = {{Exchange Rate Volatility Transmission to Interest Rates and the Disconnect in Business Cycle Predictability}},\n  author = {Joung, H. and Bang, C. and Oh, J. and Hwang, Y. E. and Choi, I.},\n  booktitle = {2026 Fall Conference of the Korean Data and Information Science Society (KDISS)},\n  year = {2026},\n}"
+            "bibtex": "@inproceedings{joung2026exchange,\n  title = {{Exchange Rate Volatility Transmission to Interest Rates and the Disconnect in Business Cycle Predictability}},\n  author = {Joung, H. and Bang, C. and Oh, J. and Hwang, Y. and Choi, I.},\n  booktitle = {2026 Fall Conference of the Korean Data and Information Science Society (KDISS)},\n  year = {2026},\n}"
         }
     },
     {
@@ -12405,22 +12405,22 @@
             "1",
             "*"
         ],
-        "venue": "Korean Management Science Review",
-        "venue_ko": "경영과학",
-        "volume": "43",
-        "issue": "4",
+        "venue": "Journal of the Korean Operations Research and Management Science Society",
+        "venue_ko": "한국경영과학회지",
+        "volume": "",
+        "issue": "",
         "pages": "",
         "doi": "",
         "language": "Korean",
         "awards": 0,
         "citations": {
-            "apa": "정하원, 방채원, 오지원, 황예은, 최인수. (2026). 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. <em>경영과학</em>, <em>43</em>(4).",
-            "mla": "정하원, 방채원, 오지원, 황예은, 최인수. \"환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가.\" <em>경영과학</em>, vol. 43, no. 4, 2026.",
-            "chicago": "정하원, 방채원, 오지원, 황예은, 최인수. \"환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가.\" <em>경영과학</em> 43, no. 4 (2026).",
-            "harvard": "정하원, 방채원, 오지원, 황예은 & 최인수 (2026) '환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가', <em>경영과학</em>, 43(4).",
-            "vancouver": "Joung H, Bang C, Oh J, Hwang YE, Choi I. 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. 경영과학. 2026;43(4).",
-            "korean": "정하원, 방채원, 오지원, 황예은, 최인수. (2026). 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. 경영과학, 43(4).",
-            "bibtex": "@article{joung2026crisis,\n  title = {{Crisis-Period Yield Curve Transmission of Exchange Rate Volatility and Recession Predictability Under Label Confirmation Timing}},\n  author = {Joung, H. and Bang, C. and Oh, J. and Hwang, Y. E. and Choi, I.},\n  journal = {Korean Management Science Review},\n  volume = {43},\n  number = {4},\n  year = {2026},\n}"
+            "apa": "정하원, 방채원, 오지원, 황예은, 최인수. (2026). 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. <em>한국경영과학회지</em>.",
+            "mla": "정하원, 방채원, 오지원, 황예은, 최인수. \"환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가.\" <em>한국경영과학회지</em>, 2026.",
+            "chicago": "정하원, 방채원, 오지원, 황예은, 최인수. \"환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가.\" <em>한국경영과학회지</em> (2026).",
+            "harvard": "정하원, 방채원, 오지원, 황예은 & 최인수 (2026) '환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가', <em>한국경영과학회지</em>.",
+            "vancouver": "Joung H, Bang C, Oh J, Hwang Y, Choi I. 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. 한국경영과학회지. 2026.",
+            "korean": "정하원, 방채원, 오지원, 황예은, 최인수. (2026). 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. 한국경영과학회지.",
+            "bibtex": "@article{joung2026crisis,\n  title = {{Crisis-Period Yield Curve Transmission of Exchange Rate Volatility and Recession Predictability Under Label Confirmation Timing}},\n  author = {Joung, H. and Bang, C. and Oh, J. and Hwang, Y. and Choi, I.},\n  journal = {Journal of the Korean Operations Research and Management Science Society},\n  year = {2026},\n}"
         }
     },
     {
@@ -12453,6 +12453,70 @@
             "vancouver": "Choi I. K-pop 그룹 음반 발매 초기 출고량에 대한 발매 전 공개 정보의 예측력 검증. 한국컴퓨터정보학회논문지. 2027;32(1).",
             "korean": "최인수. (2027). K-pop 그룹 음반 발매 초기 출고량에 대한 발매 전 공개 정보의 예측력 검증. 한국컴퓨터정보학회논문지, 32(1).",
             "bibtex": "@article{choi2027evaluating,\n  title = {{Evaluating the Predictive Power of Pre-Release Public Information for Early Album Shipments of K-Pop Groups}},\n  author = {Choi, I.},\n  journal = {Journal of The Korea Society of Computer and Information},\n  volume = {32},\n  number = {1},\n  year = {2027},\n}"
+        }
+    },
+    {
+        "type": "journal",
+        "indexing_group": "KCI",
+        "code_label": "J",
+        "published_date": "2027-06-30",
+        "year": 2027,
+        "title": "US Real-Rate and Dollar Exposures of Won-Denominated Gold and the Exchange-Rate Cushion",
+        "title_ko": "원화 기준 금의 미국 실질금리·달러 노출과 환율 완충",
+        "authors": [
+            1
+        ],
+        "author_marks": [
+            "1,*"
+        ],
+        "venue": "Future Growth Studies",
+        "venue_ko": "미래성장연구",
+        "volume": "13",
+        "issue": "1",
+        "pages": "",
+        "doi": "",
+        "language": "Korean",
+        "awards": 0,
+        "citations": {
+            "apa": "최인수. (2027). 원화 기준 금의 미국 실질금리·달러 노출과 환율 완충. <em>미래성장연구</em>, <em>13</em>(1).",
+            "mla": "최인수. \"원화 기준 금의 미국 실질금리·달러 노출과 환율 완충.\" <em>미래성장연구</em>, vol. 13, no. 1, 2027.",
+            "chicago": "최인수. \"원화 기준 금의 미국 실질금리·달러 노출과 환율 완충.\" <em>미래성장연구</em> 13, no. 1 (2027).",
+            "harvard": "최인수 (2027) '원화 기준 금의 미국 실질금리·달러 노출과 환율 완충', <em>미래성장연구</em>, 13(1).",
+            "vancouver": "Choi I. 원화 기준 금의 미국 실질금리·달러 노출과 환율 완충. 미래성장연구. 2027;13(1).",
+            "korean": "최인수. (2027). 원화 기준 금의 미국 실질금리·달러 노출과 환율 완충. 미래성장연구, 13(1).",
+            "bibtex": "@article{choi2027us,\n  title = {{US Real-Rate and Dollar Exposures of Won-Denominated Gold and the Exchange-Rate Cushion}},\n  author = {Choi, I.},\n  journal = {Future Growth Studies},\n  volume = {13},\n  number = {1},\n  year = {2027},\n}"
+        }
+    },
+    {
+        "type": "journal",
+        "indexing_group": "KCI",
+        "code_label": "J",
+        "published_date": "2027-02-28",
+        "year": 2027,
+        "title": "Development and Validation of a Public-Data-Based Supply Chain Early Warning Indicator: Directional Forecasting of Semiconductor Import Pressure and Price Pass-Through to Critical Imports",
+        "title_ko": "공공데이터 기반 공급망 조기경보 지표의 개발과 검증: 반도체 수입압력의 방향 예측과 핵심품목 가격전이를 중심으로",
+        "authors": [
+            1
+        ],
+        "author_marks": [
+            "1,*"
+        ],
+        "venue": "Information Systems Review",
+        "venue_ko": "경영정보학연구",
+        "volume": "29",
+        "issue": "1",
+        "pages": "",
+        "doi": "",
+        "language": "Korean",
+        "awards": 0,
+        "citations": {
+            "apa": "최인수. (2027). 공공데이터 기반 공급망 조기경보 지표의 개발과 검증: 반도체 수입압력의 방향 예측과 핵심품목 가격전이를 중심으로. <em>경영정보학연구</em>, <em>29</em>(1).",
+            "mla": "최인수. \"공공데이터 기반 공급망 조기경보 지표의 개발과 검증: 반도체 수입압력의 방향 예측과 핵심품목 가격전이를 중심으로.\" <em>경영정보학연구</em>, vol. 29, no. 1, 2027.",
+            "chicago": "최인수. \"공공데이터 기반 공급망 조기경보 지표의 개발과 검증: 반도체 수입압력의 방향 예측과 핵심품목 가격전이를 중심으로.\" <em>경영정보학연구</em> 29, no. 1 (2027).",
+            "harvard": "최인수 (2027) '공공데이터 기반 공급망 조기경보 지표의 개발과 검증: 반도체 수입압력의 방향 예측과 핵심품목 가격전이를 중심으로', <em>경영정보학연구</em>, 29(1).",
+            "vancouver": "Choi I. 공공데이터 기반 공급망 조기경보 지표의 개발과 검증: 반도체 수입압력의 방향 예측과 핵심품목 가격전이를 중심으로. 경영정보학연구. 2027;29(1).",
+            "korean": "최인수. (2027). 공공데이터 기반 공급망 조기경보 지표의 개발과 검증: 반도체 수입압력의 방향 예측과 핵심품목 가격전이를 중심으로. 경영정보학연구, 29(1).",
+            "bibtex": "@article{choi2027development,\n  title = {{Development and Validation of a Public-Data-Based Supply Chain Early Warning Indicator: Directional Forecasting of Semiconductor Import Pressure and Price Pass-Through to Critical Imports}},\n  author = {Choi, I.},\n  journal = {Information Systems Review},\n  volume = {29},\n  number = {1},\n  year = {2027},\n}"
         }
     }
 ]
