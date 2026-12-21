@@ -787,8 +787,8 @@ export const MembersDirectorTemplate = () => {
                           )}
                         </div>
                         <h4 className="text-sm md:text-base font-bold text-gray-900 leading-snug break-words">{edu.degree.includes("(Ph.D.") ? <>{edu.degree.split(" (")[0]}<br className="md:hidden" /><span className="text-sm md:text-base text-gray-900 font-bold"> ({edu.degree.split(" (")[1]}</span></> : edu.degree}</h4>
-                        <p className="mt-2 text-sm font-bold text-gray-600 leading-snug break-words">{edu.field}</p>
-                        <p className="text-sm text-gray-700 font-bold leading-normal break-words">{edu.school}</p>
+                        <p className="mt-2 text-sm font-medium text-gray-600 leading-snug break-words">{edu.field}</p>
+                        <p className="mt-2 text-sm font-semibold text-[#9A7D1F] leading-normal break-words">{edu.school}</p>
                         {educationKo(edu.school, edu.field, edu.degree, 'honorKo' in edu ? edu.honorKo : undefined) && (
                           <p className="mt-3 pt-3 border-t border-gray-100 text-[11px] md:text-xs text-gray-500 break-words">
                             {[schoolKo(edu.school), fieldKo(edu.field)].filter(Boolean).join(' ')}{' '}
@@ -846,7 +846,7 @@ export const MembersDirectorTemplate = () => {
                         <h4 className="text-sm md:text-base font-bold text-gray-900 leading-normal break-words">{emp.position}</h4>
                         {/* 기관 */}
                         {emp.organization && (
-                          <p className="mt-3 text-sm font-bold text-gray-700 leading-normal break-words">{emp.organization}</p>
+                          <p className="mt-3 text-sm font-semibold text-[#9A7D1F] leading-normal break-words">{emp.organization}</p>
                         )}
                         {/* 소속 */}
                         {emp.department && emp.organization !== 'EY Consulting' && (

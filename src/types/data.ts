@@ -75,6 +75,9 @@ export type Publication = {
     vancouver: string
     korean: string
   }
+  volume?: string | null
+  issue?: string | null
+  pages?: string | null
   doi?: string
   url?: string
   presentation_type?: 'oral' | 'poster'

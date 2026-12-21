@@ -32,6 +32,19 @@ const indexingLabel = (pub: Publication) =>
 // 필터용 색인 목록: 대표 색인(개수 기준) + 추가 색인 + 학술지별 Scopus 등재(indexing.json).
 // 개수는 대표 색인(indexing_group) 하나로만 세고, 필터는 이 목록 중 하나라도 맞으면 보여 준다.
 // 예) SCIE 학술지가 Scopus 에도 있으면 SCIE·Scopus 필터 모두에서 보인다. Scopus 등재 학회 발표는 Scopus 필터에서도 보인다.
+// Year headings and citations use the volume/issue year (the year publishers print in "cite this article").
+// published_date is when the version of record first appeared. When an article came out online in an earlier
+// year than its volume (e.g. online 2026-12, Vol. 115 (2027)), the badge says "Online" so the date and the year group agree.
+const isOnlineEarly = (pub: Publication) => !!pub.published_date && pub.published_date.slice(0, 4) !== String(pub.year)
+const pubDateTitle = (pub: Publication) =>
+  isOnlineEarly(pub) ? `First published online ${pub.published_date} · cited as ${pub.year}${pub.volume ? ` (Vol. ${pub.volume})` : ''}` : undefined
+const PubDate = ({ pub }: { pub: Publication }) => (
+  <>
+    {isOnlineEarly(pub) && <span className="mr-4 font-medium text-gray-500">Online</span>}
+    {pub.published_date}
+  </>
+)
+
 const EXTRA_INDEX_LABEL = { scopus: 'Scopus', kci: 'KCI' } as const
 const filterIndexes = (pub: Publication, ix: IndexingData | null): string[] => {
   const list = [pub.indexing_group, ...(pub.indexing_extra ?? [])].filter(Boolean)
@@ -1298,8 +1311,8 @@ export const PublicationsTemplate = () => {
                                     const subTitle = isKorean && pub.title_ko ? pub.title : pub.title_ko
                                     return (
                                       <>
-                                        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-12 mb-6 md:mb-8">
-                                          <h4 className="text-base md:text-md font-semibold text-gray-800 leading-snug flex-1 title-measure">
+                                        <div className="mb-6 md:mb-8">
+                                          <h4 className="text-base md:text-md font-semibold text-gray-800 leading-snug title-measure">
                                             {pub.awards !== undefined && pub.awards !== null && pub.awards > 0 && (
                                               <span className="relative inline-block mr-6 group">
                                                 <span className="cursor-help">🏆</span>
@@ -1325,10 +1338,6 @@ export const PublicationsTemplate = () => {
                                             )}
                                             {mainTitle}
                                           </h4>
-                                          {/* Date badge - top right on PC, unified style */}
-                                          <span className="hidden md:inline-flex date-badge">
-                                            {pub.published_date}
-                                          </span>
                                         </div>
                                         {subTitle && (
                                           <p className="text-sm text-gray-600 mb-6 md:mb-8 title-measure">{subTitle}</p>
@@ -1375,8 +1384,8 @@ export const PublicationsTemplate = () => {
                                     </>
                                   )}
                                   {/* Mobile: Date below venue */}
-                                  <p className="md:hidden mt-4 inline-flex self-start date-badge">
-                                    {pub.published_date}
+                                  <p className="md:hidden mt-4 inline-flex self-start date-badge" title={pubDateTitle(pub)}>
+                                    <PubDate pub={pub} />
                                   </p>
                                   {/* DOI below venue/date - refined design */}
                                   {pub.doi && (
@@ -1412,15 +1421,18 @@ export const PublicationsTemplate = () => {
                                   })()}
                                 </div>
 
-                                {/* Right: Cite button only - PC only */}
-                                <div className="hidden md:flex flex-col items-start md:items-end gap-8 md:gap-12 shrink-0">
+                                {/* Right rail (PC only): date + Cite in their own column, so no line of the body runs under them */}
+                                <div className="hidden md:flex flex-col items-stretch gap-8 shrink-0">
+                                  <span className="inline-flex date-badge" title={pubDateTitle(pub)}>
+                                    <PubDate pub={pub} />
+                                  </span>
                                   <button
                                     onClick={() => showModal({
                                       title: 'Citation Formats',
                                       maxWidth: '600px',
                                       children: <CitationModal citation={pub.citations} proceedings={pub.citations_proceedings} />
                                     })}
-                                    className="flex items-center gap-4 md:gap-6 px-10 md:px-12 py-4 md:py-6 bg-gray-50 border border-gray-100 rounded-lg text-[10px] md:text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-800 transition-colors"
+                                    className="flex items-center justify-center gap-4 md:gap-6 px-10 md:px-12 py-4 md:py-6 bg-gray-50 border border-gray-100 rounded-lg text-[10px] md:text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-800 transition-colors"
                                   >
                                     Cite
                                   </button>

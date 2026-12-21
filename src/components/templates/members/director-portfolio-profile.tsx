@@ -716,9 +716,9 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                           {/* Degree - Largest */}
                           <p className="text-sm md:text-base font-bold text-gray-900 leading-snug">{edu.degree.includes("(Ph.D.") ? <>{edu.degree.split(" (")[0]}<br className="md:hidden" /><span className="text-sm md:text-base text-gray-900 font-bold"> ({edu.degree.split(" (")[1]}</span></> : edu.degree}</p>
                           {/* Field - Department */}
-                          <p className="text-sm font-bold text-gray-600 leading-snug mt-2">{edu.field}</p>
+                          <p className="text-sm font-medium text-gray-600 leading-snug mt-2">{edu.field}</p>
                           {/* School */}
-                          <p className="text-sm text-gray-500 font-bold leading-snug">{edu.school}</p>
+                          <p className="mt-2 text-sm font-semibold text-[#9A7D1F] leading-snug">{edu.school}</p>
                         </div>
                       </div>
                       
@@ -1020,7 +1020,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                           }`}>{emp.period}</span>
                         </div>
                         <h4 className="text-sm md:text-base font-bold text-gray-900">{emp.position}</h4>
-                        {emp.organization && <p className="text-sm text-gray-500 font-bold leading-snug break-words">{emp.organization}</p>}
+                        {emp.organization && <p className="mt-2 text-sm font-semibold text-[#9A7D1F] leading-snug break-words">{emp.organization}</p>}
                         {emp.department && emp.department.includes(',') ? (
                           <>
                             <p className="text-sm font-medium text-gray-600 break-words">{emp.department.split(',')[0].trim()}</p>

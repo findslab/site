@@ -131,6 +131,22 @@ for (const w of WIDTHS) {
         if (a && a !== document.body) { const ar = a.getBoundingClientRect(); if (rc.right > ar.right + 1 || rc.left < ar.left - 1) out.push({ cat: 'layout-spill', key: cls, cls, t: text.slice(0, 16) }); }
         if (text.length <= 30 && !/\s/.test(text)) { for (const n of el.childNodes) { if (n.nodeType !== 3 || !n.textContent.trim()) continue; const r2 = document.createRange(); r2.selectNodeContents(n); const tops = new Set([...r2.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top))); if (tops.size > 1) out.push({ cat: 'layout-word-break', key: cls, cls, t: text.slice(0, 16) }); } }
       }
+      // 5b) right rail (date badge / small button pinned to a wide card's right side): no body line may run under it
+      if (bp !== 'mobile') {
+        const cardOf = (el) => { let a = el.parentElement; while (a && a !== document.body) { const s = getComputedStyle(a); if (parseFloat(s.borderTopLeftRadius) > 4 && (parseFloat(s.borderLeftWidth) > 0 || toRGBA(s.backgroundColor)[3] > 0)) return a; a = a.parentElement; } return null; };
+        for (const rl of document.querySelectorAll('.date-badge, button, [class*="rounded-full"]')) {
+          if (rl.offsetParent === null || rl.closest('header, nav, footer, [role=dialog]')) continue;
+          const rc = rl.getBoundingClientRect(); if (rc.width < 20 || rc.width > 240 || rc.height > 48) continue;
+          const card = cardOf(rl); if (!card) continue; const cr = card.getBoundingClientRect();
+          if (cr.width < 500 || rc.left < cr.left + cr.width * 0.55) continue;
+          const tw = document.createTreeWalker(card, NodeFilter.SHOW_TEXT); let t;
+          while ((t = tw.nextNode())) {
+            const pe = t.parentElement; if (!t.textContent.trim() || rl.contains(pe) || pe.offsetParent === null || pe.closest('button, .date-badge')) continue;
+            const rg = document.createRange(); rg.selectNodeContents(t);
+            if ([...rg.getClientRects()].some((lr) => lr.width >= 1 && lr.top >= rc.top - 2 && lr.top <= rc.bottom + 260 && lr.right > rc.left + 2 && lr.left < rc.right - 2)) { out.push({ cat: 'layout-rail-intrusion', key: (pe.getAttribute('class') || '').slice(0, 60), cls: (pe.getAttribute('class') || '').slice(0, 60), t: t.textContent.trim().slice(0, 16) }); break; }
+          }
+        }
+      }
       if (document.documentElement.scrollWidth > window.innerWidth) out.push({ cat: 'layout-h-overflow', key: 'page', cls: '', t: '+' + (document.documentElement.scrollWidth - window.innerWidth) + 'px' });
       return out;
     }, { PALETTE, LIGHT_TEXT, SCALE, MIN, bp });

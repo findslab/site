@@ -308,7 +308,7 @@ def main():
             del p['citations_proceedings']
     print(f'conference citations changed: {changed}')
     if '--write' in args:
-        PUBS.write_text(json.dumps(pubs, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        PUBS.write_text(json.dumps(pubs, ensure_ascii=False, indent=4) + '\n', encoding='utf-8')
     if '--check' in args and changed:
         sys.exit(1)
 

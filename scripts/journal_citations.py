@@ -145,7 +145,7 @@ def main():
             p['citations'] = new
     print(f'journal citations changed: {changed}')
     if '--write' in sys.argv:
-        PUBS.write_text(json.dumps(pubs, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        PUBS.write_text(json.dumps(pubs, ensure_ascii=False, indent=4) + '\n', encoding='utf-8')
     if '--check' in sys.argv and changed:
         sys.exit(1)
 
