@@ -672,7 +672,7 @@ export const ProjectsTemplate = () => {
                                   <div className="flex items-center gap-8">
                                     {/* Type | Role Label */}
                                     <span className="text-[10px] md:text-[11px] font-bold tracking-wide text-white">
-                                      {config?.label || project.type} Project
+                                      {config?.label || project.type}
                                     </span>
                                   </div>
                                   {/* Right side: Status badge */}
@@ -710,7 +710,7 @@ export const ProjectsTemplate = () => {
                                         project.type === 'academic' ? 'bg-[#E8889C]' : 'bg-gray-300'
                                       }`}>
                                         <span className="inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold tracking-wide text-white">
-                                          {config?.label || project.type} Project
+                                          {config?.label || project.type}
                                         </span>
                                       </div>
                                     </div>

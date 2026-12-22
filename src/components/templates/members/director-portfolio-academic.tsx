@@ -1952,7 +1952,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                                     <span className={`text-[10px] md:text-[11px] font-bold tracking-wide ${
                                       'text-white'
                                     }`}>
-                                      {typeLabels[project.type]} Project
+                                      {typeLabels[project.type]}
                                     </span>
                                     <span className={`w-px h-12 ${'bg-white/50'}`} />
                                     <span className={`text-[10px] md:text-[11px] font-bold tracking-wide ${

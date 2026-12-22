@@ -8,6 +8,7 @@ import { Music, Play, Pause, X, Home as HomeIcon, SkipBack, SkipForward, Minimiz
 import { useMusicPlayerStore } from '@/store/musicPlayer'
 import { useStoreLayout, useStoreLayoutValue } from '@/store/layout'
 import { RouteErrorBoundary } from '@/components/atoms/route-error-boundary'
+import { useSecretCombo } from '@/hooks/useSecretCombo'
 
 const Home = lazy(() => import('../home').then((module) => ({ default: module.Home })));
 const Publications = lazy(() => import('../publications').then((module) => ({ default: module.Publications })));
@@ -70,7 +71,6 @@ const GlobalMusicPlayer = memo(() => {
   const [showQueue, setShowQueue] = useState(false)
   const { toggleDevMode } = useStoreLayout()
   const { devMode } = useStoreLayoutValue()
-  const keysPressed = useRef<Set<string>>(new Set())
   const queueRef = useRef<HTMLDivElement>(null)
   const location = useLocation()
 
@@ -218,21 +218,11 @@ const GlobalMusicPlayer = memo(() => {
     }
   }, [isPortfolioPage, isPlaying, setIsPlaying])
 
-  // Ctrl+J+L secret combo to toggle playlist
-  useEffect(() => {
-    const onDown = (e: KeyboardEvent) => {
-      keysPressed.current.add(e.key.toLowerCase())
-      if (keysPressed.current.has('j') && keysPressed.current.has('l')) {
-        e.preventDefault()
-        toggleDevMode()
-        setIsHidden(false)
-      }
-    }
-    const onUp = (e: KeyboardEvent) => { keysPressed.current.delete(e.key.toLowerCase()) }
-    window.addEventListener('keydown', onDown)
-    window.addEventListener('keyup', onUp)
-    return () => { window.removeEventListener('keydown', onDown); window.removeEventListener('keyup', onUp) }
-  }, [])
+  // Secret toggle for the playlist: J+L on PC, "jlischoi14" typed into a text field on mobile
+  useSecretCombo(() => {
+    toggleDevMode()
+    setIsHidden(false)
+  })
 
   const handleHidePlayer = () => {
     if (playerRef.current) playerRef.current.pauseVideo()

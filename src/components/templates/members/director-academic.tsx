@@ -1837,7 +1837,7 @@ export const MembersDirectorAcademicTemplate = () => {
                                     <span className={`text-[10px] md:text-[11px] font-bold tracking-wide ${
                                       project.type === 'institution' ? 'text-white' : 'text-white'
                                     }`}>
-                                      {typeLabels[project.type]} Project
+                                      {typeLabels[project.type]}
                                     </span>
                                     <span className={`w-px h-12 ${project.type === 'institution' ? 'bg-white/50' : 'bg-white/50'}`} />
                                     <span className={`text-[10px] md:text-[11px] font-bold tracking-wide ${

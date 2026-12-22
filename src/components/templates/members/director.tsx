@@ -87,6 +87,7 @@ import logoKorea from '@/assets/images/logos/korea.png'
 import logoWorldquant from '@/assets/images/logos/worldquant.jpg'
 import logoEy from '@/assets/images/logos/ey.png'
 import logoJl from '@/assets/images/logos/jl.png'
+import { useStoreLayoutValue } from '@/store/layout'
 
 // 학교명 영문 → 국문
 const schoolKo = (s: string) => {
@@ -206,23 +207,8 @@ const employment = [
 
 export const MembersDirectorTemplate = () => {
   const [emailCopied, setEmailCopied] = useState(false)
-  const [devMode, setDevMode] = useState(false)
-  const devKeysRef = useRef<Set<string>>(new Set())
-
-  // J+L secret combo to show portfolio link
-  useEffect(() => {
-    const onDown = (e: KeyboardEvent) => {
-      devKeysRef.current.add(e.key.toLowerCase())
-      if (devKeysRef.current.has('j') && devKeysRef.current.has('l')) {
-        e.preventDefault()
-        setDevMode(prev => !prev)
-      }
-    }
-    const onUp = (e: KeyboardEvent) => { devKeysRef.current.delete(e.key.toLowerCase()) }
-    window.addEventListener('keydown', onDown)
-    window.addEventListener('keyup', onUp)
-    return () => { window.removeEventListener('keydown', onDown); window.removeEventListener('keyup', onUp) }
-  }, [])
+  // Portfolio link shows in dev mode (app-wide toggle: J+L on PC, "jlischoi14" typed into a text field on mobile)
+  const { devMode } = useStoreLayoutValue()
   const [projects, setProjects] = useState<Project[]>([])
   const [lectures, setLectures] = useState<Lecture[]>([])
   const [projectSearchTerm, setProjectSearchTerm] = useState('')
