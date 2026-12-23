@@ -1,7 +1,8 @@
 {
     "id": "khw1-undergrad",
     "name": {
-        "ko": "고현우"
+        "ko": "고현우",
+        "en": "Hyunwoo Ko"
     },
     "degree": "undergrad",
     "role": {

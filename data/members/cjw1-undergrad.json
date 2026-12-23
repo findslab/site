@@ -1,7 +1,8 @@
 {
     "id": "cjw1-undergrad",
     "name": {
-        "ko": "최진우"
+        "ko": "최진우",
+        "en": "Jeenu Choi"
     },
     "degree": "undergrad",
     "role": {

@@ -1,7 +1,8 @@
 {
     "id": "lsi1-undergrad",
     "name": {
-        "ko": "이수인"
+        "ko": "이수인",
+        "en": "Suin Lee"
     },
     "degree": "undergrad",
     "role": {

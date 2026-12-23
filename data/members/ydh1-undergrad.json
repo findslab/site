@@ -1,7 +1,8 @@
 {
     "id": "ydh1-undergrad",
     "name": {
-        "ko": "양동훈"
+        "ko": "양동훈",
+        "en": "Donghoon Yang"
     },
     "degree": "undergrad",
     "role": {

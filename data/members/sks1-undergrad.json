@@ -1,7 +1,8 @@
 {
     "id": "sks1-undergrad",
     "name": {
-        "ko": "신경수"
+        "ko": "신경수",
+        "en": "Kyeong Soo Shin"
     },
     "degree": "undergrad",
     "role": {

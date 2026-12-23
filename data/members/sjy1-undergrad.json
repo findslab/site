@@ -1,7 +1,8 @@
 {
     "id": "sjy1-undergrad",
     "name": {
-        "ko": "신정윤"
+        "ko": "신정윤",
+        "en": "Jeongyun Shin"
     },
     "degree": "undergrad",
     "role": {

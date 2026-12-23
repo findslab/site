@@ -1,7 +1,8 @@
 {
     "id": "cyh1-undergrad",
     "name": {
-        "ko": "최용환"
+        "ko": "최용환",
+        "en": "Yonghwan Choi"
     },
     "degree": "undergrad",
     "role": {
@@ -10,7 +11,7 @@
     },
     "status": "alumni",
     "avatar": "/website/images/members/CYH-1.webp",
-    "cohort": "2nd Cohort (2026 Summer)",
+    "cohort": "2nd Cohort (2026 Spring – Fall)",
     "period": {
         "start": "2026-05-01",
         "end": "2026-11-30"

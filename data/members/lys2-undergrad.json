@@ -1,7 +1,8 @@
 {
     "id": "lys2-undergrad",
     "name": {
-        "ko": "이요셉"
+        "ko": "이요셉",
+        "en": "Yosep Lee"
     },
     "degree": "undergrad",
     "role": {
@@ -10,7 +11,7 @@
     },
     "status": "alumni",
     "avatar": "/website/images/members/LYS-2.webp",
-    "cohort": "2nd Cohort (2026 Summer)",
+    "cohort": "2nd Cohort (2026 Spring – Fall)",
     "period": {
         "start": "2026-05-01",
         "end": "2026-11-30"

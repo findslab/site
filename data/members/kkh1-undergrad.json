@@ -1,7 +1,8 @@
 {
     "id": "kkh1-undergrad",
     "name": {
-        "ko": "김강현"
+        "ko": "김강현",
+        "en": "Kang Hyun Kim"
     },
     "degree": "undergrad",
     "role": {

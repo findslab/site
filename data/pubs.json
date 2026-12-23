@@ -12407,20 +12407,20 @@
         ],
         "venue": "Journal of the Korean Operations Research and Management Science Society",
         "venue_ko": "한국경영과학회지",
-        "volume": "",
-        "issue": "",
+        "volume": "51",
+        "issue": "4",
         "pages": "",
         "doi": "",
         "language": "Korean",
         "awards": 0,
         "citations": {
-            "apa": "정하원, 방채원, 오지원, 황예은, 최인수. (2026). 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. <em>한국경영과학회지</em>.",
-            "mla": "정하원, 방채원, 오지원, 황예은, 최인수. \"환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가.\" <em>한국경영과학회지</em>, 2026.",
-            "chicago": "정하원, 방채원, 오지원, 황예은, 최인수. \"환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가.\" <em>한국경영과학회지</em> (2026).",
-            "harvard": "정하원, 방채원, 오지원, 황예은 & 최인수 (2026) '환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가', <em>한국경영과학회지</em>.",
-            "vancouver": "Joung H, Bang C, Oh J, Hwang Y, Choi I. 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. 한국경영과학회지. 2026.",
-            "korean": "정하원, 방채원, 오지원, 황예은, 최인수. (2026). 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. 한국경영과학회지.",
-            "bibtex": "@article{joung2026crisis,\n  title = {{Crisis-Period Yield Curve Transmission of Exchange Rate Volatility and Recession Predictability Under Label Confirmation Timing}},\n  author = {Joung, H. and Bang, C. and Oh, J. and Hwang, Y. and Choi, I.},\n  journal = {Journal of the Korean Operations Research and Management Science Society},\n  year = {2026},\n}"
+            "apa": "정하원, 방채원, 오지원, 황예은, 최인수. (2026). 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. <em>한국경영과학회지</em>, <em>51</em>(4).",
+            "mla": "정하원, 방채원, 오지원, 황예은, 최인수. \"환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가.\" <em>한국경영과학회지</em>, vol. 51, no. 4, 2026.",
+            "chicago": "정하원, 방채원, 오지원, 황예은, 최인수. \"환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가.\" <em>한국경영과학회지</em> 51, no. 4 (2026).",
+            "harvard": "정하원, 방채원, 오지원, 황예은 & 최인수 (2026) '환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가', <em>한국경영과학회지</em>, 51(4).",
+            "vancouver": "Joung H, Bang C, Oh J, Hwang Y, Choi I. 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. 한국경영과학회지. 2026;51(4).",
+            "korean": "정하원, 방채원, 오지원, 황예은, 최인수. (2026). 환율변동성의 위기 국면 수익률곡선 전달과 라벨 확정 시점을 반영한 경기 수축 예측력 평가. 한국경영과학회지, 51(4).",
+            "bibtex": "@article{joung2026crisis,\n  title = {{Crisis-Period Yield Curve Transmission of Exchange Rate Volatility and Recession Predictability Under Label Confirmation Timing}},\n  author = {Joung, H. and Bang, C. and Oh, J. and Hwang, Y. and Choi, I.},\n  journal = {Journal of the Korean Operations Research and Management Science Society},\n  volume = {51},\n  number = {4},\n  year = {2026},\n}"
         }
     },
     {

@@ -1,7 +1,8 @@
 {
     "id": "kyh1-undergrad",
     "name": {
-        "ko": "김연후"
+        "ko": "김연후",
+        "en": "Yeonhu Kim"
     },
     "degree": "undergrad",
     "role": {

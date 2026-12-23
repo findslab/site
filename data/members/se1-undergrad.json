@@ -1,7 +1,8 @@
 {
     "id": "se1-undergrad",
     "name": {
-        "ko": "심은"
+        "ko": "심은",
+        "en": "Eun Shim"
     },
     "degree": "undergrad",
     "role": {

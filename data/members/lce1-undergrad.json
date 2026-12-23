@@ -1,7 +1,8 @@
 {
     "id": "lce1-undergrad",
     "name": {
-        "ko": "이채은"
+        "ko": "이채은",
+        "en": "Chae-Eun Lee"
     },
     "degree": "undergrad",
     "role": {

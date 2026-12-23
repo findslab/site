@@ -1,7 +1,8 @@
 {
     "id": "lys1-undergrad",
     "name": {
-        "ko": "이유섭"
+        "ko": "이유섭",
+        "en": "Yuseop Lee"
     },
     "degree": "undergrad",
     "role": {

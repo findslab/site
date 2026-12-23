@@ -1,7 +1,8 @@
 {
     "id": "kdi1-undergrad",
     "name": {
-        "ko": "김다인"
+        "ko": "김다인",
+        "en": "Dain Kim"
     },
     "degree": "undergrad",
     "role": {

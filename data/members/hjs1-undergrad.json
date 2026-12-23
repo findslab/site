@@ -1,7 +1,8 @@
 {
     "id": "hjs1-undergrad",
     "name": {
-        "ko": "하승민"
+        "ko": "하승민",
+        "en": "Seung-Min Ha"
     },
     "degree": "undergrad",
     "role": {
