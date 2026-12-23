@@ -1,7 +1,8 @@
 {
     "id": "sks2-undergrad",
     "name": {
-        "ko": "신경수"
+        "ko": "신경수",
+        "en": "Kyeong Soo Shin"
     },
     "degree": "undergrad",
     "role": {
@@ -10,7 +11,7 @@
     },
     "status": "alumni",
     "avatar": "/website/images/members/SKS-2.webp",
-    "cohort": "1st Cohort (2025 Winter), 2nd Cohort (2026 Summer)",
+    "cohort": "1st Cohort (2025 Winter), 2nd Cohort (2026 Spring – Fall)",
     "period": {
         "start": "2026-05-01",
         "end": "2026-11-30"

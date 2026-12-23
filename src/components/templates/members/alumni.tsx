@@ -3,9 +3,10 @@ import CountUp from '@/components/common/CountUp'
 import {Link} from 'react-router-dom'
 import EmptyNote from '@/components/atoms/empty-note'
 import {SHOW_STUDENT_PHOTOS, SHOW_ALUMNI_POST_POSITION} from '@/data/member-display'
-import {Home, GraduationCap, Building2, ChevronDown, ChevronUp, FileText, ExternalLink, BookOpen, Lightbulb, Users, ArrowUpDown, ArrowUp, ArrowDown} from 'lucide-react'
+import {Home, GraduationCap, Building2, ChevronDown, ChevronUp, FileText, ExternalLink, BookOpen, Lightbulb, Users, ArrowUpDown, ArrowUp, ArrowDown, Handshake} from 'lucide-react'
 import bannerAlumni from '@/assets/images/banner/alumni.webp'
 import bannerAlumniM from '@/assets/images/banner/alumni-m.webp'
+import { keepDotGroup } from '@/utils/typography'
 
 // Get initials from English name (Korean style: "First-Name Last" → "LFN")
 const getInitialsFromEnglishName = (nameEn?: string): string => {
@@ -96,6 +97,8 @@ type AlumniData = {
   graduateAlumni: AlumniMember[]
   undergradAlumni: AlumniMember[]
   sinceDate: string
+  // 기수에 붙이는 한 줄 설명 (예: 2기 = 경희대 멘토링 프로그램 병행). 기수 머리줄에 칩으로 보인다.
+  cohortNotes?: Record<string, { en: string; ko?: string }>
 }
 
 const degreeOrder: Record<string, number> = {
@@ -278,7 +281,7 @@ export const MembersAlumniTemplate = () => {
       <span className="inline-block align-middle text-sm leading-snug">
         <span className="font-bold text-gray-900">{edu.school}</span>
         {' '}
-        <span className="font-semibold text-gray-700">{edu.dept}</span>
+        <span className="font-semibold text-gray-700">{keepDotGroup(edu.dept)}</span>
       </span>
     )
   }
@@ -938,12 +941,24 @@ export const MembersAlumniTemplate = () => {
                             aria-expanded={isOpen}
                             className="w-full flex items-center justify-between px-20 md:px-24 py-16 md:py-20 transition-colors fbar fbar-past"
                           >
-                            <div className="flex items-center gap-12 md:gap-[16px] flex-wrap">
+                            <div className="flex flex-col items-start gap-10 md:flex-row md:items-center md:gap-[16px] md:flex-wrap text-left">
                               <span className="text-lg md:text-[21px] font-bold text-gray-800">{cohort.title}</span>
-                              <span className="inline-flex px-10 md:px-12 py-4 md:py-5 bg-white rounded-full text-[10px] md:text-xs font-medium shadow-sm">
-                                {cohort.season && (<><span className="text-gray-500">{cohort.season}</span><span className="text-gray-300">&nbsp;·&nbsp;</span></>)}
-                                <span className="font-bold" style={{color: '#C41E3A'}}>{cohort.members.length}</span>
-                                <span className="text-gray-500">&nbsp;{pluralize(cohort.members.length, 'Researcher', 'Researchers')}</span>
+                              {/* 모바일은 기수 이름 아래 줄에 칩을 모아 둔다(기수마다 줄 수가 달라지지 않게) */}
+                              <span className="flex flex-wrap items-center gap-6 md:gap-8">
+                                <span className="inline-flex px-10 md:px-12 py-4 md:py-5 bg-white rounded-full text-[10px] md:text-xs font-medium shadow-sm">
+                                  {cohort.season && (<><span className="text-gray-500">{cohort.season}</span><span className="text-gray-300">&nbsp;·&nbsp;</span></>)}
+                                  <span className="font-bold" style={{color: '#C41E3A'}}>{cohort.members.length}</span>
+                                  <span className="text-gray-500">&nbsp;{pluralize(cohort.members.length, 'Researcher', 'Researchers')}</span>
+                                </span>
+                                {data?.cohortNotes?.[cohort.key] && (
+                                  <span
+                                    title={data.cohortNotes[cohort.key].ko}
+                                    className="inline-flex items-center gap-6 px-10 md:px-12 py-4 md:py-5 bg-white rounded-full text-[10px] md:text-xs font-medium text-gray-600 shadow-sm"
+                                  >
+                                    <Handshake className="size-12 md:size-[14px] shrink-0" style={{color: '#C41E3A'}} />
+                                    {data.cohortNotes[cohort.key].en}
+                                  </span>
+                                )}
                               </span>
                             </div>
                             {isOpen ? (

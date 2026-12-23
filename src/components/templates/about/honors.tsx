@@ -8,6 +8,7 @@ import type { HonorsData, HonorItem } from '@/types/data'
 // Image Imports
 import bannerHonors from '@/assets/images/banner/honors.webp'
 import bannerHonorsM from '@/assets/images/banner/honors-m.webp'
+import { keepDotGroup } from '@/utils/typography'
 
 // Format date from "Dec 5" to "MM-DD" format, or handle date ranges
 const formatDate = (dateStr: string, year?: string): string => {
@@ -469,16 +470,16 @@ export const AboutHonorsTemplate = () => {
                             {/* Title with date badge at top-right on PC */}
                             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-12 mb-4 md:mb-[4px]">
                               <h4 className="text-base md:text-md font-semibold text-gray-800 flex-1">
-                                {item.title}
+                                {keepDotGroup(item.title)}
                               </h4>
                               {/* Date badge - top right on PC, same style as Publications */}
                               <span className="hidden md:inline-flex date-badge">
                                 {item.date.includes('–') && item.date.match(/^\d{4}/) ? formatDate(item.date) : `${year}-${formatDate(item.date)}`}
                               </span>
                             </div>
-                            <p className="text-sm md:text-base text-gray-600 mb-4 md:mb-[4px]">{item.event}</p>
+                            {item.event && item.event !== item.title && <p className="text-sm md:text-base text-gray-600 mb-4 md:mb-[4px]">{keepDotGroup(item.event)}</p>}
                             {/* Organization */}
-                            <p className="text-sm text-gray-500 font-bold mb-4">{item.organization}</p>
+                            <p className="text-sm text-gray-500 font-bold mb-4">{keepDotGroup(item.organization)}</p>
                             {/* Mobile: Date below organization */}
                             <p className="md:hidden mb-4 inline-flex self-start date-badge">
                               {item.date.includes('–') && item.date.match(/^\d{4}/) ? formatDate(item.date) : `${year}-${formatDate(item.date)}`}
@@ -498,7 +499,7 @@ export const AboutHonorsTemplate = () => {
                                         : winner.level === 'lab_intern'
                                         ? 'bg-[#E8889C]/15 text-[#E8889C]'
                                         : winner.level === 'mentee'
-                                        ? 'bg-[#D6A076]/18 text-[#D6A076]'
+                                        ? 'ink-keep bg-[#FFE4E9] text-[#C41E3A]'
                                         : winner.level === 'former_mentee'
                                         ? 'ink-keep bg-[#FFE4E9]/60 text-[#C41E3A]/75'
                                         : 'bg-gray-100 text-gray-700'

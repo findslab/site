@@ -56,3 +56,11 @@ export const formatDate = ({source, showTime}: props) => {
 
   return showTime ? [date, time].join(' ') : date;
 }
+
+// Academic-service lists show periods as YYYY-MM only (the data keeps full dates).
+// A range such as "2021-06-01 – 2021-08-31" is shown by its start month.
+export const toYearMonth = (dateStr?: string) => {
+  if (!dateStr) return ''
+  if (dateStr.includes(' – ')) return dateStr.split(' – ')[0].slice(0, 7)
+  return dateStr.slice(0, 7)
+}

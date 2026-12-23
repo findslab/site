@@ -8,6 +8,7 @@ python3 scripts/check_members.py
   - avatar 지정 여부와 public/images/members/<avatar>.webp 존재
     (avatar 가 없으면 영문 이름 이니셜로 사진을 찾으므로 다른 사람 사진이 뜰 수 있다)
   - 영문 이름(nameEn)이 authors.json 의 영문 표기와 같은지
+  - 멤버 파일(members/*.json)의 영문 이름(name.en)이 alumni.json 의 nameEn 과 같은지 (없으면 상세 페이지 제목이 한글로 나온다)
   - 멤버 파일(members/*.json)과 상태 일치: alumni.json 에 있는데 active/removed 이거나, 그 반대
   - 같은 avatar 를 두 사람이 쓰는지
 """
@@ -52,6 +53,9 @@ for a in alumni:
         seen[av] = n
     if n in en and a.get("nameEn") not in en[n]:
         errs.append(f"{n}: 영문 이름 {a.get('nameEn')} ≠ authors.json {sorted(en[n])}")
+    for m in members.get(n, []):
+        if m["name"].get("en") != a.get("nameEn"):
+            errs.append(f"{n}: 멤버 파일 {m.get('id')} 의 영문 이름 {m['name'].get('en')} ≠ alumni.json {a.get('nameEn')}")
     st = {m["status"] for m in members.get(n, [])}
     if st & {"active", "removed"}:
         errs.append(f"{n}: alumni.json 에 있는데 멤버 상태 {sorted(st)}")

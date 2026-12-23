@@ -1,7 +1,8 @@
 {
     "id": "kbo1-undergrad",
     "name": {
-        "ko": "강병오"
+        "ko": "강병오",
+        "en": "Byungoh Kang"
     },
     "degree": "undergrad",
     "role": {

@@ -121,6 +121,8 @@ import logoFba from '@/assets/images/logos/fba.png'
 import logoDading from '@/assets/images/logos/dading.png'
 import logoDam from '@/assets/images/logos/dam.png'
 import {ClubCards} from './director-club-cards'
+import { maxCardShift } from '@/utils/stickyCard'
+import { keepDotGroup } from '@/utils/typography'
 
 const education = [
   {
@@ -762,9 +764,9 @@ const CollaborationNetwork = memo(() => {
   return (
     <div className="bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-sm">
       {/* Header */}
-      <div className="bg-gray-50/50 px-16 md:px-32 py-16 md:py-20 flex flex-col md:flex-row items-start md:items-center justify-between border-b border-gray-100 gap-12 md:gap-0">
-        {/* Co-work Rate Threshold Slider */}
-        <div className="flex items-center gap-8 md:gap-12 w-full md:w-auto">
+      <div className="bg-gray-50/50 px-16 md:px-32 py-16 md:py-20 flex flex-col xl:flex-row items-start xl:items-center justify-between border-b border-gray-100 gap-12 xl:gap-0">
+        {/* Co-work Rate Threshold Slider (1280px 미만은 프로필 카드 옆 칸이 좁아 두 줄로 쌓는다) */}
+        <div className="flex items-center gap-8 md:gap-12 w-full xl:w-auto">
           <span className="text-[10px] md:text-xs text-gray-500 font-medium whitespace-nowrap">Co-work Rate ≥</span>
           <input
             type="range"
@@ -776,8 +778,8 @@ const CollaborationNetwork = memo(() => {
           />
           <span className="text-[10px] md:text-xs font-bold text-primary w-28">{coworkRateThreshold}%</span>
         </div>
-        <div className="flex items-center gap-8">
-          <span className="text-[10px] md:text-xs text-gray-500 font-medium mr-8 md:mr-12">
+        <div className="flex items-center gap-8 w-full xl:w-auto">
+          <span className="text-[10px] md:text-xs text-gray-500 font-medium mr-auto xl:mr-12 whitespace-nowrap">
             {nodes.length} Collaborators · {links.length} Connections
           </span>
           <button
@@ -1178,14 +1180,14 @@ export const MembersDirectorActivitiesTemplate = () => {
       const card = profileCardRef.current
       const sectionRect = section.getBoundingClientRect()
       const cardHeight = card.offsetHeight
-      const navHeight = 16
+      const navHeight = 32 // 세 탭(Profile·Academics·Activities)이 같은 높이에 카드를 고정한다
       const bottomPadding = 32
       
       if (sectionRect.top <= navHeight) {
         if (sectionRect.bottom <= cardHeight + navHeight + bottomPadding) {
-          setProfileTop(sectionRect.bottom - cardHeight - bottomPadding - sectionRect.top)
+          setProfileTop(maxCardShift(card))
         } else {
-          setProfileTop(navHeight - sectionRect.top)
+          setProfileTop(Math.min(navHeight - sectionRect.top, maxCardShift(card)))
         }
       } else {
         setProfileTop(0)
@@ -1594,9 +1596,9 @@ export const MembersDirectorActivitiesTemplate = () => {
                                   </div>
                                   <div className="flex-1 min-w-0 flex flex-col md:flex-row md:items-start md:justify-between gap-8 md:gap-16">
                                     <div className="flex-1 min-w-0 break-words">
-                                      <h4 className="text-sm md:text-base font-bold text-gray-800 mb-4">{item.title}</h4>
-                                      <p className="text-sm text-gray-600 font-medium mb-4">{item.event}</p>
-                                      <p className="text-sm text-gray-500 font-medium">{item.organization}</p>
+                                      <h4 className="text-sm md:text-base font-bold text-gray-800 mb-4">{keepDotGroup(item.title)}</h4>
+                                      {item.event && item.event !== item.title && <p className="text-sm text-gray-600 font-medium mb-4">{keepDotGroup(item.event)}</p>}
+                                      <p className="text-sm text-gray-500 font-medium">{keepDotGroup(item.organization)}</p>
                                       <p className="md:hidden mt-4 inline-flex self-start date-badge">{isDateRange(item.date) ? formatHonorDate(item.date) : `${year}-${formatHonorDate(item.date)}`}</p>
                                     </div>
                                     <span className="hidden md:inline-flex date-badge">

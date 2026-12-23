@@ -1,7 +1,8 @@
 {
     "id": "lsy1-undergrad",
     "name": {
-        "ko": "임소영"
+        "ko": "임소영",
+        "en": "Soyeong Lim"
     },
     "degree": "undergrad",
     "role": {
@@ -10,7 +11,7 @@
     },
     "status": "alumni",
     "avatar": "/website/images/members/LSY-1.webp",
-    "cohort": "1st Cohort (2025 Winter), 2nd Cohort (2026 Summer)",
+    "cohort": "1st Cohort (2025 Winter), 2nd Cohort (2026 Spring – Fall)",
     "period": {
         "start": "2025-12-22",
         "end": "2026-11-30"
@@ -27,11 +28,11 @@
         "projects": [
             {
                 "ko": "",
-                "en": "Dynamic Risk Budgeting via Large Language Models: A Context-Aware Framework for Adaptive Portfolio Allocation"
+                "en": "Metric-Based Technical Indicators for Yield Forecasting"
             },
             {
                 "ko": "",
-                "en": "Metric-Based Technical Indicators for Yield Forecasting"
+                "en": "Dynamic Risk Budgeting via Large Language Models: A Context-Aware Framework for Adaptive Portfolio Allocation"
             }
         ]
     },

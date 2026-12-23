@@ -250,8 +250,8 @@ pnpm run preview
 | (이름이 최인수) | 최인수 교수 | Gold |
 | `doctoral` / `master` | 수상 당시 연구실 박사·석사과정 | Honey / Amber |
 | `lab_intern` | 수상 당시 연구실 학부연구생(랩인턴) | Rose (분홍) |
-| `mentee` | 수상 **연도에** 멘토링에 참여 중인 멘티 (`mentees.json`의 `participationYears`에 그 해가 있음) | Coral |
-| `former_mentee` | 예전에 멘티였지만 수상 연도에는 멘티가 아닌 경우 (참여 연도가 모두 수상 연도보다 앞섬) | 연한 분홍 (Rose보다 한 단계 약하게) |
+| `mentee` | 수상 **연도에** 멘토링에 참여 중인 멘티 (`mentees.json`의 `participationYears`에 그 해가 있음) | Ruby 글씨 · Blush 배경 (분홍 계열, 교수님 Gold와 구분) |
+| `former_mentee` | 예전에 멘티였지만 수상 연도에는 멘티가 아닌 경우 (참여 연도가 모두 수상 연도보다 앞섬) | 연한 분홍 (`mentee`보다 한 단계 약하게) |
 | `phd` · `ms` · `bs` · `undergrad` 등 그 밖 | 지도·멘토링 관계가 없는 공동 수상자 | 회색 배경 · 검은 글씨 |
 
 예: 2026-05-15 한국데이터정보과학회 장려상 — 임소영·이태경 `lab_intern`(분홍), 안형민(2025 멘티)·김가연(2021–2022 멘티) `former_mentee`(연한 분홍), 임성훈 `undergrad`(검은 글씨).
@@ -298,6 +298,7 @@ python3 scripts/update_scholar.py 붙여넣은파일.txt --date 2026-10-22
 - `nameEn`: `authors.json` 의 영문 표기와 같게 쓴다.
 - `projects`: 비어 있으면 행이 펼쳐지지 않는다.
 - 과제명은 모두 영어로 쓴다. 과제가 학술지 논문으로 출판(게재 확정 포함)되면 그 논문의 공식 영문 제목으로 바꾼다(KCI 논문도 `pubs.json`의 영문 `title`). 멤버 파일의 `research.project`도 같이 맞춘다.
+- 멤버 파일(`members/<id>.json`)의 `name.en`은 `alumni.json`의 `nameEn`과 같게 둔다(없으면 상세 페이지 제목이 한글로 나온다. `check_members.py`가 검사). 과제 순서도 기수 순으로 맞춘다.
 - 여러 기수에 참여했으면 `projectCohorts`에 과제별 기수를 과제와 같은 순서로 적는다(예: `["1기", "2기"]`).
 
 수정한 뒤에는 `python3 scripts/check_members.py` 를 돌린다.
@@ -327,6 +328,8 @@ attachments:          # 공지 첨부파일 (선택, 파일은 같은 폴더에)
 
 본문 내용 (Markdown 문법 지원: 굵게, 목록·중첩 목록, 인용, `코드`, 링크)
 ```
+
+   수상 뉴스 제목은 "연도 + 행사명 + 상 이름 + 수상" 형식으로 쓰고 앞에 "최인수 교수,"를 붙이지 않습니다(예: `2026 한국경영학회 융합학술대회 최우수논문상 수상`). 수상자는 요약(excerpt)과 본문 첫 문장에 적습니다. 날짜는 `honors.json`의 수상일과 같게 합니다.
 
 3. `index.json`에 파일명 추가:
 ```json
@@ -527,7 +530,7 @@ npm i -D playwright                   # 처음 한 번
 pnpm run audit:design                 # 또는 node scripts/design_audit.mjs <주소>
 ```
 
-19개 페이지와 구성원 상세 페이지 2개를 360 · 390 · 768 · 1024 · 1440px에서 렌더링하고 14개 항목을 확인합니다. 모두 통과하면 `ALL CHECKS PASSED`가 나오고 종료 코드 0을 돌려줍니다.
+19개 페이지와 구성원 상세 페이지 2개를 360 · 390 · 768 · 1024 · 1440px에서 렌더링하고 15개 항목을 확인합니다. 모두 통과하면 `ALL CHECKS PASSED`가 나오고 종료 코드 0을 돌려줍니다.
 
 | 항목 | 확인 내용 |
 |------|------|
@@ -541,6 +544,7 @@ pnpm run audit:design                 # 또는 node scripts/design_audit.mjs <�
 | `contrast-light-text` | 연한 팔레트 색을 흰 배경 위 글자색으로 그대로 썼는지 |
 | `contrast-below-3` | 배경 대비 3:1 미만 글자(장식 기호 제외) |
 | `layout-spill` | 글자가 카드 밖으로 넘치는지 |
+| `layout-row-uneven` | 오른쪽 끝에 배지가 붙은 짧은 목록(Journal Reviewer 등)에서 줄마다 높이가 다른지 |
 | `layout-rail-intrusion` | 넓은 카드 오른쪽에 붙은 날짜 배지·버튼(오른쪽 열) 아래로 본문 줄이 파고드는지 (태블릿·PC) |
 | `layout-word-break` | 짧은 단어·라벨이 중간에서 끊기는지 |
 | `layout-h-overflow` | 페이지 가로 스크롤이 생기는지 |
@@ -549,13 +553,38 @@ pnpm run audit:design                 # 또는 node scripts/design_audit.mjs <�
 논문 연도와 날짜 (학술 표준):
 - `year`는 권·호 연도입니다. 출판사가 "Cite this article"에 쓰는 연도이며, 인용문(APA 등)과 Publications의 연도 구분·연도별 그래프가 이 값을 씁니다.
 - `published_date`는 최종본(version of record)이 처음 공개된 날짜입니다. 온라인 선공개 날짜가 권·호 연도보다 앞서면(예: Finance Research Letters 2026-12-12 온라인, Vol. 115 (2027)) 날짜 배지에 "Online"이 붙고, 마우스를 올리면 인용 연도와 권이 보입니다.
+- 논문 번호(J1, C1 …)는 데이터에 저장하지 않고 화면에서 자동으로 매깁니다. 유형별로 연도 묶음(`year`)을 먼저 보고 그 안에서 `published_date` 순으로 오래된 것부터 1번입니다. 온라인 선공개가 전년도인 논문도 권·호 연도 묶음 안에서 번호를 받으므로, 위에서 아래로 번호가 끊김 없이 내려갑니다. 논문을 추가하거나 날짜·연도를 고치면 번호는 알아서 다시 매겨집니다.
+- 같은 날짜의 학회 발표 번호: 구두(Oral)가 앞 번호, 포스터(Poster)가 뒷번호입니다. 같은 날 학회가 여럿이면 학회별로 붙여 두고(학회명 가나다순), 그 안에서 한국어 발표는 국문 제목 가나다순, 영어 발표는 영문 제목 알파벳순입니다(숫자·영문으로 시작하는 국문 제목은 한글 제목보다 앞). `pubs.json` 안의 순서와는 무관하므로 파일 어디에 추가해도 번호가 같습니다. 학술지는 같은 날짜에서 파일 순서를 따릅니다.
+- 발간 전이라 권·호가 확정되지 않은 논문은 예정 권·호를 임시로 적어 둡니다(2026-12-23 현재: 한국경영과학회지 51권 4호). 발간되면 실제 권·호·쪽수·DOI로 고치고 `python3 scripts/journal_citations.py --write`로 인용문을 갱신합니다.
+
+연구자 식별번호 (포트폴리오 Academics > Research Identifications):
+- ORCID · Scopus · Web of Science · 국가연구자번호(National Researcher Number, 12405369) 네 칸입니다. 국가연구자번호는 범부처통합연구지원시스템(IRIS) 안의 국가연구자정보시스템(NRI)에서 발급하므로 IRIS 로고를 쓰고 iris.go.kr로 연결합니다(공개 프로필 페이지가 없음).
+- `public/images/iris.webp`는 iris.go.kr의 공식 BI 파일(`/resources/imgs/main_new/BI.svg`)에서 왼쪽 iris 글자 부분만 잘라 정사각형 투명 배경에 놓은 것입니다.
 
 숨김 모드 (포트폴리오 링크·플레이어):
 - PC는 J와 L을 함께 누르고, 모바일은 아무 검색창(Publications, Projects 등)에 `jlischoi14`를 입력합니다. 한글 자판 상태로 쳐도(ㅓㅣㅑㄴ쵀ㅑ14) 누른 자판으로 바꿔 읽어서 됩니다. 모바일 브라우저는 입력칸 없이 키보드를 띄울 수 없어서 검색창이 필요합니다. 입력한 코드는 검색창에서 지워지고 키보드가 닫히며, 한 번 더 하면 꺼집니다.
 - 사이트 전체에 걸린 한 가지 상태(`devMode`)라서 어느 페이지에서 켜도 디렉터 페이지의 View Full Portfolio 링크가 보입니다. 새로고침하면 꺼집니다. 코드는 `src/hooks/useSecretCombo.ts`에 있습니다.
 
+줄바꿈·글자 규칙 (2026-12-22 전체 점검에서 정리):
+- 본문·제목(`h1`–`h4`, `p`, `li`)은 `text-wrap: pretty`로 마지막 줄에 한 단어만 남지 않게 합니다. 이 규칙은 `theme.css`의 base 레이어에 있어서 `.text-balance` 같은 유틸리티 클래스가 덮어쓸 수 있습니다.
+- 가운데 정렬한 소개 문단(Introduction·Research Areas)은 `text-balance`로 줄 길이를 고르게 나누고, `phrase-keep`으로 굵게 강조한 구("경영 환경" 등)가 줄 사이에서 쪼개지지 않게 합니다.
+- 목록 제목(Publications·Projects의 `title-measure`)은 줄을 끝까지 채워 쓰고, `src/utils/typography.ts`의 `tieLastWord`가 끝부분이 짧으면(한글 줄 8자, 영문 줄 12자 미만) 앞 단어와 묶어 둡니다(데이터는 그대로, 화면에 그릴 때만). 영문 관사 "A"는 줄 끝에 혼자 남지 않게 뒤 낱말과 붙입니다. 예: "…이질성에 관한 연구"는 "관한 연구"만 따로 떨어지지 않습니다.
+- 가운뎃점(·) 규칙(`keepDotGroup`): 띄어쓰기 없는 한 덩어리가 12자 이하인 짧은 묶음("금융·빅데이터학부", "한·미")은 "·" 앞뒤 어디서도 줄이 바뀌지 않고, 긴 나열("김나균·김동우·김정진…")은 "·" 뒤에서만 바뀝니다. 목록 제목(`tieLastWord`에 포함), News·Notice·Gallery 제목과 본문(`keepMiddleDot`), 수상 카드, 소개 문단의 학부명, 경력 카드의 국문 소속, 동문 소속에 적용합니다. 모바일에서는 상세 창 안쪽 여백을 줄여 글줄을 넓혔습니다.
+- 학술 활동 목록(Editorial·Memberships·Committee·Session Chair·Discussant·Conference Reviewer)의 날짜는 두 페이지 모두 `src/utils/formatDate.ts`의 `toYearMonth`로 YYYY-MM만 보여 줍니다(데이터에는 전체 날짜 유지). 모바일에서도 날짜 배지 모양을 씁니다.
+- Publications 연도 줄: 모바일에서는 건수 배지를 항상 연도 아래 줄에 둡니다(숫자가 긴 해만 줄이 바뀌는 일이 없도록). 섹션 제목 "Authorship Remarks"는 다른 섹션 제목과 같은 크기입니다.
+- 디렉터 페이지 왼쪽 프로필 카드: 세 탭이 같은 높이에 고정되고, 페이지 끝에서는 오른쪽 내용 칸의 아래 끝에 맞춰 멈춥니다(`src/utils/stickyCard.ts`). Research Interests 세 카드는 제목 칸 높이를 함께 맞춰 구분선과 항목 첫 줄이 나란히 놓입니다.
+- 수상 카드: 행사명이 상 이름과 같으면(장학금 등) 행사명 줄을 한 번만 보여 줍니다.
+- 멤버 상세: 동문은 "Current Project" 대신 "Project"로 표시하고, 기간은 다른 곳처럼 en dash(–)를 씁니다. 표기는 "E-mail"로 통일했습니다.
+- 바닥글 연도는 현재 연도로 자동 표시됩니다.
+
 카드 배치 규칙:
 - 오른쪽 열: 날짜 배지와 Cite 같은 버튼은 PC에서 본문과 따로 된 오른쪽 열에 세로로 둡니다. 제목만 피하고 부제·저자가 그 아래로 넓게 퍼지는 배치는 쓰지 않습니다(Publications 목록).
+- 배지 목록(Journal Reviewer): 줄 높이를 모두 같게 둡니다(모바일 60px, PC 56px, 이름은 최대 2줄). 색인 배지는 폭을 고정해 한 열로 맞추고, 모바일에서는 "Other International"이 두 줄로 꺾입니다. Conference Reviewer도 같은 글자 크기·날짜 형식(YYYY-MM)으로 두 페이지가 같습니다.
+- 프로젝트 기간 배지: Projects 페이지는 1024px 이상에서만 제목 오른쪽에 두고, 그보다 좁으면 발주처 아래에 둡니다(768px에서 제목 칸이 330px로 줄어 제목이 3줄로 꺾이던 문제). 디렉터 Academics처럼 프로필 카드가 옆에 있는 페이지는 1280px 이상에서만 오른쪽에 둡니다. 같은 이유로 그 페이지의 연도 줄 건수 배지는 1024–1279px에서 줄임 표기(Gov. · Ind. · Inst. · Res.)를 쓰고, Collaboration Network 도구 줄은 1280px 미만에서 두 줄로 쌓습니다.
+- 기수 머리줄(Alumni): 모바일에서는 기수 이름 아래 줄에 칩(시기·인원, 기수 설명)을 모아 둡니다. 기수 설명은 `alumni.json`의 `cohortNotes`에 적습니다(예: 2기 = 경희대학교 1인 1멘토 평생 멘토링 프로그램 병행. `en`은 칩에, `ko`는 마우스를 올렸을 때 보입니다).
+- 빈 결과 문구는 영문으로 통일합니다: "No publications found." · "No projects found." · "No items found matching your filters."
+- 멤버 상세: 등록된 Research Interests가 없으면 제목만 남지 않게 섹션을 숨깁니다.
+- 프로젝트 유형 칸(PC): 폭 84px. "Government"·"Institutional"이 양옆 여백 없이 꽉 차지 않게 합니다.
 - 프로젝트 유형 배지: Projects 페이지와 디렉터 페이지 모두 유형명만 씁니다(Government · Industry · Institutional · Research). 논문 배지가 Journal · Conference만 쓰는 것과 같은 방식이며, "Project"는 붙이지 않습니다.
 - 경력·학력 카드 글자 위계: 직위·학위는 진한 회색 굵게, 기관명은 Oak(#9A7D1F) 굵게, 학과·소속 부서는 보통 굵기 회색입니다.
 

@@ -14,6 +14,7 @@ import hero3Depth from '@/assets/images/hero/3_depth.webp'
 import hero4 from '@/assets/images/hero/4.webp'
 import logoFinds from '@/assets/images/brand/logo-finds.png'
 import HoloImage from '@/components/common/HoloImage'
+import { keepDotGroup } from '@/utils/typography'
 
 // 슬라이드 데이터
 const heroSlides = [
@@ -443,7 +444,7 @@ export const HomeTemplate = () => {
             <span className="text-white">olutions Laboratory</span>
           </p>
           <p className="text-sm md:text-xl font-medium max-w-500">
-            가천대학교 경영대학 금융·빅데이터학부 빅데이터경영전공
+            {keepDotGroup('가천대학교 경영대학 금융·빅데이터학부 빅데이터경영전공')}
             <br />
             <span style={{ color: '#D6B14D' }}>금융데이터인텔리전스</span> 연구실 홈페이지입니다.
           </p>

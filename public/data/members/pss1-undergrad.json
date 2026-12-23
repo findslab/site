@@ -1,7 +1,8 @@
 {
     "id": "pss1-undergrad",
     "name": {
-        "ko": "박성수"
+        "ko": "박성수",
+        "en": "Sungsu Park"
     },
     "degree": "undergrad",
     "role": {

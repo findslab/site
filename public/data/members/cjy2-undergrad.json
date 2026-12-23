@@ -1,7 +1,8 @@
 {
     "id": "cjy2-undergrad",
     "name": {
-        "ko": "최정윤"
+        "ko": "최정윤",
+        "en": "Jungyoon Choi"
     },
     "degree": "undergrad",
     "role": {
@@ -10,7 +11,7 @@
     },
     "status": "alumni",
     "avatar": "/website/images/members/CJY-2.webp",
-    "cohort": "2nd Cohort (2026 Summer)",
+    "cohort": "2nd Cohort (2026 Spring – Fall)",
     "period": {
         "start": "2026-05-01",
         "end": "2026-11-30"

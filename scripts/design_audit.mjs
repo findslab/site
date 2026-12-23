@@ -131,6 +131,19 @@ for (const w of WIDTHS) {
         if (a && a !== document.body) { const ar = a.getBoundingClientRect(); if (rc.right > ar.right + 1 || rc.left < ar.left - 1) out.push({ cat: 'layout-spill', key: cls, cls, t: text.slice(0, 16) }); }
         if (text.length <= 30 && !/\s/.test(text)) { for (const n of el.childNodes) { if (n.nodeType !== 3 || !n.textContent.trim()) continue; const r2 = document.createRange(); r2.selectNodeContents(n); const tops = new Set([...r2.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top))); if (tops.size > 1) out.push({ cat: 'layout-word-break', key: cls, cls, t: text.slice(0, 16) }); } }
       }
+      // 5c) compact badge lists (rows <= 72px, each ending in a short badge): every row in a list must be the same height
+      for (const par of document.querySelectorAll('div, ul')) {
+        const kids = [...par.children].filter((k) => k.offsetParent !== null);
+        if (kids.length < 4) continue;
+        const cls = kids[0].getAttribute('class') || '';
+        if (!cls || !kids.every((k) => k.tagName === kids[0].tagName && (k.getAttribute('class') || '') === cls)) continue;
+        const rects = kids.map((k) => k.getBoundingClientRect());
+        if (new Set(rects.map((r) => Math.round(r.left))).size > 1 || rects.some((r) => r.height > 72)) continue;
+        const badged = kids.every((k) => { const last = k.lastElementChild; return last && last.tagName === 'SPAN' && last.textContent.trim().length <= 20 && parseFloat(getComputedStyle(last).borderTopLeftRadius) > 0; });
+        if (!badged) continue;
+        const hs = rects.map((r) => Math.round(r.height));
+        if (Math.max(...hs) - Math.min(...hs) > 2) out.push({ cat: 'layout-row-uneven', key: cls.slice(0, 60), cls: cls.slice(0, 60), t: `${Math.min(...hs)}-${Math.max(...hs)}px` });
+      }
       // 5b) right rail (date badge / small button pinned to a wide card's right side): no body line may run under it
       if (bp !== 'mobile') {
         const cardOf = (el) => { let a = el.parentElement; while (a && a !== document.body) { const s = getComputedStyle(a); if (parseFloat(s.borderTopLeftRadius) > 4 && (parseFloat(s.borderLeftWidth) > 0 || toRGBA(s.backgroundColor)[3] > 0)) return a; a = a.parentElement; } return null; };

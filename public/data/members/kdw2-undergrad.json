@@ -1,7 +1,8 @@
 {
     "id": "kdw2-undergrad",
     "name": {
-        "ko": "김동완"
+        "ko": "김동완",
+        "en": "Dongwan Kim"
     },
     "degree": "undergrad",
     "role": {
@@ -10,7 +11,7 @@
     },
     "status": "alumni",
     "avatar": "/website/images/members/KDW-2.webp",
-    "cohort": "2nd Cohort (2026 Summer)",
+    "cohort": "2nd Cohort (2026 Spring – Fall)",
     "period": {
         "start": "2026-05-01",
         "end": "2026-11-30"

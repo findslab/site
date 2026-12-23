@@ -86,6 +86,9 @@ import logoKorea from '@/assets/images/logos/korea.png'
 import logoWorldquant from '@/assets/images/logos/worldquant.jpg'
 import logoEy from '@/assets/images/logos/ey.png'
 import logoJl from '@/assets/images/logos/jl.png'
+import { toYearMonth } from '@/utils/formatDate'
+import { maxCardShift } from '@/utils/stickyCard'
+import { tieLastWord } from '@/utils/typography'
 
 // Static Data - Education
 const education = [
@@ -603,9 +606,9 @@ const CollaborationNetwork = memo(() => {
   return (
     <div className="bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-sm">
       {/* Header */}
-      <div className="bg-gray-50/50 px-16 md:px-32 py-16 md:py-20 flex flex-col md:flex-row items-start md:items-center justify-between border-b border-gray-100 gap-12 md:gap-0">
-        {/* Co-work Rate Threshold Slider */}
-        <div className="flex items-center gap-8 md:gap-12 w-full md:w-auto">
+      <div className="bg-gray-50/50 px-16 md:px-32 py-16 md:py-20 flex flex-col xl:flex-row items-start xl:items-center justify-between border-b border-gray-100 gap-12 xl:gap-0">
+        {/* Co-work Rate Threshold Slider (1280px 미만은 프로필 카드 옆 칸이 좁아 두 줄로 쌓는다) */}
+        <div className="flex items-center gap-8 md:gap-12 w-full xl:w-auto">
           <span className="text-[10px] md:text-xs text-gray-500 font-medium whitespace-nowrap">Co-work Rate ≥</span>
           <input
             type="range"
@@ -617,8 +620,8 @@ const CollaborationNetwork = memo(() => {
           />
           <span className="text-[10px] md:text-xs font-bold text-primary w-28">{coworkRateThreshold}%</span>
         </div>
-        <div className="flex items-center gap-8">
-          <span className="text-[10px] md:text-xs text-gray-500 font-medium mr-8 md:mr-12">
+        <div className="flex items-center gap-8 w-full xl:w-auto">
+          <span className="text-[10px] md:text-xs text-gray-500 font-medium mr-auto xl:mr-12 whitespace-nowrap">
             {nodes.length} Collaborators · {links.length} Connections
           </span>
           <button
@@ -999,10 +1002,10 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
       if (sectionRect.top <= topOffset) {
         // Section의 끝이 card + topOffset + padding 보다 작으면 bottom에 고정
         if (sectionRect.bottom <= cardHeight + topOffset + bottomPadding) {
-          setProfileTop(sectionRect.bottom - cardHeight - bottomPadding - sectionRect.top)
+          setProfileTop(maxCardShift(card))
         } else {
           // 위쪽에 고정 (nav bar 바로 아래)
-          setProfileTop(topOffset - sectionRect.top)
+          setProfileTop(Math.min(topOffset - sectionRect.top, maxCardShift(card)))
         }
       } else {
         setProfileTop(0)
@@ -1270,17 +1273,6 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
     return activitiesData.activities.filter(a => a.category === 'journal').sort((a, b) => a.name.localeCompare(b.name))
   }, [activitiesData])
 
-  // Display period as YYYY-MM only (data keeps full dates)
-  const toYearMonth = (dateStr: string) => {
-    if (!dateStr) return ''
-    // Handle range like "2021-06-01 – 2021-08-31" → "2021-06"
-    if (dateStr.includes(' – ')) {
-      return dateStr.split(' – ')[0].slice(0, 7)
-    }
-    // Handle single date "2025-11-27" → "2025-11" or already "2025-11" → "2025-11"
-    return dateStr.slice(0, 7)
-  }
-
   const editorialBoards = useMemo(() => {
     if (!activitiesData) return []
     return activitiesData.activities.filter(a => a.category === 'editorial').sort((a, b) => (b.period || b.since || '').localeCompare(a.period || a.since || ''))
@@ -1433,7 +1425,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
               </button>
               {expandedSections.researcherIds && (
               <div className="p-20 md:p-24 border-t border-gray-100 soft-in">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12 md:gap-16">
                   {/* ORCID */}
                   <a 
                     href="https://orcid.org/0000-0003-2596-7368" 
@@ -1481,6 +1473,23 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                     <div className="flex-1 md:text-center">
                       <p className="text-[10px] md:text-xs font-bold text-gray-500 mb-2 md:mb-4">Web of Science</p>
                       <p className="text-sm font-semibold text-gray-700 leading-snug group-hover:text-gray-900 transition-colors">EQW-9977-2022</p>
+                    </div>
+                    <ExternalLink size={12} className="ml-8 md:ml-0 md:mt-8 text-gray-300 group-hover:text-gray-900 transition-colors shrink-0" />
+                  </a>
+
+                  {/* National Researcher Number (국가연구자번호, issued by NRI on IRIS) */}
+                  <a 
+                    href="https://www.iris.go.kr" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="group flex flex-row md:flex-col items-center p-16 md:p-20 bg-gradient-to-br from-gray-50 to-white rounded-xl border border-gray-100 hover:border-gray-300 hover:shadow-lg hover:shadow-gray-200/70 transition-all duration-300"
+                  >
+                    <div className="size-40 md:size-56 md:mb-12 mr-16 md:mr-0 flex items-center justify-center shrink-0">
+                      <img src={`${import.meta.env.BASE_URL || '/'}images/iris.webp`} alt="IRIS" className="w-full h-full object-contain" loading="lazy" decoding="async" />
+                    </div>
+                    <div className="flex-1 md:text-center">
+                      <p className="text-[10px] md:text-xs font-bold text-gray-500 mb-2 md:mb-4">National Researcher Number</p>
+                      <p className="text-sm font-semibold text-gray-700 leading-snug group-hover:text-gray-900 transition-colors">12405369</p>
                     </div>
                     <ExternalLink size={12} className="ml-8 md:ml-0 md:mt-8 text-gray-300 group-hover:text-gray-900 transition-colors shrink-0" />
                   </a>
@@ -1570,13 +1579,13 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                               <div className="flex items-center gap-6 mt-4 md:hidden">
                                 <span className="px-6 py-1 text-[10px] md:text-[11px] font-bold rounded" style={{backgroundColor: 'rgba(232,136,156,0.15)', color: '#E8889C'}}>{item.type}</span>
                                 <span className="px-6 py-1 text-[10px] md:text-[11px] font-bold rounded" style={{backgroundColor: 'rgba(232,136,156,0.15)', color: '#E8889C'}}>{item.role}</span>
-                                <span className="inline-flex self-start date-badge">{toYearMonth(item.since || '')} – Present</span>
+                                <span className="inline-flex self-start date-badge">{toYearMonth(item.since)} – Present</span>
                               </div>
                             </div>
                             <div className="hidden md:flex items-center gap-6 shrink-0">
                               <span className="px-6 py-2 text-[10px] md:text-[11px] font-bold rounded" style={{backgroundColor: 'rgba(232,136,156,0.15)', color: '#E8889C'}}>{item.type}</span>
                               <span className="px-6 py-2 text-[10px] md:text-[11px] font-bold rounded" style={{backgroundColor: 'rgba(232,136,156,0.15)', color: '#E8889C'}}>{item.role}</span>
-                              <span className="inline-flex date-badge">{toYearMonth(item.since || '')} – Present</span>
+                              <span className="inline-flex date-badge">{toYearMonth(item.since)} – Present</span>
                             </div>
                           </div>
                         ))}
@@ -1607,12 +1616,12 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                               )}
                               <div className="flex items-center gap-6 mt-4 md:hidden">
                                 <span className="px-6 py-1 text-[10px] md:text-[11px] font-bold rounded" style={{backgroundColor: 'rgba(232,136,156,0.15)', color: '#E8889C'}}>{item.type}</span>
-                                <span className="inline-flex self-start date-badge">{toYearMonth(item.since || '')} – Present</span>
+                                <span className="inline-flex self-start date-badge">{toYearMonth(item.since)} – Present</span>
                               </div>
                             </div>
                             <div className="hidden md:flex items-center gap-6 shrink-0">
                               <span className="px-6 py-2 text-[10px] md:text-[11px] font-bold rounded" style={{backgroundColor: 'rgba(232,136,156,0.15)', color: '#E8889C'}}>{item.type}</span>
-                              <span className="inline-flex date-badge">{toYearMonth(item.since || '')} – Present</span>
+                              <span className="inline-flex date-badge">{toYearMonth(item.since)} – Present</span>
                             </div>
                           </div>
                         ))}
@@ -1646,12 +1655,12 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                                   )}
                                   <div className="flex items-center gap-6 mt-4 md:hidden">
                                     <span className="px-6 py-1 text-[10px] md:text-[11px] font-bold rounded" style={{backgroundColor: 'rgba(232,136,156,0.15)', color: '#E8889C'}}>{comm.type}</span>
-                                    <span className="inline-flex self-start date-badge">{toYearMonth(comm.period || comm.since || '')}</span>
+                                    <span className="inline-flex self-start date-badge">{toYearMonth(comm.period || comm.since)}</span>
                                   </div>
                                 </div>
                                 <div className="hidden md:flex items-center gap-6 shrink-0">
                                   <span className="px-6 py-2 text-[10px] md:text-[11px] font-bold rounded" style={{backgroundColor: 'rgba(232,136,156,0.15)', color: '#E8889C'}}>{comm.type}</span>
-                                  <span className="inline-flex date-badge">{toYearMonth(comm.period || comm.since || '')}</span>
+                                  <span className="inline-flex date-badge">{toYearMonth(comm.period || comm.since)}</span>
                                 </div>
                               </a>
                             ))}
@@ -1687,9 +1696,9 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                                   {chair.name_ko && (
                                     <p className="text-[10px] md:text-xs text-gray-500 mt-2">{chair.name_ko}</p>
                                   )}
-                                  <span className="md:hidden block text-[10px] md:text-[11px] text-gray-500 font-medium mt-2">{toYearMonth(chair.period || chair.since || '')}</span>
+                                  <span className="md:hidden mt-6 inline-flex self-start date-badge">{toYearMonth(chair.period || chair.since)}</span>
                                 </div>
-                                <span className="hidden md:inline-flex date-badge">{toYearMonth(chair.period || chair.since || '')}</span>
+                                <span className="hidden md:inline-flex date-badge">{toYearMonth(chair.period || chair.since)}</span>
                               </a>
                             ))}
                           </div>
@@ -1724,9 +1733,9 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                                   {d.name_ko && (
                                     <p className="text-[10px] md:text-xs text-gray-500 mt-2">{d.name_ko}</p>
                                   )}
-                                  <span className="md:hidden block text-[10px] md:text-[11px] text-gray-500 font-medium mt-2">{toYearMonth(d.period || d.since || '')}</span>
+                                  <span className="md:hidden mt-6 inline-flex self-start date-badge">{toYearMonth(d.period || d.since)}</span>
                                 </div>
-                                <span className="hidden md:inline-flex date-badge">{toYearMonth(d.period || d.since || '')}</span>
+                                <span className="hidden md:inline-flex date-badge">{toYearMonth(d.period || d.since)}</span>
                               </a>
                             ))}
                           </div>
@@ -1754,11 +1763,15 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                         <div className="flex flex-col gap-6">
                           {journals.map((journal) => (
                             <a key={journal.id} href={journal.url} target="_blank" rel="noopener noreferrer"
-                              className="flex flex-row items-center justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-8">
-                              <p className="flex-1 min-w-0 text-sm font-semibold text-gray-700 leading-snug">{journal.name}</p>
-                              <span className={`shrink-0 whitespace-nowrap px-6 py-2 rounded text-[10px] md:text-[11px] font-bold ${
+                              className="flex items-center gap-12 min-h-[60px] md:min-h-[56px] px-12 py-8 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300">
+                              <div className="flex-1 min-w-0">
+                                <p className="text-[13px] md:text-sm font-semibold text-gray-700 leading-snug line-clamp-2" title={journal.name_ko && journal.name_ko !== journal.name ? journal.name_ko : undefined}>{journal.name}</p>
+                              </div>
+                              {/* Fixed-width index badge: one column for every row; "Other International" wraps to two lines */}
+                              <span className={`shrink-0 w-[72px] md:w-[124px] px-4 py-3 rounded text-center text-[10px] md:text-[11px] font-bold leading-tight ${
                                 journal.type === 'SCIE' || journal.type === 'SSCI' || journal.type === 'A&HCI' ? 'bg-[#D6B14D] text-white' :
                                 journal.type === 'ESCI' || journal.type === 'SCOPUS' || journal.type === 'Scopus' ? 'bg-[#D6C360] text-white' :
+                                journal.type === 'KCI' ? 'bg-[#475569] text-white' :
                                 'bg-[#64748b] text-white'
                               }`}>{journal.type}</span>
                             </a>
@@ -1785,14 +1798,9 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                         <div className="flex flex-col gap-6">
                           {conferenceReviewers.map((conf) => (
                             <a key={conf.id} href={conf.url || '#'} target="_blank" rel="noopener noreferrer"
-                              className="flex flex-col md:flex-row md:items-center md:justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-4 md:gap-8">
-                              <div className="flex flex-col">
-                                <span className="text-sm font-bold text-gray-700">{conf.name}</span>
-                                <span className="md:hidden mt-2 inline-flex self-start date-badge">{toYearMonth(conf.period || conf.since || '')}</span>
-                              </div>
-                              <span className="hidden md:inline-flex date-badge">
-                                {toYearMonth(conf.period || conf.since || '')}
-                              </span>
+                              className="flex flex-col md:flex-row md:items-center gap-6 md:gap-12 md:min-h-[56px] px-12 py-10 md:py-8 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300">
+                              <p className="md:flex-1 min-w-0 text-[13px] md:text-sm font-semibold text-gray-700 leading-snug">{conf.name}</p>
+                              <span className="shrink-0 self-start md:self-auto inline-flex date-badge">{toYearMonth(conf.period || conf.since)}</span>
                             </a>
                           ))}
                         </div>
@@ -1849,7 +1857,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                         <div className="flex items-center gap-8 md:gap-12 flex-wrap">
                           <span className={`text-base md:text-lg font-bold ${isCurrentYear ? 'fbar-year text-[#9A7D1F]' : 'text-gray-900'}`}>{year}</span>
                           {/* PC: Full name with Project/Projects */}
-                          <span className="hidden sm:inline-flex px-10 md:px-12 py-4 md:py-5 bg-white rounded-full text-[10px] md:text-xs font-medium shadow-sm">
+                          <span className="hidden sm:inline-flex lg:hidden xl:inline-flex px-10 md:px-12 py-4 md:py-5 bg-white rounded-full text-[10px] md:text-xs font-medium shadow-sm">
                             <span className="font-bold text-[#D6B14D]">{govCount}</span>
                             <span className="text-gray-500">&nbsp;Government {govCount === 1 ? 'Project' : 'Projects'}</span>
                             <span className="text-gray-300">&nbsp;·&nbsp;</span>
@@ -1862,8 +1870,8 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                             <span className="font-bold text-[#E8889C]">{acadCount}</span>
                             <span className="text-gray-500">&nbsp;Research {acadCount === 1 ? 'Project' : 'Projects'}</span>
                           </span>
-                          {/* Mobile: 1-line abbreviations */}
-                          <span className="sm:hidden inline-flex items-center px-8 py-4 bg-white rounded-lg text-[10px] md:text-[11px] font-medium shadow-sm">
+                          {/* 모바일, 그리고 옆에 프로필 카드가 있어 칸이 좁은 1024–1279px: 줄임 표기 한 줄 */}
+                          <span className="inline-flex sm:hidden lg:inline-flex xl:hidden items-center px-8 py-4 bg-white rounded-lg text-[10px] md:text-[11px] font-medium shadow-sm">
                             <span className="font-bold text-[#D6B14D]">{govCount}</span>
                             <span className="text-gray-500">&nbsp;Gov.</span>
                             <span className="text-gray-300">&nbsp;·&nbsp;</span>
@@ -1972,7 +1980,7 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                                 <div className="p-12 md:p-16">
                                 <div className="flex items-start gap-10 md:gap-14">
                                   {/* Left badge - Type + Status - Desktop only */}
-                                  <div className="hidden md:flex flex-col items-center shrink-0 w-72">
+                                  <div className="hidden md:flex flex-col items-center shrink-0 w-84">
                                     <div className={`w-full py-5 rounded-lg text-center ${typeBgColors[project.type]} shadow-sm`}>
                                       <Icon size={12} className="inline mb-1 text-white" />
                                       <span className="block text-[10px] md:text-[11px] font-bold tracking-wide text-white">
@@ -1996,17 +2004,17 @@ export const MembersDirectorPortfolioAcademicTemplate = () => {
                                       {directorRole}
                                     </span>
                                     
-                                    {/* Title + Period (Desktop: Period on right) */}
-                                    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-16">
+                                    {/* Title + Period (1280px 이상: 기간을 오른쪽에. 프로필 카드가 옆에 있어 그보다 좁으면 발주처 아래에 둔다) */}
+                                    <div className="flex flex-col xl:flex-row xl:items-start xl:justify-between gap-4 xl:gap-16">
                                       <div className="flex-1 min-w-0 break-words">
-                                        <p className="text-base md:text-md font-bold text-gray-900 leading-snug whitespace-pre-line">{project.titleKo}</p>
-                                        <p className="text-sm text-gray-600 mt-4 leading-relaxed whitespace-pre-line">{project.titleEn}</p>
+                                        <p className="text-base md:text-md font-bold text-gray-900 leading-snug whitespace-pre-line title-measure">{tieLastWord(project.titleKo)}</p>
+                                        <p className="text-sm text-gray-600 mt-4 leading-relaxed whitespace-pre-line title-measure">{tieLastWord(project.titleEn)}</p>
                                         <p className="text-sm text-gray-500 mt-3 whitespace-pre-line"><span className="font-bold">{project.language === 'ko' && project.fundingAgencyKo ? project.fundingAgencyKo : project.fundingAgency}</span></p>
                                         {/* Mobile: Period as text */}
-                                        <p className="md:hidden mt-4 inline-flex self-start date-badge">{project.period}</p>
+                                        <p className="xl:hidden mt-4 inline-flex self-start date-badge">{project.period}</p>
                                       </div>
                                       {/* PC: Period badge - right aligned */}
-                                      <span className="hidden md:inline-flex date-badge">
+                                      <span className="hidden xl:inline-flex date-badge">
                                         {project.period}
                                       </span>
                                     </div>

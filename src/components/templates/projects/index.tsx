@@ -7,6 +7,7 @@ import {Link} from 'react-router-dom'
 import {Home, School, Landmark, Building, Briefcase, ChevronDown, ChevronUp, Folder, TrendingUp, X, Search, CheckCircle} from 'lucide-react'
 import bannerProjects from '@/assets/images/banner/projects.webp'
 import bannerProjectsM from '@/assets/images/banner/projects-m.webp'
+import { tieLastWord } from '@/utils/typography'
 
 type Project = {
   titleEn: string
@@ -685,8 +686,8 @@ export const ProjectsTemplate = () => {
                                 
                                 <div className="p-16 md:p-24">
                                 <div className="flex flex-row items-start gap-12 md:gap-20">
-                                  {/* Left: Type Badge - 3-tier design matching Publications w-72 */}
-                                  <div className="hidden md:flex flex-col items-center shrink-0 w-72">
+                                  {/* Left: Type Badge - 3-tier design as in Publications; 84px wide so "Government"·"Institutional" keep side padding */}
+                                  <div className="hidden md:flex flex-col items-center shrink-0 w-84">
                                     <div className="w-full rounded-lg overflow-hidden shadow-sm border border-gray-100">
                                       {/* Top part - Icon with type-matching border and white background */}
                                       <div className={`w-full py-6 flex items-center justify-center bg-white border-b ${
@@ -727,14 +728,14 @@ export const ProjectsTemplate = () => {
                                   </div>
                                   
                                   <div className="flex-1 min-w-0">
-                                    {/* Title + Period (Desktop: Period on right) */}
-                                    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8 md:gap-16">
+                                    {/* Title + Period (1024px 이상: 기간을 오른쪽에. 그보다 좁으면 제목이 너무 일찍 줄바꿈되므로 발주처 아래에 둔다) */}
+                                    <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-16">
                                       <div className="flex-1 min-w-0">
-                                        <p className="text-base md:text-md font-bold text-gray-900 leading-snug whitespace-pre-line title-measure">{project.titleKo}</p>
-                                        <p className="text-sm text-gray-600 mt-4 leading-relaxed whitespace-pre-line title-measure">{project.titleEn}</p>
+                                        <p className="text-base md:text-md font-bold text-gray-900 leading-snug whitespace-pre-line title-measure">{tieLastWord(project.titleKo)}</p>
+                                        <p className="text-sm text-gray-600 mt-4 leading-relaxed whitespace-pre-line title-measure">{tieLastWord(project.titleEn)}</p>
                                       </div>
                                       {/* Period Badge - white background, right aligned */}
-                                      <span className="hidden md:inline-flex date-badge">
+                                      <span className="hidden lg:inline-flex date-badge">
                                         {project.period}
                                       </span>
                                     </div>
@@ -747,7 +748,7 @@ export const ProjectsTemplate = () => {
                                     </div>
                                     
                                     {/* Mobile: Date below FundingAgency - same as Publications */}
-                                    <p className="md:hidden mt-4 inline-flex self-start date-badge">
+                                    <p className="lg:hidden mt-4 inline-flex self-start date-badge">
                                       {project.period}
                                     </p>
                                     

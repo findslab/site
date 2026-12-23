@@ -88,6 +88,8 @@ import logoWorldquant from '@/assets/images/logos/worldquant.jpg'
 import logoEy from '@/assets/images/logos/ey.png'
 import logoJl from '@/assets/images/logos/jl.png'
 import { useStoreLayoutValue } from '@/store/layout'
+import { maxCardShift } from '@/utils/stickyCard'
+import { keepDotGroup } from '@/utils/typography'
 
 // 학교명 영문 → 국문
 const schoolKo = (s: string) => {
@@ -253,10 +255,10 @@ export const MembersDirectorTemplate = () => {
       if (sectionRect.top <= topOffset) {
         // Section의 끝이 card + topOffset + padding 보다 작으면 bottom에 고정
         if (sectionRect.bottom <= cardHeight + topOffset + bottomPadding) {
-          setProfileTop(sectionRect.bottom - cardHeight - bottomPadding - sectionRect.top)
+          setProfileTop(maxCardShift(card))
         } else {
           // 위쪽에 고정
-          setProfileTop(topOffset - sectionRect.top)
+          setProfileTop(Math.min(topOffset - sectionRect.top, maxCardShift(card)))
         }
       } else {
         setProfileTop(0)
@@ -666,9 +668,9 @@ export const MembersDirectorTemplate = () => {
               <div className="bg-gradient-to-br from-gray-50 to-white p-20 md:p-32 border-t border-gray-100 soft-in">
                 <p className="text-gray-600 leading-relaxed text-sm md:text-base mb-20">
                   I am an <span className="font-bold text-gray-900">assistant professor</span> at <span className="font-bold text-gray-900">Gachon University</span> and the <span className="font-bold text-gray-900">director</span> of <span className="font-bold text-gray-900">FINDS Lab</span>, with research interests spanning{' '}
-                  <span className="font-bold text-primary">Financial Data Science</span>,{' '}
-                  <span className="font-bold text-primary">Business Analytics</span>, and{' '}
-                  <span className="font-bold text-primary">Data-Informed Decision Making</span>.
+                  <span className="font-bold text-primary whitespace-nowrap">Financial Data Science</span>,{' '}
+                  <span className="font-bold text-primary whitespace-nowrap">Business Analytics</span>, and{' '}
+                  <span className="font-bold text-primary whitespace-nowrap">Data-Informed Decision Making</span>.
                 </p>
                 <p className="text-gray-700 leading-relaxed text-sm md:text-base font-semibold mb-16">
                   My research focuses on three main areas:
@@ -722,8 +724,9 @@ export const MembersDirectorTemplate = () => {
               <div className="p-20 md:p-24 border-t border-gray-100 soft-in">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
                 {researchInterests.map((area, index) => (
-                  <div key={index} className="bg-gradient-to-br from-white to-gray-50/50 border border-gray-100 rounded-xl p-20 md:p-24 hover:shadow-lg hover:border-gray-300 transition-all group">
-                    <div className="mb-16 pb-12 border-b border-gray-100">
+                  <div key={index} className="bg-gradient-to-br from-white to-gray-50/50 border border-gray-100 rounded-xl p-20 md:p-24 hover:shadow-lg hover:border-gray-300 transition-all group md:grid md:grid-rows-subgrid md:row-span-2 md:gap-y-0">
+                    {/* 제목 칸 높이는 세 카드 중 가장 긴 제목에 맞춰져 구분선과 항목 첫 줄이 나란히 놓인다 */}
+                    <div className="mb-16 pb-12 border-b border-gray-100 md:flex md:items-center">
                       <h4 className="text-sm md:text-base font-bold text-primary leading-snug">{area.category}</h4>
                     </div>
                     <ul className="space-y-10">
@@ -842,7 +845,7 @@ export const MembersDirectorTemplate = () => {
                         {(emp.positionKo || emp.organizationKo || emp.departmentKo) && (
                           <p className="mt-6 pt-6 border-t border-gray-100 text-[11px] md:text-xs text-gray-500 leading-relaxed break-words">
                             {/* EY컨설팅은 부서명 없이 "EY컨설팅 인턴"으로만 표기 */}
-                            {[emp.organizationKo, emp.organization === 'EY Consulting' ? '' : emp.departmentKo].filter(Boolean).join(' ')}
+                            {keepDotGroup([emp.organizationKo, emp.organization === 'EY Consulting' ? '' : emp.departmentKo].filter(Boolean).join(' '))}
                             {emp.positionKo && <>{(emp.organizationKo || (emp.organization !== 'EY Consulting' && emp.departmentKo)) ? ' ' : ''}<span className="font-semibold text-gray-700">{emp.positionKo}</span></>}
                           </p>
                         )}

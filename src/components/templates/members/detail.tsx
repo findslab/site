@@ -57,7 +57,7 @@ const EmailPopup = ({ email, onClose, degree }: { email: string; onClose: () => 
       ref={popupRef}
       className="absolute top-full left-0 mt-8 bg-white border border-gray-200 rounded-xl shadow-lg p-12 z-50 min-w-220"
     >
-      <p className="text-xs text-gray-500 mb-8">Email Address</p>
+      <p className="text-xs text-gray-500 mb-8">E-mail Address</p>
       <p className="text-sm font-medium text-gray-900 mb-12 break-all">{email}</p>
       <div className="flex gap-8">
         <button
@@ -315,7 +315,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                       className="flex items-center justify-center gap-8 px-16 py-10 rounded-xl text-sm font-medium transition-colors w-full bg-gray-100 hover:bg-gray-200 text-gray-700"
                     >
                       <Mail size={16} />
-                      <span>Email</span>
+                      <span>E-mail</span>
                     </button>
                     {showEmailPopup && (
                       <EmailPopup
@@ -390,7 +390,8 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
 
           {/* Right Content */}
           <div className="flex-1 flex flex-col gap-40 md:gap-60">
-            {/* Research Interests */}
+            {/* Research Interests (등록된 항목이 없으면 제목만 남지 않게 섹션을 숨긴다) */}
+            {member.research.interests.length > 0 && (
             <section>
               <div className="flex items-center gap-12 mb-20 md:mb-24">
                 <h3 className="text-lg md:text-xl font-bold text-gray-900">Research Interests</h3>
@@ -406,6 +407,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                 ))}
               </div>
             </section>
+            )}
 
             {/* Education */}
             <section>
@@ -421,7 +423,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                       </h4>
                       <p className="text-sm font-semibold text-gray-500">{edu.field_en || edu.field}</p>
                       <span className="text-xs font-medium mt-4 text-gray-500">
-                        {edu.start} - {edu.end || edu.expected || 'Present'}
+                        {edu.start} – {edu.end || edu.expected || 'Present'}
                       </span>
                       {(edu.doubleMajor || edu.minor) && (
                         <div className="flex flex-col gap-6 mt-8 pl-2 border-l-2 border-gray-200">
@@ -448,7 +450,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
               <section>
                 <div className="flex items-center gap-12 mb-20 md:mb-24">
                   <h3 className="text-lg md:text-xl font-bold text-gray-900">
-                    {(member.research.projects?.length || 0) + alumniProjects.length > 1 ? 'Projects' : 'Current Project'}
+                    {(member.research.projects?.length || 0) + alumniProjects.length > 1 ? 'Projects' : isAlumni ? 'Project' : 'Current Project'}
                   </h3>
                 </div>
                 <div className="flex flex-col gap-12">

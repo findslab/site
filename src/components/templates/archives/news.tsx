@@ -8,6 +8,7 @@ import { parseMarkdown, processJekyllContent } from '@/utils/parseMarkdown'
 // Image Imports
 import bannerNews from '@/assets/images/banner/news.webp'
 import bannerNewsM from '@/assets/images/banner/news-m.webp'
+import { keepDotGroup, keepMiddleDot } from '@/utils/typography'
 
 // Tag types and colors based on FINDS Lab Color Palette
 type NewsTag = 'Honors' | 'Awards' | 'Events' | 'General';
@@ -65,9 +66,9 @@ const NewsDetailModal = ({ id, title, date }: { id: string; title?: string; date
   return (
     <div className="relative bg-white">
       {/* Header - Clean minimal style */}
-      <div className="px-24 md:px-32 pt-28 md:pt-36 pb-20 md:pb-24">
+      <div className="px-8 md:px-32 pt-28 md:pt-36 pb-20 md:pb-24">
         <h1 className="text-lg md:text-xl font-bold text-gray-900 leading-snug tracking-[-0.02em] mb-12 md:mb-16">
-          {metadata.title}
+          {keepDotGroup(metadata.title)}
         </h1>
         <div className="flex items-center gap-8 text-[13px] text-gray-500">
           <span className="font-medium">{metadata.author}</span>
@@ -77,10 +78,10 @@ const NewsDetailModal = ({ id, title, date }: { id: string; title?: string; date
       </div>
       
       {/* Divider */}
-      <div className="mx-24 md:mx-32 h-px bg-gray-200" />
+      <div className="mx-8 md:mx-32 h-px bg-gray-200" />
       
       {/* Content - Clean typography with subtle styling */}
-      <div className="px-24 md:px-32 py-24 md:py-32">
+      <div className="px-8 md:px-32 py-24 md:py-32">
         <article 
           className="
             [&>p]:text-[15px] [&>p]:leading-[1.85] [&>p]:text-gray-600 [&>p]:mb-20 [&>p]:tracking-[-0.01em]
@@ -103,7 +104,7 @@ const NewsDetailModal = ({ id, title, date }: { id: string; title?: string; date
             [&_li>ul]:mt-6 [&_li>ul]:space-y-4 [&_li>ul>li]:relative [&_li>ul>li]:pl-14 [&_li>ul>li]:text-[13px] [&_li>ul>li]:before:content-[''] [&_li>ul>li]:before:absolute [&_li>ul>li]:before:left-0 [&_li>ul>li]:before:top-[10px] [&_li>ul>li]:before:w-[6px] [&_li>ul>li]:before:h-px [&_li>ul>li]:before:bg-gray-400
             [&>pre]:my-20 [&>pre]:bg-gray-900 [&>pre]:text-gray-100 [&>pre]:rounded-lg [&>pre]:p-16 [&>pre]:overflow-x-auto [&>pre]:text-[13px]
           "
-          dangerouslySetInnerHTML={{ __html: content }}
+          dangerouslySetInnerHTML={{ __html: keepMiddleDot(content) }}
         />
       </div>
     </div>
@@ -371,7 +372,7 @@ export const ArchivesNewsTemplate = () => {
                   )}
                 </div>
                 <h3 className="text-base md:text-lg font-semibold text-gray-900 leading-snug transition-colors group-hover:[color:var(--tag-hover-color)]">
-                  {item.title}
+                  {keepDotGroup(item.title)}
                 </h3>
               </div>
               )
@@ -379,7 +380,7 @@ export const ArchivesNewsTemplate = () => {
           </div>
         ) : (
           <div className="bg-[#f9fafb] rounded-xl md:rounded-[20px] p-32 md:p-60 text-center text-sm md:text-base text-gray-500">
-            No items found matching your filters
+            No items found matching your filters.
           </div>
         )}
       </div>

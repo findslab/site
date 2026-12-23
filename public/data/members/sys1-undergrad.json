@@ -1,7 +1,8 @@
 {
     "id": "sys1-undergrad",
     "name": {
-        "ko": "신윤수"
+        "ko": "신윤수",
+        "en": "Yunsu Shin"
     },
     "degree": "undergrad",
     "role": {
@@ -10,7 +11,7 @@
     },
     "status": "alumni",
     "avatar": "/website/images/members/SYS-1.webp",
-    "cohort": "2nd Cohort (2026 Summer)",
+    "cohort": "2nd Cohort (2026 Spring – Fall)",
     "period": {
         "start": "2026-05-01",
         "end": "2026-11-30"

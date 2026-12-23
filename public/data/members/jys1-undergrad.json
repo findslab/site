@@ -1,7 +1,8 @@
 {
     "id": "jys1-undergrad",
     "name": {
-        "ko": "조윤수"
+        "ko": "조윤수",
+        "en": "Yoonsoo Cho"
     },
     "degree": "undergrad",
     "role": {

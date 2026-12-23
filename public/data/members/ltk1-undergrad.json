@@ -1,7 +1,8 @@
 {
     "id": "ltk1-undergrad",
     "name": {
-        "ko": "이태경"
+        "ko": "이태경",
+        "en": "Taekyoung Lee"
     },
     "degree": "undergrad",
     "role": {
@@ -10,7 +11,7 @@
     },
     "status": "alumni",
     "avatar": "/website/images/members/LTK-1.webp",
-    "cohort": "1st Cohort (2025 Winter), 2nd Cohort (2026 Summer)",
+    "cohort": "1st Cohort (2025 Winter), 2nd Cohort (2026 Spring – Fall)",
     "period": {
         "start": "2025-12-22",
         "end": "2026-11-30"
@@ -32,7 +33,7 @@
             },
             {
                 "ko": "",
-                "en": "Symmetry-Aware Graph Neural Approaches for Data-Efficient Return Prediction in International Financial Market Indices"
+                "en": "Fundamental-Driven Sub-Universe Construction for Portfolio Optimization: Evidence from the Korean Equity Market"
             },
             {
                 "ko": "",
@@ -40,7 +41,7 @@
             },
             {
                 "ko": "",
-                "en": "Fundamental-Driven Sub-Universe Construction for Portfolio Optimization: Evidence from the Korean Equity Market"
+                "en": "Symmetry-Aware Graph Neural Approaches for Data-Efficient Return Prediction in International Financial Market Indices"
             },
             {
                 "ko": "",

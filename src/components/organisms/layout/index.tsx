@@ -448,7 +448,7 @@ const LayoutOrganisms = ({ children }: props) => {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative px-6 md:px-12 py-6 text-xs text-gray-500 transition-all duration-300 font-medium tracking-wide"
+                className="group relative px-6 md:px-12 py-6 text-xs md:text-sm text-gray-500 transition-all duration-300 font-medium tracking-wide"
                 style={{ '--link-hover-color': link.hoverColor, '--link-hover-bg': `${link.hoverBg}10` } as React.CSSProperties}
               >
                 <span className="relative z-10 transition-colors duration-300 group-hover:[color:var(--link-hover-color)]">{link.name}</span>
@@ -464,11 +464,11 @@ const LayoutOrganisms = ({ children }: props) => {
           <p className="text-xs text-gray-500 text-center tracking-wide md:cursor-default">
             <span className="hidden md:inline-block relative group">
               <span className="relative z-10 bg-clip-text transition-all duration-700 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-[#9A7D1F] group-hover:via-[#B8962D] group-hover:to-[#9A7D1F]">
-                © 2026 FINDS Lab All Rights Reserved.
+                © {new Date().getFullYear()} FINDS Lab All Rights Reserved.
               </span>
               <span className="absolute bottom-0 left-1/2 w-0 h-px bg-gradient-to-r from-[#D6B14D]/0 via-[#D6B14D] to-[#D6B14D]/0 transition-all duration-500 group-hover:w-full group-hover:left-0" />
             </span>
-            <span className="md:hidden">© 2026 FINDS Lab All Rights Reserved.</span>
+            <span className="md:hidden">© {new Date().getFullYear()} FINDS Lab All Rights Reserved.</span>
           </p>
         </div>
       </footer>

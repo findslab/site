@@ -1,7 +1,8 @@
 {
     "id": "cmh1-undergrad",
     "name": {
-        "ko": "최문혁"
+        "ko": "최문혁",
+        "en": "Mun-Hyeok Choi"
     },
     "degree": "undergrad",
     "role": {

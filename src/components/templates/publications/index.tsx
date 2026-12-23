@@ -23,6 +23,7 @@ import JournalMetricBadge from './JournalMetricBadge'
 // Image Imports
 import bannerPublications from '@/assets/images/banner/publications.webp'
 import bannerPublicationsM from '@/assets/images/banner/publications-m.webp'
+import { tieLastWord } from '@/utils/typography'
 
 // 차트 세로축: 최댓값에 맞는 보기 좋은 눈금 간격과 상한
 // 학술지 색인 표기: 주 색인 + 추가 색인 (예: "SSCI · A&HCI")
@@ -381,7 +382,10 @@ export const PublicationsTemplate = () => {
       })
   }, [])
 
-  // 타입별 순번 계산 (오래된 것부터 1번, 최신일수록 높은 번호)
+  // 타입별 순번 계산 (오래된 것부터 1번, 최신일수록 높은 번호).
+  // 연도 묶음(year = 권·호 연도)을 먼저 보고, 그 안에서 출판일 순으로 매긴다.
+  // 온라인 선공개가 전년도인 논문(예: 2026-12-12 공개, 2027년 권)도 2027년 묶음 안에서 번호를 받아
+  // 화면에서 위에서 아래로 번호가 끊김 없이 내려간다. 번호는 데이터에 저장하지 않고 매번 계산한다.
   const publicationNumbers = useMemo(() => {
     const numberMap: Record<string, string> = {}
     const typeCounters: Record<string, number> = {
@@ -397,10 +401,14 @@ export const PublicationsTemplate = () => {
       report: 'R',
     }
 
-    // 날짜순 정렬 (오래된 것부터). 같은 날짜·학회 안에서는 Oral → Poster 순.
-    // 같은 날짜에서는 같은 학회·학술지끼리 붙어 있도록, 그 학회가 데이터 파일에
+    // 연도 묶음 → 날짜순 정렬 (오래된 것부터).
+    // 같은 날짜의 학회 발표는 파일 순서와 무관하게 아래 순서로 번호를 매긴다.
+    //   1) 구두(Oral)가 앞 번호, 포스터(Poster)가 뒷번호
+    //   2) 같은 날 학회가 여럿이면 학회별로 붙여 둔다(학회명 가나다순)
+    //   3) 한국어 발표는 국문 제목 가나다순, 영어 발표는 영문 제목 알파벳순 (둘이 섞이면 한국어 발표가 먼저.
+    //      숫자·영문으로 시작하는 국문 제목은 한글 제목보다 앞)
+    // 학술지·저서·보고서는 같은 날짜에서 같은 학술지끼리 붙어 있도록, 그 학술지가 데이터 파일에
     // 처음 나오는 위치를 기준으로 묶고, 묶음 안에서는 파일 순서를 따른다.
-    // (파일 끝에 추가된 항목이 같은 날 다른 학회 사이에 끼거나 맨 위로 튀지 않게 함)
     const fileIndex = new Map<Publication, number>()
     const venueFirst = new Map<string, number>()
     publications.forEach((pub, i) => {
@@ -408,16 +416,31 @@ export const PublicationsTemplate = () => {
       const vk = `${pub.published_date}|${pub.venue}`
       if (!venueFirst.has(vk)) venueFirst.set(vk, i)
     })
+    // 글자 코드 순 비교(대소문자 무시): 숫자 → 영문 → 한글 가나다 순. 브라우저마다 결과가 달라지지 않도록 Intl.Collator 를 쓰지 않는다.
+    const byText = (x: string, y: string) => {
+      const p = x.toLowerCase()
+      const q = y.toLowerCase()
+      return p < q ? -1 : p > q ? 1 : 0
+    }
+    const typeRank = (p: Publication) => (p.presentation_type === 'poster' ? 1 : 0)
+    const isKorean = (p: Publication) => p.language === 'Korean'
     const sorted = [...publications].sort((a, b) => {
+      if (a.year !== b.year) return a.year - b.year
       const dateA = new Date(a.published_date).getTime()
       const dateB = new Date(b.published_date).getTime()
       if (dateA !== dateB) return dateA - dateB
-      const va = venueFirst.get(`${a.published_date}|${a.venue}`) ?? 0
-      const vb = venueFirst.get(`${b.published_date}|${b.venue}`) ?? 0
-      if (va !== vb) return va - vb
-      // 같은 날짜·같은 학회에서는 구두(oral) 발표가 앞 번호, 포스터가 뒷번호
-      const rank = (p: Publication) => (p.presentation_type === 'oral' ? 0 : p.presentation_type === 'poster' ? 1 : 0)
-      if (rank(a) !== rank(b)) return rank(a) - rank(b)
+      if (a.type === 'conference' && b.type === 'conference') {
+        if (typeRank(a) !== typeRank(b)) return typeRank(a) - typeRank(b)
+        const venue = byText(a.venue_ko || a.venue, b.venue_ko || b.venue)
+        if (venue !== 0) return venue
+        if (isKorean(a) !== isKorean(b)) return isKorean(a) ? -1 : 1
+        const title = isKorean(a) ? byText(a.title_ko || a.title, b.title_ko || b.title) : byText(a.title, b.title)
+        if (title !== 0) return title
+      } else {
+        const va = venueFirst.get(`${a.published_date}|${a.venue}`) ?? 0
+        const vb = venueFirst.get(`${b.published_date}|${b.venue}`) ?? 0
+        if (va !== vb) return va - vb
+      }
       return (fileIndex.get(a) ?? 0) - (fileIndex.get(b) ?? 0)
     })
 
@@ -935,7 +958,7 @@ export const PublicationsTemplate = () => {
           {/* Authorship Remarks Section */}
           <div className="flex flex-col gap-12 md:gap-20">
             <div className="flex items-center gap-8">
-              <h2 className="text-xl md:text-[25px] font-bold text-gray-900">Authorship Remarks</h2>
+              <h2 className="text-lg md:text-[21px] font-bold text-gray-900">Authorship Remarks</h2>
             </div>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 md:gap-20">
               {authorshipRemarks.map((item, index) => {
@@ -1068,7 +1091,8 @@ export const PublicationsTemplate = () => {
                           : 'fbar fbar-past'
                       }`}
                     >
-                      <div className="flex items-center gap-12 md:gap-16 flex-wrap">
+                      {/* 모바일: 건수 배지를 항상 연도 아래 줄에 둔다(연도마다 숫자 길이가 달라 어떤 해만 줄이 바뀌는 일이 없도록) */}
+                      <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-12 md:gap-16 sm:flex-wrap">
                         <span className={`text-lg md:text-[21px] font-bold ${isCurrentYear ? 'fbar-year text-[#9A7D1F]' : 'text-gray-800'}`}>{year}</span>
                         {/* White badge with counts - desktop */}
                         <span className="hidden sm:inline-flex px-10 md:px-12 py-4 md:py-5 bg-white rounded-full text-[10px] md:text-xs font-medium shadow-sm">
@@ -1336,11 +1360,11 @@ export const PublicationsTemplate = () => {
                                                 </span>
                                               </span>
                                             )}
-                                            {mainTitle}
+                                            {tieLastWord(mainTitle)}
                                           </h4>
                                         </div>
                                         {subTitle && (
-                                          <p className="text-sm text-gray-600 mb-6 md:mb-8 title-measure">{subTitle}</p>
+                                          <p className="text-sm text-gray-600 mb-6 md:mb-8 title-measure">{tieLastWord(subTitle)}</p>
                                         )}
                                       </>
                                     )
@@ -1451,7 +1475,7 @@ export const PublicationsTemplate = () => {
             </div>
           ) : (
             <div className="bg-gray-50 rounded-2xl p-60 text-center">
-              <p className="text-md text-gray-500">검색 결과가 없습니다.</p>
+              <p className="text-md text-gray-500">No publications found.</p>
             </div>
           )}
 

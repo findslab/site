@@ -52,7 +52,7 @@ const EmailPopup = ({ email, onClose, degree }: { email: string; onClose: () => 
       ref={popupRef}
       className="absolute bottom-full left-0 mb-8 bg-white border border-gray-200 rounded-xl shadow-lg p-12 z-50 min-w-200"
     >
-      <p className="text-xs text-gray-500 mb-8">Email Address</p>
+      <p className="text-xs text-gray-500 mb-8">E-mail Address</p>
       <p className="text-sm font-medium text-gray-900 mb-12 break-all">{email}</p>
       <div className="flex gap-8">
         <button
@@ -501,7 +501,7 @@ export const MembersCurrentTemplate = () => {
                                     member.degree === 'undergrad' ? 'hover:bg-gray-50 hover:text-gray-900' :
                                     'hover:bg-gray-50 hover:text-gray-900'
                                   }`}
-                                  title="Email"
+                                  title="E-mail"
                                 >
                                   <Mail size={14} />
                                 </button>

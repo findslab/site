@@ -445,7 +445,7 @@ export const LecturesTemplate = () => {
           </div>
         ) : (
           <div className="bg-gray-50 rounded-2xl p-60 text-center">
-            <p className="text-md text-gray-500">검색 결과가 없습니다.</p>
+            <p className="text-md text-gray-500">No lectures found.</p>
           </div>
         )}
       </section>

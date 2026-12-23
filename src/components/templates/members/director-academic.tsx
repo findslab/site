@@ -83,6 +83,9 @@ import logoKorea from '@/assets/images/logos/korea.png'
 import logoWorldquant from '@/assets/images/logos/worldquant.jpg'
 import logoEy from '@/assets/images/logos/ey.png'
 import logoJl from '@/assets/images/logos/jl.png'
+import { toYearMonth } from '@/utils/formatDate'
+import { maxCardShift } from '@/utils/stickyCard'
+import { tieLastWord } from '@/utils/typography'
 
 // Static Data - Education
 const education = [
@@ -600,9 +603,9 @@ const CollaborationNetwork = memo(() => {
   return (
     <div className="bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-sm">
       {/* Header */}
-      <div className="bg-gray-50/50 px-16 md:px-32 py-16 md:py-20 flex flex-col md:flex-row items-start md:items-center justify-between border-b border-gray-100 gap-12 md:gap-0">
-        {/* Co-work Rate Threshold Slider */}
-        <div className="flex items-center gap-8 md:gap-12 w-full md:w-auto">
+      <div className="bg-gray-50/50 px-16 md:px-32 py-16 md:py-20 flex flex-col xl:flex-row items-start xl:items-center justify-between border-b border-gray-100 gap-12 xl:gap-0">
+        {/* Co-work Rate Threshold Slider (1280px 미만은 프로필 카드 옆 칸이 좁아 두 줄로 쌓는다) */}
+        <div className="flex items-center gap-8 md:gap-12 w-full xl:w-auto">
           <span className="text-[10px] md:text-xs text-gray-500 font-medium whitespace-nowrap">Co-work Rate ≥</span>
           <input
             type="range"
@@ -614,8 +617,8 @@ const CollaborationNetwork = memo(() => {
           />
           <span className="text-[10px] md:text-xs font-bold text-primary w-28">{coworkRateThreshold}%</span>
         </div>
-        <div className="flex items-center gap-8">
-          <span className="text-[10px] md:text-xs text-gray-500 font-medium mr-8 md:mr-12">
+        <div className="flex items-center gap-8 w-full xl:w-auto">
+          <span className="text-[10px] md:text-xs text-gray-500 font-medium mr-auto xl:mr-12 whitespace-nowrap">
             {nodes.length} Collaborators · {links.length} Connections
           </span>
           <button
@@ -987,21 +990,14 @@ export const MembersDirectorAcademicTemplate = () => {
       const card = profileCardRef.current
       const sectionRect = section.getBoundingClientRect()
       const cardHeight = card.offsetHeight
-      const navHeight = 16
+      const topOffset = 32 // 세 탭(Profile·Academics·Activities)이 같은 높이에 카드를 고정한다
       const bottomPadding = 32
-      
-      // 화면 중앙 위치 계산 (nav bar 아래 영역의 중앙)
-      const availableHeight = window.innerHeight - navHeight
-      const centerOffset = navHeight + (availableHeight - cardHeight) / 2
-      
-      // Section의 시작이 centerOffset 위로 올라가면 sticky 시작
-      if (sectionRect.top <= centerOffset) {
-        // Section의 끝이 card + centerOffset + padding 보다 작으면 bottom에 고정
-        if (sectionRect.bottom <= cardHeight + centerOffset + bottomPadding) {
-          setProfileTop(sectionRect.bottom - cardHeight - bottomPadding - sectionRect.top)
+
+      if (sectionRect.top <= topOffset) {
+        if (sectionRect.bottom <= cardHeight + topOffset + bottomPadding) {
+          setProfileTop(maxCardShift(card))
         } else {
-          // 화면 중앙에 위치
-          setProfileTop(centerOffset - sectionRect.top)
+          setProfileTop(Math.min(topOffset - sectionRect.top, maxCardShift(card)))
         }
       } else {
         setProfileTop(0)
@@ -1463,8 +1459,8 @@ export const MembersDirectorAcademicTemplate = () => {
                                 <span className="px-6 py-2 bg-[#D6B14D] text-white text-[10px] md:text-xs font-bold rounded">{item.type}</span>
                                 <span className="px-6 py-2 bg-[#FFBAC4] text-white text-[10px] md:text-xs font-bold rounded">{item.role}</span>
                               </div>
-                              <span className="md:hidden inline-flex self-start date-badge">{item.since} – Present</span>
-                              <span className="hidden md:inline-flex md:ml-auto date-badge">{item.since} – Present</span>
+                              <span className="md:hidden inline-flex self-start date-badge">{toYearMonth(item.since)} – Present</span>
+                              <span className="hidden md:inline-flex md:ml-auto date-badge">{toYearMonth(item.since)} – Present</span>
                             </div>
                           </div>
                         ))}
@@ -1495,8 +1491,8 @@ export const MembersDirectorAcademicTemplate = () => {
                             </div>
                             <div className="flex flex-col md:flex-row md:items-center md:justify-end md:gap-8 gap-4 shrink-0 md:flex-none">
                               <span className="px-6 py-2 bg-[#FFBAC4] text-white text-[10px] md:text-xs font-bold rounded self-start md:self-auto">{item.type}</span>
-                              <span className="md:hidden inline-flex self-start date-badge">{item.since} – Present</span>
-                              <span className="hidden md:inline-flex md:ml-auto date-badge">{item.since} – Present</span>
+                              <span className="md:hidden inline-flex self-start date-badge">{toYearMonth(item.since)} – Present</span>
+                              <span className="hidden md:inline-flex md:ml-auto date-badge">{toYearMonth(item.since)} – Present</span>
                             </div>
                           </div>
                         ))}
@@ -1531,12 +1527,12 @@ export const MembersDirectorAcademicTemplate = () => {
                                   )}
                                   <div className="md:hidden flex items-center gap-6 mt-4">
                                     <span className="px-8 py-2 text-[10px] md:text-[11px] font-bold rounded-full" style={{backgroundColor: 'rgba(232,136,156,0.15)', color: '#E8889C'}}>{comm.type}</span>
-                                    <span className="inline-flex self-start date-badge">{comm.period || comm.since}</span>
+                                    <span className="inline-flex self-start date-badge">{toYearMonth(comm.period || comm.since)}</span>
                                   </div>
                                 </div>
                                 <div className="hidden md:flex items-center justify-end gap-8 shrink-0 md:flex-none">
                                   <span className="px-8 py-2 text-[10px] md:text-[11px] font-bold rounded-full whitespace-nowrap" style={{backgroundColor: 'rgba(232,136,156,0.15)', color: '#E8889C'}}>{comm.type}</span>
-                                  <span className="inline-flex date-badge">{comm.period || comm.since}</span>
+                                  <span className="inline-flex date-badge">{toYearMonth(comm.period || comm.since)}</span>
                                 </div>
                               </a>
                             ))}
@@ -1571,9 +1567,9 @@ export const MembersDirectorAcademicTemplate = () => {
                                   {chair.name_ko && (
                                     <p className="text-[10px] md:text-xs text-gray-500 mt-2">{chair.name_ko}</p>
                                   )}
-                                  <span className="md:hidden block text-[10px] md:text-[11px] text-gray-500 font-medium mt-2">{chair.period || chair.since}</span>
+                                  <span className="md:hidden mt-6 inline-flex self-start date-badge">{toYearMonth(chair.period || chair.since)}</span>
                                 </div>
-                                <span className="hidden md:inline-flex md:ml-auto date-badge">{chair.period || chair.since}</span>
+                                <span className="hidden md:inline-flex md:ml-auto date-badge">{toYearMonth(chair.period || chair.since)}</span>
                               </a>
                             ))}
                           </div>
@@ -1607,9 +1603,9 @@ export const MembersDirectorAcademicTemplate = () => {
                                   {d.name_ko && (
                                     <p className="text-[10px] md:text-xs text-gray-500 mt-2">{d.name_ko}</p>
                                   )}
-                                  <span className="md:hidden block text-[10px] md:text-[11px] text-gray-500 font-medium mt-2">{d.period || d.since}</span>
+                                  <span className="md:hidden mt-6 inline-flex self-start date-badge">{toYearMonth(d.period || d.since)}</span>
                                 </div>
-                                <span className="hidden md:inline-flex md:ml-auto date-badge">{d.period || d.since}</span>
+                                <span className="hidden md:inline-flex md:ml-auto date-badge">{toYearMonth(d.period || d.since)}</span>
                               </a>
                             ))}
                           </div>
@@ -1636,14 +1632,12 @@ export const MembersDirectorAcademicTemplate = () => {
                         <div className="flex flex-col gap-6">
                           {journals.map((journal) => (
                             <a key={journal.id} href={journal.url} target="_blank" rel="noopener noreferrer"
-                              className="flex flex-col md:flex-row md:items-center md:justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-4 md:gap-8">
-                              <div className="min-w-0 break-words md:flex-1 flex-1">
-                                <p className="text-sm font-semibold text-gray-700 leading-snug">{journal.name}</p>
-                                {journal.name_ko && (
-                                  <p className="text-[10px] md:text-xs text-gray-500 mt-2">{journal.name_ko}</p>
-                                )}
+                              className="flex items-center gap-12 min-h-[60px] md:min-h-[56px] px-12 py-8 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300">
+                              <div className="flex-1 min-w-0">
+                                <p className="text-[13px] md:text-sm font-semibold text-gray-700 leading-snug line-clamp-2" title={journal.name_ko && journal.name_ko !== journal.name ? journal.name_ko : undefined}>{journal.name}</p>
                               </div>
-                              <span className={`px-6 py-2 rounded text-[10px] md:text-xs font-bold self-start md:self-auto shrink-0 whitespace-nowrap ${
+                              {/* Fixed-width index badge: one column for every row; "Other International" wraps to two lines */}
+                              <span className={`shrink-0 w-[72px] md:w-[124px] px-4 py-3 rounded text-center text-[10px] md:text-[11px] font-bold leading-tight ${
                                 journal.type === 'SCIE' || journal.type === 'SSCI' || journal.type === 'A&HCI' ? 'bg-[#D6B14D] text-white' :
                                 journal.type === 'ESCI' || journal.type === 'SCOPUS' || journal.type === 'Scopus' ? 'bg-[#D6C360] text-white' :
                                 journal.type === 'KCI' ? 'bg-[#475569] text-white' :
@@ -1672,14 +1666,9 @@ export const MembersDirectorAcademicTemplate = () => {
                         <div className="flex flex-col gap-6">
                           {conferenceReviewers.map((conf) => (
                             <a key={conf.id} href={conf.url || '#'} target="_blank" rel="noopener noreferrer"
-                              className="flex flex-col md:flex-row md:items-center md:justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-4 md:gap-8">
-                              <div className="flex flex-col">
-                                <span className="text-xs font-bold text-gray-700">{conf.name}</span>
-                                <span className="md:hidden mt-2 inline-flex self-start date-badge">{conf.period || conf.since}</span>
-                              </div>
-                              <span className="hidden md:inline-flex md:ml-auto date-badge">
-                                {conf.period || conf.since}
-                              </span>
+                              className="flex flex-col md:flex-row md:items-center gap-6 md:gap-12 md:min-h-[56px] px-12 py-10 md:py-8 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300">
+                              <p className="md:flex-1 min-w-0 text-[13px] md:text-sm font-semibold text-gray-700 leading-snug">{conf.name}</p>
+                              <span className="shrink-0 self-start md:self-auto inline-flex date-badge">{toYearMonth(conf.period || conf.since)}</span>
                             </a>
                           ))}
                         </div>
@@ -1737,7 +1726,7 @@ export const MembersDirectorAcademicTemplate = () => {
                         <div className="flex items-center gap-8 md:gap-12 flex-wrap">
                           <span className={`text-base md:text-lg font-bold ${isCurrentYear ? 'fbar-year text-[#9A7D1F]' : 'text-gray-900'}`}>{year}</span>
                           {/* PC: Full name with Project/Projects */}
-                          <span className="hidden sm:inline-flex px-10 md:px-12 py-4 md:py-5 bg-white rounded-full text-[10px] md:text-xs font-medium shadow-sm">
+                          <span className="hidden sm:inline-flex lg:hidden xl:inline-flex px-10 md:px-12 py-4 md:py-5 bg-white rounded-full text-[10px] md:text-xs font-medium shadow-sm">
                             <span className="font-bold text-[#D6B14D]">{govCount}</span>
                             <span className="text-gray-500">&nbsp;Government {govCount === 1 ? 'Project' : 'Projects'}</span>
                             <span className="text-gray-300">&nbsp;·&nbsp;</span>
@@ -1750,8 +1739,8 @@ export const MembersDirectorAcademicTemplate = () => {
                             <span className="font-bold text-[#E8889C]">{acadCount}</span>
                             <span className="text-gray-500">&nbsp;Research {acadCount === 1 ? 'Project' : 'Projects'}</span>
                           </span>
-                          {/* Mobile: 1-line abbreviations */}
-                          <span className="sm:hidden inline-flex items-center px-8 py-4 bg-white rounded-lg text-[10px] md:text-[11px] font-medium shadow-sm">
+                          {/* 모바일, 그리고 옆에 프로필 카드가 있어 칸이 좁은 1024–1279px: 줄임 표기 한 줄 */}
+                          <span className="inline-flex sm:hidden lg:inline-flex xl:hidden items-center px-8 py-4 bg-white rounded-lg text-[10px] md:text-[11px] font-medium shadow-sm">
                             <span className="font-bold text-[#D6B14D]">{govCount}</span>
                             <span className="text-gray-500">&nbsp;Gov.</span>
                             <span className="text-gray-300">&nbsp;·&nbsp;</span>
@@ -1857,7 +1846,7 @@ export const MembersDirectorAcademicTemplate = () => {
                                 <div className="p-12 md:p-16">
                                 <div className="flex items-start gap-10 md:gap-14">
                                   {/* Left badge - Type + Status - Desktop only */}
-                                  <div className="hidden md:flex flex-col items-center shrink-0 w-72">
+                                  <div className="hidden md:flex flex-col items-center shrink-0 w-84">
                                     <div className={`w-full py-5 rounded-lg text-center ${typeBgColors[project.type]} shadow-sm`}>
                                       <Icon size={12} className="inline mb-1 text-white" />
                                       <span className="block text-[10px] md:text-[11px] font-bold tracking-wide text-white">
@@ -1881,17 +1870,17 @@ export const MembersDirectorAcademicTemplate = () => {
                                       {directorRole}
                                     </span>
                                     
-                                    {/* Title + Period (Desktop: Period on right) */}
-                                    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-16">
-                                      <div className="min-w-0 break-words flex-1">
-                                        <p className="text-sm md:text-base font-bold text-gray-900 leading-snug whitespace-pre-line">{project.titleKo}</p>
-                                        <p className="text-sm text-gray-600 mt-3 whitespace-pre-line">{project.titleEn}</p>
+                                    {/* Title + Period (1280px 이상: 기간을 오른쪽에. 프로필 카드가 옆에 있어 그보다 좁으면 발주처 아래에 둔다) */}
+                                    <div className="flex flex-col xl:flex-row xl:items-start xl:justify-between gap-4 xl:gap-16">
+                                      <div className="flex-1 min-w-0 break-words">
+                                        <p className="text-base md:text-md font-bold text-gray-900 leading-snug whitespace-pre-line title-measure">{tieLastWord(project.titleKo)}</p>
+                                        <p className="text-sm text-gray-600 mt-4 leading-relaxed whitespace-pre-line title-measure">{tieLastWord(project.titleEn)}</p>
                                         <p className="text-sm text-gray-500 mt-3 whitespace-pre-line"><span className="font-bold">{project.language === 'ko' && project.fundingAgencyKo ? project.fundingAgencyKo : project.fundingAgency}</span></p>
                                         {/* Mobile: Period as text */}
-                                        <p className="md:hidden mt-4 inline-flex self-start date-badge">{project.period}</p>
+                                        <p className="xl:hidden mt-4 inline-flex self-start date-badge">{project.period}</p>
                                       </div>
                                       {/* PC: Period badge - right aligned */}
-                                      <span className="hidden md:inline-flex md:ml-auto date-badge">
+                                      <span className="hidden xl:inline-flex date-badge">
                                         {project.period}
                                       </span>
                                     </div>

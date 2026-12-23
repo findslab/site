@@ -1,7 +1,8 @@
 {
     "id": "ksy2-undergrad",
     "name": {
-        "ko": "김상연"
+        "ko": "김상연",
+        "en": "Sangyeon Kim"
     },
     "degree": "undergrad",
     "role": {
@@ -10,7 +11,7 @@
     },
     "status": "alumni",
     "avatar": "/website/images/members/KSY-2.webp",
-    "cohort": "2nd Cohort (2026 Summer)",
+    "cohort": "2nd Cohort (2026 Spring – Fall)",
     "period": {
         "start": "2026-05-01",
         "end": "2026-11-30"

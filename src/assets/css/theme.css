@@ -392,6 +392,13 @@ body { font-size: 15px; }
 /* Korean typography: break lines between words (어절), never inside them */
 html { word-break: keep-all; overflow-wrap: break-word; }
 
+/* 줄바꿈 다듬기: 마지막 줄에 한 단어만 남지 않게 한다(줄 폭은 그대로 쓰고 끝줄만 고른다).
+   가운데 정렬한 소개 문단은 .text-balance 로 줄 길이를 고르게 나눈다. 지원하지 않는 브라우저는 기존 줄바꿈 그대로. */
+/* base 레이어에 두어야 .text-balance 같은 유틸리티 클래스가 이 규칙을 이긴다 */
+@layer base { :where(h1, h2, h3, h4, p, li, dd, blockquote) { text-wrap: pretty; } }
+/* 강조한 구(굵은 글씨)는 줄이 바뀌어도 쪼개지지 않게 한다: .phrase-keep 안에서만 */
+.phrase-keep :where(span[class*="font-bold"], span[class*="font-semibold"]) { white-space: nowrap; }
+
 /* ── Date badge (one style for every date / period pill on the site) ─────
    Same height, type, weight and border everywhere; month-only dates share
    one width (min 76px) so they line up across sections; ranges grow to fit. */
@@ -424,7 +431,8 @@ button > :is(h2, h3, h4) { text-align: left; }
 
 /* ── 목록 제목 폭 (논문·프로젝트): 국문 제목과 영문 부제가 같은 폭에서 줄바꿈되어 오른쪽 끝이 맞는다.
    넓은 화면에서는 함께 넓어진다. 가독성을 위해 1120px 를 넘기지 않는다. */
-.title-measure { max-width: min(100%, 780px); }
+/* 줄은 끝까지 채워 쓴다(text-wrap: pretty 는 끝줄을 고르려고 줄을 일찍 바꾸므로 끈다). 끝줄에 한 단어만 남는 일은 tieLastWord 가 막는다. */
+.title-measure { max-width: min(100%, 780px); text-wrap: wrap; }
 @media (min-width: 1600px) { .title-measure { max-width: min(100%, 960px); } }
 @media (min-width: 2200px) { .title-measure { max-width: min(100%, 1120px); } }
 

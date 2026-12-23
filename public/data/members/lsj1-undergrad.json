@@ -1,7 +1,8 @@
 {
     "id": "lsj1-undergrad",
     "name": {
-        "ko": "이성준"
+        "ko": "이성준",
+        "en": "Sung Jun Lee"
     },
     "degree": "undergrad",
     "role": {

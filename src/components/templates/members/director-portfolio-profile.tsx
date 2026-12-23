@@ -80,6 +80,7 @@ import logoKorea from '@/assets/images/logos/korea.png'
 import logoWorldquant from '@/assets/images/logos/worldquant.jpg'
 import logoEy from '@/assets/images/logos/ey.png'
 import logoJl from '@/assets/images/logos/jl.png'
+import { maxCardShift } from '@/utils/stickyCard'
 
 // Static Data - Education
 const education: any[] = [
@@ -233,10 +234,10 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
       if (sectionRect.top <= topOffset) {
         // Section의 끝이 card + topOffset + padding 보다 작으면 bottom에 고정
         if (sectionRect.bottom <= cardHeight + topOffset + bottomPadding) {
-          setProfileTop(sectionRect.bottom - cardHeight - bottomPadding - sectionRect.top)
+          setProfileTop(maxCardShift(card))
         } else {
           // 위쪽에 고정 (nav bar 바로 아래)
-          setProfileTop(topOffset - sectionRect.top)
+          setProfileTop(Math.min(topOffset - sectionRect.top, maxCardShift(card)))
         }
       } else {
         setProfileTop(0)
@@ -595,9 +596,9 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
               <div className="bg-gradient-to-br from-gray-50 to-white p-20 md:p-32 border-t border-gray-100 soft-in">
                 <p className="text-gray-600 leading-relaxed text-sm md:text-base mb-20">
                   I am an <span className="font-bold text-gray-900">assistant professor</span> at <span className="font-bold text-gray-900">Gachon University</span> and the <span className="font-bold text-gray-900">director</span> of <span className="font-bold text-gray-900">FINDS Lab</span>, with research interests spanning{' '}
-                  <span className="font-bold text-primary">Financial Data Science</span>,{' '}
-                  <span className="font-bold text-primary">Business Analytics</span>, and{' '}
-                  <span className="font-bold text-primary">Data-Informed Decision Making</span>.
+                  <span className="font-bold text-primary whitespace-nowrap">Financial Data Science</span>,{' '}
+                  <span className="font-bold text-primary whitespace-nowrap">Business Analytics</span>, and{' '}
+                  <span className="font-bold text-primary whitespace-nowrap">Data-Informed Decision Making</span>.
                 </p>
                 <p className="text-gray-700 leading-relaxed text-sm md:text-base font-semibold mb-16">
                   My research focuses on three main areas:
@@ -651,8 +652,9 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
               <div className="p-20 md:p-24 border-t border-gray-100 soft-in">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
                 {researchInterests.map((area, index) => (
-                  <div key={index} className="bg-gradient-to-br from-white to-gray-50/50 border border-gray-100 rounded-xl p-20 md:p-24 hover:shadow-lg hover:border-gray-300 transition-all group">
-                    <div className="mb-16 pb-12 border-b border-gray-100">
+                  <div key={index} className="bg-gradient-to-br from-white to-gray-50/50 border border-gray-100 rounded-xl p-20 md:p-24 hover:shadow-lg hover:border-gray-300 transition-all group md:grid md:grid-rows-subgrid md:row-span-2 md:gap-y-0">
+                    {/* 제목 칸 높이는 세 카드 중 가장 긴 제목에 맞춰져 구분선과 항목 첫 줄이 나란히 놓인다 */}
+                    <div className="mb-16 pb-12 border-b border-gray-100 md:flex md:items-center">
                       <h4 className="text-sm md:text-base font-bold text-primary leading-snug">{area.category}</h4>
                     </div>
                     <ul className="space-y-10">
