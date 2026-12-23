@@ -9,18 +9,28 @@
         "ko": "Undergraduate Researcher",
         "en": "Undergraduate Researcher"
     },
-    "status": "alumni",
+    "status": "active",
     "avatar": "/website/images/members/LMA-1.webp",
-    "cohort": "3rd Cohort (2026 Summer)",
+    "cohort": "3rd Cohort (2026 Summer), 4th Cohort (2026 Winter)",
     "period": {
-        "start": "2026-06-22",
-        "end": "2026-08-31"
+        "start": "2026-12-28",
+        "end": "2027-02-28"
     },
     "contact": {
         "email": ""
     },
     "research": {
-        "interests": []
+        "interests": [],
+        "projects": [
+            {
+                "ko": "",
+                "en": "Does Global Supply Chain Pressure Drive Copper Price Volatility? A GARCH-X Analysis and the Economic Value of Procurement Hedging"
+            },
+            {
+                "ko": "",
+                "en": "[수료 시 표기]"
+            }
+        ]
     },
     "education": [
         {

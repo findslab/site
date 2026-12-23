@@ -11370,8 +11370,8 @@
         "code_label": "C",
         "published_date": "2027-01-15",
         "year": 2027,
-        "title": "The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance",
-        "title_ko": "한글 자모 편집거리에 따른 종목 간 기업 고유 충격의 파급과 지속성에 관한 연구",
+        "title": "A String Similarity-Based Analysis of Abnormal Return Comovement in the Korean Stock Market",
+        "title_ko": "문자열 유사도 기반 국내 주식시장의 비정상수익률 동조 패턴 분석",
         "authors": [
             1
         ],
@@ -11387,13 +11387,13 @@
         "language": "Korean",
         "awards": 0,
         "citations": {
-            "apa": "Choi, I. (2027, January 15). The spillover and persistence of firm-specific shocks across stocks linked by Hangul Jamo edit distance [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
-            "mla": "Choi, Insu. \"The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance.\" 2027 Winter Conference of the Korea Society of Computer and Information, 15 Jan. 2027.",
-            "chicago": "Choi, Insu. \"The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 15, 2027.",
-            "harvard": "Choi, I. (2027) 'The spillover and persistence of firm-specific shocks across stocks linked by Hangul Jamo edit distance', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 15 January.",
-            "vancouver": "Choi I. The spillover and persistence of firm-specific shocks across stocks linked by Hangul Jamo edit distance. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 15.",
-            "korean": "최인수. (2027). 한글 자모 편집거리에 따른 종목 간 기업 고유 충격의 파급과 지속성에 관한 연구. 2027 한국컴퓨터정보학회 동계학술대회 발표논문.",
-            "bibtex": "@inproceedings{choi2027spillover,\n  title = {{The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance}},\n  author = {Choi, I.},\n  booktitle = {2027 Winter Conference of the Korea Society of Computer and Information (KSCI)},\n  year = {2027},\n}"
+            "apa": "Choi, I. (2027, January 15). A string similarity-based analysis of abnormal return comovement in the Korean stock market [Poster presentation]. 2027 Winter Conference of the Korea Society of Computer and Information.",
+            "mla": "Choi, Insu. \"A String Similarity-Based Analysis of Abnormal Return Comovement in the Korean Stock Market.\" 2027 Winter Conference of the Korea Society of Computer and Information, 15 Jan. 2027.",
+            "chicago": "Choi, Insu. \"A String Similarity-Based Analysis of Abnormal Return Comovement in the Korean Stock Market.\" Poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, January 15, 2027.",
+            "harvard": "Choi, I. (2027) 'A string similarity-based analysis of abnormal return comovement in the Korean stock market', poster presented at the 2027 Winter Conference of the Korea Society of Computer and Information, 15 January.",
+            "vancouver": "Choi I. A string similarity-based analysis of abnormal return comovement in the Korean stock market. Poster presented at: 2027 Winter Conference of the Korea Society of Computer and Information; 2027 Jan 15.",
+            "korean": "최인수. (2027). 문자열 유사도 기반 국내 주식시장의 비정상수익률 동조 패턴 분석. 2027 한국컴퓨터정보학회 동계학술대회 발표논문.",
+            "bibtex": "@inproceedings{choi2027string,\n  title = {{A String Similarity-Based Analysis of Abnormal Return Comovement in the Korean Stock Market}},\n  author = {Choi, I.},\n  booktitle = {2027 Winter Conference of the Korea Society of Computer and Information (KSCI)},\n  year = {2027},\n}"
         },
         "presentation_type": "poster"
     },
@@ -12518,5 +12518,70 @@
             "korean": "최인수. (2027). 공공데이터 기반 공급망 조기경보 지표의 개발과 검증: 반도체 수입압력의 방향 예측과 핵심품목 가격전이를 중심으로. 경영정보학연구, 29(1).",
             "bibtex": "@article{choi2027development,\n  title = {{Development and Validation of a Public-Data-Based Supply Chain Early Warning Indicator: Directional Forecasting of Semiconductor Import Pressure and Price Pass-Through to Critical Imports}},\n  author = {Choi, I.},\n  journal = {Information Systems Review},\n  volume = {29},\n  number = {1},\n  year = {2027},\n}"
         }
+    },
+    {
+        "type": "journal",
+        "indexing_group": "KCI",
+        "code_label": "J",
+        "published_date": "2027-02-28",
+        "year": 2027,
+        "title": "News-Based Identification of Theme Stocks and Their Price Responses: Focusing on the Case of Pokémon GO",
+        "title_ko": "뉴스 기반 테마주 식별과 주가 반응: 포켓몬고 사례를 중심으로",
+        "authors": [
+            1
+        ],
+        "author_marks": [
+            "1,*"
+        ],
+        "venue": "Journal of The Korea Society of Computer and Information",
+        "venue_ko": "한국컴퓨터정보학회논문지",
+        "volume": "32",
+        "issue": "2",
+        "pages": "",
+        "doi": "",
+        "language": "Korean",
+        "awards": 0,
+        "citations": {
+            "apa": "최인수. (2027). 뉴스 기반 테마주 식별과 주가 반응: 포켓몬고 사례를 중심으로. <em>한국컴퓨터정보학회논문지</em>, <em>32</em>(2).",
+            "mla": "최인수. \"뉴스 기반 테마주 식별과 주가 반응: 포켓몬고 사례를 중심으로.\" <em>한국컴퓨터정보학회논문지</em>, vol. 32, no. 2, 2027.",
+            "chicago": "최인수. \"뉴스 기반 테마주 식별과 주가 반응: 포켓몬고 사례를 중심으로.\" <em>한국컴퓨터정보학회논문지</em> 32, no. 2 (2027).",
+            "harvard": "최인수 (2027) '뉴스 기반 테마주 식별과 주가 반응: 포켓몬고 사례를 중심으로', <em>한국컴퓨터정보학회논문지</em>, 32(2).",
+            "vancouver": "Choi I. 뉴스 기반 테마주 식별과 주가 반응: 포켓몬고 사례를 중심으로. 한국컴퓨터정보학회논문지. 2027;32(2).",
+            "korean": "최인수. (2027). 뉴스 기반 테마주 식별과 주가 반응: 포켓몬고 사례를 중심으로. 한국컴퓨터정보학회논문지, 32(2).",
+            "bibtex": "@article{choi2027news,\n  title = {{News-Based Identification of Theme Stocks and Their Price Responses: Focusing on the Case of Pokémon GO}},\n  author = {Choi, I.},\n  journal = {Journal of The Korea Society of Computer and Information},\n  volume = {32},\n  number = {2},\n  year = {2027},\n}"
+        }
+    },
+    {
+        "type": "conference",
+        "indexing_group": "Domestic Conference",
+        "code_label": "C",
+        "published_date": "2026-12-22",
+        "year": 2026,
+        "title": "The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance",
+        "title_ko": "한글 자모 편집거리에 따른 종목 간 기업 고유 충격의 파급과 지속성에 관한 연구",
+        "authors": [
+            1
+        ],
+        "author_marks": [
+            "1,*"
+        ],
+        "venue": "2026 Winter Conference of the Korean Statistical Society (KSS)",
+        "venue_ko": "2026 한국통계학회 동계학술논문발표회",
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "doi": "",
+        "language": "Korean",
+        "awards": 0,
+        "citations": {
+            "apa": "Choi, I. (2026, December 22). The spillover and persistence of firm-specific shocks across stocks linked by Hangul Jamo edit distance [Poster presentation]. 2026 Winter Conference of the Korean Statistical Society.",
+            "mla": "Choi, Insu. \"The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance.\" 2026 Winter Conference of the Korean Statistical Society, 22 Dec. 2026.",
+            "chicago": "Choi, Insu. \"The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance.\" Poster presented at the 2026 Winter Conference of the Korean Statistical Society, December 22, 2026.",
+            "harvard": "Choi, I. (2026) 'The spillover and persistence of firm-specific shocks across stocks linked by Hangul Jamo edit distance', poster presented at the 2026 Winter Conference of the Korean Statistical Society, 22 December.",
+            "vancouver": "Choi I. The spillover and persistence of firm-specific shocks across stocks linked by Hangul Jamo edit distance. Poster presented at: 2026 Winter Conference of the Korean Statistical Society; 2026 Dec 22.",
+            "korean": "최인수. (2026). 한글 자모 편집거리에 따른 종목 간 기업 고유 충격의 파급과 지속성에 관한 연구. 2026 한국통계학회 동계학술논문발표회 발표논문.",
+            "bibtex": "@inproceedings{choi2026spillover,\n  title = {{The Spillover and Persistence of Firm-Specific Shocks Across Stocks Linked by Hangul Jamo Edit Distance}},\n  author = {Choi, I.},\n  booktitle = {2026 Winter Conference of the Korean Statistical Society (KSS)},\n  year = {2026},\n}"
+        },
+        "presentation_type": "poster"
     }
 ]

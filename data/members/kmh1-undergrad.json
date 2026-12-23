@@ -1,0 +1,41 @@
+{
+    "id": "kmh1-undergrad",
+    "name": {
+        "ko": "강문혁",
+        "en": "Munhyeok Kang"
+    },
+    "degree": "undergrad",
+    "role": {
+        "ko": "Undergraduate Researcher",
+        "en": "Undergraduate Researcher"
+    },
+    "status": "active",
+    "avatar": "/website/images/members/KMH-1.webp",
+    "cohort": "4th Cohort (2026 Winter)",
+    "period": {
+        "start": "2026-12-28",
+        "end": "2027-02-28"
+    },
+    "contact": {
+        "email": ""
+    },
+    "research": {
+        "interests": [],
+        "project": {
+            "ko": "",
+            "en": "[수료 시 표기]"
+        }
+    },
+    "education": [
+        {
+            "degree": "Undergraduate",
+            "field": "기계·스마트·산업공학부 산업공학전공",
+            "field_en": "Mechanical, Smart and Industrial Engineering (Industrial Engineering Major)",
+            "school": "가천대학교",
+            "school_en": "Gachon University",
+            "expected": "Present",
+            "start": "2022-03",
+            "doubleMajor": "Big Data Business Management"
+        }
+    ]
+}

@@ -9,22 +9,28 @@
         "ko": "Undergraduate Researcher",
         "en": "Undergraduate Researcher"
     },
-    "status": "alumni",
+    "status": "active",
     "avatar": "/website/images/members/KNG-1.webp",
-    "cohort": "2nd Cohort (2026 Spring – Fall)",
+    "cohort": "2nd Cohort (2026 Spring – Fall), 4th Cohort (2026 Winter)",
     "period": {
-        "start": "2026-05-01",
-        "end": "2026-11-30"
+        "start": "2026-12-28",
+        "end": "2027-02-28"
     },
     "contact": {
         "email": ""
     },
     "research": {
         "interests": [],
-        "project": {
-            "ko": "",
-            "en": ""
-        }
+        "projects": [
+            {
+                "ko": "",
+                "en": "Testing the Predictive Power of Stock Message Board Sentiment for 30-Minute Stock Returns: Evidence From Equivalence Tests and Out-of-Sample Evaluation"
+            },
+            {
+                "ko": "",
+                "en": "[수료 시 표기]"
+            }
+        ]
     },
     "education": [
         {

@@ -1,0 +1,40 @@
+{
+    "id": "ydj1-undergrad",
+    "name": {
+        "ko": "윤다정",
+        "en": "Dajeong Yoon"
+    },
+    "degree": "undergrad",
+    "role": {
+        "ko": "Undergraduate Researcher",
+        "en": "Undergraduate Researcher"
+    },
+    "status": "active",
+    "avatar": "/website/images/members/YDJ-1.webp",
+    "cohort": "4th Cohort (2026 Winter)",
+    "period": {
+        "start": "2026-12-28",
+        "end": "2027-02-28"
+    },
+    "contact": {
+        "email": ""
+    },
+    "research": {
+        "interests": [],
+        "project": {
+            "ko": "",
+            "en": "[수료 시 표기]"
+        }
+    },
+    "education": [
+        {
+            "degree": "Undergraduate",
+            "field": "데이터사이언스학과",
+            "field_en": "Data Science",
+            "school": "서울여자대학교",
+            "school_en": "Seoul Women's University",
+            "expected": "Present",
+            "start": "2026-03"
+        }
+    ]
+}
