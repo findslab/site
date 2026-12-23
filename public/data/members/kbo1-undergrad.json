@@ -9,12 +9,12 @@
         "ko": "Undergraduate Researcher",
         "en": "Undergraduate Researcher"
     },
-    "status": "alumni",
+    "status": "active",
     "avatar": "/website/images/members/KBO-1.webp",
-    "cohort": "1st Cohort (2025 Winter)",
+    "cohort": "1st Cohort (2025 Winter), 4th Cohort (2026 Winter)",
     "period": {
-        "start": "2025-12-22",
-        "end": "2026-03-01"
+        "start": "2026-12-28",
+        "end": "2027-02-28"
     },
     "contact": {
         "email": "garamkg@khu.ac.kr"
@@ -26,10 +26,16 @@
             "Explainable Artificial Intelligence (XAI)",
             "Trustworthy Artificial Intelligence (AI)"
         ],
-        "project": {
-            "ko": "신뢰도 지표 기반 거래 필터링 프레임워크 (C-index)",
-            "en": "A Trading Filtering Framework Based on Confidence Index (C-index)"
-        }
+        "projects": [
+            {
+                "ko": "신뢰도 지표 기반 거래 필터링 프레임워크 (C-index)",
+                "en": "Confidence Index-Based Trading Filter Framework (C-index)"
+            },
+            {
+                "ko": "",
+                "en": "[수료 시 표기]"
+            }
+        ]
     },
     "education": [
         {

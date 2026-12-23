@@ -92,6 +92,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
 
   useEffect(() => {
     if (!memberId) return
+    setAlumniProjects([]) // 다른 구성원으로 바로 넘어올 때 앞 사람의 과제가 남지 않게
 
     const safeJsonFetch = async (url: string) => {
       const response = await fetch(url)
@@ -450,7 +451,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
               <section>
                 <div className="flex items-center gap-12 mb-20 md:mb-24">
                   <h3 className="text-lg md:text-xl font-bold text-gray-900">
-                    {(member.research.projects?.length || 0) + alumniProjects.length > 1 ? 'Projects' : isAlumni ? 'Project' : 'Current Project'}
+                    {(member.research.projects?.length || 0) + alumniProjects.length > 1 ? 'Projects' : isAlumni || alumniProjects.length > 0 ? 'Project' : 'Current Project'}
                   </h3>
                 </div>
                 <div className="flex flex-col gap-12">

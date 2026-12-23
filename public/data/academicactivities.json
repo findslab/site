@@ -923,6 +923,26 @@
       "url": "https://www.sigapp.org/sac/sac2027/"
     },
     {
+      "id": 129,
+      "category": "committee",
+      "name": "2026 Financial AI Workshop — Trustworthy Financial AI Agents",
+      "name_ko": "2026 금융 AI 워크숍 — 신뢰할 수 있는 금융 AI 에이전트",
+      "publisher": "UNIST, Korea University, KAIST",
+      "type": "Program Committee",
+      "period": "2026-12-23",
+      "url": ""
+    },
+    {
+      "id": 130,
+      "category": "committee",
+      "name": "QS Global Academic Survey (2028 Rankings Cycle)",
+      "name_ko": "QS 세계 대학 학계 평판 설문 (2028 순위 주기)",
+      "publisher": "QS Quacquarelli Symonds",
+      "type": "Survey Respondent",
+      "period": "2026-12-24",
+      "url": ""
+    },
+    {
       "id": 101,
       "category": "committee",
       "name": "Gachon University Faculty Recruitment Evaluation Committee (Fall Semester 2026)",

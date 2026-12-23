@@ -211,6 +211,7 @@ export const ArchivesNoticeTemplate = () => {
           return
         }
         const indexData = await indexResponse.json()
+        // files 만 화면에 나온다. hidden 은 보관용(다음 모집 때 files 로 옮겨 다시 쓴다)
         const noticeFiles: string[] = indexData.files || []
 
         const results = await Promise.all(
@@ -435,7 +436,7 @@ export const ArchivesNoticeTemplate = () => {
           </div>
         ) : (
           <div className="bg-[#f9fafb] rounded-xl md:rounded-[20px] p-40 md:p-60 text-center">
-            <p className="text-sm md:text-base text-[#7f8894]">No items found matching your filters.</p>
+            <p className="text-sm md:text-base text-[#7f8894]">{noticeItems.length === 0 ? '등록된 공지사항이 없습니다.' : 'No items found matching your filters.'}</p>
           </div>
         )}
       </div>

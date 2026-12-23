@@ -1,0 +1,40 @@
+{
+    "id": "kyh2-undergrad",
+    "name": {
+        "ko": "김영훈",
+        "en": "Younghoon Kim"
+    },
+    "degree": "undergrad",
+    "role": {
+        "ko": "Undergraduate Researcher",
+        "en": "Undergraduate Researcher"
+    },
+    "status": "active",
+    "avatar": "/website/images/members/KYH-2.webp",
+    "cohort": "4th Cohort (2026 Winter)",
+    "period": {
+        "start": "2026-12-28",
+        "end": "2027-02-28"
+    },
+    "contact": {
+        "email": ""
+    },
+    "research": {
+        "interests": [],
+        "project": {
+            "ko": "",
+            "en": "[수료 시 표기]"
+        }
+    },
+    "education": [
+        {
+            "degree": "Undergraduate",
+            "field": "산업공학과",
+            "field_en": "Industrial Engineering",
+            "school": "건국대학교",
+            "school_en": "Konkuk University",
+            "expected": "Present",
+            "start": "2020-03"
+        }
+    ]
+}

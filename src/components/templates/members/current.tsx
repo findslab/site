@@ -138,33 +138,25 @@ export const MembersCurrentTemplate = () => {
       return JSON.parse(cleaned)
     }
 
-    // members 폴더의 모든 파일 로드
+    // 재학 중인 구성원 파일. 새 기수를 받으면 여기에 추가하고, 수료하면 뺀다(check_members.py 가 빠진 파일을 알려 준다)
     const memberFiles: string[] = [
-      'cjy2-undergrad.json',
-      'csm1-undergrad.json',
-      'cyh1-undergrad.json',
+      'hdw1-undergrad.json',
       'hjy1-undergrad.json',
-      'htw1-undergrad.json',
-      'kdh2-undergrad.json',
-      'kdw1-undergrad.json',
-      'kdw2-undergrad.json',
-      'khe1-undergrad.json',
-      'khs2-undergrad.json',
-      'kjj1-undergrad.json',
-      'kmg1-undergrad.json',
+      'kbm1-undergrad.json',
+      'kbo1-undergrad.json',
+      'kjs1-undergrad.json',
+      'kmh1-undergrad.json',
       'kng1-undergrad.json',
-      'ksy2-undergrad.json',
-      'kys1-undergrad.json',
-      'lsy1-undergrad.json',
-      'lys2-undergrad.json',
-      'pjt1-undergrad.json',
-      'psy2-undergrad.json',
-      'psy3-undergrad.json',
-      'sdc1-undergrad.json',
-      'shj1-undergrad.json',
-      'sks2-undergrad.json',
-      'sys1-undergrad.json',
-      'ysb1-undergrad.json',
+      'kyh2-undergrad.json',
+      'lma1-undergrad.json',
+      'njh1-undergrad.json',
+      'phw1-undergrad.json',
+      'pjh2-undergrad.json',
+      'ssa1-undergrad.json',
+      'yb1-undergrad.json',
+      'ydj1-undergrad.json',
+      'yjs1-undergrad.json',
+      'ysy1-undergrad.json',
     ]
 
     Promise.all(
