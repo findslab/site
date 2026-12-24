@@ -15,7 +15,7 @@ import {
   UserRound,
 } from 'lucide-react'
 import type {MemberData} from '@/types/data'
-import {SHOW_STUDENT_PHOTOS, SHOW_STUDENT_EMAIL} from '@/data/member-display'
+import {SHOW_CURRENT_PHOTOS, SHOW_ALUMNI_PHOTOS, SHOW_STUDENT_EMAIL} from '@/data/member-display'
 
 // Image Imports
 import bannerCurrent from '@/assets/images/banner/current.webp'
@@ -191,6 +191,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
 
   // 수료생은 Alumni 로, 재학생은 Current Members 로 돌아간다
   const isAlumni = member.status === 'alumni'
+  const showPhoto = isAlumni ? SHOW_ALUMNI_PHOTOS : SHOW_CURRENT_PHOTOS
   const backTo = isAlumni ? '/members/alumni' : '/members/current'
   const backLabel = isAlumni ? 'Alumni' : 'Current Members'
   const hasContact = !!((SHOW_STUDENT_EMAIL && member.contact?.email) || member.social?.personal_website)
@@ -274,7 +275,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                   className="w-[140px] h-[180px] md:w-[154px] md:h-[198px] bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden mb-20 border-4 border-gray-50 shadow-lg relative select-none"
                   onContextMenu={(e) => e.preventDefault()}
                 >
-                  {SHOW_STUDENT_PHOTOS && member.avatar ? (
+                  {showPhoto && member.avatar ? (
                     <img
                       src={member.avatar.replace('/assets/img/', `${baseUrl}images/`).replace('/website/', `${baseUrl}`)}
                       alt={member.name.ko}
@@ -286,7 +287,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                     <UserRound className="size-56 md:size-64 text-gray-300" strokeWidth={1.5} aria-hidden="true" />
                   )}
                   {/* Transparent overlay to prevent image interaction */}
-                  {SHOW_STUDENT_PHOTOS && member.avatar && <div className="absolute inset-0" />}
+                  {showPhoto && member.avatar && <div className="absolute inset-0" />}
                 </div>
                 <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">{member.name.ko}</h2>
                 <p className="text-sm md:text-base text-gray-500 mb-12">{member.name.en}</p>

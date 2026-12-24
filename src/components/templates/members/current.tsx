@@ -3,7 +3,7 @@ import CountUp from '@/components/common/CountUp'
 import { Link } from 'react-router-dom'
 import { Users, GraduationCap, BookOpen, Lightbulb, ChevronRight, ChevronDown, Home, Mail, Github, Linkedin, Globe, Copy, Check, ExternalLink, Sparkles, UserRound} from 'lucide-react'
 import type { MemberData } from '@/types/data'
-import { SHOW_STUDENT_PHOTOS, SHOW_STUDENT_EMAIL } from '@/data/member-display'
+import { SHOW_CURRENT_PHOTOS, SHOW_STUDENT_EMAIL } from '@/data/member-display'
 
 // Members to exclude from Current Members (moved to Alumni)
 const EXCLUDED_MEMBERS = [
@@ -408,7 +408,7 @@ export const MembersCurrentTemplate = () => {
                       return (
                         <div
                           key={member.id}
-                          className="bg-white border rounded-xl md:rounded-[20px] p-16 md:p-[24px] shadow-sm transition-all duration-300 group"
+                          className="flex flex-col bg-white border rounded-xl md:rounded-[20px] p-16 md:p-[24px] shadow-sm transition-all duration-300 group"
                           style={{ 
                             borderColor: isHovered ? hoverColor : '#f3f4f6',
                             boxShadow: isHovered ? `0 10px 15px -3px ${hoverColor}15, 0 4px 6px -4px ${hoverColor}10` : '0 1px 2px 0 rgb(0 0 0 / 0.05)'
@@ -416,13 +416,14 @@ export const MembersCurrentTemplate = () => {
                           onMouseEnter={() => setHoveredMember(member.id)}
                           onMouseLeave={() => setHoveredMember(null)}
                         >
-                          <div className="flex items-start gap-12 md:gap-[16px]">
+                          {/* flex-1: 배지 줄 수가 달라도 아래 구분선이 같은 줄의 카드끼리 맞는다 */}
+                          <div className="flex-1 flex items-start gap-12 md:gap-[16px]">
                             <div 
                               className="w-[56px] h-[72px] md:w-[70px] md:h-[90px] rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden relative select-none bg-white" 
-                              style={{background: SHOW_STUDENT_PHOTOS && member.avatar ? '#ffffff' : 'linear-gradient(135deg, rgba(232,136,156,0.15) 0%, rgba(255,186,196,0.2) 100%)'}}
+                              style={{background: SHOW_CURRENT_PHOTOS && member.avatar ? '#ffffff' : 'linear-gradient(135deg, rgba(232,136,156,0.15) 0%, rgba(255,186,196,0.2) 100%)'}}
                               onContextMenu={(e) => e.preventDefault()}
                             >
-                              {SHOW_STUDENT_PHOTOS && member.avatar ? (
+                              {SHOW_CURRENT_PHOTOS && member.avatar ? (
                                 <img
                                   src={member.avatar.replace('/assets/img/', `${baseUrl}images/`).replace('/website/', `${baseUrl}`)}
                                   alt={member.name.ko}
@@ -435,9 +436,9 @@ export const MembersCurrentTemplate = () => {
                                   }}
                                 />
                               ) : null}
-                              <UserRound className={`size-28 md:size-36 text-[#E8889C] ${SHOW_STUDENT_PHOTOS && member.avatar ? 'hidden' : ''}`} strokeWidth={1.5} aria-hidden="true" />
+                              <UserRound className={`size-28 md:size-36 text-[#E8889C] ${SHOW_CURRENT_PHOTOS && member.avatar ? 'hidden' : ''}`} strokeWidth={1.5} aria-hidden="true" />
                               {/* Transparent overlay to prevent image interaction */}
-                              {SHOW_STUDENT_PHOTOS && member.avatar && <div className="absolute inset-0" />}
+                              {SHOW_CURRENT_PHOTOS && member.avatar && <div className="absolute inset-0" />}
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex flex-wrap items-center gap-6 md:gap-[8px] mb-4 md:mb-[4px]">

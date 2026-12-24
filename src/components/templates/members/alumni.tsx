@@ -2,7 +2,7 @@ import React, { memo, useState, useEffect, useMemo } from 'react'
 import CountUp from '@/components/common/CountUp'
 import {Link} from 'react-router-dom'
 import EmptyNote from '@/components/atoms/empty-note'
-import {SHOW_STUDENT_PHOTOS, SHOW_ALUMNI_POST_POSITION} from '@/data/member-display'
+import {SHOW_ALUMNI_PHOTOS, SHOW_ALUMNI_POST_POSITION} from '@/data/member-display'
 import {Home, GraduationCap, Building2, ChevronDown, ChevronUp, FileText, ExternalLink, BookOpen, Lightbulb, Users, ArrowUpDown, ArrowUp, ArrowDown, Handshake} from 'lucide-react'
 import bannerAlumni from '@/assets/images/banner/alumni.webp'
 import bannerAlumniM from '@/assets/images/banner/alumni-m.webp'
@@ -40,7 +40,7 @@ const AlumniPhoto = ({ nameEn, baseUrl, avatar }: { nameEn?: string, baseUrl: st
   const initials = getInitialsFromEnglishName(nameEn)
   const imgPath = avatar ? `${baseUrl}images/members/${avatar}.webp` : (initials ? `${baseUrl}images/members/${initials}-1.webp` : '')
   
-  if (!SHOW_STUDENT_PHOTOS || !initials || imgError) return null
+  if (!SHOW_ALUMNI_PHOTOS || !initials || imgError) return null
   
   return (
     <div 

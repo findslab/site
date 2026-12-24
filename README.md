@@ -275,7 +275,7 @@ pnpm run preview
 }
 ```
 
-- **학생 사진·이메일은 데이터에 두고 화면에서만 숨깁니다.** 표시 여부는 `src/data/member-display.ts`의 `SHOW_STUDENT_PHOTOS`·`SHOW_STUDENT_EMAIL`(기본 `false`) 한 곳에서 정합니다. 사진 자리에는 사람 아이콘이 나오고, 이메일 버튼은 나오지 않습니다. 단, `public/` 아래 JSON·이미지 파일은 주소를 알면 누구나 직접 열어 볼 수 있습니다.
+- **학생 사진은 재학생(Current Members)만 보이고, 수료생(Alumni)은 파일만 두고 화면에서 숨깁니다. 이메일은 모두 숨깁니다.** `src/data/member-display.ts`의 `SHOW_CURRENT_PHOTOS`(기본 `true`)·`SHOW_ALUMNI_PHOTOS`·`SHOW_STUDENT_EMAIL`(기본 `false`) 한 곳에서 정합니다. 수료 처리로 `status`를 `alumni`로 바꾸면 사진도 자동으로 숨겨집니다. 사진이 없거나 숨긴 자리에는 사람 아이콘이 나옵니다. 단, `public/` 아래 JSON·이미지 파일은 주소를 알면 누구나 직접 열어 볼 수 있습니다.
 - **학부연구생 수료 후 소속**(`alumni.json`의 `currentPosition`·`currentPositionEn`)도 데이터에만 두고, 화면에는 인턴 당시 소속(`education`)만 보입니다. 표시 여부는 같은 파일의 `SHOW_ALUMNI_POST_POSITION`(기본 `false`).
 - **Former Undergraduate Researchers**는 기수별로 접힌 묶음(최근 기수 먼저)이고, 머리에 시기와 인원이 나옵니다. 두 기수에 참여한 사람은 각 기수 명단에 모두 들어가고 이름 옆에 참여한 기수 배지가 모두 붙습니다(지금 보는 기수는 채운 배지, 다른 기수는 테두리 배지). 펼친 과제 목록에서는 과제마다 앞에 기수 배지가 붙습니다. 한 기수만 참여했으면 그 기수, 여러 기수면 `alumni.json`의 `projectCohorts`(과제와 같은 순서, 예: `["3기", "1기"]`)로 정하고, 없으면 점(•)으로 표시합니다. `check_members.py`가 `projectCohorts`의 개수·기수를 검사합니다. 그래서 기수별 인원의 합은 전체 인원(고유 인원)보다 클 수 있습니다.
 - 상세 페이지(`/members/detail/{id}`)는 다른 페이지와 같은 배너·경로 표시를 씁니다. 수료생(`status: "alumni"`)은 Alumni로, 재학생은 Current Members로 돌아갑니다. 보여 줄 연락처·링크가 없으면 그 칸은 나오지 않습니다.
@@ -304,8 +304,9 @@ python3 scripts/update_scholar.py 붙여넣은파일.txt --date 2026-10-22
 새 기수를 받을 때(예: 2026-12-24 4기 17명):
 - 멤버 파일을 `status: "active"`, `cohort: "4th Cohort (2026 Winter)"`, `period`(활동 기간)로 만들고, `src/components/templates/members/current.tsx`의 `memberFiles` 목록에 넣는다. 수료하면 목록에서 뺀다.
 - 지난 기수에 참여했던 사람은 새 파일을 만들지 않는다. 기존 멤버 파일을 `active`로 되돌리고 `cohort` 뒤에 새 기수를 붙인다(예: `"3rd Cohort (2026 Summer), 4th Cohort (2026 Winter)"`). `period`는 이번 기수의 기간으로 쓴다. `alumni.json`의 지난 기수 기록(기간·과제)은 그대로 두므로 Alumni의 그 기수 명단에도 계속 나온다. 수료하면 `alumni.json`의 `cohort`·`cohortName`·`periods`·`projects`·`projectCohorts`에 새 기수를 더한다.
+- 역할 표기(`role`)는 `Undergraduate Researcher`가 기본이다. 다른 학교 석사과정에 **입학한 뒤** 참여하는 사람만 `Researcher`로 적는다(입학 예정이면 학부생으로 둔다). 우리 연구실의 정식 석사과정생이 아니므로 `degree`는 `undergrad` 그대로 두고 M.S. Students 묶음에 넣지 않는다.
 - 활동 중인 기수의 과제명은 `[수료 시 표기]`로 둔다(신규는 `research.project`, 다시 참가한 사람은 `research.projects`에 지난 과제 다음 줄). 수료할 때 영문 과제명으로 바꾼다.
-- 사진은 이력서 사진을 `public/images/members/<이니셜>-<번호>.webp`로 저장하고 `avatar`에 적는다(번호는 멤버 id와 같게. 화면에는 나오지 않는다). 지원서의 나머지 개인정보(생년월일·연락처·주소·학번·성적)는 데이터에 넣지 않는다.
+- 사진은 이력서 사진을 `public/images/members/<이니셜>-<번호>.webp`로 저장하고 `avatar`에 적는다(번호는 멤버 id와 같게. 재학 중에는 Current Members에 보인다). 지원서의 나머지 개인정보(생년월일·연락처·주소·학번·성적)는 데이터에 넣지 않는다.
 
 수정한 뒤에는 `python3 scripts/check_members.py` 를 돌린다.
 
