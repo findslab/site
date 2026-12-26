@@ -326,7 +326,7 @@ export const MembersCurrentTemplate = () => {
             <div className="flex flex-col items-center justify-center">
               <stats.total.icon className="size-20 md:size-24 mb-6" style={{color: stats.total.color}} />
               <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: stats.total.color}}><CountUp value={stats.total.count}/></span>
-              <span className="text-[10px] md:text-sm font-semibold text-gray-500">Total</span>
+              <span className="text-sm font-medium text-gray-600">Total</span>
             </div>
           </div>
 
@@ -335,16 +335,16 @@ export const MembersCurrentTemplate = () => {
             {[stats.phd, stats.combined, stats.ms, stats.undergrad].map((stat, index) => (
               <div
                 key={index}
-                className="group relative bg-white border rounded-2xl p-10 md:p-20 transition-all duration-300 min-h-[100px] md:min-h-0 hover:shadow-lg"
+                className="group relative bg-white border rounded-2xl p-16 md:p-20 transition-all duration-300 hover:shadow-lg"
                 style={{ borderColor: '#f3f4f6', '--stat-color': stat.color } as React.CSSProperties}
                 onMouseEnter={(e) => { e.currentTarget.style.borderColor = stat.color + '50'; e.currentTarget.style.boxShadow = `0 10px 15px -3px ${stat.color}15` }}
                 onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#f3f4f6'; e.currentTarget.style.boxShadow = 'none' }}
               >
                 <div className="absolute top-0 left-16 right-16 h-[2px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" style={{background: `linear-gradient(to right, ${stat.color}99, transparent)`}} />
-                <div className="flex flex-col items-center h-full justify-start pt-8">
+                <div className="flex flex-col items-center text-center">
                   <stat.icon className="size-16 md:size-20 mb-6" style={{color: stat.color}} />
                   <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: stat.color}}><CountUp value={stat.count}/></span>
-                  <span className="text-[10px] md:text-xs font-medium text-gray-500 text-center leading-normal">{stat.label}</span>
+                  <span className="text-xs md:text-sm font-medium text-gray-600 leading-normal">{stat.label}</span>
                 </div>
               </div>
             ))}
@@ -397,7 +397,7 @@ export const MembersCurrentTemplate = () => {
 
               return (
                 <div key={groupKey}>
-                  <h3 className="text-lg md:text-[21px] font-semibold text-gray-800 mb-16 md:mb-[20px]">
+                  <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-16 md:mb-[20px]">
                     {degreeLabels[groupKey as keyof typeof degreeLabels]}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-16 md:gap-[20px]">

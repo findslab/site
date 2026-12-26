@@ -44,6 +44,9 @@ const SRC = new URL('../src', import.meta.url).pathname;
 const isNeutral = (h) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx - mn <= 24 || (b >= r && b >= g && mx - mn <= 60 && mx < 240); };
 for (const f of walk(SRC)) {
   const rel = f.slice(SRC.length - 3); const txt = fs.readFileSync(f, 'utf8');
+  // big numbers keep their natural digit widths: tabular digits push the "1" in "212" apart
+  for (const m of txt.matchAll(/className=(?:"[^"]*"|\{`[^`]*`\})/g)) { if (!/\btabular-nums\b/.test(m[0]) || !/\btext-(?:lg|xl|\dxl)\b/.test(m[0])) continue; results['digit-spacing'] ??= new Map(); results['digit-spacing'].set(rel + ' ' + m[0], { t: 'tabular-nums on large text', cls: m[0].slice(0, 80), routes: new Set([rel]) }); }
+  if (/CountUp\.tsx$/.test(rel) && /className=[^\n]*tabular-nums/.test(txt)) { results['digit-spacing'] ??= new Map(); results['digit-spacing'].set(rel, { t: 'tabular-nums in CountUp', cls: rel, routes: new Set([rel]) }); }
   for (const m of txt.matchAll(/#[0-9A-Fa-f]{6}\b/g)) { const h = m[0].toUpperCase(); if (!PAL_HEX.has(h) && !isNeutral(h)) { results['static-colour'] ??= new Map(); const k = rel + ' ' + h; if (!results['static-colour'].has(k)) results['static-colour'].set(k, { t: h, cls: rel, routes: new Set([rel]) }); } }
   for (const m of txt.matchAll(/\b(?:bg|text|border|from|via|to|fill|stroke|ring)-(red|pink|rose|amber|yellow|orange|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|lime)-\d{2,3}\b/g)) { if (/components\/atoms\/(alert|tag|snackbar|form|input|select|select2|danger)\//.test(rel)) continue; results['static-colour'] ??= new Map(); const k = rel + ' ' + m[0]; if (!results['static-colour'].has(k)) results['static-colour'].set(k, { t: m[0], cls: rel, routes: new Set([rel]) }); }
   // hover must stay in the element's own colour family: a neutral element never turns gold/red on hover
@@ -176,7 +179,7 @@ for (const need of ['favicon.ico', 'favicon-32x32.png', 'icon-192.png', 'apple-t
 await browser.close();
 
 let total = 0;
-const cats = ['static-colour', 'static-type', 'static-hover', 'colour-off-palette', 'gradient-mixed-family', 'type-off-scale', 'type-below-min', 'contrast-light-text', 'contrast-below-3', 'layout-spill', 'layout-word-break', 'layout-h-overflow', 'icons'];
+const cats = ['static-colour', 'digit-spacing', 'static-type', 'static-hover', 'colour-off-palette', 'gradient-mixed-family', 'type-off-scale', 'type-below-min', 'contrast-light-text', 'contrast-below-3', 'layout-spill', 'layout-word-break', 'layout-h-overflow', 'icons'];
 for (const c of cats) {
   const m = results[c]; const n = m ? m.size : 0; total += n;
   console.log(`${n === 0 ? 'PASS' : 'FAIL'}  ${c.padEnd(24)} ${n}`);

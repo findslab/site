@@ -564,7 +564,7 @@ pnpm run audit:design                 # 또는 node scripts/design_audit.mjs <�
 - `published_date`는 최종본(version of record)이 처음 공개된 날짜입니다. 온라인 선공개 날짜가 권·호 연도보다 앞서면(예: Finance Research Letters 2026-12-12 온라인, Vol. 115 (2027)) 날짜 배지에 "Online"이 붙고, 마우스를 올리면 인용 연도와 권이 보입니다.
 - 논문 번호(J1, C1 …)는 데이터에 저장하지 않고 화면에서 자동으로 매깁니다. 유형별로 연도 묶음(`year`)을 먼저 보고 그 안에서 `published_date` 순으로 오래된 것부터 1번입니다. 온라인 선공개가 전년도인 논문도 권·호 연도 묶음 안에서 번호를 받으므로, 위에서 아래로 번호가 끊김 없이 내려갑니다. 논문을 추가하거나 날짜·연도를 고치면 번호는 알아서 다시 매겨집니다.
 - 같은 날짜의 학회 발표 번호: 구두(Oral)가 앞 번호, 포스터(Poster)가 뒷번호입니다. 같은 날 학회가 여럿이면 학회별로 붙여 두고(학회명 가나다순), 그 안에서 한국어 발표는 국문 제목 가나다순, 영어 발표는 영문 제목 알파벳순입니다(숫자·영문으로 시작하는 국문 제목은 한글 제목보다 앞). `pubs.json` 안의 순서와는 무관하므로 파일 어디에 추가해도 번호가 같습니다. 학술지는 같은 날짜에서 파일 순서를 따릅니다.
-- 발간 전이라 권·호가 확정되지 않은 논문은 예정 권·호를 임시로 적어 둡니다(2026-12-24 현재: 한국경영과학회지 51권 4호, 한국컴퓨터정보학회논문지 32권 2호 「뉴스 기반 테마주 식별과 주가 반응」). 발간되면 실제 권·호·쪽수·DOI로 고치고 `python3 scripts/journal_citations.py --write`로 인용문을 갱신합니다.
+- 발간 전이라 권·호가 확정되지 않은 논문은 예정 권·호를 임시로 적어 둡니다(2026-12-25 현재: 한국컴퓨터정보학회논문지 32권 2호 「뉴스 기반 테마주 식별과 주가 반응」, 산업융합연구 25권 1호 「상장폐지 종목을 포함한 개별 종목 자동 적립 투자와 거치식 투자의 성과 비교」). 발간되면 실제 권·호·쪽수·DOI로 고치고 `python3 scripts/journal_citations.py --write`로 인용문을 갱신합니다.
 
 연구자 식별번호 (포트폴리오 Academics > Research Identifications):
 - ORCID · Scopus · Web of Science · 국가연구자번호(National Researcher Number, 12405369) 네 칸입니다. 국가연구자번호는 범부처통합연구지원시스템(IRIS) 안의 국가연구자정보시스템(NRI)에서 발급하므로 IRIS 로고를 쓰고 iris.go.kr로 연결합니다(공개 프로필 페이지가 없음).
@@ -585,12 +585,15 @@ pnpm run audit:design                 # 또는 node scripts/design_audit.mjs <�
 - 수상 카드: 행사명이 상 이름과 같으면(장학금 등) 행사명 줄을 한 번만 보여 줍니다.
 - 멤버 상세: 동문은 "Current Project" 대신 "Project"로 표시하고, 기간은 다른 곳처럼 en dash(–)를 씁니다. 표기는 "E-mail"로 통일했습니다.
 - 바닥글 연도는 현재 연도로 자동 표시됩니다.
+- 숫자 간격: 큰 숫자(`CountUp`)는 글자 고유 폭으로 그립니다. 모든 숫자를 같은 폭으로 만드는 `tabular-nums`를 쓰면 "212"의 1 양옆이 벌어져 보입니다. 날짜 배지(`.date-badge`)만 목록에서 폭이 같도록 `tabular-nums`에 자간 -0.02em을 씁니다. `design_audit.mjs`의 `digit-spacing` 항목이 검사합니다.
 
 카드 배치 규칙:
+- 통계 칸: 모든 페이지에서 안쪽 여백 16px(PC 20px), 칸 사이 8px(PC 12px), 묶음 사이 16px(PC 24px), 머리말과 칸 사이 8px(PC 12px)로 같습니다. Total 라벨은 13px 회색(gray-600)입니다.
+- 섹션 왼쪽 선: 섹션 제목과 내용은 같은 여백(모바일 20px, PC 24px)에서 시작합니다. Introduction·Academic Service·Mentoring & Tutoring Program도 같습니다.
 - 오른쪽 열: 날짜 배지와 Cite 같은 버튼은 PC에서 본문과 따로 된 오른쪽 열에 세로로 둡니다. 제목만 피하고 부제·저자가 그 아래로 넓게 퍼지는 배치는 쓰지 않습니다(Publications 목록).
 - 배지 목록(Journal Reviewer): 줄 높이를 모두 같게 둡니다(모바일 60px, PC 56px, 이름은 최대 2줄). 색인 배지는 폭을 고정해 한 열로 맞추고, 모바일에서는 "Other International"이 두 줄로 꺾입니다. Conference Reviewer도 같은 글자 크기·날짜 형식(YYYY-MM)으로 두 페이지가 같습니다.
 - 프로젝트 기간 배지: Projects 페이지는 1024px 이상에서만 제목 오른쪽에 두고, 그보다 좁으면 발주처 아래에 둡니다(768px에서 제목 칸이 330px로 줄어 제목이 3줄로 꺾이던 문제). 디렉터 Academics처럼 프로필 카드가 옆에 있는 페이지는 1280px 이상에서만 오른쪽에 둡니다. 같은 이유로 그 페이지의 연도 줄 건수 배지는 1024–1279px에서 줄임 표기(Gov. · Ind. · Inst. · Res.)를 쓰고, Collaboration Network 도구 줄은 1280px 미만에서 두 줄로 쌓습니다.
-- 기수 머리줄(Alumni): 모바일에서는 기수 이름 아래 줄에 칩(시기·인원, 기수 설명)을 모아 둡니다. 기수 설명은 `alumni.json`의 `cohortNotes`에 적습니다(예: 2기 = 경희대학교 1인 1멘토 평생 멘토링 프로그램 병행. `en`은 칩에, `ko`는 마우스를 올렸을 때 보입니다).
+- 기수 머리줄(Alumni): 시기·인원 칩은 PC에서 기수 이름 옆, 모바일에서 이름 아래에 둡니다. 기수 설명 칩은 항상 그 아랫줄입니다. 기수 설명은 `alumni.json`의 `cohortNotes`에 적습니다(예: 2기 = 경희대학교 공학교육혁신센터 1인 1멘토 평생 멘토링 프로그램 병행. `en`은 프로그램명, `org`는 괄호 안의 주관 기관, `ko`는 마우스를 올렸을 때 보입니다). 영문은 "One-on-One Lifelong Mentoring Program (Kyung Hee University Innovation Center for Engineering Education)"로 통일합니다. 센터명은 센터 홈페이지의 공식 표기이고, 프로그램명은 공식 영문이 확인되지 않아 뜻대로 옮긴 것입니다.
 - 빈 결과 문구는 영문으로 통일합니다: "No publications found." · "No projects found." · "No items found matching your filters."
 - 멤버 상세: 등록된 Research Interests가 없으면 제목만 남지 않게 섹션을 숨깁니다.
 - 프로젝트 유형 칸(PC): 폭 84px. "Government"·"Institutional"이 양옆 여백 없이 꽉 차지 않게 합니다.

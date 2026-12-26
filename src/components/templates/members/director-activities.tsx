@@ -1666,32 +1666,30 @@ export const MembersDirectorActivitiesTemplate = () => {
               {expandedSections.mentoringProgram && (
                 <div className="border-t border-gray-100 soft-in">
                 {/* Header with Stats */}
-                <div className="bg-gray-50/50 px-20 md:px-32 py-24 border-b border-gray-100">
+                <div className="bg-gray-50/50 px-20 md:px-24 py-24 border-b border-gray-100">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
                     <div className="text-center">
                       <p className="text-2xl md:text-3xl font-bold text-primary"><CountUp value={mentees.length}/></p>
                       <p className="text-[10px] md:text-xs font-bold text-gray-500 mt-4">Total Mentees & Tutees</p>
                     </div>
                     <div className="text-center">
-                      <p className="text-2xl md:text-3xl font-bold" style={{color: '#D6A076'}}>13</p>
+                      <p className="text-2xl md:text-3xl font-bold" style={{color: '#D6A076'}}><CountUp value={mentoringYears.length}/></p>
                       <p className="text-[10px] md:text-xs font-bold text-gray-500 mt-4">Years Active</p>
                     </div>
                     <div className="text-center">
-                      <p className="text-2xl md:text-3xl font-bold" style={{color: '#AC0E0E'}}>
-                        {menteesByYear['2026']?.length || 0}
-                      </p>
+                      <p className="text-2xl md:text-3xl font-bold" style={{color: '#AC0E0E'}}><CountUp value={mentoringYears.length ? getMenteeCountByYear(mentoringYears[0]) : 0}/></p>
                       <p className="text-[10px] md:text-xs font-bold text-gray-500 mt-4">Current Mentees & Tutees</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Year Distribution */}
-                <div className="px-20 md:px-32 pt-16">
+                <div className="px-20 md:px-24 pt-16">
                   <p className="text-[10px] md:text-[11px] font-bold text-gray-500">Year Distribution</p>
                 </div>
 
                 {/* Year Filter */}
-                <div className="px-20 md:px-32 py-16 border-b border-gray-100 flex items-center gap-8 md:gap-12 overflow-x-auto">
+                <div className="px-20 md:px-24 py-16 border-b border-gray-100 flex items-center gap-8 md:gap-12 overflow-x-auto">
                   <button
                     onClick={() => setSelectedMentoringYear('all')}
                     className={`px-12 md:px-16 py-6 md:py-8 rounded-full text-xs font-bold transition-all shrink-0 flex flex-col items-center ${
@@ -1729,7 +1727,7 @@ export const MembersDirectorActivitiesTemplate = () => {
 
                 {/* University Distribution - Clickable Filter */}
                 {universityStats.length > 0 && (
-                  <div className="px-20 md:px-32 py-16 border-b border-gray-100 bg-gray-50/30">
+                  <div className="px-20 md:px-24 py-16 border-b border-gray-100 bg-gray-50/30">
                     <div className="flex items-center justify-between mb-12">
                       <p className="text-[10px] md:text-[11px] font-bold text-gray-500">Affiliation Distribution</p>
                     </div>
@@ -1758,7 +1756,7 @@ export const MembersDirectorActivitiesTemplate = () => {
 
                 {/* Active Filters - Below Affiliation Distribution */}
                 {(selectedMentoringYear !== 'all' || selectedUniversity !== 'all') && (
-                  <div className="px-20 md:px-32 py-12 border-b border-gray-100 bg-primary/5">
+                  <div className="px-20 md:px-24 py-12 border-b border-gray-100 bg-primary/5">
                     <div className="flex items-center gap-8 flex-wrap">
                       <span className="text-[10px] md:text-[11px] font-bold text-gray-500 leading-none">
                         {(selectedMentoringYear !== 'all' && selectedUniversity !== 'all') ? 'Active Filters' : 'Active Filter'}
@@ -1796,7 +1794,7 @@ export const MembersDirectorActivitiesTemplate = () => {
                 )}
 
                 {/* Mentee Search */}
-                <div className="px-20 md:px-32 py-16 border-b border-gray-100">
+                <div className="px-20 md:px-24 py-16 border-b border-gray-100">
                   <div className="relative">
                     <Search size={16} className="absolute left-12 top-1/2 -translate-y-1/2 text-gray-500" />
                     <input
@@ -1816,7 +1814,7 @@ export const MembersDirectorActivitiesTemplate = () => {
                       {filteredMentees.map((mentee) => (
                         <div
                           key={mentee.id}
-                          className="px-20 md:px-32 py-12 md:py-16 hover:bg-gray-50/50 transition-colors"
+                          className="px-20 md:px-24 py-12 md:py-16 hover:bg-gray-50/50 transition-colors"
                         >
                           <div className="flex items-center justify-between gap-12 md:flex-row">
                             <div className="flex items-center gap-12 md:gap-16 min-w-0 flex-1">
@@ -1899,7 +1897,7 @@ export const MembersDirectorActivitiesTemplate = () => {
                 </div>
 
                 {/* Footer */}
-                <div className="px-20 md:px-32 py-12 md:py-16 bg-gray-50/50 border-t border-gray-100">
+                <div className="px-20 md:px-24 py-12 md:py-16 bg-gray-50/50 border-t border-gray-100">
                   <p className="text-xs text-gray-500">
                     Showing <span className="font-bold text-gray-700">{filteredMentees.length}</span> mentee{filteredMentees.length !== 1 ? 's' : ''}
                     {selectedMentoringYear !== 'all' && <span className="text-primary"> in {selectedMentoringYear}</span>}

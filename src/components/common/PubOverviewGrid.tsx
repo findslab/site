@@ -18,7 +18,7 @@ const StatCell = ({stat, className = ''}: {stat: PubStat; className?: string}) =
 )
 
 const SectionLabel = ({children, className = ''}: {children: string; className?: string}) => (
-  <p className={`text-[10px] md:text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-8 ${className}`}>{children}</p>
+  <p className={`text-[10px] md:text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-8 md:mb-12 ${className}`}>{children}</p>
 )
 
 export default function PubOverviewGrid({groups}: {groups: PubGroup[]}) {
@@ -33,7 +33,7 @@ export default function PubOverviewGrid({groups}: {groups: PubGroup[]}) {
           <StatCell key={s.label} stat={s} className={all.length % 2 === 1 && i === all.length - 1 ? 'col-span-2 sm:col-span-1' : ''}/>
         ))}
       </div>
-      <SectionLabel className="mt-16 md:mt-20">{rest.map((g) => g.label).join(' & ').replace(' & Books & ', ', Books & ')}</SectionLabel>
+      <SectionLabel className="mt-16 md:mt-24">{rest.map((g) => g.label).join(' & ').replace(' & Books & ', ', Books & ')}</SectionLabel>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
         {others.map((s) => <StatCell key={s.label} stat={s}/>)}
       </div>

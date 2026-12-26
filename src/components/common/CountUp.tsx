@@ -4,7 +4,7 @@ import {useEffect, useRef, useState} from 'react'
 // - 소수(1.71)는 목표 값의 자릿수를 유지
 // - 숫자가 아닌 값('-' 등)은 그대로 보여 줌
 // - 움직임 줄이기(prefers-reduced-motion) 설정이면 바로 최종 값
-// - 자릿수가 바뀌어도 폭이 흔들리지 않게 tabular-nums
+// - 숫자는 글자 고유 폭으로 그린다. tabular-nums(모든 숫자 같은 폭)를 쓰면 큰 글씨에서 "212"의 1 양옆이 벌어져 보인다
 const DURATION = 900
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3)
 
@@ -53,7 +53,7 @@ export default function CountUp({value, className = ''}: {value: number | string
   if (!numeric) return <span className={className}>{String(raw)}</span>
   const v = reduced ? target : shown
   return (
-    <span ref={ref} className={`tabular-nums ${className}`}>
+    <span ref={ref} className={className}>
       {decimals ? v.toFixed(decimals) : String(Math.round(v))}
     </span>
   )

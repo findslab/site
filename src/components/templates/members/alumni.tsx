@@ -98,7 +98,7 @@ type AlumniData = {
   undergradAlumni: AlumniMember[]
   sinceDate: string
   // 기수에 붙이는 한 줄 설명 (예: 2기 = 경희대 멘토링 프로그램 병행). 기수 머리줄에 칩으로 보인다.
-  cohortNotes?: Record<string, { en: string; ko?: string }>
+  cohortNotes?: Record<string, { en: string; org?: string; ko?: string }>
 }
 
 const degreeOrder: Record<string, number> = {
@@ -414,9 +414,9 @@ export const MembersAlumniTemplate = () => {
                 <div className="h-6 w-24 bg-gray-200 rounded" />
               </div>
               <div className="bg-gray-100 rounded-2xl p-16 md:p-20 h-[80px]" />
-              <div className="grid grid-cols-3 gap-6 md:gap-12">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="bg-gray-100 rounded-2xl p-10 md:p-20 h-[100px]" />
+                  <div key={i} className="bg-gray-100 rounded-2xl p-16 md:p-20 h-[100px] last:col-span-2 md:last:col-span-1" />
                 ))}
               </div>
             </div>
@@ -467,34 +467,34 @@ export const MembersAlumniTemplate = () => {
                 <div className="flex flex-col items-center justify-center">
                   <Users className="size-20 md:size-24 mb-6" style={{color: '#D6B14D'}} />
                   <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={totalCount}/></span>
-                  <span className="text-[10px] md:text-sm font-semibold text-gray-500">Total Alumni</span>
+                  <span className="text-sm font-medium text-gray-600">Total Alumni</span>
                 </div>
               </div>
               
               {/* 3 Categories - 3 columns on desktop, stacked on mobile */}
-              <div className="grid grid-cols-3 gap-6 md:gap-12">
-                <div className="group relative bg-white border border-gray-100 rounded-2xl p-10 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
+                <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                   <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="flex flex-col items-center h-full justify-start pt-8">
+                  <div className="flex flex-col items-center text-center">
                     <GraduationCap className="size-16 md:size-20 mb-6" style={{color: '#D6B14D'}} />
                     <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#D6B14D'}}><CountUp value={phdCount}/></span>
-                    <span className="text-[10px] md:text-xs font-medium text-gray-500 text-center leading-normal">Ph.D. Graduates</span>
+                    <span className="text-xs md:text-sm font-medium text-gray-600 leading-normal">Ph.D. Graduates</span>
                   </div>
                 </div>
-                <div className="group relative bg-white border border-gray-100 rounded-2xl p-10 md:p-20 hover:border-[#C41E3A]/40 hover:shadow-lg hover:shadow-[#C41E3A]/10 transition-all duration-300">
+                <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#C41E3A]/40 hover:shadow-lg hover:shadow-[#C41E3A]/10 transition-all duration-300">
                   <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#C41E3A]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="flex flex-col items-center h-full justify-start pt-8">
+                  <div className="flex flex-col items-center text-center">
                     <BookOpen className="size-16 md:size-20 mb-6" style={{color: '#C41E3A'}} />
                     <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#C41E3A'}}><CountUp value={msCount}/></span>
-                    <span className="text-[10px] md:text-xs font-medium text-gray-500 text-center leading-normal">M.S. Graduates</span>
+                    <span className="text-xs md:text-sm font-medium text-gray-600 leading-normal">M.S. Graduates</span>
                   </div>
                 </div>
-                <div className="group relative bg-white border border-gray-100 rounded-2xl p-10 md:p-20 hover:border-[#FFBAC4]/50 hover:shadow-lg hover:shadow-[#FFBAC4]/10 transition-all duration-300">
+                <div className="col-span-2 md:col-span-1 group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#FFBAC4]/50 hover:shadow-lg hover:shadow-[#FFBAC4]/10 transition-all duration-300">
                   <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#FFBAC4]/80 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="flex flex-col items-center h-full justify-start pt-8">
+                  <div className="flex flex-col items-center text-center">
                     <Lightbulb className="size-16 md:size-20 mb-6" style={{color: '#FFBAC4'}} />
                     <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#FFBAC4'}}><CountUp value={undergradCount}/></span>
-                    <span className="text-[10px] md:text-xs font-medium text-gray-500 text-center leading-normal">Former Undergraduate Researchers</span>
+                    <span className="text-xs md:text-sm font-medium text-gray-600 leading-normal">Former Undergraduate Researchers</span>
                   </div>
                 </div>
               </div>
@@ -934,6 +934,7 @@ export const MembersAlumniTemplate = () => {
                   <div className="flex flex-col gap-12 md:gap-16">
                     {undergradCohorts.map((cohort) => {
                       const isOpen = openCohorts.has(cohort.key)
+                      const note = data?.cohortNotes?.[cohort.key]
                       return (
                         <div key={cohort.key} className="border border-gray-100 rounded-2xl overflow-hidden shadow-sm">
                           <button
@@ -941,25 +942,29 @@ export const MembersAlumniTemplate = () => {
                             aria-expanded={isOpen}
                             className="w-full flex items-center justify-between px-20 md:px-24 py-16 md:py-20 transition-colors fbar fbar-past"
                           >
-                            <div className="flex flex-col items-start gap-10 md:flex-row md:items-center md:gap-[16px] md:flex-wrap text-left">
-                              <span className="text-lg md:text-[21px] font-bold text-gray-800">{cohort.title}</span>
-                              {/* 모바일은 기수 이름 아래 줄에 칩을 모아 둔다(기수마다 줄 수가 달라지지 않게) */}
-                              <span className="flex flex-wrap items-center gap-6 md:gap-8">
+                            <div className="flex-1 min-w-0 flex flex-col items-start gap-6 md:gap-12 text-left">
+                              {/* 모바일은 기수 이름 아래, PC 는 이름 옆에 시기·인원 칩 */}
+                              <span className="flex flex-col items-start gap-10 md:flex-row md:items-center md:gap-[16px]">
+                                <span className="text-lg md:text-[21px] font-bold text-gray-800">{cohort.title}</span>
                                 <span className="inline-flex px-10 md:px-12 py-4 md:py-5 bg-white rounded-full text-[10px] md:text-xs font-medium shadow-sm">
                                   {cohort.season && (<><span className="text-gray-500">{cohort.season}</span><span className="text-gray-300">&nbsp;·&nbsp;</span></>)}
                                   <span className="font-bold" style={{color: '#C41E3A'}}>{cohort.members.length}</span>
                                   <span className="text-gray-500">&nbsp;{pluralize(cohort.members.length, 'Researcher', 'Researchers')}</span>
                                 </span>
-                                {data?.cohortNotes?.[cohort.key] && (
-                                  <span
-                                    title={data.cohortNotes[cohort.key].ko}
-                                    className="inline-flex items-center gap-6 px-10 md:px-12 py-4 md:py-5 bg-white rounded-full text-[10px] md:text-xs font-medium text-gray-600 shadow-sm"
-                                  >
-                                    <Handshake className="size-12 md:size-[14px] shrink-0" style={{color: '#C41E3A'}} />
-                                    {data.cohortNotes[cohort.key].en}
-                                  </span>
-                                )}
                               </span>
+                              {/* 기수 설명 칩은 항상 아랫줄. 1024px 미만은 프로그램명과 주관 기관을 두 줄로 나눈다 */}
+                              {note && (
+                                <span
+                                  title={note.ko}
+                                  className="inline-flex max-w-full items-start lg:items-center gap-6 px-10 md:px-12 py-4 md:py-5 bg-white rounded-xl lg:rounded-full text-[10px] md:text-xs font-medium text-gray-600 shadow-sm !whitespace-normal"
+                                >
+                                  <Handshake className="size-12 md:size-[14px] mt-2 lg:mt-0 shrink-0" style={{color: '#C41E3A'}} />
+                                  <span className="min-w-0 flex flex-col lg:block">
+                                    <span>{note.en}</span>
+                                    {note.org && <span className="text-gray-500 text-balance lg:before:content-['_']">({note.org})</span>}
+                                  </span>
+                                </span>
+                              )}
                             </div>
                             {isOpen ? (
                               <ChevronUp className="w-16 h-16 md:w-[20px] md:h-[20px] text-gray-500 flex-shrink-0" />

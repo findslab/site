@@ -1439,7 +1439,7 @@ export const MembersDirectorAcademicTemplate = () => {
                   <div className="border-b border-gray-100">
                     <button
                       onClick={() => toggleSection('editorialBoard')}
-                      className="w-full flex items-center justify-between p-16 md:p-20 fbar fbar-section"
+                      className="w-full flex items-center justify-between px-20 md:px-24 py-16 md:py-20 fbar fbar-section"
                     >
                       <div className="flex items-center gap-8">
                         <p className="text-sm md:text-base font-bold text-gray-900">Editorial Service</p>
@@ -1447,7 +1447,7 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${expandedSections.editorialBoard ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.editorialBoard && (
-                      <div className="px-16 md:px-20 pb-16 md:pb-20 space-y-8 soft-in">
+                      <div className="px-20 md:px-24 pb-20 md:pb-24 space-y-8 soft-in">
                         {editorialBoards.map((item) => (
                           <div key={item.id} className="flex flex-col md:flex-row md:items-center md:justify-between p-12 bg-white rounded-lg border border-gray-100 hover:border-gray-300 transition-colors gap-4 md:gap-8">
                             <div className="min-w-0 break-words md:flex-1 flex-1">
@@ -1472,7 +1472,7 @@ export const MembersDirectorAcademicTemplate = () => {
                   <div className="bg-gray-50/50 border-b border-gray-100">
                     <button
                       onClick={() => toggleSection('academicMemberships')}
-                      className="w-full flex items-center justify-between p-16 md:p-20 fbar fbar-section"
+                      className="w-full flex items-center justify-between px-20 md:px-24 py-16 md:py-20 fbar fbar-section"
                     >
                       <div className="flex items-center gap-8">
                         <p className="text-sm md:text-base font-bold text-gray-900">Academic Memberships</p>
@@ -1480,7 +1480,7 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${expandedSections.academicMemberships ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.academicMemberships && (
-                      <div className="px-16 md:px-20 pb-16 md:pb-20 space-y-8 soft-in">
+                      <div className="px-20 md:px-24 pb-20 md:pb-24 space-y-8 soft-in">
                         {memberships.map((item) => (
                           <div key={item.id} className="flex flex-col md:flex-row md:items-center md:justify-between p-12 bg-white rounded-lg border border-gray-100 hover:border-gray-300 transition-colors gap-4 md:gap-8">
                             <div className="min-w-0 break-words md:flex-1 flex-1">
@@ -1506,7 +1506,7 @@ export const MembersDirectorAcademicTemplate = () => {
                   <div className="border-b border-gray-100">
                     <button
                       onClick={() => toggleSection('programCommittee')}
-                      className="w-full flex items-center justify-between p-16 md:p-20 fbar fbar-section"
+                      className="w-full flex items-center justify-between px-20 md:px-24 py-16 md:py-20 fbar fbar-section"
                     >
                       <div className="flex items-center gap-8">
                         <p className="text-sm md:text-base font-bold text-gray-900">Program Committee</p>
@@ -1514,9 +1514,9 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${expandedSections.programCommittee ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.programCommittee && (
-                      <div className="px-16 md:px-20 pb-16 md:pb-20 soft-in">
+                      <div className="px-20 md:px-24 pb-20 md:pb-24 soft-in">
                         {committees.length > 0 ? (
-                          <div className="flex flex-col gap-6">
+                          <div className="flex flex-col gap-8">
                             {committees.map((comm) => (
                               <a key={comm.id} href={comm.url || '#'} target="_blank" rel="noopener noreferrer"
                                 className="flex flex-col md:flex-row md:items-center md:justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-4 md:gap-12">
@@ -1548,7 +1548,7 @@ export const MembersDirectorAcademicTemplate = () => {
                   <div className="bg-gray-50/50 border-b border-gray-100">
                     <button
                       onClick={() => toggleSection('sessionChair')}
-                      className="w-full flex items-center justify-between p-16 md:p-20 fbar fbar-section"
+                      className="w-full flex items-center justify-between px-20 md:px-24 py-16 md:py-20 fbar fbar-section"
                     >
                       <div className="flex items-center gap-8">
                         <p className="text-sm md:text-base font-bold text-gray-900">Session Chair</p>
@@ -1556,9 +1556,9 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${expandedSections.sessionChair ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.sessionChair && (
-                      <div className="px-16 md:px-20 pb-16 md:pb-20 soft-in">
+                      <div className="px-20 md:px-24 pb-20 md:pb-24 soft-in">
                         {sessionChairs.length > 0 ? (
-                          <div className="flex flex-col gap-6">
+                          <div className="flex flex-col gap-8">
                             {sessionChairs.map((chair) => (
                               <a key={chair.id} href={chair.url || '#'} target="_blank" rel="noopener noreferrer"
                                 className="flex flex-col md:flex-row md:items-center md:justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-4 md:gap-12">
@@ -1584,7 +1584,7 @@ export const MembersDirectorAcademicTemplate = () => {
                   <div className="border-b border-gray-100">
                     <button
                       onClick={() => toggleSection('discussant')}
-                      className="w-full flex items-center justify-between p-16 md:p-20 fbar fbar-section"
+                      className="w-full flex items-center justify-between px-20 md:px-24 py-16 md:py-20 fbar fbar-section"
                     >
                       <div className="flex items-center gap-8">
                         <p className="text-sm md:text-base font-bold text-gray-900">Discussant</p>
@@ -1592,9 +1592,9 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${expandedSections.discussant ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.discussant && (
-                      <div className="px-16 md:px-20 pb-16 md:pb-20 soft-in">
+                      <div className="px-20 md:px-24 pb-20 md:pb-24 soft-in">
                         {discussants.length > 0 ? (
-                          <div className="flex flex-col gap-6">
+                          <div className="flex flex-col gap-8">
                             {discussants.map((d) => (
                               <a key={d.id} href={d.url || '#'} target="_blank" rel="noopener noreferrer"
                                 className="flex flex-col md:flex-row md:items-center md:justify-between p-12 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300 gap-4 md:gap-12">
@@ -1620,7 +1620,7 @@ export const MembersDirectorAcademicTemplate = () => {
                   <div className="border-b border-gray-100">
                     <button
                       onClick={() => toggleSection('journalReviewer')}
-                      className="w-full flex items-center justify-between p-16 md:p-20 fbar fbar-section"
+                      className="w-full flex items-center justify-between px-20 md:px-24 py-16 md:py-20 fbar fbar-section"
                     >
                       <div className="flex items-center gap-8">
                         <p className="text-sm md:text-base font-bold text-gray-900">Journal Reviewer</p>
@@ -1628,8 +1628,8 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${expandedSections.journalReviewer ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.journalReviewer && (
-                      <div className="px-16 md:px-20 pb-16 md:pb-20 soft-in">
-                        <div className="flex flex-col gap-6">
+                      <div className="px-20 md:px-24 pb-20 md:pb-24 soft-in">
+                        <div className="flex flex-col gap-8">
                           {journals.map((journal) => (
                             <a key={journal.id} href={journal.url} target="_blank" rel="noopener noreferrer"
                               className="flex items-center gap-12 min-h-[60px] md:min-h-[56px] px-12 py-8 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300">
@@ -1654,7 +1654,7 @@ export const MembersDirectorAcademicTemplate = () => {
                   <div className="bg-gray-50/50">
                     <button
                       onClick={() => toggleSection('conferenceReviewer')}
-                      className="w-full flex items-center justify-between p-16 md:p-20 fbar fbar-section"
+                      className="w-full flex items-center justify-between px-20 md:px-24 py-16 md:py-20 fbar fbar-section"
                     >
                       <div className="flex items-center gap-8">
                         <p className="text-sm font-bold text-gray-900">Conference Reviewer</p>
@@ -1662,8 +1662,8 @@ export const MembersDirectorAcademicTemplate = () => {
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${expandedSections.conferenceReviewer ? 'rotate-180' : ''}`}/>
                     </button>
                     {expandedSections.conferenceReviewer && (
-                      <div className="px-16 md:px-20 pb-16 md:pb-20 soft-in">
-                        <div className="flex flex-col gap-6">
+                      <div className="px-20 md:px-24 pb-20 md:pb-24 soft-in">
+                        <div className="flex flex-col gap-8">
                           {conferenceReviewers.map((conf) => (
                             <a key={conf.id} href={conf.url || '#'} target="_blank" rel="noopener noreferrer"
                               className="flex flex-col md:flex-row md:items-center gap-6 md:gap-12 md:min-h-[56px] px-12 py-10 md:py-8 rounded-lg transition-all hover:shadow-md bg-white border border-gray-100 hover:border-gray-300">

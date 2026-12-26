@@ -417,7 +417,9 @@ html { word-break: keep-all; overflow-wrap: break-word; }
   font-weight: 700;
   line-height: 1.5;
   white-space: nowrap;
+  /* 목록에서 배지 폭이 같도록 숫자 폭을 맞추고, 그만큼 벌어지는 자간은 조금 조인다 */
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 @media (min-width: 768px) { .date-badge { font-size: 11px; } }
 

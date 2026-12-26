@@ -593,7 +593,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                 <ChevronDown size={20} className={`text-gray-500 transition-transform duration-300 ${expandedSections.introduction ? 'rotate-180' : ''}`}/>
               </button>
               {expandedSections.introduction && (
-              <div className="bg-gradient-to-br from-gray-50 to-white p-20 md:p-32 border-t border-gray-100 soft-in">
+              <div className="bg-gradient-to-br from-gray-50 to-white p-20 md:p-24 border-t border-gray-100 soft-in">
                 <p className="text-gray-600 leading-relaxed text-sm md:text-base mb-20">
                   I am an <span className="font-bold text-gray-900">assistant professor</span> at <span className="font-bold text-gray-900">Gachon University</span> and the <span className="font-bold text-gray-900">director</span> of <span className="font-bold text-gray-900">FINDS Lab</span>, with research interests spanning{' '}
                   <span className="font-bold text-primary whitespace-nowrap">Financial Data Science</span>,{' '}

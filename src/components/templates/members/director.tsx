@@ -665,7 +665,7 @@ export const MembersDirectorTemplate = () => {
                 <ChevronDown size={20} className={`text-gray-500 transition-transform duration-300 ${expandedSections.introduction ? 'rotate-180' : ''}`}/>
               </button>
               {expandedSections.introduction && (
-              <div className="bg-gradient-to-br from-gray-50 to-white p-20 md:p-32 border-t border-gray-100 soft-in">
+              <div className="bg-gradient-to-br from-gray-50 to-white p-20 md:p-24 border-t border-gray-100 soft-in">
                 <p className="text-gray-600 leading-relaxed text-sm md:text-base mb-20">
                   I am an <span className="font-bold text-gray-900">assistant professor</span> at <span className="font-bold text-gray-900">Gachon University</span> and the <span className="font-bold text-gray-900">director</span> of <span className="font-bold text-gray-900">FINDS Lab</span>, with research interests spanning{' '}
                   <span className="font-bold text-primary whitespace-nowrap">Financial Data Science</span>,{' '}
@@ -947,24 +947,22 @@ export const MembersDirectorTemplate = () => {
                 <ChevronDown size={20} className={`text-gray-500 transition-transform duration-300 ${expandedSections.researchOverview ? 'rotate-180' : ''}`}/>
               </button>
               {expandedSections.researchOverview && (
-                <div className="p-20 md:p-24 border-t border-gray-100 soft-in">
+                <div className="p-20 md:p-24 border-t border-gray-100 flex flex-col gap-16 md:gap-24 soft-in">
                   {/* Total - Full Width */}
-                  <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300 mb-8 md:mb-12">
+                  <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                     <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="flex flex-col items-center justify-center">
                       <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={totalPubs}/></span>
-                      <span className="text-[10px] md:text-sm font-semibold text-gray-500">Total</span>
+                      <span className="text-sm font-medium text-gray-600">Total</span>
                     </div>
                   </div>
-                  <div className="mb-16 md:mb-24">
-                    <PubOverviewGrid groups={pubGroups}/>
-                  </div>
-                  <div className="pt-16 border-t border-gray-100">
-                    <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300 mb-8 md:mb-12">
+                  <PubOverviewGrid groups={pubGroups}/>
+                  <div className="pt-16 md:pt-24 border-t border-gray-100">
+                    <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300 mb-16 md:mb-24">
                       <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                       <div className="flex flex-col items-center justify-center">
                         <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={liveCitationStats[0]?.count || 0}/></span>
-                        <span className="text-[10px] md:text-sm font-semibold text-gray-500">{liveCitationStats[0]?.label || 'Citations'}</span>
+                        <span className="text-sm font-medium text-gray-600">{liveCitationStats[0]?.label || 'Citations'}</span>
                       </div>
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-8 md:gap-12">
@@ -978,7 +976,7 @@ export const MembersDirectorTemplate = () => {
                         </div>
                       ))}
                     </div>
-                    <p className="mt-12 text-right text-[11px] text-gray-500 tabular-nums">
+                    <p className="mt-12 text-right text-[11px] text-gray-500">
                       <a href={scholarConfig.url} target="_blank" rel="noopener noreferrer" className="hover:text-gray-800 hover:underline underline-offset-2">Google Scholar</a>
                       {' · as of '}{(scholarData?.lastUpdated || citationAsOf).slice(0, 10)}
                     </p>
@@ -998,15 +996,15 @@ export const MembersDirectorTemplate = () => {
                   <ChevronDown size={20} className={`text-gray-500 transition-transform duration-300 ${expandedSections.projectOverview ? 'rotate-180' : ''}`}/>
                 </button>
                 {expandedSections.projectOverview && (
-                <div className="p-20 md:p-24 border-t border-gray-100 soft-in">
-                  <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300 mb-8 md:mb-12">
+                <div className="p-20 md:p-24 border-t border-gray-100 flex flex-col gap-16 md:gap-24 soft-in">
+                  <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                     <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="flex flex-col items-center justify-center">
                       <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={projectStats.total}/></span>
-                      <span className="text-[10px] md:text-sm font-semibold text-gray-500">Total</span>
+                      <span className="text-sm font-medium text-gray-600">Total</span>
                     </div>
                   </div>
-                  <p className="text-[10px] md:text-[11px] font-bold text-gray-500 uppercase tracking-widest">Funding Source</p>
+                  <p className="text-[10px] md:text-[11px] font-bold text-gray-500 uppercase tracking-widest -mb-8 md:-mb-12">Funding Source</p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
                     <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                       <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -1037,7 +1035,7 @@ export const MembersDirectorTemplate = () => {
                       </div>
                     </div>
                   </div>
-                  <p className="text-[10px] md:text-[11px] font-bold text-gray-500 uppercase tracking-widest mt-8">Participation</p>
+                  <p className="text-[10px] md:text-[11px] font-bold text-gray-500 uppercase tracking-widest -mb-8 md:-mb-12">Participation</p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
                     <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-gray-900/30 hover:shadow-lg transition-all duration-300">
                       <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-gray-900/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -1083,13 +1081,13 @@ export const MembersDirectorTemplate = () => {
                 <ChevronDown size={20} className={`text-gray-500 transition-transform duration-300 ${expandedSections.academicServiceOverview ? 'rotate-180' : ''}`}/>
               </button>
               {expandedSections.academicServiceOverview && (
-                <div className="p-20 md:p-24 border-t border-gray-100 soft-in">
+                <div className="p-20 md:p-24 border-t border-gray-100 flex flex-col gap-16 md:gap-24 soft-in">
                   {/* Total */}
-                  <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300 mb-8 md:mb-12">
+                  <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                     <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="flex flex-col items-center justify-center">
                       <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={serviceStats.total}/></span>
-                      <span className="text-[10px] md:text-sm font-semibold text-gray-500">Total</span>
+                      <span className="text-sm font-medium text-gray-600">Total</span>
                     </div>
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
@@ -1163,10 +1161,10 @@ export const MembersDirectorTemplate = () => {
                         <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                         <div className="flex flex-col items-center justify-center">
                           <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={lecturerSemesters + taSemesters}/></span>
-                          <span className="text-[10px] md:text-sm font-semibold text-gray-500">Total Classes Taught</span>
+                          <span className="text-sm font-medium text-gray-600">Total Classes Taught</span>
                         </div>
                       </div>
-                      <p className="text-[10px] md:text-[11px] font-bold text-gray-500 uppercase tracking-widest">Classes Taught</p>
+                      <p className="text-[10px] md:text-[11px] font-bold text-gray-500 uppercase tracking-widest -mb-8 md:-mb-12">Classes Taught</p>
                       <div className="grid grid-cols-2 gap-8 md:gap-12">
                         <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                           <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -1183,7 +1181,7 @@ export const MembersDirectorTemplate = () => {
                           </div>
                         </div>
                       </div>
-                      <p className="text-[10px] md:text-[11px] font-bold text-gray-500 uppercase tracking-widest">Unique Subjects</p>
+                      <p className="text-[10px] md:text-[11px] font-bold text-gray-500 uppercase tracking-widest -mb-8 md:-mb-12">Unique Subjects</p>
                       <div className="grid grid-cols-2 gap-8 md:gap-12">
                         <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                           <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -1232,7 +1230,7 @@ export const MembersDirectorTemplate = () => {
                               <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                               <div className="flex flex-col items-center justify-center">
                                 <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={totalItems}/></span>
-                                <span className="text-[10px] md:text-sm font-semibold text-gray-500">Total</span>
+                                <span className="text-sm font-medium text-gray-600">Total</span>
                               </div>
                             </div>
                             <div className="grid grid-cols-2 gap-8 md:gap-12">
