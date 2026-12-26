@@ -1672,8 +1672,9 @@
     "sinceDate": "2025-06-14",
     "cohortNotes": {
         "2기": {
-            "en": "Joint with Kyung Hee Univ. Mentoring Program",
-            "ko": "경희대학교 1인 1멘토 평생 멘토링 프로그램 병행"
+            "en": "One-on-One Lifelong Mentoring Program",
+            "org": "Kyung Hee University Innovation Center for Engineering Education",
+            "ko": "경희대학교 공학교육혁신센터 1인 1멘토 평생 멘토링 프로그램 병행"
         }
     }
 }
