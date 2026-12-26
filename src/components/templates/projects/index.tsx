@@ -524,8 +524,8 @@ export const ProjectsTemplate = () => {
                 {/* Centered Spinner */}
                 <div className="flex items-center justify-center py-32">
                   <div className="relative">
-                    <div className="w-12 h-12 rounded-full border-3 border-gray-200" />
-                    <div className="absolute top-0 left-0 w-12 h-12 rounded-full border-3 border-transparent border-t-[#D6B14D] animate-spin" />
+                    <div className="w-40 h-40 rounded-full border-3 border-gray-200" />
+                    <div className="absolute top-0 left-0 w-40 h-40 rounded-full border-3 border-transparent border-t-[#D6B14D] animate-spin" />
                   </div>
                 </div>
                 <div className="border border-gray-100 rounded-2xl overflow-hidden">
@@ -534,14 +534,14 @@ export const ProjectsTemplate = () => {
                     <div key={i} className="bg-gray-50 px-20 md:px-32 py-16 md:py-24 border-b border-gray-100 last:border-b-0 animate-pulse">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-12 md:gap-16">
-                          <div className="h-7 md:h-8 w-16 md:w-20 bg-gray-200 rounded" />
+                          <div className="h-28 md:h-32 w-64 md:w-80 bg-gray-200 rounded" />
                           <div className="flex gap-6">
-                            <div className="h-5 w-8 bg-gray-200 rounded-full" />
-                            <div className="h-5 w-8 bg-gray-200 rounded-full" />
-                            <div className="h-5 w-8 bg-gray-200 rounded-full" />
+                            <div className="h-20 w-32 bg-gray-200 rounded-full" />
+                            <div className="h-20 w-32 bg-gray-200 rounded-full" />
+                            <div className="h-20 w-32 bg-gray-200 rounded-full" />
                           </div>
                         </div>
-                        <div className="h-5 w-5 bg-gray-200 rounded" />
+                        <div className="h-20 w-20 bg-gray-200 rounded" />
                       </div>
                     </div>
                   ))}

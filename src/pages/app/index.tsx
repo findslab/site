@@ -3,12 +3,14 @@ import "../../assets/css/theme.css";
 import "../../assets/css/font.css";
 
 import {Route, Routes, useLocation, Navigate, Link} from "react-router-dom";
-import {lazy, Suspense, useEffect, memo, useRef, useState} from "react";
+import {lazy, Suspense, useCallback, useEffect, memo, useRef, useState} from "react";
 import { Music, Play, Pause, X, Home as HomeIcon, SkipBack, SkipForward, Minimize2, Maximize2, ListMusic } from 'lucide-react'
 import { useMusicPlayerStore } from '@/store/musicPlayer'
 import { useStoreLayout, useStoreLayoutValue } from '@/store/layout'
 import { RouteErrorBoundary } from '@/components/atoms/route-error-boundary'
 import { useSecretCombo } from '@/hooks/useSecretCombo'
+import { loadYouTubeApi } from '@/utils/youtube'
+import { Top100Overlay } from '@/components/common/Top100Overlay'
 
 const Home = lazy(() => import('../home').then((module) => ({ default: module.Home })));
 const Publications = lazy(() => import('../publications').then((module) => ({ default: module.Publications })));
@@ -72,6 +74,8 @@ const GlobalMusicPlayer = memo(() => {
   const { toggleDevMode } = useStoreLayout()
   const { devMode } = useStoreLayoutValue()
   const queueRef = useRef<HTMLDivElement>(null)
+  const windowRef = useRef<HTMLDivElement>(null)
+  const [top100, setTop100] = useState(false)
   const location = useLocation()
 
   // Helper functions for prev/next with auto-play
@@ -86,17 +90,6 @@ const GlobalMusicPlayer = memo(() => {
     nextTrack()
     setIsPlaying(true)
   }
-
-  // YouTube API는 개발자 모드(플레이어 사용)일 때만 불러온다 — 일반 방문자는 약 4MB를 받지 않음
-  useEffect(() => {
-    if (!devMode) return
-    if (!window.YT) {
-      const tag = document.createElement('script')
-      tag.src = 'https://www.youtube.com/iframe_api'
-      const firstScriptTag = document.getElementsByTagName('script')[0]
-      firstScriptTag.parentNode?.insertBefore(tag, firstScriptTag)
-    }
-  }, [devMode])
 
   useEffect(() => {
     if (!isLoaded) {
@@ -140,15 +133,13 @@ const GlobalMusicPlayer = memo(() => {
   const isPortfolioPage = location.pathname.startsWith('/members/director/portfolio')
   const showFullPlayer = devMode && !isMinimized && !isCompact && !isHidden && playlist.length > 0 && !isPlaylistPage && isPortfolioPage
 
-  // Initialize YouTube Player ONCE
+  // 플레이어는 한 번만 만든다. YouTube API는 개발자 모드(플레이어 사용)일 때만 불러온다 — 일반 방문자는 약 4MB를 받지 않음
   useEffect(() => {
     if (!devMode || !currentVideoId || playerRef.current) return
+    let cancelled = false
 
     const initPlayer = () => {
-      if (!window.YT || !window.YT.Player) {
-        setTimeout(initPlayer, 100)
-        return
-      }
+      if (cancelled || playerRef.current) return
 
       playerRef.current = new window.YT.Player('yt-player', {
         videoId: currentVideoId,
@@ -172,7 +163,8 @@ const GlobalMusicPlayer = memo(() => {
       })
     }
 
-    initPlayer()
+    loadYouTubeApi().then(initPlayer).catch((err) => console.error(err))
+    return () => { cancelled = true }
   }, [currentVideoId, devMode])
 
   // Handle track changes - auto-play when using prev/next buttons
@@ -210,19 +202,44 @@ const GlobalMusicPlayer = memo(() => {
     }
   }, [isPlaying, playerReady])
 
-  // Portfolio 페이지를 벗어나면 플레이어 정지
+  // 플레이어 안 보여줄 조건 - portfolio 페이지에서만 표시
+  const hidePlayer = !devMode || isHidden || playlist.length === 0 || isPlaylistPage || !isPortfolioPage
+
+  // 음악 창이 사라지거나(페이지 이동, J+L로 끄기) Top 100 모드가 열려 있으면 플레이어 정지
   useEffect(() => {
-    if (!isPortfolioPage && isPlaying && playerRef.current) {
+    if ((hidePlayer || top100) && isPlaying && playerRef.current) {
       playerRef.current.pauseVideo()
       setIsPlaying(false)
     }
-  }, [isPortfolioPage, isPlaying, setIsPlaying])
+  }, [hidePlayer, top100, isPlaying, setIsPlaying])
+
+  // 음악 창이 사라졌으면 다시 켤 때 Top 100이 저절로 열리지 않게 한다
+  if (top100 && hidePlayer) setTop100(false)
 
   // Secret toggle for the playlist: J+L on PC, "jlischoi14" typed into a text field on mobile
-  useSecretCombo(() => {
+  useSecretCombo('JL', () => {
     toggleDevMode()
     setIsHidden(false)
   })
+
+  // 음악 창이 화면에 있을 때 1, 4를 차례로 누르면 Top 100 모드로 바뀌고, 다시 누르거나 Esc를 누르면 돌아온다
+  const getWindowRect = useCallback(() => windowRef.current?.getBoundingClientRect(), [])
+  const closeTop100 = useCallback(() => setTop100(false), [])
+  useSecretCombo('14', () => {
+    if (top100) return closeTop100()
+    if (!hidePlayer && getWindowRect()?.width) setTop100(true)
+  })
+  useSecretCombo('Escape', closeTop100)
+
+  // 영상을 누르면 키보드 입력이 유튜브로 들어가 단축키가 듣지 않는다. 마우스가 영상 밖으로 나오면 입력을 되돌린다.
+  useEffect(() => {
+    if (hidePlayer) return
+    const handler = () => {
+      if (document.activeElement?.id === 'yt-player') (document.activeElement as HTMLElement).blur()
+    }
+    document.addEventListener('mousemove', handler)
+    return () => document.removeEventListener('mousemove', handler)
+  }, [hidePlayer])
 
   const handleHidePlayer = () => {
     if (playerRef.current) playerRef.current.pauseVideo()
@@ -255,9 +272,6 @@ const GlobalMusicPlayer = memo(() => {
     }
   }, [showQueue, currentIndex])
 
-  // 플레이어 안 보여줄 조건 - portfolio 페이지에서만 표시
-  const hidePlayer = !devMode || isHidden || playlist.length === 0 || isPlaylistPage || !isPortfolioPage
-
   return (
     <>
       {/* Main UI - Hidden on mobile */}
@@ -270,7 +284,7 @@ const GlobalMusicPlayer = memo(() => {
         
         {/* Minimized Button */}
         {!hidePlayer && isMinimized && (
-          <div className="flex items-center gap-8">
+          <div ref={windowRef} className="flex items-center gap-8">
             <button onClick={handleHidePlayer} className="flex items-center justify-center w-36 h-36 bg-gray-800 text-gray-500 rounded-full shadow-lg hover:bg-gray-700 hover:text-white transition-all duration-200 border border-gray-700/50" title="플레이리스트 숨기기">
               <X className="w-16 h-16" />
             </button>
@@ -289,11 +303,11 @@ const GlobalMusicPlayer = memo(() => {
         
         {/* Compact UI */}
         {!hidePlayer && !isMinimized && isCompact && (
-          <div className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-full shadow-2xl overflow-hidden border border-gray-700/50 flex items-center gap-6 pl-12 pr-8 py-8 w-[280px]">
+          <div ref={windowRef} className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-full shadow-2xl overflow-hidden border border-gray-700/50 flex items-center gap-10 pl-16 pr-8 py-8 w-[340px]">
             <div className="flex items-center gap-6 flex-1 min-w-0">
               <div className="relative shrink-0">
                 <Music size={16} style={{color: 'rgb(214,177,77)'}} />
-                {isPlaying && <span className="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full animate-pulse" />}
+                {isPlaying && <span className="absolute -top-2 -right-2 w-6 h-6 bg-primary rounded-full animate-pulse" />}
               </div>
               <div className="min-w-0 flex-1 overflow-hidden">
                 <p className="text-[10px] md:text-[11px] font-semibold truncate" style={{color: 'rgb(214,177,77)'}}>{currentTrack?.artist}</p>
@@ -305,19 +319,21 @@ const GlobalMusicPlayer = memo(() => {
               </div>
             </div>
             <div className="flex items-center gap-4 shrink-0">
-              <button onClick={handlePrevTrack} className="w-7 h-7 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors"><SkipBack size={10} className="text-gray-500" /></button>
-              <button onClick={togglePlay} className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center hover:bg-primary/30 transition-colors">
-                {isPlaying ? <Pause size={12} className="text-primary" /> : <Play size={12} className="text-primary ml-0.5" />}
+              <button onClick={handlePrevTrack} className="w-28 h-28 shrink-0 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors"><SkipBack size={12} className="text-gray-300" /></button>
+              <button onClick={togglePlay} className="w-32 h-32 shrink-0 rounded-full bg-primary/20 flex items-center justify-center hover:bg-primary/30 transition-colors">
+                {isPlaying ? <Pause size={12} className="text-primary" /> : <Play size={12} className="text-primary ml-2" />}
               </button>
-              <button onClick={handleNextTrack} className="w-7 h-7 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors"><SkipForward size={10} className="text-gray-500" /></button>
-              <button onClick={() => setIsCompact(false)} className="w-7 h-7 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors" title="확장"><Maximize2 size={10} className="text-gray-500" /></button>
-              <button onClick={toggleMinimize} className="w-7 h-7 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors" title="닫기"><X size={10} className="text-gray-500" /></button>
+              <button onClick={handleNextTrack} className="w-28 h-28 shrink-0 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors"><SkipForward size={12} className="text-gray-300" /></button>
+              <button onClick={() => setIsCompact(false)} className="w-28 h-28 shrink-0 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors" title="확장"><Maximize2 size={12} className="text-gray-300" /></button>
+              <button onClick={toggleMinimize} className="w-28 h-28 shrink-0 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors" title="닫기"><X size={12} className="text-gray-300" /></button>
             </div>
           </div>
         )}
         
         {/* Full Player - 항상 렌더링, CSS로만 표시/숨김 (DOM 이동 없음) */}
         <div 
+          ref={showFullPlayer ? windowRef : undefined}
+          inert={!showFullPlayer}
           className="bg-gradient-to-b from-gray-900 to-gray-950 rounded-2xl shadow-2xl overflow-hidden w-[340px] border border-gray-800/50"
           style={{
             opacity: showFullPlayer ? 1 : 0,
@@ -436,6 +452,7 @@ const GlobalMusicPlayer = memo(() => {
           </div>
         </div>
       </div>
+      <Top100Overlay open={top100} getOrigin={getWindowRect} onClose={closeTop100} />
     </>
   )
 })
@@ -450,7 +467,7 @@ export const App = () => {
       <RouteErrorBoundary resetKey={location.pathname}>
       <Suspense fallback={
         <div className="min-h-screen flex items-center justify-center bg-white">
-          <div className="w-6 h-6 border-2 border-[#D6B14D] border-t-transparent rounded-full animate-spin" />
+          <div className="w-24 h-24 border-2 border-[#D6B14D] border-t-transparent rounded-full animate-spin" />
         </div>
       }>
         <Routes>

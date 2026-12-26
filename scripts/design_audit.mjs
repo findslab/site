@@ -64,7 +64,7 @@ for (const f of walk(SRC)) {
       }
     }
   }
-  for (const m of txt.matchAll(/text-\[(\d+(?:\.\d+)?)px\]/g)) { const v = +m[1]; if (!SCALE.includes(v) && !/👤|size-10/.test(txt.slice(m.index - 120, m.index + 80))) { results['static-type'] ??= new Map(); const k = rel + ' ' + m[0]; if (!results['static-type'].has(k)) results['static-type'].set(k, { t: m[0], cls: rel, routes: new Set([rel]) }); } }
+  for (const m of txt.matchAll(/text-\[(\d+(?:\.\d+)?)px\]/g)) { const v = +m[1]; if (!SCALE.includes(v) && !(v === 200 && /Top100Overlay/.test(rel)) /* Top 100 opening numeral */ && !/👤|size-10/.test(txt.slice(m.index - 120, m.index + 80))) { results['static-type'] ??= new Map(); const k = rel + ' ' + m[0]; if (!results['static-type'].has(k)) results['static-type'].set(k, { t: m[0], cls: rel, routes: new Set([rel]) }); } }
 }
 const add = (cat, key, info) => { results[cat] ??= new Map(); if (!results[cat].has(key)) results[cat].set(key, { ...info, routes: new Set() }); results[cat].get(key).routes.add(info.route); };
 

@@ -488,8 +488,8 @@ export const HomeTemplate = () => {
                   <>
                     {[0, 1].map((i) => (
                       <div key={i} className="flex items-center justify-between px-12 md:px-14 lg:px-16 py-12 md:py-14 lg:py-16 border-b border-gray-100 last:border-b-0">
-                        <div className="h-4 md:h-5 bg-gray-100 rounded w-3/4" />
-                        <div className="h-3 md:h-4 bg-gray-100 rounded w-20 shrink-0" />
+                        <div className="h-16 md:h-20 bg-gray-100 rounded w-3/4" />
+                        <div className="h-12 md:h-16 bg-gray-100 rounded w-80 shrink-0" />
                       </div>
                     ))}
                   </>
@@ -543,8 +543,8 @@ export const HomeTemplate = () => {
                   <>
                     {[0, 1].map((i) => (
                       <div key={i} className="flex items-center justify-between px-12 md:px-14 lg:px-16 py-12 md:py-14 lg:py-16 border-b border-gray-100 last:border-b-0">
-                        <div className="h-4 md:h-5 bg-gray-100 rounded w-3/4" />
-                        <div className="h-3 md:h-4 bg-gray-100 rounded w-20 shrink-0" />
+                        <div className="h-16 md:h-20 bg-gray-100 rounded w-3/4" />
+                        <div className="h-12 md:h-16 bg-gray-100 rounded w-80 shrink-0" />
                       </div>
                     ))}
                   </>

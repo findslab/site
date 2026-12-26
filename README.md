@@ -77,6 +77,7 @@ pnpm run preview
 │   │   ├── notice/             # 공지사항 (Markdown)
 │   │   ├── gallery/            # 갤러리
 │   │   └── playlist/           # 플레이리스트
+│   ├── top100/                  # Top 100 모드 (음악 창에서 14)
 │   └── images/                  # 이미지 파일
 ├── src/
 │   ├── components/             # React 컴포넌트
@@ -573,6 +574,13 @@ pnpm run audit:design                 # 또는 node scripts/design_audit.mjs <�
 숨김 모드 (포트폴리오 링크·플레이어):
 - PC는 J와 L을 함께 누르고, 모바일은 아무 검색창(Publications, Projects 등)에 `jlischoi14`를 입력합니다. 한글 자판 상태로 쳐도(ㅓㅣㅑㄴ쵀ㅑ14) 누른 자판으로 바꿔 읽어서 됩니다. 모바일 브라우저는 입력칸 없이 키보드를 띄울 수 없어서 검색창이 필요합니다. 입력한 코드는 검색창에서 지워지고 키보드가 닫히며, 한 번 더 하면 꺼집니다.
 - 사이트 전체에 걸린 한 가지 상태(`devMode`)라서 어느 페이지에서 켜도 디렉터 페이지의 View Full Portfolio 링크가 보입니다. 새로고침하면 꺼집니다. 코드는 `src/hooks/useSecretCombo.ts`에 있습니다.
+- PC에서는 한글 자판이 켜져 있어도 J+L이 듣습니다(글자가 아니라 자판 위치로 읽음).
+
+Top 100 모드:
+- PC의 포트폴리오 페이지에서 J+L로 음악 창을 띄운 상태에서 숫자 1, 4를 차례로(1.5초 안에) 누르면 음악 창이 화면 전체로 펼쳐지며 Top 100으로 바뀝니다. 숫자 키패드도 됩니다. 14를 다시 누르거나 Esc, X 버튼을 누르면 음악 창으로 돌아옵니다. J+L을 누르면 모두 꺼집니다.
+- 화면은 `public/top100/index.html` 한 파일이고 곡 목록은 같은 폴더의 `playlist.json`입니다(맨 위가 1위, `start`·`end`는 하이라이트 구간의 초). 곡을 바꿀 때는 `playlist.json`만 고치면 됩니다. 주소 뒤에 `?edit`를 붙여 `/top100/?edit`로 열면 구간을 고칠 수 있습니다.
+- Share 버튼이 복사하는 주소는 `/top100/?n=순위`이며, 음악 창 없이 바로 열립니다. 검색엔진에는 잡히지 않게 `noindex`를 넣었습니다.
+- 띄우고 접는 코드는 `src/components/common/Top100Overlay.tsx`, YouTube 플레이어를 불러오는 코드는 `src/utils/youtube.ts`에 있습니다.
 
 줄바꿈·글자 규칙 (2026-12-22 전체 점검에서 정리):
 - 본문·제목(`h1`–`h4`, `p`, `li`)은 `text-wrap: pretty`로 마지막 줄에 한 단어만 남지 않게 합니다. 이 규칙은 `theme.css`의 base 레이어에 있어서 `.text-balance` 같은 유틸리티 클래스가 덮어쓸 수 있습니다.

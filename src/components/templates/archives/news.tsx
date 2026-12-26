@@ -323,21 +323,21 @@ export const ArchivesNewsTemplate = () => {
             {/* Centered Spinner */}
             <div className="flex items-center justify-center py-32">
               <div className="relative">
-                <div className="w-12 h-12 rounded-full border-3 border-gray-200" />
-                <div className="absolute top-0 left-0 w-12 h-12 rounded-full border-3 border-transparent border-t-[#D6B14D] animate-spin" />
+                <div className="w-40 h-40 rounded-full border-3 border-gray-200" />
+                <div className="absolute top-0 left-0 w-40 h-40 rounded-full border-3 border-transparent border-t-[#D6B14D] animate-spin" />
               </div>
             </div>
             {/* Skeleton Loading - 3 news cards */}
             {[1, 2, 3].map((i) => (
               <div key={i} className="bg-white border border-[#f0f0f0] rounded-xl md:rounded-[20px] p-16 md:p-30 min-h-[120px] md:min-h-[140px] animate-pulse">
                 <div className="flex items-center gap-8 md:gap-16 mb-8 md:mb-12">
-                  <div className="h-4 w-24 bg-gray-200 rounded" />
-                  <div className="h-4 w-16 bg-gray-200 rounded hidden md:block" />
-                  <div className="h-5 w-16 bg-gray-200 rounded-full" />
+                  <div className="h-16 w-96 bg-gray-200 rounded" />
+                  <div className="h-16 w-64 bg-gray-200 rounded hidden md:block" />
+                  <div className="h-20 w-64 bg-gray-200 rounded-full" />
                 </div>
-                <div className="h-5 md:h-6 w-3/4 bg-gray-200 rounded mb-8" />
-                <div className="h-4 w-full bg-gray-100 rounded mb-4" />
-                <div className="h-4 w-2/3 bg-gray-100 rounded" />
+                <div className="h-20 md:h-24 w-3/4 bg-gray-200 rounded mb-8" />
+                <div className="h-16 w-full bg-gray-100 rounded mb-4" />
+                <div className="h-16 w-2/3 bg-gray-100 rounded" />
               </div>
             ))}
           </div>

@@ -1,6 +1,7 @@
 import { memo, useState, useEffect, useRef, useCallback } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { Home, Music2, X, Minimize2, Maximize2, Play, Pause, List, LayoutGrid, SkipBack, SkipForward } from 'lucide-react'
+import { loadYouTubeApi } from '@/utils/youtube'
 
 // 화면 크기 체크 hook
 const useIsPC = () => {
@@ -83,23 +84,9 @@ const PlaylistView = () => {
 
   // YouTube IFrame API 로드
   useEffect(() => {
-    if (window.YT) {
-      setIsApiReady(true)
-      return
-    }
-
-    const tag = document.createElement('script')
-    tag.src = 'https://www.youtube.com/iframe_api'
-    const firstScriptTag = document.getElementsByTagName('script')[0]
-    firstScriptTag.parentNode?.insertBefore(tag, firstScriptTag)
-
-    window.onYouTubeIframeAPIReady = () => {
-      setIsApiReady(true)
-    }
-
-    return () => {
-      window.onYouTubeIframeAPIReady = () => {}
-    }
+    let cancelled = false
+    loadYouTubeApi().then(() => { if (!cancelled) setIsApiReady(true) }).catch((err) => console.error(err))
+    return () => { cancelled = true }
   }, [])
   
   // Play next track function - use loadVideoById for smoother transition

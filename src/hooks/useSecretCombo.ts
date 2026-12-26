@@ -1,11 +1,16 @@
 import { useEffect, useRef } from 'react'
 
-// Secret toggle for dev mode (portfolio link on the director page, playlist player).
+// Secret keys.
+// 'JL' toggles dev mode (portfolio link on the director page, playlist player).
 // - PC: hold J and L together (ignored while typing in a field).
 // - Mobile (no hardware keys): type "jlischoi14" into any text field, e.g. a search box.
 //   The code is removed from the field and the keyboard closes. Typing it with the Korean
 //   layout on (ㅓㅣㅑㄴ쵀ㅑ14) counts too, because Hangul is mapped back to the keys pressed.
+// '14' (1 then 4) switches the open playlist player to Top 100 mode, 'Escape' leaves it.
+// Keys are read by position (e.code), so they also work with the Korean layout on.
+export type SecretCombo = 'JL' | '14' | 'Escape'
 const CODE = 'jlischoi14'
+const SEQUENCE_MS = 1500
 const CHO = ['r', 'r', 's', 'e', 'e', 'f', 'a', 'q', 'q', 't', 't', 'd', 'w', 'w', 'c', 'z', 'x', 'v', 'g']
 const JUNG = ['k', 'o', 'i', 'o', 'j', 'p', 'u', 'p', 'h', 'hk', 'ho', 'hl', 'y', 'n', 'nj', 'np', 'nl', 'b', 'm', 'ml', 'l']
 const JONG = ['', 'r', 'r', 'rt', 's', 'sw', 'sg', 'e', 'f', 'fr', 'fa', 'fq', 'ft', 'fx', 'fv', 'fg', 'a', 'q', 'qt', 't', 't', 'd', 'w', 'c', 'z', 'x', 'v', 'g']
@@ -22,29 +27,53 @@ const toKeys = (text: string) => [...text.toLowerCase()].map((ch) => {
   return ch
 }).join('')
 
-const subscribers = new Set<() => void>()
+const subscribers: Record<SecretCombo, Set<() => void>> = { JL: new Set(), '14': new Set(), Escape: new Set() }
 let installed = false
 
-const isTextField = (t: EventTarget | null): t is HTMLInputElement | HTMLTextAreaElement =>
-  t instanceof HTMLTextAreaElement || (t instanceof HTMLInputElement && !['checkbox', 'radio', 'button', 'submit', 'range'].includes(t.type))
+// Checked by tag name, not instanceof: events may come from another window (the Top 100 page)
+const isTextField = (t: EventTarget | null): t is HTMLInputElement | HTMLTextAreaElement => {
+  const el = t as HTMLInputElement | null
+  return el?.tagName === 'TEXTAREA' || (el?.tagName === 'INPUT' && !['checkbox', 'radio', 'button', 'submit', 'range'].includes(el.type))
+}
 
-const fire = () => subscribers.forEach((fn) => fn())
+const fire = (combo: SecretCombo) => subscribers[combo].forEach((fn) => fn())
+
+// Listens for the secret keys in a window. Also used for the Top 100 page, which is a window of its own.
+export const listenSecretKeys = (win: Window) => {
+  const held = new Set<string>()
+  let oneAt = 0
+  const down = (e: KeyboardEvent) => {
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || isTextField(e.target) || (e.target as HTMLElement | null)?.isContentEditable) return
+    if (e.key === 'Escape') return fire('Escape')
+    held.add(e.code)
+    if (held.has('KeyJ') && held.has('KeyL')) {
+      e.preventDefault()
+      held.clear()
+      return fire('JL')
+    }
+    const digit = /^(?:Digit|Numpad)(\d)$/.exec(e.code)?.[1]
+    if (digit === '4' && Date.now() - oneAt < SEQUENCE_MS) {
+      oneAt = 0
+      return fire('14')
+    }
+    oneAt = digit === '1' ? Date.now() : 0
+  }
+  const up = (e: KeyboardEvent) => { held.delete(e.code) }
+  const blur = () => held.clear()
+  win.addEventListener('keydown', down)
+  win.addEventListener('keyup', up)
+  win.addEventListener('blur', blur)
+  return () => {
+    win.removeEventListener('keydown', down)
+    win.removeEventListener('keyup', up)
+    win.removeEventListener('blur', blur)
+  }
+}
 
 const install = () => {
   if (installed || typeof window === 'undefined') return
   installed = true
-  const keys = new Set<string>()
-  window.addEventListener('keydown', (e) => {
-    if (e.repeat || isTextField(e.target) || (e.target instanceof HTMLElement && e.target.isContentEditable)) return
-    keys.add(e.key.toLowerCase())
-    if (keys.has('j') && keys.has('l')) {
-      e.preventDefault()
-      keys.clear()
-      fire()
-    }
-  })
-  window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()))
-  window.addEventListener('blur', () => keys.clear())
+  listenSecretKeys(window)
   // Capture phase: trim the code before React reads the value, so controlled inputs update to the trimmed text.
   document.addEventListener('input', (e) => {
     const el = e.target
@@ -54,17 +83,17 @@ const install = () => {
     while (k < el.value.length && !toKeys(el.value.slice(-k)).endsWith(CODE)) k++
     el.value = el.value.slice(0, -k)
     el.blur()
-    fire()
+    fire('JL')
   }, true)
 }
 
-export const useSecretCombo = (onTrigger: () => void) => {
+export const useSecretCombo = (combo: SecretCombo, onTrigger: () => void) => {
   const ref = useRef(onTrigger)
   useEffect(() => { ref.current = onTrigger })
   useEffect(() => {
     install()
     const fn = () => ref.current()
-    subscribers.add(fn)
-    return () => { subscribers.delete(fn) }
-  }, [])
+    subscribers[combo].add(fn)
+    return () => { subscribers[combo].delete(fn) }
+  }, [combo])
 }

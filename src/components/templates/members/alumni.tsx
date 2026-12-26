@@ -403,15 +403,15 @@ export const MembersAlumniTemplate = () => {
             {/* Centered Spinner */}
             <div className="flex items-center justify-center py-32">
               <div className="relative">
-                <div className="w-12 h-12 rounded-full border-3 border-gray-200" />
-                <div className="absolute top-0 left-0 w-12 h-12 rounded-full border-3 border-transparent border-t-[#D6B14D] animate-spin" />
+                <div className="w-40 h-40 rounded-full border-3 border-gray-200" />
+                <div className="absolute top-0 left-0 w-40 h-40 rounded-full border-3 border-transparent border-t-[#D6B14D] animate-spin" />
               </div>
             </div>
             {/* Skeleton Statistics */}
             <div className="flex flex-col gap-16 md:gap-24 animate-pulse">
               <div className="flex items-center gap-12">
                 <div className="w-8 h-8 rounded-full bg-gray-200" />
-                <div className="h-6 w-24 bg-gray-200 rounded" />
+                <div className="h-24 w-96 bg-gray-200 rounded" />
               </div>
               <div className="bg-gray-100 rounded-2xl p-16 md:p-20 h-[80px]" />
               <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
@@ -424,7 +424,7 @@ export const MembersAlumniTemplate = () => {
             <div className="flex flex-col gap-16 md:gap-24 animate-pulse">
               <div className="flex items-center gap-12">
                 <div className="w-8 h-8 rounded-full bg-gray-200" />
-                <div className="h-6 w-32 bg-gray-200 rounded" />
+                <div className="h-24 w-128 bg-gray-200 rounded" />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-16 md:gap-20">
                 {[1, 2, 3].map((card) => (
@@ -432,8 +432,8 @@ export const MembersAlumniTemplate = () => {
                     <div className="flex items-start gap-16">
                       <div className="w-[60px] h-[60px] rounded-full bg-gray-200 shrink-0" />
                       <div className="flex-1 space-y-8">
-                        <div className="h-5 w-24 bg-gray-200 rounded" />
-                        <div className="h-4 w-32 bg-gray-200 rounded" />
+                        <div className="h-20 w-96 bg-gray-200 rounded" />
+                        <div className="h-16 w-128 bg-gray-200 rounded" />
                       </div>
                     </div>
                   </div>
