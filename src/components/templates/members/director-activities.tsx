@@ -770,6 +770,7 @@ const CollaborationNetwork = memo(() => {
           <span className="text-[10px] md:text-xs text-gray-500 font-medium whitespace-nowrap">Co-work Rate ≥</span>
           <input
             type="range"
+            aria-label="Co-work Rate"
             min="1"
             max="100"
             value={coworkRateThreshold}
@@ -1474,7 +1475,7 @@ export const MembersDirectorActivitiesTemplate = () => {
       <div className="max-w-1480 mx-auto w-full px-16 md:px-20">
         <div className="py-20 md:py-32 border-b border-gray-100">
           <div className="flex items-center gap-8 md:gap-12 flex-wrap">
-            <Link to="/" className="p-6 -m-6 text-gray-500 hover:text-gray-800 transition-all duration-300 hover:scale-110">
+            <Link to="/" aria-label="Home" className="p-6 -m-6 text-gray-500 hover:text-gray-800 transition-all duration-300 hover:scale-110">
               <Home size={16}/>
             </Link>
             <span className="text-gray-200">—</span>
@@ -1527,7 +1528,7 @@ export const MembersDirectorActivitiesTemplate = () => {
           </aside>
 
           {/* Right Column: Activities Only */}
-          <main className="flex-1 flex flex-col gap-40 md:gap-56 min-w-0">
+          <div className="flex-1 flex flex-col gap-40 md:gap-56 min-w-0">
             {/* Honors & Awards */}
             {honorsData && Object.keys(honorsData).length > 0 && (
             <section className="bg-white border border-gray-100 rounded-2xl overflow-hidden">
@@ -1808,7 +1809,7 @@ export const MembersDirectorActivitiesTemplate = () => {
                 </div>
 
                 {/* Mentee List */}
-                <div className="max-h-400 overflow-y-auto" style={{overflowX: "clip"}}>
+                <div tabIndex={0} className="max-h-400 overflow-y-auto" style={{overflowX: "clip"}}>
                   {filteredMentees.length > 0 ? (
                     <div className="divide-y divide-gray-50">
                       {filteredMentees.map((mentee) => (
@@ -1880,7 +1881,7 @@ export const MembersDirectorActivitiesTemplate = () => {
                   ) : (
                     <div className="p-40 text-center text-gray-500">
                       <User size={40} className="mx-auto mb-12 opacity-30"/>
-                      <p className="text-sm mb-12">No mentees found for this filter combination</p>
+                      <p className="text-sm mb-12">No mentees found for this filter combination.</p>
                       {(selectedMentoringYear !== 'all' || selectedUniversity !== 'all') && (
                         <button
                           onClick={() => {
@@ -1907,7 +1908,7 @@ export const MembersDirectorActivitiesTemplate = () => {
                 </div>
               )}
             </section>
-          </main>
+          </div>
         </div>
       </section>
 
@@ -1940,6 +1941,8 @@ export const MembersDirectorActivitiesTemplate = () => {
         )}
         <button
           onClick={() => setMobileTabOpen(!mobileTabOpen)}
+          aria-label="Menu"
+          aria-expanded={mobileTabOpen}
           className="w-48 h-48 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 border-2"
           style={{ 
             backgroundColor: mobileTabOpen ? '#fff' : '#D6B14D',

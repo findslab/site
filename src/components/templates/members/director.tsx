@@ -620,7 +620,7 @@ export const MembersDirectorTemplate = () => {
       <div className="max-w-1480 mx-auto w-full px-16 md:px-20">
         <div className="py-20 md:py-32 border-b border-gray-100">
           <div className="flex items-center gap-8 md:gap-12 flex-wrap">
-            <Link to="/" className="p-6 -m-6 text-gray-500 hover:text-gray-800 transition-all duration-300 hover:scale-110">
+            <Link to="/" aria-label="Home" className="p-6 -m-6 text-gray-500 hover:text-gray-800 transition-all duration-300 hover:scale-110">
               <Home size={16}/>
             </Link>
             <span className="text-gray-200">—</span>
@@ -654,7 +654,7 @@ export const MembersDirectorTemplate = () => {
           </aside>
 
           {/* Right Column */}
-          <main className="flex-1 flex flex-col gap-40 md:gap-56 min-w-0">
+          <div className="flex-1 flex flex-col gap-40 md:gap-56 min-w-0">
             {/* Introduction */}
             <section className="bg-white border border-gray-100 rounded-2xl overflow-hidden">
               <button
@@ -1216,7 +1216,7 @@ export const MembersDirectorTemplate = () => {
               {expandedSections.honorsOverview && (
                 <div className="border-t border-gray-100 p-20 md:p-24 soft-in">
                   {!honorsData || Object.keys(honorsData).length === 0 ? (
-                    <div className="py-16 text-center text-sm text-gray-500">No awards data available</div>
+                    <div className="py-16 text-center text-sm text-gray-500">No awards data available.</div>
                   ) : (
                     <>
                       {(() => {
@@ -1258,7 +1258,7 @@ export const MembersDirectorTemplate = () => {
               )}
             </section>
 
-          </main>
+          </div>
         </div>
       </section>
     </div>

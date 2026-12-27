@@ -75,6 +75,8 @@ export const Top100Overlay = ({ open, getOrigin, onClose }: Top100OverlayProps) 
       aria-label="Top 100"
       className="fixed inset-0 z-[10000] bg-black motion-reduce:!transition-none"
       style={{
+        // 휴대폰을 눕혔을 때 카메라 자리에 화면이 가리지 않게 한다
+        padding: 'env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)',
         clipPath: expanded ? 'inset(0px round 0px)' : clip,
         transition: `clip-path ${MS}ms cubic-bezier(0.65, 0, 0.35, 1)`,
       }}

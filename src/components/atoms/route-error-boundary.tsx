@@ -55,7 +55,7 @@ export class RouteErrorBoundary extends Component<Props, State> {
           <div className="mx-auto mb-16 w-40 h-40 rounded-full bg-[#FFF9E6] flex items-center justify-center">
             <span className="w-8 h-8 rounded-full bg-[#D6B14D]" />
           </div>
-          <p className="text-base font-bold text-gray-900 mb-6">페이지를 불러오지 못했습니다</p>
+          <p className="text-base font-bold text-gray-900 mb-6">페이지를 불러오지 못했습니다.</p>
           <p className="text-sm text-gray-500 leading-relaxed mb-20">
             홈페이지가 방금 업데이트되었을 수 있습니다.<br/>새로고침하면 최신 화면이 열립니다.
           </p>

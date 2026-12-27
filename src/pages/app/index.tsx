@@ -2,7 +2,7 @@ import "../../assets/css/common.css";
 import "../../assets/css/theme.css";
 import "../../assets/css/font.css";
 
-import {Route, Routes, useLocation, Navigate, Link} from "react-router-dom";
+import {Route, Routes, useLocation, useNavigate, Navigate, Link} from "react-router-dom";
 import {lazy, Suspense, useCallback, useEffect, memo, useRef, useState} from "react";
 import { Music, Play, Pause, X, Home as HomeIcon, SkipBack, SkipForward, Minimize2, Maximize2, ListMusic } from 'lucide-react'
 import { useMusicPlayerStore } from '@/store/musicPlayer'
@@ -57,6 +57,10 @@ interface YTPlayer {
   destroy: () => void;
 }
 
+// Top 100 모드는 방문 기록 한 칸으로 연다. 그래야 휴대폰의 뒤로 가기로 닫힌다.
+// 새로고침하면 값이 바뀌므로, 기록에 남은 옛 값으로 저절로 열리지 않는다.
+const TOP100 = `top100-${Date.now()}`
+
 const GlobalMusicPlayer = memo(() => {
   const { 
     playlist, currentIndex, isPlaying, isMinimized, isLoaded,
@@ -75,8 +79,11 @@ const GlobalMusicPlayer = memo(() => {
   const { devMode } = useStoreLayoutValue()
   const queueRef = useRef<HTMLDivElement>(null)
   const windowRef = useRef<HTMLDivElement>(null)
-  const [top100, setTop100] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
+  // JL이 켜져 있을 때만 열린다
+  const top100 = devMode && (location.state as { top100?: string } | null)?.top100 === TOP100
+  const top100MovingRef = useRef(false) // 열고 닫는 이동이 끝나기 전에 또 누르면 무시한다
 
   // Helper functions for prev/next with auto-play
   const handlePrevTrack = () => {
@@ -213,22 +220,33 @@ const GlobalMusicPlayer = memo(() => {
     }
   }, [hidePlayer, top100, isPlaying, setIsPlaying])
 
-  // 음악 창이 사라졌으면 다시 켤 때 Top 100이 저절로 열리지 않게 한다
-  if (top100 && hidePlayer) setTop100(false)
+  // Top 100 모드 열고 닫기
+  useEffect(() => { top100MovingRef.current = false }, [location.key])
+  const getWindowRect = useCallback(() => windowRef.current?.getBoundingClientRect(), [])
+  const openTop100 = () => {
+    if (!devMode || top100 || top100MovingRef.current) return false
+    top100MovingRef.current = true
+    navigate(location.pathname + location.search + location.hash, { state: { top100: TOP100 } })
+  }
+  const closeTop100 = useCallback(() => {
+    if (!top100 || top100MovingRef.current) return
+    top100MovingRef.current = true
+    navigate(-1)
+  }, [top100, navigate])
 
   // Secret toggle for the playlist: J+L on PC, "jlischoi14" typed into a text field on mobile
   useSecretCombo('JL', () => {
+    closeTop100()
     toggleDevMode()
     setIsHidden(false)
   })
-
-  // 음악 창이 화면에 있을 때 1, 4를 차례로 누르면 Top 100 모드로 바뀌고, 다시 누르거나 Esc를 누르면 돌아온다
-  const getWindowRect = useCallback(() => windowRef.current?.getBoundingClientRect(), [])
-  const closeTop100 = useCallback(() => setTop100(false), [])
+  // PC: JL로 음악 창이 떠 있을 때 1, 4를 차례로 누른다. 다시 누르거나 Esc를 누르면 돌아온다.
   useSecretCombo('14', () => {
-    if (top100) return closeTop100()
-    if (!hidePlayer && getWindowRect()?.width) setTop100(true)
+    if (top100) closeTop100()
+    else if (!hidePlayer && getWindowRect()?.width) openTop100()
   })
+  // 모바일: 음악 창이 없으므로, 코드(jlischoi14)로 켜 둔 상태에서 검색창에 14만 입력한다.
+  useSecretCombo('14-field', openTop100)
   useSecretCombo('Escape', closeTop100)
 
   // 영상을 누르면 키보드 입력이 유튜브로 들어가 단축키가 듣지 않는다. 마우스가 영상 밖으로 나오면 입력을 되돌린다.

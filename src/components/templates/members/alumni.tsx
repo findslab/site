@@ -382,7 +382,7 @@ export const MembersAlumniTemplate = () => {
       <div className="max-w-1480 mx-auto w-full px-16 md:px-20">
         <div className="py-20 md:py-32 border-b border-gray-100">
           <div className="flex items-center gap-8 md:gap-12 flex-wrap">
-            <Link to="/" className="p-6 -m-6 text-gray-500 hover:text-gray-800 transition-all duration-300 hover:scale-110">
+            <Link to="/" aria-label="Home" className="p-6 -m-6 text-gray-500 hover:text-gray-800 transition-all duration-300 hover:scale-110">
               <Home size={16}/>
             </Link>
             <span className="text-gray-200">—</span>
@@ -702,7 +702,7 @@ export const MembersAlumniTemplate = () => {
                   <span className="w-8 h-8 rounded-full" style={{backgroundColor: '#D6B14D'}} />
                   Ph.D. Graduates
                 </h2>
-                <EmptyNote tone="gold" ko="첫 졸업생을 준비하고 있습니다" en="Our first graduates are on their way" />
+                <EmptyNote tone="gold" ko="첫 졸업생을 준비하고 있습니다." en="Our first graduates are on their way." />
               </div>
             )}
 
@@ -906,7 +906,7 @@ export const MembersAlumniTemplate = () => {
                   <span className="w-8 h-8 rounded-full" style={{backgroundColor: '#C41E3A'}} />
                   M.S. Graduates
                 </h2>
-                <EmptyNote tone="red" ko="첫 졸업생을 준비하고 있습니다" en="Our first graduates are on their way" />
+                <EmptyNote tone="red" ko="첫 졸업생을 준비하고 있습니다." en="Our first graduates are on their way." />
               </div>
             )}
 

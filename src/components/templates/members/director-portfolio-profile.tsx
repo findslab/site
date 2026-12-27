@@ -522,7 +522,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
       <div className="max-w-1480 mx-auto w-full px-16 md:px-20">
         <div className="py-20 md:py-32 border-b border-gray-100">
           <div className="flex items-center gap-8 md:gap-12 flex-wrap">
-            <Link to="/" className="p-6 -m-6 text-gray-500 hover:text-gray-800 transition-all duration-300 hover:scale-110">
+            <Link to="/" aria-label="Home" className="p-6 -m-6 text-gray-500 hover:text-gray-800 transition-all duration-300 hover:scale-110">
               <Home size={16}/>
             </Link>
             <span className="text-gray-200">—</span>
@@ -582,7 +582,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
           </aside>
 
           {/* Right Column */}
-          <main className="flex-1 flex flex-col gap-40 md:gap-56 min-w-0">
+          <div className="flex-1 flex flex-col gap-40 md:gap-56 min-w-0">
             {/* Introduction */}
             <section className="bg-white border border-gray-100 rounded-2xl overflow-hidden">
               <button
@@ -1039,7 +1039,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
               </div>
               )}
             </section>
-          </main>
+          </div>
         </div>
       </section>
 
@@ -1072,6 +1072,8 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
         )}
         <button
           onClick={() => setMobileTabOpen(!mobileTabOpen)}
+          aria-label="Menu"
+          aria-expanded={mobileTabOpen}
           className="w-48 h-48 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 border-2"
           style={{ 
             backgroundColor: mobileTabOpen ? '#fff' : '#D6B14D',
