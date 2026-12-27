@@ -1,26 +1,13 @@
 import { setPageTitle } from '@/hooks/usePageNavigation'
 import {memo, useState, useEffect, useRef} from 'react'
 import {Link} from 'react-router-dom'
-import {
-  Mail,
-  Github,
-  Linkedin,
-  Globe,
-  GraduationCap,
-  Home,
-  ArrowLeft,
-  Calendar,
-  Copy,
-  Check,
-  ExternalLink,
-  UserRound,
-} from 'lucide-react'
+import { Mail, Github, Linkedin, Globe, Home, ArrowLeft, Copy, Check, ExternalLink } from 'lucide-react'
+import { GraduationCap, Calendar, UserRound } from '@/components/common/Pictograms'
 import type {MemberData} from '@/types/data'
 import {SHOW_CURRENT_PHOTOS, SHOW_ALUMNI_PHOTOS, SHOW_STUDENT_EMAIL} from '@/data/member-display'
 
 // Image Imports
-import bannerCurrent from '@/assets/images/banner/current.webp'
-import bannerCurrentM from '@/assets/images/banner/current-m.webp'
+import { BannerImage } from '@/components/common/BannerImage'
 
 // Email Popup Component
 const EmailPopup = ({ email, onClose, degree }: { email: string; onClose: () => void; degree?: string }) => {
@@ -130,14 +117,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
     return (
       <div className="flex flex-col bg-white min-h-screen">
         <div className="relative w-full h-200 md:h-332 overflow-hidden">
-          <div
-            className="absolute inset-0 bg-cover bg-center md:hidden"
-            style={{ backgroundImage: `url(${bannerCurrentM})`, backgroundPosition: '50% 30%' }}
-          />
-          <div
-            data-pan className="absolute inset-0 hidden md:block bg-cover bg-center"
-            style={{ backgroundImage: `url(${bannerCurrent})`, backgroundPosition: '50% 36%' }}
-          />
+          <BannerImage name="current" />
           <div className="absolute inset-0 bg-black/40"/>
           <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
         </div>
@@ -152,14 +132,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
     return (
       <div className="flex flex-col bg-white min-h-screen">
         <div className="relative w-full h-200 md:h-332 overflow-hidden">
-          <div
-            className="absolute inset-0 bg-cover bg-center md:hidden"
-            style={{ backgroundImage: `url(${bannerCurrentM})`, backgroundPosition: '50% 30%' }}
-          />
-          <div
-            data-pan className="absolute inset-0 hidden md:block bg-cover bg-center"
-            style={{ backgroundImage: `url(${bannerCurrent})`, backgroundPosition: '50% 36%' }}
-          />
+          <BannerImage name="current" />
           <div className="absolute inset-0 bg-black/40"/>
           <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
           <div className="relative h-full flex items-center justify-center">
@@ -203,14 +176,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
     <div className="flex flex-col bg-white">
       {/* Banner - 통일된 스타일 (current·alumni 와 같음) */}
       <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${bannerCurrentM})`, backgroundPosition: '50% 30%' }}
-        />
-        <div
-          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]"
-          style={{ backgroundImage: `url(${bannerCurrent})`, backgroundPosition: '50% 36%' }}
-        />
+        <BannerImage name="current" />
         <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
         <div className="absolute inset-0" style={{background: 'radial-gradient(ellipse 55% 70% at 50% 50%, rgba(0,0,0,0.34) 0%, transparent 70%)'}} />
         <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
@@ -286,7 +252,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                       onContextMenu={(e) => e.preventDefault()}
                     />
                   ) : (
-                    <UserRound className="size-56 md:size-64 text-gray-300" strokeWidth={1.5} aria-hidden="true" />
+                    <UserRound className="size-56 md:size-64 text-gray-300" aria-hidden="true" />
                   )}
                   {/* Transparent overlay to prevent image interaction */}
                   {showPhoto && member.avatar && <div className="absolute inset-0" />}
@@ -298,7 +264,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                 </span>
                 {/* Period - plain text on mobile, badge on desktop */}
                 <div className="md:hidden flex items-center gap-8 text-xs text-gray-500">
-                  <Calendar size={12} className="text-gray-500"/>
+                  <Calendar size={16} />
                   <span>{member.period.start} – {member.period.end || member.period.expected_graduation || 'Present'}</span>
                 </div>
                 <span className="hidden md:inline-flex date-badge">
@@ -375,7 +341,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                     className="w-36 h-36 flex items-center justify-center bg-gray-50 rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-all"
                     title="Google Scholar"
                   >
-                    <GraduationCap size={18}/>
+                    <GraduationCap size={24} />
                   </a>
                 )}
               </div>

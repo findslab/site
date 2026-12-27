@@ -4,9 +4,9 @@ import { FilterPopover, SearchClear } from '@/components/common/FilterPopover'
 import { toggleIn } from '@/components/common/filterUtils'
 import { DIRECTOR_NAME_KO } from '@/data/director-common'
 import {Link} from 'react-router-dom'
-import {Home, School, Landmark, Building, Briefcase, ChevronDown, ChevronUp, Folder, TrendingUp, X, Search, CheckCircle} from 'lucide-react'
-import bannerProjects from '@/assets/images/banner/projects.webp'
-import bannerProjectsM from '@/assets/images/banner/projects-m.webp'
+import { Home, ChevronDown, ChevronUp, X, Search } from 'lucide-react'
+import { School, Landmark, Building, Briefcase, Folder, TrendingUp, CheckCircle } from '@/components/common/Pictograms'
+import { BannerImage } from '@/components/common/BannerImage'
 import { tieLastWord } from '@/utils/typography'
 
 type Project = {
@@ -122,7 +122,7 @@ const FilterModal = ({
                   color: '#7f8894'
                 }}
               >
-                <config.icon size={14} />
+                <config.icon size={18} />
                 {config.label}
               </button>
             )
@@ -303,14 +303,7 @@ export const ProjectsTemplate = () => {
     <div className="flex flex-col bg-white">
       {/* Banner */}
       <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${bannerProjectsM})`, backgroundPosition: '50% 30%' }}
-        />
-        <div
-          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]"
-          style={{ backgroundImage: `url(${bannerProjects})`, backgroundPosition: '50% 20%' }}
-        />
+        <BannerImage name="projects" />
         <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
         <div className="absolute inset-0" style={{background: 'radial-gradient(ellipse 55% 70% at 50% 50%, rgba(0,0,0,0.34) 0%, transparent 70%)'}} />
         <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
@@ -380,7 +373,7 @@ export const ProjectsTemplate = () => {
             <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
               <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="flex flex-col items-center justify-center">
-                <Folder className="size-20 md:size-24 mb-6" style={{color: '#D6B14D'}} />
+                <Folder className="size-36 md:size-42 mb-6" />
                 <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={stats.total}/></span>
                 <span className="text-sm font-medium text-gray-600">Total</span>
               </div>
@@ -392,7 +385,7 @@ export const ProjectsTemplate = () => {
               <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center text-center">
-                  <Landmark className="size-16 md:size-20 mb-6" style={{color: '#D6B14D'}} />
+                  <Landmark className="size-28 md:size-34 mb-6" />
                   <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#D6B14D'}}><CountUp value={stats.government}/></span>
                   <span className="text-sm font-medium text-gray-600">Government</span>
                 </div>
@@ -400,7 +393,7 @@ export const ProjectsTemplate = () => {
               <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#AC0E0E]/30 hover:shadow-lg hover:shadow-[#AC0E0E]/10 transition-all duration-300">
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#AC0E0E]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center text-center">
-                  <Building className="size-16 md:size-20 mb-6" style={{color: '#AC0E0E'}} />
+                  <Building className="size-28 md:size-34 mb-6" />
                   <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#AC0E0E'}}><CountUp value={stats.industry}/></span>
                   <span className="text-sm font-medium text-gray-600">Industry</span>
                 </div>
@@ -408,7 +401,7 @@ export const ProjectsTemplate = () => {
               <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#E8D688]/50 hover:shadow-lg hover:shadow-[#E8D688]/10 transition-all duration-300">
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#E8D688]/80 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center text-center">
-                  <School className="size-16 md:size-20 mb-6" style={{color: '#E8D688'}} />
+                  <School className="size-28 md:size-34 mb-6" />
                   <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#E8D688'}}><CountUp value={stats.institution}/></span>
                   <span className="text-sm font-medium text-gray-600">Institutional</span>
                 </div>
@@ -416,7 +409,7 @@ export const ProjectsTemplate = () => {
               <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#E8889C]/50 hover:shadow-lg hover:shadow-[#E8889C]/10 transition-all duration-300">
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#E8889C]/80 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center text-center">
-                  <Briefcase className="size-16 md:size-20 mb-6" style={{color: '#E8889C'}} />
+                  <Briefcase className="size-28 md:size-34 mb-6" />
                   <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#E8889C'}}><CountUp value={stats.academic}/></span>
                   <span className="text-sm font-medium text-gray-600">Research</span>
                 </div>
@@ -429,7 +422,7 @@ export const ProjectsTemplate = () => {
               <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-gray-400/40 hover:shadow-lg hover:shadow-gray-400/10 transition-all duration-300">
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-gray-400/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center text-center">
-                  <TrendingUp className="size-16 md:size-20 mb-6 text-gray-600" />
+                  <TrendingUp className="size-28 md:size-34 mb-6" />
                   <span className="text-2xl md:text-3xl font-bold mb-4 text-gray-900 transition-all duration-300"><CountUp value={stats.ongoing}/></span>
                   <span className="text-sm font-medium text-gray-600">Ongoing</span>
                 </div>
@@ -437,7 +430,7 @@ export const ProjectsTemplate = () => {
               <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-gray-300/50 hover:shadow-lg hover:shadow-gray-300/10 transition-all duration-300">
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-gray-300/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center text-center">
-                  <CheckCircle className="size-16 md:size-20 mb-6 text-gray-500" />
+                  <CheckCircle className="size-28 md:size-34 mb-6" />
                   <span className="text-2xl md:text-3xl font-bold mb-4 text-gray-500 transition-all duration-300"><CountUp value={stats.completed}/></span>
                   <span className="text-sm font-medium text-gray-500">Completed</span>
                 </div>
@@ -696,12 +689,7 @@ export const ProjectsTemplate = () => {
                                         project.type === 'institution' ? 'border-[#E8D688]/50' :
                                         project.type === 'academic' ? 'border-[#E8889C]/30' : 'border-gray-200'
                                       }`}>
-                                        <Icon size={16} className={`${
-                                          project.type === 'government' ? 'text-[#D6B14D]' :
-                                          project.type === 'industry' ? 'text-[#AC0E0E]' :
-                                          project.type === 'institution' ? 'text-[#B8962D]' :
-                                          project.type === 'academic' ? 'text-[#E8889C]' : 'text-gray-500'
-                                        }`} />
+                                        <Icon size={24} />
                                       </div>
                                       {/* Middle part - colored background with type label */}
                                       <div className={`w-full py-6 text-center ${

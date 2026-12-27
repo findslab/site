@@ -15,6 +15,9 @@
 
 원래 위치: `src/assets/images/banner/`, `src/assets/images/icons/`
 
+## replaced-originals/before-20261227/
+2026-12-27에 용량을 줄이기 전의 로고(PNG)와 구성원 사진 원본입니다. 폴더 안 경로가 원래 위치입니다.
+
 ## member-photos-legacy/ (22개)
 대시 없는 구버전 파일명의 멤버 사진입니다. 현재는 모두 대시 버전(`CJY-2.webp` 형식)을 사용합니다.
 

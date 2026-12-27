@@ -2,27 +2,14 @@ import { memo, useState, useEffect, useMemo, useCallback } from 'react'
 import CountUp from '@/components/common/CountUp'
 import { FilterPopover, SearchClear } from '@/components/common/FilterPopover'
 import { Link, useSearchParams } from 'react-router-dom'
-import {
-  ChevronDown,
-  ChevronUp,
-  Search,
-  Home,
-  FileText,
-  MessageSquare,
-  BookMarked,
-  FileCheck,
-  BarChart3,
-  Copy,
-  Check,
-  Calendar,
-} from 'lucide-react'
+import { ChevronDown, ChevronUp, Search, Home, Copy, Check } from 'lucide-react'
+import { FileText, MessageSquare, BookMarked, FileCheck, BarChart3, Calendar, Trophy } from '@/components/common/Pictograms'
 import { useStoreModal } from '@/store/modal'
 import type { Publication, AuthorsData, JournalMetricsData, IndexingData, AwardDetail } from '@/types/data'
 import JournalMetricBadge from './JournalMetricBadge'
 
 // Image Imports
-import bannerPublications from '@/assets/images/banner/publications.webp'
-import bannerPublicationsM from '@/assets/images/banner/publications-m.webp'
+import { BannerImage } from '@/components/common/BannerImage'
 import { tieLastWord } from '@/utils/typography'
 
 // 차트 세로축: 최댓값에 맞는 보기 좋은 눈금 간격과 상한
@@ -674,14 +661,7 @@ export const PublicationsTemplate = () => {
       {/* Banner - About FINDS 스타일 */}
       <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
         {/* Background Image with Overlay */}
-        <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${bannerPublicationsM})`, backgroundPosition: '50% 30%' }}
-        />
-        <div
-          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]"
-          style={{ backgroundImage: `url(${bannerPublications})`, backgroundPosition: '50% 10%' }}
-        />
+        <BannerImage name="publications" />
         
         {/* Luxurious Gold Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
@@ -756,7 +736,7 @@ export const PublicationsTemplate = () => {
             <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
               <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="flex flex-col items-center justify-center">
-                <statistics.total.icon className="size-20 md:size-24 mb-6" style={{color: statistics.total.color}} />
+                <statistics.total.icon className="size-36 md:size-42 mb-6" />
                 <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: statistics.total.color}}><CountUp value={statistics.total.count}/></span>
                 <span className="text-sm font-medium text-gray-600">{statistics.total.label}</span>
               </div>
@@ -774,7 +754,7 @@ export const PublicationsTemplate = () => {
                 >
                   <div className="absolute top-0 left-16 right-16 h-[2px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" style={{background: `linear-gradient(to right, ${stat.color}99, transparent)`}} />
                   <div className="flex flex-col items-center text-center">
-                    <stat.icon className="size-16 md:size-20 mb-6" style={{color: stat.color}} />
+                    <stat.icon className="size-28 md:size-34 mb-6" />
                     <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: stat.color}}><CountUp value={stat.count}/></span>
                     <span className="text-sm font-medium text-gray-600">{stat.label}</span>
                   </div>
@@ -788,7 +768,7 @@ export const PublicationsTemplate = () => {
                 <div className="bg-white border border-gray-100 rounded-2xl p-24 hover:border-gray-300 transition-all duration-300">
                   <div className="flex items-center justify-between mb-20">
                     <h4 className="text-sm font-bold text-gray-700 flex items-center gap-8">
-                      <Calendar className="size-16 text-primary" />
+                      <Calendar size={20} />
                       Publication Timeline
                     </h4>
                     <div className="flex items-center gap-16">
@@ -1339,7 +1319,7 @@ export const PublicationsTemplate = () => {
                                           <h4 className="text-base md:text-md font-semibold text-gray-800 leading-snug title-measure">
                                             {pub.awards !== undefined && pub.awards !== null && pub.awards > 0 && (
                                               <span className="relative inline-block mr-6 group">
-                                                <span className="cursor-help">🏆</span>
+                                                <Trophy size={20} className="inline-block align-[-0.2em] cursor-help" alt="Award-winning paper" />
                                                 <span className="absolute left-0 top-full mt-2 hidden group-hover:block z-50 w-max max-w-[280px] px-12 py-8 bg-gray-900 text-white text-xs rounded-lg shadow-lg whitespace-normal">
                                                   <span className="absolute left-4 bottom-full border-4 border-transparent border-b-gray-900"></span>
                                                   {pub.award_details ? (

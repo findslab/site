@@ -8,14 +8,16 @@ import {
   Phone,
   MapPin,
   ExternalLink,
-  Briefcase,
-  Building,
   ChevronRight,
   ChevronDown,
   Home,
   Copy,
   Check,
 } from 'lucide-react'
+import {
+  BarChart3, TrendingUp, Folder, Handshake, BookOpen, Award, Medal, Trophy,
+  Landmark, Building, School, Briefcase,
+} from '@/components/common/Pictograms'
 import {useStoreModal} from '@/store/modal'
 import type {HonorsData, AcademicActivitiesData} from '@/types/data'
 import {citationStats, citationAsOf, scholarConfig, researchInterests, isDirectorInResearchers, DIRECTOR_NAME_KO, pubOverview} from '@/data/director-common'
@@ -74,19 +76,18 @@ type Lecture = {
 }
 
 // Image Imports
-import bannerDirector from '@/assets/images/banner/director.webp'
-import bannerDirectorM from '@/assets/images/banner/director-m.webp'
+import { BannerImage } from '@/components/common/BannerImage'
 import directorImg from '@/assets/images/members/director.webp'
-import logoKaist from '@/assets/images/logos/kaist.png'
-import logoKyunghee from '@/assets/images/logos/kyunghee.png'
-import logoGcu from '@/assets/images/logos/gcu.png'
-import logoDwu from '@/assets/images/logos/dwu.png'
-import logoFinds from '@/assets/images/logos/finds.png'
+import logoKaist from '@/assets/images/logos/kaist.webp'
+import logoKyunghee from '@/assets/images/logos/kyunghee.webp'
+import logoGcu from '@/assets/images/logos/gcu.webp'
+import logoDwu from '@/assets/images/logos/dwu.webp'
+import logoFinds from '@/assets/images/logos/finds.webp'
 import logoKangnam from '@/assets/images/logos/kangnam.png'
-import logoKorea from '@/assets/images/logos/korea.png'
+import logoKorea from '@/assets/images/logos/korea.webp'
 import logoWorldquant from '@/assets/images/logos/worldquant.jpg'
-import logoEy from '@/assets/images/logos/ey.png'
-import logoJl from '@/assets/images/logos/jl.png'
+import logoEy from '@/assets/images/logos/ey.webp'
+import logoJl from '@/assets/images/logos/jl.webp'
 import { useStoreLayoutValue } from '@/store/layout'
 import { maxCardShift } from '@/utils/stickyCard'
 import { keepDotGroup } from '@/utils/typography'
@@ -209,7 +210,7 @@ const employment = [
 
 export const MembersDirectorTemplate = () => {
   const [emailCopied, setEmailCopied] = useState(false)
-  // Portfolio link shows in dev mode (app-wide toggle: J+L on PC, "jlischoi14" typed into a text field on mobile)
+  // Portfolio link shows in dev mode (app-wide toggle: J+L on PC, "jl14" typed into a text field on mobile)
   const { devMode } = useStoreLayoutValue()
   const [projects, setProjects] = useState<Project[]>([])
   const [lectures, setLectures] = useState<Lecture[]>([])
@@ -577,14 +578,7 @@ export const MembersDirectorTemplate = () => {
     <div className="flex flex-col bg-white">
       {/* Banner */}
       <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${bannerDirectorM})`, backgroundPosition: '50% 30%' }}
-        />
-        <div
-          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]"
-          style={{ backgroundImage: `url(${bannerDirector})`, backgroundPosition: '50% 65%' }}
-        />
+        <BannerImage name="director" />
         <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
         <div className="absolute inset-0" style={{background: 'radial-gradient(ellipse 55% 70% at 50% 50%, rgba(0,0,0,0.34) 0%, transparent 70%)'}} />
         <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
@@ -952,6 +946,7 @@ export const MembersDirectorTemplate = () => {
                   <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                     <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="flex flex-col items-center justify-center">
+                      <BarChart3 className="size-36 md:size-42 mb-6" />
                       <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={totalPubs}/></span>
                       <span className="text-sm font-medium text-gray-600">Total</span>
                     </div>
@@ -961,6 +956,7 @@ export const MembersDirectorTemplate = () => {
                     <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300 mb-16 md:mb-24">
                       <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                       <div className="flex flex-col items-center justify-center">
+                        <TrendingUp className="size-36 md:size-42 mb-6" />
                         <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={liveCitationStats[0]?.count || 0}/></span>
                         <span className="text-sm font-medium text-gray-600">{liveCitationStats[0]?.label || 'Citations'}</span>
                       </div>
@@ -1000,6 +996,7 @@ export const MembersDirectorTemplate = () => {
                   <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                     <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="flex flex-col items-center justify-center">
+                      <Folder className="size-36 md:size-42 mb-6" />
                       <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={projectStats.total}/></span>
                       <span className="text-sm font-medium text-gray-600">Total</span>
                     </div>
@@ -1009,6 +1006,7 @@ export const MembersDirectorTemplate = () => {
                     <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                       <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                       <div className="flex flex-col items-center text-center">
+                        <Landmark className="size-28 md:size-34 mb-6" />
                         <span className="text-2xl md:text-3xl font-bold mb-4" style={{color: '#D6B14D'}}><CountUp value={projectStats.government}/></span>
                         <span className="text-[10px] md:text-xs font-medium text-gray-500">Government</span>
                       </div>
@@ -1016,6 +1014,7 @@ export const MembersDirectorTemplate = () => {
                     <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#AC0E0E]/30 hover:shadow-lg hover:shadow-[#AC0E0E]/10 transition-all duration-300">
                       <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#AC0E0E]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                       <div className="flex flex-col items-center text-center">
+                        <Building className="size-28 md:size-34 mb-6" />
                         <span className="text-2xl md:text-3xl font-bold mb-4" style={{color: '#AC0E0E'}}><CountUp value={projectStats.industry}/></span>
                         <span className="text-[10px] md:text-xs font-medium text-gray-500">Industry</span>
                       </div>
@@ -1023,6 +1022,7 @@ export const MembersDirectorTemplate = () => {
                     <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#E8D688]/50 hover:shadow-lg hover:shadow-[#E8D688]/10 transition-all duration-300">
                       <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#E8D688]/80 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                       <div className="flex flex-col items-center text-center">
+                        <School className="size-28 md:size-34 mb-6" />
                         <span className="text-2xl md:text-3xl font-bold mb-4" style={{color: '#E8D688'}}><CountUp value={projectStats.institution}/></span>
                         <span className="text-[10px] md:text-xs font-medium text-gray-500">Institutional</span>
                       </div>
@@ -1030,6 +1030,7 @@ export const MembersDirectorTemplate = () => {
                     <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#E8889C]/50 hover:shadow-lg hover:shadow-[#E8889C]/10 transition-all duration-300">
                       <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#E8889C]/80 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                       <div className="flex flex-col items-center text-center">
+                        <Briefcase className="size-28 md:size-34 mb-6" />
                         <span className="text-2xl md:text-3xl font-bold mb-4" style={{color: '#E8889C'}}><CountUp value={projectStats.academic}/></span>
                         <span className="text-[10px] md:text-xs font-medium text-gray-500">Research</span>
                       </div>
@@ -1086,6 +1087,7 @@ export const MembersDirectorTemplate = () => {
                   <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                     <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="flex flex-col items-center justify-center">
+                      <Handshake className="size-36 md:size-42 mb-6" />
                       <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={serviceStats.total}/></span>
                       <span className="text-sm font-medium text-gray-600">Total</span>
                     </div>
@@ -1160,6 +1162,7 @@ export const MembersDirectorTemplate = () => {
                       <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                         <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                         <div className="flex flex-col items-center justify-center">
+                          <BookOpen className="size-36 md:size-42 mb-6" />
                           <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={lecturerSemesters + taSemesters}/></span>
                           <span className="text-sm font-medium text-gray-600">Total Classes Taught</span>
                         </div>
@@ -1229,6 +1232,7 @@ export const MembersDirectorTemplate = () => {
                             <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                               <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                               <div className="flex flex-col items-center justify-center">
+                                <Award className="size-36 md:size-42 mb-6" />
                                 <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={totalItems}/></span>
                                 <span className="text-sm font-medium text-gray-600">Total</span>
                               </div>
@@ -1237,6 +1241,7 @@ export const MembersDirectorTemplate = () => {
                               <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                                 <div className="flex flex-col items-center text-center">
+                                  <Medal className="size-28 md:size-34 mb-6" />
                                   <span className="text-2xl md:text-3xl font-bold mb-4" style={{color: '#D6B14D'}}><CountUp value={totalHonors}/></span>
                                   <span className="text-[10px] md:text-xs font-medium text-gray-500">Honors</span>
                                 </div>
@@ -1244,6 +1249,7 @@ export const MembersDirectorTemplate = () => {
                               <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#AC0E0E]/30 hover:shadow-lg hover:shadow-[#AC0E0E]/10 transition-all duration-300">
                                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#AC0E0E]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                                 <div className="flex flex-col items-center text-center">
+                                  <Trophy className="size-28 md:size-34 mb-6" />
                                   <span className="text-2xl md:text-3xl font-bold mb-4" style={{color: '#AC0E0E'}}><CountUp value={totalAwards}/></span>
                                   <span className="text-[10px] md:text-xs font-medium text-gray-500">Awards</span>
                                 </div>

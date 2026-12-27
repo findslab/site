@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { listenSecretKeys } from '@/hooks/useSecretCombo'
-import logoFinds from '@/assets/images/brand/logo-finds.png'
+import logoFinds from '@/assets/images/brand/logo-finds.webp'
 
 const MS = 460
 const EASE = 'cubic-bezier(0.4, 0, 0.2, 1)'

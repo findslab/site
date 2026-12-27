@@ -7,7 +7,6 @@ import {
   MapPin,
   ExternalLink,
   Briefcase,
-  Building,
   ChevronDown,
   ChevronUp,
   ChevronLeft,
@@ -15,14 +14,10 @@ import {
   Copy,
   Check,
   User,
-  Users,
   Activity,
-  Award,
-  Medal,
-  Trophy,
-  GraduationCap,
   BookOpen,
 } from 'lucide-react'
+import { Building, Users, Medal, Trophy, GraduationCap } from '@/components/common/Pictograms'
 import {useStoreModal} from '@/store/modal'
 import type {HonorsData} from '@/types/data'
 import {researchInterests, isDirectorInResearchers, DIRECTOR_NAME_KO, pubIndexStats} from '@/data/director-common'
@@ -67,19 +62,18 @@ type Lecture = {
 }
 
 // Image Imports
-import bannerDirector from '@/assets/images/banner/director.webp'
-import bannerDirectorM from '@/assets/images/banner/director-m.webp'
+import { BannerImage } from '@/components/common/BannerImage'
 import directorImg from '@/assets/images/members/director.webp'
-import logoKaist from '@/assets/images/logos/kaist.png'
-import logoKyunghee from '@/assets/images/logos/kyunghee.png'
-import logoGcu from '@/assets/images/logos/gcu.png'
-import logoDwu from '@/assets/images/logos/dwu.png'
-import logoFinds from '@/assets/images/logos/finds.png'
+import logoKaist from '@/assets/images/logos/kaist.webp'
+import logoKyunghee from '@/assets/images/logos/kyunghee.webp'
+import logoGcu from '@/assets/images/logos/gcu.webp'
+import logoDwu from '@/assets/images/logos/dwu.webp'
+import logoFinds from '@/assets/images/logos/finds.webp'
 import logoKangnam from '@/assets/images/logos/kangnam.png'
-import logoKorea from '@/assets/images/logos/korea.png'
+import logoKorea from '@/assets/images/logos/korea.webp'
 import logoWorldquant from '@/assets/images/logos/worldquant.jpg'
-import logoEy from '@/assets/images/logos/ey.png'
-import logoJl from '@/assets/images/logos/jl.png'
+import logoEy from '@/assets/images/logos/ey.webp'
+import logoJl from '@/assets/images/logos/jl.webp'
 import { maxCardShift } from '@/utils/stickyCard'
 
 // Static Data - Education
@@ -479,14 +473,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
     <div className="flex flex-col bg-white">
       {/* Banner */}
       <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${bannerDirectorM})`, backgroundPosition: '50% 30%' }}
-        />
-        <div
-          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]"
-          style={{ backgroundImage: `url(${bannerDirector})`, backgroundPosition: '50% 65%' }}
-        />
+        <BannerImage name="director" />
         <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
         <div className="absolute inset-0" style={{background: 'radial-gradient(ellipse 55% 70% at 50% 50%, rgba(0,0,0,0.34) 0%, transparent 70%)'}} />
         <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
@@ -704,13 +691,13 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                             <span className="px-8 md:px-10 py-2 md:py-3 text-[10px] md:text-xs font-bold rounded-full bg-primary text-white">{edu.period}</span>
                             {edu.honors && edu.honors.length > 0 && (
                               <span className="flex items-center gap-3 px-6 md:px-8 py-2 md:py-3 text-[10px] md:text-xs font-bold rounded-full" style={{backgroundColor: '#FFF3CC', color: '#B8962D'}}>
-                                <Medal size={10} />
+                                <Medal size={15} />
                                 Honor
                               </span>
                             )}
                             {edu.awards && edu.awards.length > 0 && (
                               <span className="flex items-center gap-3 px-6 md:px-8 py-2 md:py-3 text-[10px] md:text-xs font-bold rounded-full" style={{backgroundColor: 'rgba(172, 14, 14, 0.1)', color: 'rgb(172, 14, 14)'}}>
-                                <Award size={10} />
+                                <Trophy size={15} />
                                 Award
                               </span>
                             )}
@@ -795,7 +782,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8 mb-12 pb-10 border-b border-gray-100">
                                         <span className="px-10 py-4 bg-primary text-white text-[10px] md:text-xs font-bold rounded-full w-fit">{thesis.number} Paper</span>
                                         <div className="flex items-center gap-6 px-10 py-4 bg-gray-50 rounded-full border border-gray-100">
-                                          <GraduationCap size={12} className="text-[#D6B14D]" />
+                                          <GraduationCap size={18} />
                                           <span className="text-[10px] md:text-xs font-bold text-gray-600">{thesis.advisorName}</span>
                                         </div>
                                       </div>
@@ -833,7 +820,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                                       className="flex items-center justify-between gap-8 bg-white rounded-lg px-12 py-10 hover:bg-gray-50 transition-colors group border border-gray-100"
                                     >
                                       <div className="flex items-center gap-8">
-                                        <GraduationCap className="size-14 text-[#D6B14D]" />
+                                        <GraduationCap className="size-18" />
                                         <span className="text-sm font-bold text-gray-800 leading-snug">{adv.name}</span>
                                       </div>
                                       <ExternalLink className="size-12 text-gray-500 group-hover:text-gray-800 transition-colors" />
@@ -863,7 +850,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                                     className="flex items-start justify-between gap-8 bg-white rounded-lg px-12 py-10 hover:bg-gray-50 transition-colors group border border-gray-100"
                                   >
                                     <div className="flex items-start gap-8">
-                                      <Building className="size-14 text-[#D6B14D] shrink-0 mt-1" />
+                                      <Building className="size-18 shrink-0 mt-1" />
                                       <div className="flex flex-col">
                                         <span className="text-sm font-bold text-gray-800 leading-snug">{edu.researchGroup.name}</span>
                                         {edu.researchGroup.department && (
@@ -904,7 +891,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                                   {edu.leadership.map((l: any, i: number) => (
                                     <div key={i} className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-8 bg-white rounded-lg px-12 py-10 border border-gray-100">
                                       <div className="flex items-start gap-8">
-                                        <Users className="size-14 text-[#D6B14D] shrink-0 mt-1" />
+                                        <Users className="size-18 shrink-0 mt-1" />
                                         <div className="flex flex-col">
                                           <span className="text-sm font-bold text-gray-800 leading-snug">{l.role}</span>
                                           <span className="text-sm text-gray-500 font-medium">{l.context}</span>
@@ -936,7 +923,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                                     <div className="space-y-6">
                                       {edu.honors.map((h: any, i: number) => (
                                         <div key={i} className="flex flex-col items-start bg-[#FFF9E6] rounded-lg px-12 py-14">
-                                          <Medal className="shrink-0 size-20 mb-10" style={{color: '#D6B14D'}} />
+                                          <Medal className="size-28 md:size-34 mb-10" />
                                           <span className="text-sm font-bold text-gray-800 leading-snug">{h.title}</span>
                                           <span className="text-sm text-gray-500 font-medium mt-4">{h.org}</span>
                                           {h.gpa && (
@@ -960,7 +947,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
                                     <div className="space-y-6">
                                       {edu.awards.map((a: any, i: number) => (
                                         <div key={i} className="flex flex-col items-start rounded-lg px-12 py-14" style={{backgroundColor: 'rgba(172, 14, 14, 0.05)'}}>
-                                          <Trophy className="shrink-0 size-20 mb-10" style={{color: 'rgb(172, 14, 14)'}} />
+                                          <Trophy className="size-28 md:size-34 mb-10" />
                                           <span className="text-sm font-bold text-gray-800 leading-snug">{a.title}</span>
                                           {a.note && <span className="text-sm font-bold mt-2" style={{color: '#D6B14D'}}>{a.note}</span>}
                                           {a.college && a.university ? (

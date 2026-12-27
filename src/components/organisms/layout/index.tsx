@@ -1,8 +1,9 @@
 import React, { memo, ReactNode, useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X, Mail, Copy, Check } from 'lucide-react'
+import { Mail as MailArtwork } from '@/components/common/Pictograms'
 import clsx from 'clsx'
-import logoFinds from '@/assets/images/brand/logo-finds.png'
+import logoFinds from '@/assets/images/brand/logo-finds.webp'
 import { useStoreModal } from '@/store/modal'
 
 type props = {
@@ -89,8 +90,8 @@ const ContactModalContent = () => {
     <div className="">
       <div className="flex flex-col items-center text-center mb-24">
         <div className="size-64 md:size-80 bg-primary/10 rounded-full flex items-center justify-center mb-16 md:mb-20">
-          <Mail size={28} className="text-primary md:hidden" />
-          <Mail size={36} className="text-primary hidden md:block" />
+          <MailArtwork size={28} className="md:hidden" />
+          <MailArtwork size={36} className="hidden md:block" />
         </div>
         <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-6">Contact Us</h2>
         <p className="text-sm md:text-base text-gray-500">Feel free to reach out to us!</p>

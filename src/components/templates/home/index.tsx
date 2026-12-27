@@ -1,18 +1,25 @@
+import { preload } from 'react-dom'
 import { memo, useState, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
+import { Newspaper, Megaphone } from '@/components/common/Pictograms'
 import Slider from '@/components/atoms/slider'
 import { parseMarkdown } from '@/utils/parseMarkdown'
 
 // Image Imports
 import hero1 from '@/assets/images/hero/1.webp'
+import hero1Avif from '@/assets/images/hero/1.avif'
 import hero2 from '@/assets/images/hero/2.webp'
+import hero2Avif from '@/assets/images/hero/2.avif'
 import hero3 from '@/assets/images/hero/3.webp'
+import hero3Avif from '@/assets/images/hero/3.avif'
 import hero1Depth from '@/assets/images/hero/1_depth.webp'
 import hero2Depth from '@/assets/images/hero/2_depth.webp'
 import hero3Depth from '@/assets/images/hero/3_depth.webp'
 import hero4 from '@/assets/images/hero/4.webp'
-import logoFinds from '@/assets/images/brand/logo-finds.png'
+import hero4Avif from '@/assets/images/hero/4-2560.avif'
+import hero4AvifM from '@/assets/images/hero/4-1280.avif'
+import logoFinds from '@/assets/images/brand/logo-finds.webp'
 import HoloImage from '@/components/common/HoloImage'
 import { keepDotGroup } from '@/utils/typography'
 
@@ -24,6 +31,7 @@ const heroSlides = [
     verb: 'Illuminate',
     title: 'Data-Illuminated\nFinancial Innovation',
     image: hero1,
+    avif: hero1Avif,
     depth: hero1Depth,
     buttons: [
       { label: 'Introduction', path: '/about/introduction' },
@@ -36,6 +44,7 @@ const heroSlides = [
     verb: 'Highlight',
     title: 'Research &\nAccomplishments',
     image: hero2,
+    avif: hero2Avif,
     depth: hero2Depth,
     buttons: [
       { label: 'Publications', path: '/publications' },
@@ -48,6 +57,7 @@ const heroSlides = [
     verb: 'Flash',
     title: 'News &\nAnnouncements',
     image: hero3,
+    avif: hero3Avif,
     depth: hero3Depth,
     buttons: [
       { label: 'News', path: '/archives/news' },
@@ -56,7 +66,20 @@ const heroSlides = [
   },
 ]
 
+// 높이가 정해져 있어 그림 폭은 모바일 713px, PC 984px 아래로 줄지 않는다
+const HERO4_SET = `${hero4AvifM} 1280w, ${hero4Avif} 2560w`
+const HERO4_SIZES = '(max-width: 767px) max(100vw, 713px), max(100vw, 984px)'
+
+// 첫 화면(나침반)이 도는 동안 바로 다음에 보일 그림을 미리 받아 둔다
+const preloadHero = () => {
+  if (window.matchMedia('(min-width: 768px)').matches) {
+    preload(hero1Avif, { as: 'image', type: 'image/avif', fetchPriority: 'high' })
+    for (const src of [hero2Avif, hero3Avif]) preload(src, { as: 'image', type: 'image/avif', fetchPriority: 'low' })
+  } else preload(hero4Avif, { as: 'image', type: 'image/avif', imageSrcSet: HERO4_SET, imageSizes: HERO4_SIZES, fetchPriority: 'high' })
+}
+
 export const HomeTemplate = () => {
+  preloadHero()
   const [newsItems, setNewsItems] = useState<{ title: string; date: string; slug: string }[]>([])
   const [noticeItems, setNoticeItems] = useState<{ title: string; date: string; slug: string }[]>([])
   const [isLoaded, setIsLoaded] = useState(false)
@@ -411,7 +434,7 @@ export const HomeTemplate = () => {
                   </div>
                 </div>
                 <div className="hidden md:block md:flex-1 md:max-w-350 lg:max-w-450 xl:max-w-650">
-                  <HoloImage eager src={slide.image} depthSrc={slide.depth} alt="Hero Illustration" className="w-full" />
+                  <HoloImage eager src={slide.image} avifSrc={slide.avif} depthSrc={slide.depth} alt="Hero Illustration" className="w-full" />
                 </div>
               </div>
             ))}
@@ -421,7 +444,10 @@ export const HomeTemplate = () => {
 
       {/* Banner Section */}
       <section className="relative h-300 md:h-414 overflow-hidden">
-        <img loading="eager" src={hero4} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <picture>
+          <source type="image/avif" srcSet={HERO4_SET} sizes={HERO4_SIZES} />
+          <img loading="lazy" decoding="async" src={hero4} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        </picture>
         <div className="absolute inset-0 bg-black/60" />
         <div className="ink-keep relative h-full flex flex-col items-center justify-center text-center text-white px-16">
           {/* 배경 그림 속 로고와 구분되도록 얇은 윤곽선 + 부드러운 그림자 (색 전환 필터와 분리하기 위해 바깥 틀에 적용) */}
@@ -458,20 +484,7 @@ export const HomeTemplate = () => {
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between mb-16 md:mb-20 lg:mb-24">
                 <div className="flex items-center gap-8">
-                  <svg 
-                    className="w-[22px] h-[22px] md:w-[26px] md:h-[26px] lg:w-[28px] lg:h-[28px]" 
-                    viewBox="0 0 24 24" 
-                    fill="none" 
-                    stroke="#D6B14D" 
-                    strokeWidth="1.8" 
-                    strokeLinecap="round" 
-                    strokeLinejoin="round"
-                  >
-                    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
-                    <path d="M18 14h-8" />
-                    <path d="M15 18h-5" />
-                    <path d="M10 6h8v4h-8V6Z" />
-                  </svg>
+                  <Newspaper className="size-28 md:size-32 lg:size-36" />
                   <h3 className="text-lg md:text-xl lg:text-[25px] font-semibold text-gray-900">News</h3>
                 </div>
                 <Link
@@ -515,18 +528,7 @@ export const HomeTemplate = () => {
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between mb-16 md:mb-20 lg:mb-24">
                 <div className="flex items-center gap-8">
-                  <svg 
-                    className="w-[22px] h-[22px] md:w-[26px] md:h-[26px] lg:w-[28px] lg:h-[28px]" 
-                    viewBox="0 0 24 24" 
-                    fill="none" 
-                    stroke="#D6B14D" 
-                    strokeWidth="1.8" 
-                    strokeLinecap="round" 
-                    strokeLinejoin="round"
-                  >
-                    <path d="m3 11 18-5v12L3 13v-2z" />
-                    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
-                  </svg>
+                  <Megaphone className="size-28 md:size-32 lg:size-36" />
                   <h3 className="text-lg md:text-xl lg:text-[25px] font-semibold text-gray-900">Notice</h3>
                 </div>
                 <Link

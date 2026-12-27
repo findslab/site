@@ -6,8 +6,6 @@ import {
   Phone,
   MapPin,
   ExternalLink,
-  Briefcase,
-  Building,
   ChevronRight,
   ChevronDown,
   ChevronUp,
@@ -16,16 +14,14 @@ import {
   Check,
   User,
   Activity,
-  Landmark,
   BookOpen,
   Search,
-  Network,
   ZoomIn,
   ZoomOut,
   Maximize2,
   X,
-  School,
 } from 'lucide-react'
+import { Briefcase, Building, Landmark, Network, School, BookOpen as CourseBook } from '@/components/common/Pictograms'
 import {useStoreModal} from '@/store/modal'
 import type {AcademicActivitiesData, Publication} from '@/types/data'
 import type {AuthorsData} from '@/types/data'
@@ -70,19 +66,18 @@ type Lecture = {
 }
 
 // Image Imports
-import bannerDirector from '@/assets/images/banner/director.webp'
-import bannerDirectorM from '@/assets/images/banner/director-m.webp'
+import { BannerImage } from '@/components/common/BannerImage'
 import directorImg from '@/assets/images/members/director.webp'
-import logoKaist from '@/assets/images/logos/kaist.png'
-import logoKyunghee from '@/assets/images/logos/kyunghee.png'
-import logoGcu from '@/assets/images/logos/gcu.png'
-import logoDwu from '@/assets/images/logos/dwu.png'
-import logoFinds from '@/assets/images/logos/finds.png'
+import logoKaist from '@/assets/images/logos/kaist.webp'
+import logoKyunghee from '@/assets/images/logos/kyunghee.webp'
+import logoGcu from '@/assets/images/logos/gcu.webp'
+import logoDwu from '@/assets/images/logos/dwu.webp'
+import logoFinds from '@/assets/images/logos/finds.webp'
 import logoKangnam from '@/assets/images/logos/kangnam.png'
-import logoKorea from '@/assets/images/logos/korea.png'
+import logoKorea from '@/assets/images/logos/korea.webp'
 import logoWorldquant from '@/assets/images/logos/worldquant.jpg'
-import logoEy from '@/assets/images/logos/ey.png'
-import logoJl from '@/assets/images/logos/jl.png'
+import logoEy from '@/assets/images/logos/ey.webp'
+import logoJl from '@/assets/images/logos/jl.webp'
 import { toYearMonth } from '@/utils/formatDate'
 import { maxCardShift } from '@/utils/stickyCard'
 import { tieLastWord } from '@/utils/typography'
@@ -1292,14 +1287,7 @@ export const MembersDirectorAcademicTemplate = () => {
     <div className="flex flex-col bg-white">
       {/* Banner */}
       <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${bannerDirectorM})`, backgroundPosition: '50% 30%' }}
-        />
-        <div
-          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]"
-          style={{ backgroundImage: `url(${bannerDirector})`, backgroundPosition: '50% 65%' }}
-        />
+        <BannerImage name="director" />
         <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
         <div className="absolute inset-0" style={{background: 'radial-gradient(ellipse 55% 70% at 50% 50%, rgba(0,0,0,0.34) 0%, transparent 70%)'}} />
         <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
@@ -1849,7 +1837,7 @@ export const MembersDirectorAcademicTemplate = () => {
                                   {/* Left badge - Type + Status - Desktop only */}
                                   <div className="hidden md:flex flex-col items-center shrink-0 w-84">
                                     <div className={`w-full py-5 rounded-lg text-center ${typeBgColors[project.type]} shadow-sm`}>
-                                      <Icon size={12} className="inline mb-1 text-white" />
+                                      <Icon size={18} className="inline-block mb-1" />
                                       <span className="block text-[10px] md:text-[11px] font-bold tracking-wide text-white">
                                         {typeLabels[project.type]}
                                       </span>
@@ -1972,7 +1960,7 @@ export const MembersDirectorAcademicTemplate = () => {
                               {schoolLogo ? (
                                 <img loading="lazy" decoding="async" src={schoolLogo} alt={course.school} className="w-[70%] h-[70%] object-contain" />
                               ) : (
-                                <BookOpen size={18} style={{color: '#D6B14D'}} />
+                                <CourseBook size={24} />
                               )}
                             </div>
                             <div className="flex-1 min-w-0 break-words">
@@ -2043,7 +2031,7 @@ export const MembersDirectorAcademicTemplate = () => {
                               {schoolLogo ? (
                                 <img loading="lazy" decoding="async" src={schoolLogo} alt={course.school} className="w-[70%] h-[70%] object-contain" />
                               ) : (
-                                <BookOpen size={18} style={{color: '#E8889C'}} />
+                                <CourseBook size={24} />
                               )}
                             </div>
                             <div className="flex-1 min-w-0 break-words">

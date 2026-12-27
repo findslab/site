@@ -3,9 +3,9 @@ import CountUp from '@/components/common/CountUp'
 import {Link} from 'react-router-dom'
 import EmptyNote from '@/components/atoms/empty-note'
 import {SHOW_ALUMNI_PHOTOS, SHOW_ALUMNI_POST_POSITION} from '@/data/member-display'
-import {Home, GraduationCap, Building2, ChevronDown, ChevronUp, FileText, ExternalLink, BookOpen, Lightbulb, Users, ArrowUpDown, ArrowUp, ArrowDown, Handshake} from 'lucide-react'
-import bannerAlumni from '@/assets/images/banner/alumni.webp'
-import bannerAlumniM from '@/assets/images/banner/alumni-m.webp'
+import { Home, ChevronDown, ChevronUp, ExternalLink, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react'
+import { GraduationCap, Building as Building2, FileText, BookOpen, Lightbulb, Users, Handshake } from '@/components/common/Pictograms'
+import { BannerImage } from '@/components/common/BannerImage'
 import { keepDotGroup } from '@/utils/typography'
 
 // Get initials from English name (Korean style: "First-Name Last" → "LFN")
@@ -29,7 +29,7 @@ const AlumniAvatar = ({ size = 'md' }: { size?: 'sm' | 'md' }) => {
       className={`${sizeClass} rounded-full flex items-center justify-center shrink-0`}
       style={{background: 'linear-gradient(135deg, rgba(255,186,196,0.28) 0%, rgba(232,136,156,0.2) 100%)'}}
     >
-      <Lightbulb size={16} style={{color: '#FFBAC4'}}/>
+      <Lightbulb size={24} />
     </div>
   )
 }
@@ -339,14 +339,7 @@ export const MembersAlumniTemplate = () => {
     <div className="flex flex-col bg-white">
       {/* Banner */}
       <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${bannerAlumniM})`, backgroundPosition: '50% 30%' }}
-        />
-        <div
-          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]"
-          style={{ backgroundImage: `url(${bannerAlumni})`, backgroundPosition: '50% 72%' }}
-        />
+        <BannerImage name="alumni" />
         <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
         <div className="absolute inset-0" style={{background: 'radial-gradient(ellipse 55% 70% at 50% 50%, rgba(0,0,0,0.34) 0%, transparent 70%)'}} />
         <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
@@ -465,7 +458,7 @@ export const MembersAlumniTemplate = () => {
               <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                 <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex flex-col items-center justify-center">
-                  <Users className="size-20 md:size-24 mb-6" style={{color: '#D6B14D'}} />
+                  <Users className="size-36 md:size-42 mb-6" />
                   <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: '#9A7D1F'}}><CountUp value={totalCount}/></span>
                   <span className="text-sm font-medium text-gray-600">Total Alumni</span>
                 </div>
@@ -476,7 +469,7 @@ export const MembersAlumniTemplate = () => {
                 <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
                   <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="flex flex-col items-center text-center">
-                    <GraduationCap className="size-16 md:size-20 mb-6" style={{color: '#D6B14D'}} />
+                    <GraduationCap className="size-28 md:size-34 mb-6" />
                     <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#D6B14D'}}><CountUp value={phdCount}/></span>
                     <span className="text-xs md:text-sm font-medium text-gray-600 leading-normal">Ph.D. Graduates</span>
                   </div>
@@ -484,7 +477,7 @@ export const MembersAlumniTemplate = () => {
                 <div className="group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#C41E3A]/40 hover:shadow-lg hover:shadow-[#C41E3A]/10 transition-all duration-300">
                   <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#C41E3A]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="flex flex-col items-center text-center">
-                    <BookOpen className="size-16 md:size-20 mb-6" style={{color: '#C41E3A'}} />
+                    <BookOpen className="size-28 md:size-34 mb-6" />
                     <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#C41E3A'}}><CountUp value={msCount}/></span>
                     <span className="text-xs md:text-sm font-medium text-gray-600 leading-normal">M.S. Graduates</span>
                   </div>
@@ -492,7 +485,7 @@ export const MembersAlumniTemplate = () => {
                 <div className="col-span-2 md:col-span-1 group relative bg-white border border-gray-100 rounded-2xl p-16 md:p-20 hover:border-[#FFBAC4]/50 hover:shadow-lg hover:shadow-[#FFBAC4]/10 transition-all duration-300">
                   <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#FFBAC4]/80 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="flex flex-col items-center text-center">
-                    <Lightbulb className="size-16 md:size-20 mb-6" style={{color: '#FFBAC4'}} />
+                    <Lightbulb className="size-28 md:size-34 mb-6" />
                     <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: '#FFBAC4'}}><CountUp value={undergradCount}/></span>
                     <span className="text-xs md:text-sm font-medium text-gray-600 leading-normal">Former Undergraduate Researchers</span>
                   </div>
@@ -586,7 +579,7 @@ export const MembersAlumniTemplate = () => {
                                   <td className="py-12 md:py-16 px-12 md:px-16">
                                     {alumni.company ? (
                                       <div className="flex items-center gap-6 text-sm text-gray-600">
-                                        <Building2 size={14} style={{color: '#D6B14D'}}/>
+                                        <Building2 size={18}/>
                                         <span>{alumni.company}</span>
                                       </div>
                                     ) : (
@@ -602,7 +595,7 @@ export const MembersAlumniTemplate = () => {
                                           .filter(([deg]) => deg === 'phd')
                                           .map(([deg, thesis]) => (
                                             <div key={deg} className="flex items-start gap-12 p-12 rounded-xl bg-white border border-gray-100">
-                                              <FileText size={16} className="shrink-0 mt-2" style={{color: '#D6B14D'}}/>
+                                              <FileText size={20} className="shrink-0 mt-2"/>
                                               <div className="flex-1 min-w-0">
                                                 <p className="text-[10px] md:text-xs font-bold mb-4" style={{color: '#D6B14D'}}>
                                                   Ph.D. Dissertation
@@ -673,7 +666,7 @@ export const MembersAlumniTemplate = () => {
                                   .filter(([deg]) => deg === 'phd')
                                   .map(([deg, thesis]) => (
                                     <div key={deg} className="flex items-start gap-8 p-10 rounded-lg bg-gray-50 border border-gray-100">
-                                      <FileText size={14} className="shrink-0 mt-1" style={{color: '#D6B14D'}}/>
+                                      <FileText size={18} className="shrink-0 mt-1"/>
                                       <div className="flex-1 min-w-0">
                                         <p className="text-[10px] md:text-[11px] font-bold mb-4" style={{color: '#D6B14D'}}>Ph.D. Dissertation</p>
                                         <p className="text-xs text-gray-700 leading-relaxed">{thesis.title}</p>
@@ -790,7 +783,7 @@ export const MembersAlumniTemplate = () => {
                                   <td className="py-12 md:py-16 px-12 md:px-16">
                                     {alumni.company ? (
                                       <div className="flex items-center gap-6 text-sm text-gray-600">
-                                        <Building2 size={14} style={{color: '#C41E3A'}}/>
+                                        <Building2 size={18}/>
                                         <span>{alumni.company}</span>
                                       </div>
                                     ) : (
@@ -806,7 +799,7 @@ export const MembersAlumniTemplate = () => {
                                           .filter(([deg]) => deg === 'ms')
                                           .map(([deg, thesis]) => (
                                             <div key={deg} className="flex items-start gap-12 p-12 rounded-xl bg-white border border-gray-100">
-                                              <FileText size={16} className="shrink-0 mt-2" style={{color: '#C41E3A'}}/>
+                                              <FileText size={20} className="shrink-0 mt-2"/>
                                               <div className="flex-1 min-w-0">
                                                 <p className="text-[10px] md:text-xs font-bold mb-4" style={{color: '#C41E3A'}}>
                                                   M.S. Thesis
@@ -877,7 +870,7 @@ export const MembersAlumniTemplate = () => {
                                   .filter(([deg]) => deg === 'ms')
                                   .map(([deg, thesis]) => (
                                     <div key={deg} className="flex items-start gap-8 p-10 rounded-lg bg-gray-50 border border-gray-100">
-                                      <FileText size={14} className="shrink-0 mt-1" style={{color: '#C41E3A'}}/>
+                                      <FileText size={18} className="shrink-0 mt-1"/>
                                       <div className="flex-1 min-w-0">
                                         <p className="text-[10px] md:text-[11px] font-bold mb-4" style={{color: '#C41E3A'}}>M.S. Thesis</p>
                                         <p className="text-xs text-gray-700 leading-relaxed">{thesis.title}</p>
@@ -958,7 +951,7 @@ export const MembersAlumniTemplate = () => {
                                   title={note.ko}
                                   className="inline-flex max-w-full items-start lg:items-center gap-6 px-10 md:px-12 py-4 md:py-5 bg-white rounded-xl lg:rounded-full text-[10px] md:text-xs font-medium text-gray-600 shadow-sm !whitespace-normal"
                                 >
-                                  <Handshake className="size-12 md:size-[14px] mt-2 lg:mt-0 shrink-0" style={{color: '#C41E3A'}} />
+                                  <Handshake className="size-18 md:size-20 mt-2 lg:mt-0 shrink-0" />
                                   <span className="min-w-0 flex flex-col lg:block">
                                     <span>{note.en}</span>
                                     {note.org && <span className="text-gray-500 text-balance lg:before:content-['_']">({note.org})</span>}
@@ -1038,7 +1031,7 @@ export const MembersAlumniTemplate = () => {
                                                   <AlumniPhoto nameEn={alumni.nameEn} baseUrl={baseUrl} avatar={alumni.avatar} />
                                                   <div className="flex-1 min-w-0">
                                                     <div className="flex items-center gap-8 mb-10">
-                                                      <FileText size={14} className="shrink-0" style={{color: '#FFBAC4'}}/>
+                                                      <FileText size={18} className="shrink-0"/>
                                                       <p className="text-xs font-bold" style={{color: '#C41E3A'}}>Research Projects</p>
                                                     </div>
                                                     <ul className="space-y-4">
@@ -1096,7 +1089,7 @@ export const MembersAlumniTemplate = () => {
                                             <AlumniPhoto nameEn={alumni.nameEn} baseUrl={baseUrl} avatar={alumni.avatar} />
                                             <div className="flex-1 min-w-0">
                                               <div className="flex items-center gap-6 mb-8">
-                                                <FileText size={12} className="shrink-0" style={{color: '#FFBAC4'}}/>
+                                                <FileText size={16} className="shrink-0"/>
                                                 <p className="text-[10px] md:text-[11px] font-bold" style={{color: '#C41E3A'}}>Research Projects</p>
                                               </div>
                                               <ul className="space-y-3">

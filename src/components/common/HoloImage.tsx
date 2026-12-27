@@ -48,6 +48,8 @@ void main(){
 
 interface HoloImageProps {
   src: string
+  /** 같은 그림의 AVIF(scripts/make_images.py가 만든다) */
+  avifSrc: string
   depthSrc: string
   alt: string
   /** 바깥 래퍼 크기 지정용(기존 <img>에 쓰던 폭 클래스 그대로) */
@@ -56,10 +58,11 @@ interface HoloImageProps {
   eager?: boolean
 }
 
-function HoloImage({src, depthSrc, alt, className = '', eager = false}: HoloImageProps) {
+function HoloImage({src, avifSrc, depthSrc, alt, className = '', eager = false}: HoloImageProps) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const tiltRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const imgRef = useRef<HTMLImageElement>(null)
   const [glReady, setGlReady] = useState(false)
 
   useEffect(() => {
@@ -200,7 +203,16 @@ function HoloImage({src, depthSrc, alt, className = '', eager = false}: HoloImag
           i.onerror = rej
           i.src = u
         })
-      Promise.all([load(src), load(depthSrc)])
+      // 화면에 이미 떠 있는 그림을 그대로 쓴다(두 번 받지 않는다)
+      const shown = () =>
+        new Promise<HTMLImageElement>((res, rej) => {
+          const i = imgRef.current
+          if (!i) return rej()
+          if (i.complete && i.naturalWidth) return res(i)
+          i.addEventListener('load', () => res(i), {once: true})
+          i.addEventListener('error', rej, {once: true})
+        })
+      Promise.all([shown(), load(depthSrc)])
         .then(([a, b]) => {
           if (disposed) return
           srcImg = a
@@ -274,14 +286,19 @@ function HoloImage({src, depthSrc, alt, className = '', eager = false}: HoloImag
   return (
     <div ref={wrapRef} className={`relative select-none [touch-action:pan-y] ${className}`}>
       <div ref={tiltRef} className="relative will-change-transform">
-        <img
-          loading={eager ? 'eager' : 'lazy'}
-          decoding="async"
-          src={src}
-          alt={alt}
-          draggable={false}
-          className={`block w-full h-auto object-contain transition-opacity duration-300 ${glReady ? 'opacity-0' : 'opacity-100'}`}
-        />
+        <picture>
+          <source type="image/avif" srcSet={avifSrc} />
+          <img
+            ref={imgRef}
+            // 모바일에서 숨기는 그림은 eager여도 내려받지 않게 한다
+            loading={eager && window.matchMedia('(min-width: 768px)').matches ? 'eager' : 'lazy'}
+            decoding="async"
+            src={src}
+            alt={alt}
+            draggable={false}
+            className={`block w-full h-auto object-contain transition-opacity duration-300 ${glReady ? 'opacity-0' : 'opacity-100'}`}
+          />
+        </picture>
         <canvas
           ref={canvasRef}
           aria-hidden="true"

@@ -3,15 +3,14 @@ import { useEffect, useRef } from 'react'
 // Secret keys.
 // 'JL' toggles dev mode (portfolio link on the director page, playlist player).
 // - PC: hold J and L together (ignored while typing in a field).
-// - Mobile (no hardware keys): type "jlischoi14" into any text field, e.g. a search box.
+// - Mobile (no hardware keys): type "jl14" into any text field, e.g. a search box.
 //   The code is removed from the field and the keyboard closes. Typing it with the Korean
-//   layout on (ㅓㅣㅑㄴ쵀ㅑ14) counts too, because Hangul is mapped back to the keys pressed.
+//   layout on (ㅓㅣ14) counts too, because Hangul is mapped back to the keys pressed.
 // '14' (1 then 4) switches the open playlist player to Top 100 mode, 'Escape' leaves it.
-// '14-field' is the same on touch devices: with dev mode on, type just "14" into a search box.
 // Handlers decide whether the key counts (dev mode must already be on) and return false to ignore it.
 // Keys are read by position (e.code), so they also work with the Korean layout on.
-export type SecretCombo = 'JL' | '14' | '14-field' | 'Escape'
-const CODE = 'jlischoi14'
+export type SecretCombo = 'JL' | '14' | 'Escape'
+const CODE = 'jl14'
 const SEQUENCE_MS = 1500
 const CHO = ['r', 'r', 's', 'e', 'e', 'f', 'a', 'q', 'q', 't', 't', 'd', 'w', 'w', 'c', 'z', 'x', 'v', 'g']
 const JUNG = ['k', 'o', 'i', 'o', 'j', 'p', 'u', 'p', 'h', 'hk', 'ho', 'hl', 'y', 'n', 'nj', 'np', 'nl', 'b', 'm', 'ml', 'l']
@@ -29,7 +28,7 @@ const toKeys = (text: string) => [...text.toLowerCase()].map((ch) => {
   return ch
 }).join('')
 
-const subscribers: Record<SecretCombo, Set<() => boolean | void>> = { JL: new Set(), '14': new Set(), '14-field': new Set(), Escape: new Set() }
+const subscribers: Record<SecretCombo, Set<() => boolean | void>> = { JL: new Set(), '14': new Set(), Escape: new Set() }
 let installed = false
 
 // Checked by tag name, not instanceof: events may come from another window (the Top 100 page)
@@ -87,17 +86,15 @@ const install = () => {
   document.addEventListener('input', (e) => {
     const el = e.target
     if (!isTextField(el)) return
-    if (el.value.trim() === '14' && window.matchMedia('(pointer: coarse)').matches && fire('14-field')) {
-      setFieldValue(el, '')
-      el.blur()
-      return
-    }
     if (!toKeys(el.value).endsWith(CODE)) return
     let k = 1
     while (k < el.value.length && !toKeys(el.value.slice(-k)).endsWith(CODE)) k++
     setFieldValue(el, el.value.slice(0, -k))
-    el.blur()
-    fire('JL')
+    // After React has read the trimmed value; closing the keyboard right here would let it put the old text back
+    window.setTimeout(() => {
+      el.blur()
+      fire('JL')
+    })
   }, true)
 }
 

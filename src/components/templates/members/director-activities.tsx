@@ -8,8 +8,6 @@ import {
   MapPin,
   ExternalLink,
   Briefcase,
-  Medal,
-  Trophy,
   Building,
   ChevronRight,
   Home,
@@ -18,7 +16,6 @@ import {
   User,
   Activity,
   BookOpen,
-  Network,
   ZoomIn,
   ZoomOut,
   Maximize2,
@@ -28,6 +25,7 @@ import {
   Search,
   Instagram,
 } from 'lucide-react'
+import { Medal, Trophy, Network } from '@/components/common/Pictograms'
 import type {AcademicActivitiesData, AuthorsData, Publication, Mentee, HonorsData} from '@/types/data'
 import {useStoreModal} from '@/store/modal'
 import {citationStats, affiliations, pubIndexStats} from '@/data/director-common'
@@ -71,8 +69,7 @@ type NetworkLink = {
 }
 
 // Image Imports
-import bannerDirector from '@/assets/images/banner/director.webp'
-import bannerDirectorM from '@/assets/images/banner/director-m.webp'
+import { BannerImage } from '@/components/common/BannerImage'
 
 const formatHonorDate = (dateStr: string): string => {
   // Check if it's a date range format like "2018-02-26 – 2020-02-28"
@@ -103,23 +100,23 @@ const isDateRange = (dateStr: string): boolean => {
 }
 
 import directorImg from '@/assets/images/members/director.webp'
-import logoKaist from '@/assets/images/logos/kaist.png'
-import logoKyunghee from '@/assets/images/logos/kyunghee.png'
-import logoGcu from '@/assets/images/logos/gcu.png'
-import logoDwu from '@/assets/images/logos/dwu.png'
-import logoFinds from '@/assets/images/logos/finds.png'
+import logoKaist from '@/assets/images/logos/kaist.webp'
+import logoKyunghee from '@/assets/images/logos/kyunghee.webp'
+import logoGcu from '@/assets/images/logos/gcu.webp'
+import logoDwu from '@/assets/images/logos/dwu.webp'
+import logoFinds from '@/assets/images/logos/finds.webp'
 import logoKangnam from '@/assets/images/logos/kangnam.png'
-import logoKorea from '@/assets/images/logos/korea.png'
+import logoKorea from '@/assets/images/logos/korea.webp'
 import logoWorldquant from '@/assets/images/logos/worldquant.jpg'
-import logoEy from '@/assets/images/logos/ey.png'
-import logoJl from '@/assets/images/logos/jl.png'
-import logoCaptima from '@/assets/images/logos/captima.png'
-import logoKfac from '@/assets/images/logos/kfac.png'
+import logoEy from '@/assets/images/logos/ey.webp'
+import logoJl from '@/assets/images/logos/jl.webp'
+import logoCaptima from '@/assets/images/logos/captima.webp'
+import logoKfac from '@/assets/images/logos/kfac.webp'
 import logoMensa from '@/assets/images/logos/mensa.svg'
-import logoField from '@/assets/images/logos/field.png'
-import logoFba from '@/assets/images/logos/fba.png'
-import logoDading from '@/assets/images/logos/dading.png'
-import logoDam from '@/assets/images/logos/dam.png'
+import logoField from '@/assets/images/logos/field.webp'
+import logoFba from '@/assets/images/logos/fba.webp'
+import logoDading from '@/assets/images/logos/dading.webp'
+import logoDam from '@/assets/images/logos/dam.webp'
 import {ClubCards} from './director-club-cards'
 import { maxCardShift } from '@/utils/stickyCard'
 import { keepDotGroup } from '@/utils/typography'
@@ -1432,14 +1429,7 @@ export const MembersDirectorActivitiesTemplate = () => {
     <div className="flex flex-col bg-white">
       {/* Banner - 통일된 스타일 */}
       <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${bannerDirectorM})`, backgroundPosition: '50% 30%' }}
-        />
-        <div
-          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]"
-          style={{ backgroundImage: `url(${bannerDirector})`, backgroundPosition: '50% 65%' }}
-        />
+        <BannerImage name="director" />
         <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
         <div className="absolute inset-0" style={{background: 'radial-gradient(ellipse 55% 70% at 50% 50%, rgba(0,0,0,0.34) 0%, transparent 70%)'}} />
         <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
@@ -1590,9 +1580,9 @@ export const MembersDirectorActivitiesTemplate = () => {
                                     }`}
                                   >
                                     {item.type === 'honor' ? (
-                                      <Medal className="w-18 h-18 text-[#D6B14D]" />
+                                      <Medal className="size-26" alt="Honor" />
                                     ) : (
-                                      <Trophy className="w-18 h-18 text-[#AC0E0E]" />
+                                      <Trophy className="size-26" alt="Award" />
                                     )}
                                   </div>
                                   <div className="flex-1 min-w-0 flex flex-col md:flex-row md:items-start md:justify-between gap-8 md:gap-16">

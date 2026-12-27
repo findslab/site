@@ -3,8 +3,7 @@ import { Link } from 'react-router-dom'
 import { Home } from 'lucide-react'
 
 // Image Imports
-import bannerLocation from '@/assets/images/banner/location.webp'
-import bannerLocationM from '@/assets/images/banner/location-m.webp'
+import { BannerImage } from '@/components/common/BannerImage'
 import locationImg from '@/assets/images/location/1.webp'
 
 export const LocationTemplate = () => {
@@ -13,14 +12,7 @@ export const LocationTemplate = () => {
     <div className="flex flex-col bg-white scroll-mt-[80px]">
       {/* Banner */}
       <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${bannerLocationM})`, backgroundPosition: '50% 30%' }}
-        />
-        <div
-          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]"
-          style={{ backgroundImage: `url(${bannerLocation})`, backgroundPosition: '50% 24%' }}
-        />
+        <BannerImage name="location" />
         <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
         <div className="absolute inset-0" style={{background: 'radial-gradient(ellipse 55% 70% at 50% 50%, rgba(0,0,0,0.34) 0%, transparent 70%)'}} />
         <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />

@@ -1,6 +1,7 @@
 import { memo, useState, useEffect, useRef, useCallback } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import { Home, Music2, X, Minimize2, Maximize2, Play, Pause, List, LayoutGrid, SkipBack, SkipForward } from 'lucide-react'
+import { Home, X, Minimize2, Maximize2, Play, Pause, List, LayoutGrid, SkipBack, SkipForward } from 'lucide-react'
+import { Music as Music2 } from '@/components/common/Pictograms'
 import { loadYouTubeApi } from '@/utils/youtube'
 
 // 화면 크기 체크 hook
@@ -308,7 +309,7 @@ const PlaylistView = () => {
             {/* Title + View Toggle */}
             <div className="flex items-center gap-12">
               <div className="flex items-center gap-4">
-                <Music2 size={14} className="text-primary" />
+                <Music2 size={18} />
                 <span className="text-xs font-bold text-gray-900">Playlist</span>
                 <span className="text-[10px] md:text-[11px] text-gray-500">{playlists.length} tracks</span>
               </div>

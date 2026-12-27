@@ -6,14 +6,13 @@ import { useStoreModal } from '@/store/modal'
 import clsx from 'clsx'
 
 // Image Imports
-import bannerPublications from '@/assets/images/banner/publications.webp'
-import bannerPublicationsM from '@/assets/images/banner/publications-m.webp'
-import logoKaist from '@/assets/images/logos/kaist.png'
-import logoKyunghee from '@/assets/images/logos/kyunghee.png'
-import logoGcu from '@/assets/images/logos/gcu.png'
-import logoDwu from '@/assets/images/logos/dwu.png'
+import { BannerImage } from '@/components/common/BannerImage'
+import logoKaist from '@/assets/images/logos/kaist.webp'
+import logoKyunghee from '@/assets/images/logos/kyunghee.webp'
+import logoGcu from '@/assets/images/logos/gcu.webp'
+import logoDwu from '@/assets/images/logos/dwu.webp'
 import logoKangnam from '@/assets/images/logos/kangnam.png'
-import logoKorea from '@/assets/images/logos/korea.png'
+import logoKorea from '@/assets/images/logos/korea.webp'
 
 // School logo mapping
 const schoolLogos: Record<string, string> = {
@@ -239,14 +238,7 @@ export const LecturesTemplate = () => {
     <div className="flex flex-col bg-white">
       {/* Banner - 통일된 스타일 */}
       <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${bannerPublicationsM})`, backgroundPosition: '50% 30%' }}
-        />
-        <div
-          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]"
-          style={{ backgroundImage: `url(${bannerPublications})`, backgroundPosition: '50% 10%' }}
-        />
+        <BannerImage name="publications" />
         <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
         <div className="absolute inset-0" style={{background: 'radial-gradient(ellipse 55% 70% at 50% 50%, rgba(0,0,0,0.34) 0%, transparent 70%)'}} />
         <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />

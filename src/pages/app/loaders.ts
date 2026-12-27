@@ -1,0 +1,23 @@
+// 페이지 코드는 들어갈 때 따로 받는다. App의 lazy와 utils/preloadPage가 함께 쓴다.
+export const loaders = {
+  Home: () => import('../home'),
+  Publications: () => import('../publications'),
+  Projects: () => import('../projects'),
+  AboutIntroduction: () => import('../about/introduction'),
+  AboutResearch: () => import('../about/research'),
+  AboutHonors: () => import('../about/honors'),
+  AboutLocation: () => import('../about/location'),
+  MembersDirector: () => import('../members/director'),
+  MembersDirectorPortfolio: () => import('../members/director-portfolio'),
+  MembersDirectorPortfolioAcademic: () => import('../members/director-portfolio-academic'),
+  MembersDirectorPortfolioActivities: () => import('../members/director-portfolio-activities'),
+  MembersDirectorActivities: () => import('../members/director-activities'),
+  MembersDirectorAcademic: () => import('../members/director-academic'),
+  MembersCurrent: () => import('../members/current'),
+  MembersAlumni: () => import('../members/alumni'),
+  MembersDetail: () => import('../members/detail'),
+  ArchivesNews: () => import('../archives/news'),
+  ArchivesNotice: () => import('../archives/notice'),
+  ArchivesGallery: () => import('../archives/gallery'),
+  ArchivesPlaylist: () => import('../archives/playlist'),
+}

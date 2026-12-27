@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom'
 import { Home } from 'lucide-react'
 
 // Image Imports
-import bannerIntro from '@/assets/images/banner/intro.webp'
-import bannerIntroM from '@/assets/images/banner/intro-m.webp'
+import { BannerImage } from '@/components/common/BannerImage'
 import fdsImg from '@/assets/images/icons/fds.webp'
+import fdsAvif from '@/assets/images/icons/fds.avif'
 import baImg from '@/assets/images/icons/ba.webp'
+import baAvif from '@/assets/images/icons/ba.avif'
 import dimImg from '@/assets/images/icons/dim.webp'
+import dimAvif from '@/assets/images/icons/dim.avif'
 import fdsDepth from '@/assets/images/icons/fds_depth.webp'
 import baDepth from '@/assets/images/icons/ba_depth.webp'
 import dimDepth from '@/assets/images/icons/dim_depth.webp'
@@ -21,6 +23,7 @@ const researchAreas = [
     titleEn: 'Financial Data Science',
     titleKo: '금융 데이터 사이언스',
     image: fdsImg,
+    avif: fdsAvif,
     depth: fdsDepth,
     items: [
       {
@@ -43,6 +46,7 @@ const researchAreas = [
     titleEn: 'Business Analytics',
     titleKo: '비즈니스 애널리틱스',
     image: baImg,
+    avif: baAvif,
     depth: baDepth,
     items: [
       {
@@ -65,6 +69,7 @@ const researchAreas = [
     titleEn: 'Data-Informed Decision Making',
     titleKo: '데이터 기반 의사결정',
     image: dimImg,
+    avif: dimAvif,
     depth: dimDepth,
     items: [
       {
@@ -90,14 +95,7 @@ export const AboutResearchTemplate = () => {
       {/* Banner - Introduction과 동일한 스타일 */}
       <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
         {/* Background Image with Overlay */}
-        <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${bannerIntroM})`, backgroundPosition: '50% 30%' }}
-        />
-        <div
-          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]"
-          style={{ backgroundImage: `url(${bannerIntro})`, backgroundPosition: '50% 32%' }}
-        />
+        <BannerImage name="intro" />
         
         {/* Luxurious Gold Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
@@ -239,6 +237,7 @@ export const AboutResearchTemplate = () => {
                 >
                   <HoloImage
                     src={area.image}
+                    avifSrc={area.avif}
                     depthSrc={area.depth}
                     alt={area.titleEn}
                     className="w-full max-w-[240px] md:max-w-[360px]"

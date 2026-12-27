@@ -1,7 +1,8 @@
 import { memo, useState, useEffect, useMemo, useRef } from 'react'
 import CountUp from '@/components/common/CountUp'
 import { Link } from 'react-router-dom'
-import { Users, GraduationCap, BookOpen, Lightbulb, ChevronRight, ChevronDown, Home, Mail, Github, Linkedin, Globe, Copy, Check, ExternalLink, Sparkles, UserRound} from 'lucide-react'
+import { ChevronRight, ChevronDown, Home, Mail, Github, Linkedin, Globe, Copy, Check, ExternalLink } from 'lucide-react'
+import { Users, GraduationCap, BookOpen, Lightbulb, Sparkles, UserRound } from '@/components/common/Pictograms'
 import type { MemberData } from '@/types/data'
 import { SHOW_CURRENT_PHOTOS, SHOW_STUDENT_EMAIL } from '@/data/member-display'
 
@@ -75,8 +76,7 @@ const EmailPopup = ({ email, onClose, degree }: { email: string; onClose: () => 
 }
 
 // Image Imports
-import bannerCurrent from '@/assets/images/banner/current.webp'
-import bannerCurrentM from '@/assets/images/banner/current-m.webp'
+import { BannerImage } from '@/components/common/BannerImage'
 
 const degreeLabels = {
   phd: 'Ph.D. Students',
@@ -249,14 +249,7 @@ export const MembersCurrentTemplate = () => {
     <div className="flex flex-col bg-white">
       {/* Banner - 통일된 스타일 */}
       <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${bannerCurrentM})`, backgroundPosition: '50% 30%' }}
-        />
-        <div
-          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]"
-          style={{ backgroundImage: `url(${bannerCurrent})`, backgroundPosition: '50% 36%' }}
-        />
+        <BannerImage name="current" />
         <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
         <div className="absolute inset-0" style={{background: 'radial-gradient(ellipse 55% 70% at 50% 50%, rgba(0,0,0,0.34) 0%, transparent 70%)'}} />
         <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
@@ -324,7 +317,7 @@ export const MembersCurrentTemplate = () => {
           <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
             <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
             <div className="flex flex-col items-center justify-center">
-              <stats.total.icon className="size-20 md:size-24 mb-6" style={{color: stats.total.color}} />
+              <stats.total.icon className="size-36 md:size-42 mb-6" />
               <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: stats.total.color}}><CountUp value={stats.total.count}/></span>
               <span className="text-sm font-medium text-gray-600">Total</span>
             </div>
@@ -342,7 +335,7 @@ export const MembersCurrentTemplate = () => {
               >
                 <div className="absolute top-0 left-16 right-16 h-[2px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" style={{background: `linear-gradient(to right, ${stat.color}99, transparent)`}} />
                 <div className="flex flex-col items-center text-center">
-                  <stat.icon className="size-16 md:size-20 mb-6" style={{color: stat.color}} />
+                  <stat.icon className="size-28 md:size-34 mb-6" />
                   <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: stat.color}}><CountUp value={stat.count}/></span>
                   <span className="text-xs md:text-sm font-medium text-gray-600 leading-normal">{stat.label}</span>
                 </div>
@@ -425,6 +418,8 @@ export const MembersCurrentTemplate = () => {
                             >
                               {SHOW_CURRENT_PHOTOS && member.avatar ? (
                                 <img
+                                  loading="lazy"
+                                  decoding="async"
                                   src={member.avatar.replace('/assets/img/', `${baseUrl}images/`).replace('/website/', `${baseUrl}`)}
                                   alt={member.name.ko}
                                   className="w-full h-full object-cover object-top pointer-events-none"
@@ -436,7 +431,7 @@ export const MembersCurrentTemplate = () => {
                                   }}
                                 />
                               ) : null}
-                              <UserRound className={`size-28 md:size-36 text-[#E8889C] ${SHOW_CURRENT_PHOTOS && member.avatar ? 'hidden' : ''}`} strokeWidth={1.5} aria-hidden="true" />
+                              <UserRound className={`size-28 md:size-36 text-[#E8889C] ${SHOW_CURRENT_PHOTOS && member.avatar ? 'hidden' : ''}`} aria-hidden="true" />
                               {/* Transparent overlay to prevent image interaction */}
                               {SHOW_CURRENT_PHOTOS && member.avatar && <div className="absolute inset-0" />}
                             </div>

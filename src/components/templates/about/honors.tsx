@@ -2,12 +2,12 @@ import { memo, useState, useEffect, useMemo } from 'react'
 import CountUp from '@/components/common/CountUp'
 import { FilterPopover, SearchClear } from '@/components/common/FilterPopover'
 import { Link } from 'react-router-dom'
-import { Award, Trophy, Medal, Home, ChevronDown, ChevronUp, Search } from 'lucide-react'
+import { Home, ChevronDown, ChevronUp, Search } from 'lucide-react'
+import { Award, Trophy, Medal } from '@/components/common/Pictograms'
 import type { HonorsData, HonorItem } from '@/types/data'
 
 // Image Imports
-import bannerHonors from '@/assets/images/banner/honors.webp'
-import bannerHonorsM from '@/assets/images/banner/honors-m.webp'
+import { BannerImage } from '@/components/common/BannerImage'
 import { keepDotGroup } from '@/utils/typography'
 
 // Format date from "Dec 5" to "MM-DD" format, or handle date ranges
@@ -200,14 +200,7 @@ export const AboutHonorsTemplate = () => {
       {/* Banner - Introduction과 동일한 스타일 */}
       <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
         {/* Background Image with Overlay */}
-        <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${bannerHonorsM})`, backgroundPosition: '50% 30%' }}
-        />
-        <div
-          data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]"
-          style={{ backgroundImage: `url(${bannerHonors})`, backgroundPosition: '50% 36%' }}
-        />
+        <BannerImage name="honors" />
         
         {/* Luxurious Gold Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
@@ -282,7 +275,7 @@ export const AboutHonorsTemplate = () => {
           <div className="group relative bg-[#FFF9E6] border border-[#D6B14D]/20 rounded-2xl p-16 md:p-20 hover:border-[#D6B14D]/40 hover:shadow-lg hover:shadow-[#D6B14D]/10 transition-all duration-300">
             <div className="absolute top-0 left-16 right-16 h-[2px] bg-gradient-to-r from-[#D6B14D]/60 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
             <div className="flex flex-col items-center justify-center">
-              <stats.total.icon className="size-20 md:size-24 mb-6" style={{color: stats.total.color}} />
+              <stats.total.icon className="size-36 md:size-42 mb-6" />
               <span className="text-3xl md:text-4xl font-bold mb-4 transition-all duration-300" style={{color: stats.total.color}}><CountUp value={stats.total.count}/></span>
               <span className="text-sm font-medium text-gray-600">{stats.total.label}</span>
             </div>
@@ -308,7 +301,7 @@ export const AboutHonorsTemplate = () => {
               >
                 <div className="absolute top-0 left-16 right-16 h-[2px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" style={{background: `linear-gradient(to right, ${stat.color}99, transparent)`}} />
                 <div className="flex flex-col items-center text-center">
-                  <stat.icon className="size-16 md:size-20 mb-6" style={{color: stat.color}} />
+                  <stat.icon className="size-28 md:size-34 mb-6" />
                   <span className="text-2xl md:text-3xl font-bold mb-4 transition-all duration-300" style={{color: stat.color}}><CountUp value={stat.count}/></span>
                   <span className="text-sm font-medium text-gray-600">{stat.label}</span>
                 </div>
@@ -461,9 +454,9 @@ export const AboutHonorsTemplate = () => {
                             }`}
                           >
                             {item.type === 'honor' ? (
-                              <Medal className="w-18 h-18 md:w-[22px] md:h-[22px] text-[#D6B14D]" />
+                              <Medal className="size-26 md:size-32" alt="Honor" />
                             ) : (
-                              <Trophy className="w-18 h-18 md:w-[22px] md:h-[22px] text-[#AC0E0E]" />
+                              <Trophy className="size-26 md:size-32" alt="Award" />
                             )}
                           </div>
                           <div className="flex-1 min-w-0">
@@ -522,7 +515,7 @@ export const AboutHonorsTemplate = () => {
         ) : (
           <div className="bg-gray-50 rounded-xl md:rounded-[20px] p-40 md:p-[60px] text-center">
             <div className="w-60 h-60 md:w-[80px] md:h-[80px] bg-white rounded-full flex items-center justify-center mx-auto mb-16 md:mb-[20px]">
-              <Award className="w-28 h-28 md:w-[40px] md:h-[40px] text-gray-300" />
+              <Award className="size-36 md:size-44" />
             </div>
             <p className="text-base md:text-md text-gray-500">아직 등록된 수상 내역이 없습니다.</p>
           </div>

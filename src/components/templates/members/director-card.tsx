@@ -1,6 +1,7 @@
 // 디렉터 프로필 카드 본문 — 6개 디렉터 페이지 공통 (내용 단일 소스: directorInfo)
 import {useState, type ReactNode} from 'react'
-import {Mail, Phone, MapPin, ExternalLink, Briefcase, Building, Copy, Check} from 'lucide-react'
+import { ExternalLink, Copy, Check } from 'lucide-react'
+import { Mail, Phone, MapPin, Briefcase, Building } from '@/components/common/Pictograms'
 import ResumeModal from '@/components/common/ResumeModal'
 import {useStoreModal} from '@/store/modal'
 import {directorInfo, scholarConfig} from '@/data/director-common'
@@ -52,19 +53,19 @@ export const DirectorCardBody = ({footer}: {footer?: ReactNode}) => {
       </div>
 
       <div className="flex flex-col gap-12 md:gap-16">
-        <Row icon={<Briefcase size={14}/>} label="Position">
+        <Row icon={<Briefcase size={21}/>} label="Position">
           <p className="text-sm font-semibold text-gray-800">{d.position}</p>
           <p className="text-xs text-gray-500">{d.lab}</p>
         </Row>
-        <Row icon={<Building size={14}/>} label="Affiliation">
+        <Row icon={<Building size={21}/>} label="Affiliation">
           <p className="text-sm font-semibold text-gray-800">{d.title}</p>
           <p className="text-xs text-gray-500">{d.organization}</p>
         </Row>
-        <Row icon={<MapPin size={14}/>} label="Office">
+        <Row icon={<MapPin size={21}/>} label="Office">
           <p className="text-sm font-semibold text-gray-800">{d.office}</p>
           <p className="text-xs text-gray-500">{d.officeKo}</p>
         </Row>
-        <Row icon={<Mail size={14}/>} label="E-mail">
+        <Row icon={<Mail size={21}/>} label="E-mail">
           <div className="flex items-center gap-6">
             <a href={`mailto:${d.email}`} className="inline-block py-4 -my-4 select-text text-sm font-semibold text-gray-800 hover:text-gray-900 hover:underline underline-offset-2 break-all">
               {d.email}
@@ -78,7 +79,7 @@ export const DirectorCardBody = ({footer}: {footer?: ReactNode}) => {
             </button>
           </div>
         </Row>
-        <Row icon={<Phone size={14}/>} label="Phone">
+        <Row icon={<Phone size={21}/>} label="Phone">
           <a href={`tel:${d.phone}`} className="inline-block py-4 -my-4 text-sm font-semibold text-gray-800 hover:text-gray-900 hover:underline underline-offset-2 transition-colors">
             {d.phone}
           </a>

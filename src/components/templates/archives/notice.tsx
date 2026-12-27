@@ -1,13 +1,13 @@
 import React, { memo, useState, useEffect } from 'react'
 import { FilterPopover, SearchClear } from '@/components/common/FilterPopover'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Calendar, Home, Search} from 'lucide-react'
+import { Home, Search } from 'lucide-react'
+import { Calendar, withHeadingPictograms } from '@/components/common/Pictograms'
 import { useStoreModal } from '@/store/modal'
 import { parseMarkdown, processJekyllContent } from '@/utils/parseMarkdown'
 
 // Image Imports
-import bannerNotice from '@/assets/images/banner/notice.webp'
-import bannerNoticeM from '@/assets/images/banner/notice-m.webp'
+import { BannerImage } from '@/components/common/BannerImage'
 import { keepDotGroup, keepMiddleDot } from '@/utils/typography'
 
 // Tag types and colors based on FINDS Lab Color Palette
@@ -77,7 +77,7 @@ const NoticeDetailModal = ({ id, title, date }: { id: string; title?: string; da
           author: data.author as string || 'FINDS Lab'
         })
         const processedContent = processJekyllContent(content, data, { basePath: baseUrl.replace(/\/$/, '') })
-        setContent(processedContent)
+        setContent(withHeadingPictograms(processedContent))
         setLoading(false)
       })
   }, [id])
@@ -266,8 +266,7 @@ export const ArchivesNoticeTemplate = () => {
     <div className="flex flex-col bg-white">
       {/* Banner */}
       <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center md:hidden" style={{ backgroundImage: `url(${bannerNoticeM})`, backgroundPosition: '50% 30%' }} />
-        <div data-pan className="absolute inset-0 hidden md:block bg-cover bg-center md:scale-105 transition-transform duration-[2000ms]" style={{ backgroundImage: `url(${bannerNotice})`, backgroundPosition: '50% 24%' }} />
+        <BannerImage name="notice" />
         <div className="absolute inset-0 bg-gradient-to-br from-black/42 via-black/22 to-black/10" />
         <div className="absolute inset-0" style={{background: 'radial-gradient(ellipse 55% 70% at 50% 50%, rgba(0,0,0,0.34) 0%, transparent 70%)'}} />
         <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
@@ -408,7 +407,7 @@ export const ArchivesNoticeTemplate = () => {
               >
                 <div className="flex items-center gap-8 md:gap-16 mb-8 md:mb-12 text-sm text-gray-500 flex-wrap">
                   <div className="flex items-center gap-6">
-                    <Calendar className="size-12 md:size-14 text-gray-500" />
+                    <Calendar className="size-16 md:size-18" />
                     <span className="font-medium">{item.date}</span>
                   </div>
                   <span className="text-gray-300 hidden md:inline">|</span>

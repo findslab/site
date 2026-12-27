@@ -2,9 +2,10 @@ import "../../assets/css/common.css";
 import "../../assets/css/theme.css";
 import "../../assets/css/font.css";
 
-import {Route, Routes, useLocation, useNavigate, Navigate} from "react-router-dom";
+import {Route, Routes, useLocation, useNavigate, useNavigationType, Navigate} from "react-router-dom";
 import {lazy, Suspense, useCallback, useEffect, memo, useRef, useState} from "react";
-import { Music, Play, Pause, X, SkipBack, SkipForward, Minimize2, Maximize2, ListMusic, Minus } from 'lucide-react'
+import { Play, Pause, X, SkipBack, SkipForward, Minimize2, Maximize2, ListMusic, Minus } from 'lucide-react'
+import { Music } from '@/components/common/Pictograms'
 import { useMusicPlayerStore } from '@/store/musicPlayer'
 import { useStoreLayout, useStoreLayoutValue } from '@/store/layout'
 import { RouteErrorBoundary } from '@/components/atoms/route-error-boundary'
@@ -12,28 +13,29 @@ import { useSecretCombo } from '@/hooks/useSecretCombo'
 import { loadYouTubeApi } from '@/utils/youtube'
 import { FloatingButtons } from '@/components/common/FloatingButtons'
 import { usePageNavigation } from '@/hooks/usePageNavigation'
+import { loaders } from './loaders'
 import { Top100Overlay } from '@/components/common/Top100Overlay'
 
-const Home = lazy(() => import('../home').then((module) => ({ default: module.Home })));
-const Publications = lazy(() => import('../publications').then((module) => ({ default: module.Publications })));
-const Projects = lazy(() => import('../projects').then((module) => ({ default: module.Projects })));
-const AboutIntroduction = lazy(() => import('../about/introduction').then((module) => ({ default: module.AboutIntroduction })));
-const AboutResearch = lazy(() => import('../about/research').then((module) => ({ default: module.AboutResearch })));
-const AboutHonors = lazy(() => import('../about/honors').then((module) => ({ default: module.AboutHonors })));
-const AboutLocation = lazy(() => import('../about/location').then((module) => ({ default: module.AboutLocation })));
-const MembersDirector = lazy(() => import('../members/director').then((module) => ({ default: module.MembersDirector })));
-const MembersDirectorPortfolio = lazy(() => import('../members/director-portfolio').then((module) => ({ default: module.MembersDirectorPortfolio })));
-const MembersDirectorPortfolioAcademic = lazy(() => import('../members/director-portfolio-academic').then((module) => ({ default: module.MembersDirectorPortfolioAcademic })));
-const MembersDirectorPortfolioActivities = lazy(() => import('../members/director-portfolio-activities').then((module) => ({ default: module.MembersDirectorPortfolioActivities })));
-const MembersDirectorActivities = lazy(() => import('../members/director-activities').then((module) => ({ default: module.default })));
-const MembersDirectorAcademic = lazy(() => import('../members/director-academic').then((module) => ({ default: module.MembersDirectorAcademic })));
-const MembersCurrent = lazy(() => import('../members/current').then((module) => ({ default: module.MembersCurrent })));
-const MembersAlumni = lazy(() => import('../members/alumni').then((module) => ({ default: module.MembersAlumni })));
-const MembersDetail = lazy(() => import('../members/detail').then((module) => ({ default: module.MembersDetail })));
-const ArchivesNews = lazy(() => import('../archives/news').then((module) => ({ default: module.ArchivesNews })));
-const ArchivesNotice = lazy(() => import('../archives/notice').then((module) => ({ default: module.ArchivesNotice })));
-const ArchivesGallery = lazy(() => import('../archives/gallery').then((module) => ({ default: module.ArchivesGallery })));
-const ArchivesPlaylist = lazy(() => import('../archives/playlist').then((module) => ({ default: module.ArchivesPlaylist })));
+const Home = lazy(() => loaders.Home().then((module) => ({ default: module.Home })));
+const Publications = lazy(() => loaders.Publications().then((module) => ({ default: module.Publications })));
+const Projects = lazy(() => loaders.Projects().then((module) => ({ default: module.Projects })));
+const AboutIntroduction = lazy(() => loaders.AboutIntroduction().then((module) => ({ default: module.AboutIntroduction })));
+const AboutResearch = lazy(() => loaders.AboutResearch().then((module) => ({ default: module.AboutResearch })));
+const AboutHonors = lazy(() => loaders.AboutHonors().then((module) => ({ default: module.AboutHonors })));
+const AboutLocation = lazy(() => loaders.AboutLocation().then((module) => ({ default: module.AboutLocation })));
+const MembersDirector = lazy(() => loaders.MembersDirector().then((module) => ({ default: module.MembersDirector })));
+const MembersDirectorPortfolio = lazy(() => loaders.MembersDirectorPortfolio().then((module) => ({ default: module.MembersDirectorPortfolio })));
+const MembersDirectorPortfolioAcademic = lazy(() => loaders.MembersDirectorPortfolioAcademic().then((module) => ({ default: module.MembersDirectorPortfolioAcademic })));
+const MembersDirectorPortfolioActivities = lazy(() => loaders.MembersDirectorPortfolioActivities().then((module) => ({ default: module.MembersDirectorPortfolioActivities })));
+const MembersDirectorActivities = lazy(() => loaders.MembersDirectorActivities().then((module) => ({ default: module.default })));
+const MembersDirectorAcademic = lazy(() => loaders.MembersDirectorAcademic().then((module) => ({ default: module.MembersDirectorAcademic })));
+const MembersCurrent = lazy(() => loaders.MembersCurrent().then((module) => ({ default: module.MembersCurrent })));
+const MembersAlumni = lazy(() => loaders.MembersAlumni().then((module) => ({ default: module.MembersAlumni })));
+const MembersDetail = lazy(() => loaders.MembersDetail().then((module) => ({ default: module.MembersDetail })));
+const ArchivesNews = lazy(() => loaders.ArchivesNews().then((module) => ({ default: module.ArchivesNews })));
+const ArchivesNotice = lazy(() => loaders.ArchivesNotice().then((module) => ({ default: module.ArchivesNotice })));
+const ArchivesGallery = lazy(() => loaders.ArchivesGallery().then((module) => ({ default: module.ArchivesGallery })));
+const ArchivesPlaylist = lazy(() => loaders.ArchivesPlaylist().then((module) => ({ default: module.ArchivesPlaylist })));
 
 declare global {
   interface Window {
@@ -247,7 +249,7 @@ const GlobalMusicPlayer = memo(() => {
     setTop100Open(false)
   }, [top100Full, toggleTop100Size])
 
-  // Secret toggle for the playlist: J+L on PC, "jlischoi14" typed into a text field on mobile
+  // Secret toggle for the playlist: J+L on PC, "jl14" typed into a text field on mobile
   useSecretCombo('JL', () => {
     closeTop100()
     toggleDevMode()
@@ -258,12 +260,16 @@ const GlobalMusicPlayer = memo(() => {
     if (top100) closeTop100()
     else if (!hidePlayer && windowRef.current?.getBoundingClientRect().width) setTop100Open(true)
   })
-  // 모바일: 음악 창이 없으므로, 코드(jlischoi14)로 켜 둔 상태에서 검색창에 14만 입력한다.
-  useSecretCombo('14-field', () => {
-    if (!devMode || isPlaylistPage) return false
-    if (top100) closeTop100()
-    else setTop100Open(true)
-  })
+  // 모바일(터치 기기): 코드(jl14)로 켜 둔 상태에서 디렉터 페이지의 View Full Portfolio를 누르면 작은 창이 뜬다
+  const navigationType = useNavigationType()
+  const fromRef = useRef(location.pathname)
+  useEffect(() => {
+    const from = fromRef.current
+    fromRef.current = location.pathname
+    if (devMode && navigationType === 'PUSH' && from === '/members/director' && location.pathname === '/members/director/portfolio/profile'
+      && window.matchMedia('(pointer: coarse)').matches) setTop100Open(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 페이지를 옮긴 순간에만 본다
+  }, [location.pathname])
   useSecretCombo('Escape', () => {
     if (top100Full) toggleTop100Size()
   })
@@ -326,7 +332,7 @@ const GlobalMusicPlayer = memo(() => {
             </button>
             <button onClick={() => toggleMinimize()} className="group flex items-center gap-14 px-28 py-18 bg-gradient-to-r from-gray-900 to-gray-800 text-white rounded-full shadow-2xl hover:shadow-[0_8px_30px_rgba(214,177,77,0.25)] transition-all duration-300 border border-gray-700/50 hover:scale-105">
               <div className="relative flex items-center justify-center w-52 h-52 rounded-full" style={{backgroundColor: 'rgba(214,177,77,0.12)', border: '2px solid rgba(214,177,77,0.25)'}}>
-                <Music className="w-22 h-22" style={{color: 'rgb(214,177,77)'}} />
+                <Music loading="lazy" className="w-22 h-22" />
                 {isPlaying && <span className="absolute -top-2 -right-2 w-14 h-14 bg-primary rounded-full animate-pulse shadow-lg shadow-primary/50 border-2 border-gray-900" />}
               </div>
               <div className="flex flex-col text-left">
@@ -342,7 +348,7 @@ const GlobalMusicPlayer = memo(() => {
           <div ref={windowRef} className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-full shadow-2xl overflow-hidden border border-gray-700/50 hidden md:flex items-center gap-10 pl-16 pr-8 py-8 w-[340px]">
             <div className="flex items-center gap-6 flex-1 min-w-0">
               <div className="relative shrink-0">
-                <Music size={16} style={{color: 'rgb(214,177,77)'}} />
+                <Music loading="lazy" size={16} />
                 {isPlaying && <span className="absolute -top-2 -right-2 w-6 h-6 bg-primary rounded-full animate-pulse" />}
               </div>
               <div className="min-w-0 flex-1 overflow-hidden">
