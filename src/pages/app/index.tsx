@@ -2,14 +2,16 @@ import "../../assets/css/common.css";
 import "../../assets/css/theme.css";
 import "../../assets/css/font.css";
 
-import {Route, Routes, useLocation, useNavigate, Navigate, Link} from "react-router-dom";
+import {Route, Routes, useLocation, useNavigate, Navigate} from "react-router-dom";
 import {lazy, Suspense, useCallback, useEffect, memo, useRef, useState} from "react";
-import { Music, Play, Pause, X, Home as HomeIcon, SkipBack, SkipForward, Minimize2, Maximize2, ListMusic } from 'lucide-react'
+import { Music, Play, Pause, X, SkipBack, SkipForward, Minimize2, Maximize2, ListMusic, Minus } from 'lucide-react'
 import { useMusicPlayerStore } from '@/store/musicPlayer'
 import { useStoreLayout, useStoreLayoutValue } from '@/store/layout'
 import { RouteErrorBoundary } from '@/components/atoms/route-error-boundary'
 import { useSecretCombo } from '@/hooks/useSecretCombo'
 import { loadYouTubeApi } from '@/utils/youtube'
+import { FloatingButtons } from '@/components/common/FloatingButtons'
+import { usePageNavigation } from '@/hooks/usePageNavigation'
 import { Top100Overlay } from '@/components/common/Top100Overlay'
 
 const Home = lazy(() => import('../home').then((module) => ({ default: module.Home })));
@@ -42,6 +44,7 @@ declare global {
         events?: {
           onReady?: (event: { target: YTPlayer }) => void;
           onStateChange?: (event: { data: number; target: YTPlayer }) => void;
+          onError?: () => void;
         };
       }) => YTPlayer;
     };
@@ -57,7 +60,7 @@ interface YTPlayer {
   destroy: () => void;
 }
 
-// Top 100 모드는 방문 기록 한 칸으로 연다. 그래야 휴대폰의 뒤로 가기로 닫힌다.
+// Top 100 전체 화면은 방문 기록 한 칸으로 연다. 그래야 휴대폰의 뒤로 가기로 작은 창에 돌아온다.
 // 새로고침하면 값이 바뀌므로, 기록에 남은 옛 값으로 저절로 열리지 않는다.
 const TOP100 = `top100-${Date.now()}`
 
@@ -72,6 +75,7 @@ const GlobalMusicPlayer = memo(() => {
   const [playerReady, setPlayerReady] = useState(false)
   const lastVideoIdRef = useRef<string | null>(null)
   const shouldAutoPlayRef = useRef(false)
+  const errorsRef = useRef(0)
   const [isCompact, setIsCompact] = useState(false)
   const [isHidden, setIsHidden] = useState(false)
   const [showQueue, setShowQueue] = useState(false)
@@ -81,9 +85,11 @@ const GlobalMusicPlayer = memo(() => {
   const windowRef = useRef<HTMLDivElement>(null)
   const location = useLocation()
   const navigate = useNavigate()
-  // JL이 켜져 있을 때만 열린다
-  const top100 = devMode && (location.state as { top100?: string } | null)?.top100 === TOP100
-  const top100MovingRef = useRef(false) // 열고 닫는 이동이 끝나기 전에 또 누르면 무시한다
+  // Top 100 모드. JL이 켜져 있을 때만 열리고, 작은 창으로 시작해 전체 화면과 오간다.
+  const [top100Open, setTop100Open] = useState(false)
+  const top100 = devMode && top100Open
+  const top100Full = top100 && (location.state as { top100?: string } | null)?.top100 === TOP100
+  const top100MovingRef = useRef(false) // 전체 화면으로 오가는 이동이 끝나기 전에 또 누르면 무시한다
 
   // Helper functions for prev/next with auto-play
   const handlePrevTrack = () => {
@@ -153,9 +159,17 @@ const GlobalMusicPlayer = memo(() => {
         playerVars: { autoplay: isPlaying ? 1 : 0, controls: 1, modestbranding: 1, rel: 0, playsinline: 1 },
         events: {
           onReady: () => { setPlayerReady(true); lastVideoIdRef.current = currentVideoId },
+          // 재생할 수 없는 곡이면 다음 곡으로 넘어간다. 내리 다섯 곡이 안 되면 멈춘다.
+          onError: () => {
+            errorsRef.current += 1
+            if (errorsRef.current > 5) { setIsPlaying(false); return }
+            shouldAutoPlayRef.current = true
+            nextTrack()
+          },
           onStateChange: (event) => { 
             // 1 = playing, 2 = paused, 0 = ended
             if (event.data === 1) {
+              errorsRef.current = 0
               setIsPlaying(true)
             } else if (event.data === 2) {
               setIsPlaying(false)
@@ -220,19 +234,18 @@ const GlobalMusicPlayer = memo(() => {
     }
   }, [hidePlayer, top100, isPlaying, setIsPlaying])
 
-  // Top 100 모드 열고 닫기
+  // Top 100 작은 창 ↔ 전체 화면
   useEffect(() => { top100MovingRef.current = false }, [location.key])
-  const getWindowRect = useCallback(() => windowRef.current?.getBoundingClientRect(), [])
-  const openTop100 = () => {
-    if (!devMode || top100 || top100MovingRef.current) return false
+  const toggleTop100Size = useCallback(() => {
+    if (top100MovingRef.current) return
     top100MovingRef.current = true
-    navigate(location.pathname + location.search + location.hash, { state: { top100: TOP100 } })
-  }
+    if (top100Full) navigate(-1)
+    else navigate(location.pathname + location.search + location.hash, { state: { top100: TOP100 } })
+  }, [top100Full, navigate, location.pathname, location.search, location.hash])
   const closeTop100 = useCallback(() => {
-    if (!top100 || top100MovingRef.current) return
-    top100MovingRef.current = true
-    navigate(-1)
-  }, [top100, navigate])
+    if (top100Full) toggleTop100Size()
+    setTop100Open(false)
+  }, [top100Full, toggleTop100Size])
 
   // Secret toggle for the playlist: J+L on PC, "jlischoi14" typed into a text field on mobile
   useSecretCombo('JL', () => {
@@ -240,14 +253,22 @@ const GlobalMusicPlayer = memo(() => {
     toggleDevMode()
     setIsHidden(false)
   })
-  // PC: JL로 음악 창이 떠 있을 때 1, 4를 차례로 누른다. 다시 누르거나 Esc를 누르면 돌아온다.
+  // PC: JL로 음악 창이 떠 있을 때 1, 4를 차례로 누르면 Top 100 작은 창으로 바뀐다. 다시 누르면 음악 창으로 돌아온다.
   useSecretCombo('14', () => {
     if (top100) closeTop100()
-    else if (!hidePlayer && getWindowRect()?.width) openTop100()
+    else if (!hidePlayer && windowRef.current?.getBoundingClientRect().width) setTop100Open(true)
   })
   // 모바일: 음악 창이 없으므로, 코드(jlischoi14)로 켜 둔 상태에서 검색창에 14만 입력한다.
-  useSecretCombo('14-field', openTop100)
-  useSecretCombo('Escape', closeTop100)
+  useSecretCombo('14-field', () => {
+    if (!devMode || isPlaylistPage) return false
+    if (top100) closeTop100()
+    else setTop100Open(true)
+  })
+  useSecretCombo('Escape', () => {
+    if (top100Full) toggleTop100Size()
+  })
+  // 재생목록 페이지는 자체 플레이어가 있으므로 두 음악이 겹치지 않게 닫는다
+  if (top100Open && isPlaylistPage) setTop100Open(false)
 
   // 영상을 누르면 키보드 입력이 유튜브로 들어가 단축키가 듣지 않는다. 마우스가 영상 밖으로 나오면 입력을 되돌린다.
   useEffect(() => {
@@ -292,18 +313,15 @@ const GlobalMusicPlayer = memo(() => {
 
   return (
     <>
-      {/* Main UI - Hidden on mobile */}
-      <div className="fixed bottom-20 right-20 z-[9999] hidden md:flex flex-col items-end gap-12">
-        {location.pathname !== '/' && (
-          <Link to="/" className="flex items-center justify-center w-32 h-32 bg-primary text-white rounded-full shadow-xl hover:bg-primary/90 hover:scale-105 transition-all duration-200" title="홈으로">
-            <HomeIcon className="w-16 h-16" />
-          </Link>
-        )}
-        
+      {/* 떠 있는 버튼과 음악 창. 음악 창은 태블릿·PC에서만 보인다.
+          Director 하위 페이지는 화면이 좁을 때 오른쪽 아래에 메뉴 버튼이 있으므로 그 위로 비켜 놓는다. */}
+      <div data-floating className={`fixed right-20 z-[9998] flex flex-col items-end gap-12 pointer-events-none *:pointer-events-auto ${location.pathname.startsWith('/members/director/') ? 'bottom-88 lg:bottom-20' : 'bottom-20'} ${top100 ? 'invisible' : ''}`}>
+        <FloatingButtons />
+
         {/* Minimized Button */}
         {!hidePlayer && isMinimized && (
-          <div ref={windowRef} className="flex items-center gap-8">
-            <button onClick={handleHidePlayer} className="flex items-center justify-center w-36 h-36 bg-gray-800 text-gray-500 rounded-full shadow-lg hover:bg-gray-700 hover:text-white transition-all duration-200 border border-gray-700/50" title="플레이리스트 숨기기">
+          <div ref={windowRef} className="hidden md:flex items-center gap-8">
+            <button onClick={handleHidePlayer} className="flex items-center justify-center w-36 h-36 bg-gray-800 text-gray-500 rounded-full shadow-lg hover:bg-gray-700 hover:text-white transition-all duration-200 border border-gray-700/50" title="Hide playlist" aria-label="Hide playlist">
               <X className="w-16 h-16" />
             </button>
             <button onClick={() => toggleMinimize()} className="group flex items-center gap-14 px-28 py-18 bg-gradient-to-r from-gray-900 to-gray-800 text-white rounded-full shadow-2xl hover:shadow-[0_8px_30px_rgba(214,177,77,0.25)] transition-all duration-300 border border-gray-700/50 hover:scale-105">
@@ -311,9 +329,9 @@ const GlobalMusicPlayer = memo(() => {
                 <Music className="w-22 h-22" style={{color: 'rgb(214,177,77)'}} />
                 {isPlaying && <span className="absolute -top-2 -right-2 w-14 h-14 bg-primary rounded-full animate-pulse shadow-lg shadow-primary/50 border-2 border-gray-900" />}
               </div>
-              <div className="flex flex-col">
+              <div className="flex flex-col text-left">
                 <span className="text-base font-bold tracking-wide" style={{color: 'rgb(214,177,77)'}}>FINDS</span>
-                <span className="text-sm font-medium text-gray-500">Playlist</span>
+                <span className="text-sm font-medium text-gray-400 max-w-160 truncate">{isPlaying && currentTrack ? currentTrack.title : 'Playlist'}</span>
               </div>
             </button>
           </div>
@@ -321,7 +339,7 @@ const GlobalMusicPlayer = memo(() => {
         
         {/* Compact UI */}
         {!hidePlayer && !isMinimized && isCompact && (
-          <div ref={windowRef} className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-full shadow-2xl overflow-hidden border border-gray-700/50 flex items-center gap-10 pl-16 pr-8 py-8 w-[340px]">
+          <div ref={windowRef} className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-full shadow-2xl overflow-hidden border border-gray-700/50 hidden md:flex items-center gap-10 pl-16 pr-8 py-8 w-[340px]">
             <div className="flex items-center gap-6 flex-1 min-w-0">
               <div className="relative shrink-0">
                 <Music size={16} style={{color: 'rgb(214,177,77)'}} />
@@ -337,13 +355,13 @@ const GlobalMusicPlayer = memo(() => {
               </div>
             </div>
             <div className="flex items-center gap-4 shrink-0">
-              <button onClick={handlePrevTrack} className="w-28 h-28 shrink-0 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors"><SkipBack size={12} className="text-gray-300" /></button>
-              <button onClick={togglePlay} className="w-32 h-32 shrink-0 rounded-full bg-primary/20 flex items-center justify-center hover:bg-primary/30 transition-colors">
+              <button title="Previous" aria-label="Previous" onClick={handlePrevTrack} className="w-28 h-28 shrink-0 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors"><SkipBack size={12} className="text-gray-300" /></button>
+              <button title={isPlaying ? "Pause" : "Play"} aria-label={isPlaying ? "Pause" : "Play"} onClick={togglePlay} className="w-32 h-32 shrink-0 rounded-full bg-primary/20 flex items-center justify-center hover:bg-primary/30 transition-colors">
                 {isPlaying ? <Pause size={12} className="text-primary" /> : <Play size={12} className="text-primary ml-2" />}
               </button>
-              <button onClick={handleNextTrack} className="w-28 h-28 shrink-0 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors"><SkipForward size={12} className="text-gray-300" /></button>
-              <button onClick={() => setIsCompact(false)} className="w-28 h-28 shrink-0 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors" title="확장"><Maximize2 size={12} className="text-gray-300" /></button>
-              <button onClick={toggleMinimize} className="w-28 h-28 shrink-0 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors" title="닫기"><X size={12} className="text-gray-300" /></button>
+              <button title="Next" aria-label="Next" onClick={handleNextTrack} className="w-28 h-28 shrink-0 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors"><SkipForward size={12} className="text-gray-300" /></button>
+              <button onClick={() => setIsCompact(false)} className="w-28 h-28 shrink-0 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors" title="Expand" aria-label="Expand"><Maximize2 size={12} className="text-gray-300" /></button>
+              <button onClick={toggleMinimize} className="w-28 h-28 shrink-0 rounded-full bg-gray-700/50 flex items-center justify-center hover:bg-gray-600/50 transition-colors" title="Minimize" aria-label="Minimize"><Minus size={12} className="text-gray-300" /></button>
             </div>
           </div>
         )}
@@ -352,7 +370,7 @@ const GlobalMusicPlayer = memo(() => {
         <div 
           ref={showFullPlayer ? windowRef : undefined}
           inert={!showFullPlayer}
-          className="bg-gradient-to-b from-gray-900 to-gray-950 rounded-2xl shadow-2xl overflow-hidden w-[340px] border border-gray-800/50"
+          className="hidden md:block bg-gradient-to-b from-gray-900 to-gray-950 rounded-2xl shadow-2xl overflow-hidden w-[340px] border border-gray-800/50"
           style={{
             opacity: showFullPlayer ? 1 : 0,
             pointerEvents: showFullPlayer ? 'auto' : 'none',
@@ -372,9 +390,9 @@ const GlobalMusicPlayer = memo(() => {
               </div>
             </div>
             <div className="flex items-center gap-6">
-              <button onClick={() => setShowQueue(!showQueue)} className={`w-28 h-28 rounded-full flex items-center justify-center transition-colors border ${showQueue ? 'bg-[#D6B14D]/20 border-[#D6B14D]/50 text-[#D6B14D]' : 'bg-gray-800/80 border-gray-700/50 text-gray-500 hover:bg-gray-700'}`} title="재생목록"><ListMusic className="w-12 h-12" /></button>
-              <button onClick={() => { setIsCompact(true); setShowQueue(false) }} className="w-28 h-28 rounded-full bg-gray-800/80 flex items-center justify-center hover:bg-gray-700 transition-colors border border-gray-700/50" title="컴팩트"><Minimize2 className="w-12 h-12 text-gray-500" /></button>
-              <button onClick={() => { toggleMinimize(); setShowQueue(false) }} className="w-28 h-28 rounded-full bg-gray-800/80 flex items-center justify-center hover:bg-gray-700 transition-colors border border-gray-700/50" title="접기"><X className="w-12 h-12 text-gray-500" /></button>
+              <button onClick={() => setShowQueue(!showQueue)} className={`w-28 h-28 rounded-full flex items-center justify-center transition-colors border ${showQueue ? 'bg-[#D6B14D]/20 border-[#D6B14D]/50 text-[#D6B14D]' : 'bg-gray-800/80 border-gray-700/50 text-gray-500 hover:bg-gray-700'}`} title="Queue" aria-label="Queue"><ListMusic className="w-12 h-12" /></button>
+              <button onClick={() => { setIsCompact(true); setShowQueue(false) }} className="w-28 h-28 rounded-full bg-gray-800/80 flex items-center justify-center hover:bg-gray-700 transition-colors border border-gray-700/50" title="Compact" aria-label="Compact"><Minimize2 className="w-12 h-12 text-gray-500" /></button>
+              <button onClick={() => { toggleMinimize(); setShowQueue(false) }} className="w-28 h-28 rounded-full bg-gray-800/80 flex items-center justify-center hover:bg-gray-700 transition-colors border border-gray-700/50" title="Minimize" aria-label="Minimize"><Minus className="w-12 h-12 text-gray-500" /></button>
             </div>
           </div>
 
@@ -458,11 +476,11 @@ const GlobalMusicPlayer = memo(() => {
 
           <div className="px-20 py-16 bg-gradient-to-t from-gray-950 to-gray-900 border-t border-gray-800/50">
             <div className="flex items-center justify-center gap-20 mb-12">
-              <button onClick={handlePrevTrack} className="w-44 h-44 rounded-full bg-gray-800/60 flex items-center justify-center hover:bg-gray-700 transition-all duration-200 border border-gray-700/30" title="Previous"><SkipBack className="w-20 h-20 text-gray-300" /></button>
-              <button onClick={togglePlay} className="w-56 h-56 rounded-full flex items-center justify-center hover:scale-105 transition-transform duration-200 shadow-lg" style={{background: 'linear-gradient(135deg, rgb(214,177,77) 0%, rgb(184,150,45) 100%)', boxShadow: '0 4px 20px rgba(214,177,77,0.35)'}} title={isPlaying ? "Pause" : "Play"}>
+              <button onClick={handlePrevTrack} className="w-44 h-44 rounded-full bg-gray-800/60 flex items-center justify-center hover:bg-gray-700 transition-all duration-200 border border-gray-700/30" title="Previous" aria-label="Previous"><SkipBack className="w-20 h-20 text-gray-300" /></button>
+              <button onClick={togglePlay} className="w-56 h-56 rounded-full flex items-center justify-center hover:scale-105 transition-transform duration-200 shadow-lg" style={{background: 'linear-gradient(135deg, rgb(214,177,77) 0%, rgb(184,150,45) 100%)', boxShadow: '0 4px 20px rgba(214,177,77,0.35)'}} title={isPlaying ? "Pause" : "Play"} aria-label={isPlaying ? "Pause" : "Play"}>
                 {isPlaying ? <Pause className="w-24 h-24 text-white" /> : <Play className="w-24 h-24 text-white ml-2" />}
               </button>
-              <button onClick={handleNextTrack} className="w-44 h-44 rounded-full bg-gray-800/60 flex items-center justify-center hover:bg-gray-700 transition-all duration-200 border border-gray-700/30" title="Next"><SkipForward className="w-20 h-20 text-gray-300" /></button>
+              <button onClick={handleNextTrack} className="w-44 h-44 rounded-full bg-gray-800/60 flex items-center justify-center hover:bg-gray-700 transition-all duration-200 border border-gray-700/30" title="Next" aria-label="Next"><SkipForward className="w-20 h-20 text-gray-300" /></button>
             </div>
             <div className="flex items-center justify-center">
               <span className="text-sm text-gray-500 font-medium tracking-wide">{currentIndex + 1} <span className="text-gray-600 mx-1">/</span> {playlist.length}</span>
@@ -470,14 +488,14 @@ const GlobalMusicPlayer = memo(() => {
           </div>
         </div>
       </div>
-      <Top100Overlay open={top100} getOrigin={getWindowRect} onClose={closeTop100} />
+      <Top100Overlay open={top100} full={top100Full} onToggleSize={toggleTop100Size} onClose={closeTop100} />
     </>
   )
 })
 
 export const App = () => {
   const location = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
+  usePageNavigation();
 
   return (
     <>

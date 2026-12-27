@@ -650,9 +650,9 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
               </button>
               {expandedSections.researchInterests && (
               <div className="p-20 md:p-24 border-t border-gray-100 soft-in">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-16">
                 {researchInterests.map((area, index) => (
-                  <div key={index} className="bg-gradient-to-br from-white to-gray-50/50 border border-gray-100 rounded-xl p-20 md:p-24 hover:shadow-lg hover:border-gray-300 transition-all group md:grid md:grid-rows-subgrid md:row-span-2 md:gap-y-0">
+                  <div key={index} className="bg-gradient-to-br from-white to-gray-50/50 border border-gray-100 rounded-xl p-20 md:p-24 hover:shadow-lg hover:border-gray-300 transition-all group md:grid md:grid-rows-subgrid md:row-span-2 md:gap-y-0 lg:block xl:grid">
                     {/* 제목 칸 높이는 세 카드 중 가장 긴 제목에 맞춰져 구분선과 항목 첫 줄이 나란히 놓인다 */}
                     <div className="mb-16 pb-12 border-b border-gray-100 md:flex md:items-center">
                       <h4 className="text-sm md:text-base font-bold text-primary leading-snug">{area.category}</h4>
@@ -1046,7 +1046,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
       {/* Mobile Floating Tab Button */}
       <div className="lg:hidden fixed bottom-24 right-16 z-50">
         {mobileTabOpen && (
-          <div className="absolute bottom-56 right-0 flex flex-col gap-8 mb-8 animate-in fade-in slide-in-from-bottom-2 duration-200">
+          <div data-tab-menu className="absolute bottom-56 right-0 flex flex-col gap-8 mb-8 animate-in fade-in slide-in-from-bottom-2 duration-200">
             <Link
               to="/members/director/portfolio/profile"
               className="flex items-center gap-8 px-14 py-10 rounded-full text-xs font-bold shadow-lg border border-primary/20 whitespace-nowrap bg-primary text-white"

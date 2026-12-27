@@ -447,3 +447,21 @@ button > :is(h2, h3, h4) { text-align: left; }
 @media (prefers-reduced-motion: reduce) {
   .soft-in { animation: none; }
 }
+
+/* 손으로 쓰는 화면에서는 입력칸을 16px로 둔다. 더 작으면 iPhone이 칸을 누를 때 화면을 멋대로 확대한다. */
+@media (pointer: coarse) {
+  input:not([type='range']):not([type='checkbox']):not([type='radio']), textarea, select { font-size: 16px !important; }
+}
+
+/* Top 100을 전체 화면으로 키울 때 잠깐 덮는 연구실 로고 */
+.top100-splash { animation: top100-splash 1.25s ease both; pointer-events: none; }
+@keyframes top100-splash {
+  0% { opacity: 0; }
+  12%, 62% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .top100-splash { display: none; } }
+
+/* Director 하위 메뉴(모바일·태블릿)를 펼치면 떠 있는 버튼이 겹치지 않게 숨긴다 */
+body:has([data-tab-menu]) [data-floating],
+body:has([data-tab-menu]) [data-floating] * { visibility: hidden; }

@@ -1,3 +1,4 @@
+import { setPageTitle } from '@/hooks/usePageNavigation'
 import {memo, useState, useEffect, useRef} from 'react'
 import {Link} from 'react-router-dom'
 import {
@@ -105,6 +106,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
     safeJsonFetch(`${baseUrl}data/members/${memberId}.json`)
       .then((data: MemberData) => {
         setMember(data)
+        setPageTitle(data.name.en || data.name.ko)
         setLoading(false)
 
         // Load alumni.json to get projects (match by Korean name)

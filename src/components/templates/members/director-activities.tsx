@@ -1915,7 +1915,7 @@ export const MembersDirectorActivitiesTemplate = () => {
       {/* Mobile Floating Tab Button */}
       <div className="lg:hidden fixed bottom-24 right-16 z-50">
         {mobileTabOpen && (
-          <div className="absolute bottom-56 right-0 flex flex-col gap-8 mb-8">
+          <div data-tab-menu className="absolute bottom-56 right-0 flex flex-col gap-8 mb-8">
             <Link
               to="/members/director"
               className="flex items-center gap-8 px-14 py-10 rounded-full text-xs font-bold shadow-lg border border-gray-200 whitespace-nowrap bg-white text-gray-600 hover:bg-gray-50"

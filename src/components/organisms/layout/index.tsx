@@ -138,6 +138,7 @@ const ContactModalContent = () => {
 const LayoutOrganisms = ({ children }: props) => {
   const location = useLocation()
   const [openMenu, setOpenMenu] = useState<string | null>(null)
+  const pointerRef = useRef('')  // 마지막으로 누른 도구. Safari의 click에는 pointerType이 없어 따로 기억한다
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileSubMenu, setMobileSubMenu] = useState<string | null>(null)
   const { showModal } = useStoreModal()
@@ -176,8 +177,37 @@ const LayoutOrganisms = ({ children }: props) => {
   // 페이지 이동 시 모바일 메뉴 닫기
   useEffect(() => {
     setMobileMenuOpen(false)
-    setMobileSubMenu(null)
+    setOpenMenu(null)
   }, [location.pathname])
+
+  // 메뉴를 연 채 화면을 돌리거나 창을 넓혀 PC 메뉴로 바뀌면 닫는다(닫지 않으면 스크롤이 잠긴 채 남는다). Esc로도 닫는다.
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const onChange = () => { setMobileMenuOpen(false); setOpenMenu(null) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onChange() }
+    desktop.addEventListener('change', onChange)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      desktop.removeEventListener('change', onChange)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [])
+
+  // 터치로 연 PC 메뉴는 바깥을 누르면 닫는다
+  useEffect(() => {
+    if (!openMenu) return
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' && !(e.target as Element).closest('[data-nav-item]')) setOpenMenu(null)
+    }
+    document.addEventListener('pointerdown', onDown)
+    return () => document.removeEventListener('pointerdown', onDown)
+  }, [openMenu])
+
+  // 모바일 메뉴는 지금 있는 곳의 하위 메뉴를 펼친 채로 연다
+  const toggleMobileMenu = () => {
+    if (!mobileMenuOpen) setMobileSubMenu(navItems.find((item) => item.children && isActive(item))?.name ?? null)
+    setMobileMenuOpen(!mobileMenuOpen)
+  }
 
   const handleContactClick = () => {
     showModal({
@@ -270,7 +300,7 @@ const LayoutOrganisms = ({ children }: props) => {
           {/* Mobile Menu Button */}
           <button
             className="lg:hidden p-8 text-gray-700"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={toggleMobileMenu}
             aria-label={mobileMenuOpen ? '메뉴 닫기' : '메뉴 열기'}
             aria-expanded={mobileMenuOpen}
           >
@@ -279,16 +309,29 @@ const LayoutOrganisms = ({ children }: props) => {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:block" role="navigation" aria-label="메인 네비게이션">
-            <ul className="flex items-center gap-16 lg:gap-16 xl:gap-48">
+            <ul className="flex items-center gap-16 lg:gap-16 xl:gap-36 min-[1440px]:gap-48">
               {navItems.map((item) => (
                 <li
                   key={item.name}
+                  data-nav-item
                   className="relative group"
-                  onMouseEnter={() => item.children && handleMouseEnter(item.name)}
-                  onMouseLeave={handleMouseLeave}
+                  onPointerDown={(e) => { pointerRef.current = e.pointerType }}
+                  onPointerEnter={(e) => item.children && e.pointerType === 'mouse' && handleMouseEnter(item.name)}
+                  onPointerLeave={(e) => e.pointerType === 'mouse' && handleMouseLeave()}
+                  onFocus={(e) => item.children && e.target.matches(':focus-visible') && handleMouseEnter(item.name)}
+                  onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && handleMouseLeave()}
                 >
                   <Link
                     to={item.path}
+                    aria-haspopup={item.children ? true : undefined}
+                    aria-expanded={item.children ? openMenu === item.name : undefined}
+                    onClick={(e) => {
+                      // 태블릿처럼 손으로 누르는 화면: 첫 번째는 하위 메뉴를 열고, 한 번 더 누르면 이동한다
+                      if (item.children && pointerRef.current === 'touch' && openMenu !== item.name) {
+                        e.preventDefault()
+                        setOpenMenu(item.name)
+                      }
+                    }}
                     className={clsx(
                       'nav-glow relative flex items-center gap-4 text-md whitespace-nowrap transition-all duration-300 pt-8 pb-4',
                       isActive(item)
@@ -324,8 +367,8 @@ const LayoutOrganisms = ({ children }: props) => {
                             className={clsx(
                               'block px-20 py-12 text-base transition-all duration-200 hover:bg-gray-50 hover:pl-24 whitespace-nowrap',
                               location.pathname === child.path
-                                ? 'text-primary font-medium bg-primary/5'
-                                : 'text-gray-700'
+                                ? 'text-primary font-semibold bg-primary/5'
+                                : 'text-gray-800 font-medium hover:text-gray-950'
                             )}
                           >
                             {child.name}
@@ -361,6 +404,7 @@ const LayoutOrganisms = ({ children }: props) => {
                     <div>
                       <button
                         onClick={() => toggleMobileSubMenu(item.name)}
+                        aria-expanded={mobileSubMenu === item.name}
                         className={clsx(
                           'w-full flex items-center justify-between py-12 text-base transition-colors',
                           isActive(item)
@@ -387,10 +431,10 @@ const LayoutOrganisms = ({ children }: props) => {
                               to={child.path}
                               onClick={() => setMobileMenuOpen(false)}
                               className={clsx(
-                                'py-8 px-8 -ml-8 text-sm rounded-lg transition-all duration-200',
+                                'py-10 px-12 -ml-8 text-base rounded-lg transition-all duration-200',
                                 location.pathname === child.path
                                   ? 'text-primary font-semibold bg-primary/5'
-                                  : 'text-gray-500 font-medium active:bg-gray-100'
+                                  : 'text-gray-800 font-medium active:bg-gray-100'
                               )}
                             >
                               {child.name}

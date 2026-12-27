@@ -722,9 +722,9 @@ export const MembersDirectorTemplate = () => {
               </button>
               {expandedSections.researchInterests && (
               <div className="p-20 md:p-24 border-t border-gray-100 soft-in">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-16">
                 {researchInterests.map((area, index) => (
-                  <div key={index} className="bg-gradient-to-br from-white to-gray-50/50 border border-gray-100 rounded-xl p-20 md:p-24 hover:shadow-lg hover:border-gray-300 transition-all group md:grid md:grid-rows-subgrid md:row-span-2 md:gap-y-0">
+                  <div key={index} className="bg-gradient-to-br from-white to-gray-50/50 border border-gray-100 rounded-xl p-20 md:p-24 hover:shadow-lg hover:border-gray-300 transition-all group md:grid md:grid-rows-subgrid md:row-span-2 md:gap-y-0 lg:block xl:grid">
                     {/* 제목 칸 높이는 세 카드 중 가장 긴 제목에 맞춰져 구분선과 항목 첫 줄이 나란히 놓인다 */}
                     <div className="mb-16 pb-12 border-b border-gray-100 md:flex md:items-center">
                       <h4 className="text-sm md:text-base font-bold text-primary leading-snug">{area.category}</h4>
