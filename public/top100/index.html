@@ -297,7 +297,7 @@ let base=100, gain=1, fadeId=0, volT=0, hold=0, leaving=false, moving=false, fre
 try{const v=localStorage.getItem('vol');if(v!==null&&!touch)base=Math.min(100,Math.max(0,+v||0))}catch{}
 let held=false;                      // 눈금자를 끄는 중
 let last={};try{last=JSON.parse(localStorage.getItem('top100'))||{}}catch{}
-const keep=()=>{try{localStorage.setItem('top100',JSON.stringify({id:songs[i].id,rank:songs[i].rank,mode}))}catch{}};   // 듣던 곡과 재생 방식을 기억한다
+const keep=()=>{try{localStorage.setItem('top100',JSON.stringify({id:songs[i].main,rank:songs[i].rank,mode}))}catch{}};   // 듣던 곡과 재생 방식을 기억한다
 const OUT=1300, IN=700;              // 곡이 바뀔 때 사라지고 나타나는 시간(ms)
 
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -308,7 +308,7 @@ const text=(el,s)=>{el.textContent=s;isJa(s)?el.lang='ja':el.removeAttribute('la
 const win=()=>{const s=songs[i];let a=s.start??45,b=s.end??a+20;if(dur&&b>dur-1){a=Math.max(0,a-(b-dur+1));b=dur-1}return[a,b]};
 
 fetch('playlist.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
-  raw=d;songs=d.items.map((x,k)=>({...x,rank:k+1,id:vid(x.url)})).reverse();
+  raw=d;songs=d.items.map((x,k)=>({...x,rank:k+1,id:vid(x.url),main:vid(x.url),alt:Q.has('edit')?[]:[...x.alt||[]]})).reverse();
   document.title=d.title;
   // 제목 끝의 숫자는 순위 숫자와 같은 금색으로 크게 쓴다
   const m=/^(.*\S)\s+(\d+)$/.exec(d.title);$('h1').textContent=m?m[1]:d.title;
@@ -352,6 +352,8 @@ window.onYouTubeIframeAPIReady=()=>{
         const s=songs[i];
         // 유튜브가 잠깐 거절했다가 다시 열어 주는 일이 잦아 한 번은 다시 시도한다
         if(!s.again){s.again=true;fresh=playing=false;const no=loadNo;setTimeout(()=>{if(no===loadNo)load()},900);return}
+        // 그래도 막혀 있으면 예비 영상(alt)으로 바꿔 튼다
+        const o=s.alt.shift();if(o){Object.assign(s,{id:vid(o.url),start:o.start,end:o.end,again:false});fresh=playing=false;bar(mode==='hl'?win()[0]:0);return load()}
         s.bad=true;$('list').children[i].classList.add('bad');errs++;playing=fresh=moving=false;fade(1,200);paint();
         const link=`<a href="https://youtu.be/${s.id}" target="_blank" rel="noopener">유튜브에서 보기</a>`;
         if(errs>=3)return say(`여기서는 영상이 열리지 않아요. ${link}`,true);
@@ -398,7 +400,7 @@ let over=false;
 function finish(){
   over=true;leaving=moving=fresh=false;clearInterval(fadeId);gain=0;$('stage').style.transition='none';$('stage').style.opacity=0;setVol();P.pauseVideo();say('');
   const e=$('end');e.hidden=false;e.offsetWidth;e.classList.add('on');
-  try{localStorage.setItem('top100',JSON.stringify({id:songs[0].id,rank:songs[0].rank,mode}))}catch{}      // 닫았다가 다시 열면 100위부터
+  try{localStorage.setItem('top100',JSON.stringify({id:songs[0].main,rank:songs[0].rank,mode}))}catch{}      // 닫았다가 다시 열면 100위부터
 }
 function resume(){over=false;$('end').classList.remove('on')}
 function replay(){if(over)go(Math.max(0,songs.findIndex(s=>!s.bad)),true)}

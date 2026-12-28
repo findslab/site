@@ -270,6 +270,25 @@ for kind in ("jcr", "citescore"):
                     if c[3] > m_["pct"]:
                         E(f"[metrics] {v} {y}: 대표 분야보다 백분위 높은 분야 {c[0]}")
 
+# ---------------- 부제 줄표(—) 표기 ----------------
+# 과제명은 "제목\n— 부제"로 줄을 바꾸고, 논문 제목은 "제목 — 부제"로 한 줄에 쓴다
+def dash(where, t, brk):
+    bad = re.search(r"\s[-–]{1,3}\s", t or "") or (re.search(r"[^\n]—|—(?! )", t or "") if brk else re.search(r"\n|(?<! )—|—(?! )", t or ""))
+    if bad:
+        E(f"[dash] {where}: 부제 표기는 {'줄바꿈 뒤 — ' if brk else '한 줄에서 — '}로 — {t!r}")
+
+for x in load("projects.json"):
+    dash("projects", x["titleKo"], True); dash("projects", x["titleEn"], True)
+    if ("\n" in x["titleKo"]) != ("\n" in x["titleEn"]):
+        E(f"[dash] projects: 국문·영문 중 한쪽만 부제 줄바꿈 — {x['titleKo']!r}")
+for f_ in sorted((D / "members").glob("*.json")):
+    r_ = (json.loads(f_.read_text(encoding="utf-8")).get("research") or {})
+    for q_ in [r_.get("project")] + (r_.get("projects") or []):
+        for v_ in (q_ or {}).values():
+            dash(f_.name, v_ if isinstance(v_, str) else "", True)
+for p_ in pubs:
+    dash("pubs", p_["title"], False); dash("pubs", p_.get("title_ko"), False)
+
 # ---------------- README ----------------
 rd = (ROOT / "README.md").read_text(encoding="utf-8")
 tc = Counter(p["type"] for p in pubs)

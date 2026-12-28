@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 유튜브 플레이어는 어느 주소에서 열렸는지 알아야 재생됩니다. 지우면 오류 153이 납니다. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0908">
+<title>Top 100 재생 점검</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--gold:rgb(214,177,77);--ink:#f6f2e9;--sub:#b3ab9b;--line:rgba(214,177,77,.18)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:#0a0908;color:var(--ink);font:400 15px/1.5 "Pretendard Variable",Pretendard,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;max-width:640px;margin:auto;padding:24px 16px 48px;word-break:keep-all}
+h1{font-size:20px;letter-spacing:-.01em}p{color:var(--sub);margin-top:6px}
+button{font:inherit;font-weight:650;color:#0a0908;background:var(--gold);border:0;border-radius:10px;min-height:46px;padding:0 20px;margin-top:16px;cursor:pointer}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:16px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold)}
+#now{font-variant-numeric:tabular-nums}
+#ps{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}#ps>*{width:100%;aspect-ratio:16/9;min-height:0;border:0;border-radius:8px;background:#000}
+ol{list-style:none;padding:0;margin-top:16px}li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+li b{color:var(--gold);min-width:32px;font-variant-numeric:tabular-nums}li span{flex:1;min-width:0}li small{display:block;color:var(--sub);font-size:13px}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<h1>Top 100 재생 점검</h1>
+<p>목록의 영상을 소리 없이 하나씩 열어, 이 기기에서 재생이 막힌 곡을 찾습니다. 몇 분 걸립니다.</p>
+<button id="go">점검 시작</button>
+<div class="bar"><i id="bar"></i></div>
+<p id="now" role="status"></p>
+<div id="ps" hidden><div id="p0"></div><div id="p1"></div></div>
+<ol id="out"></ol>
+<button id="copy" hidden>결과 복사</button>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),vid=u=>(u.match(/(?:youtu\.be\/|[?&]v=|embed\/)([\w-]{11})/)||[])[1];
+const WHY={2:'주소 오류',5:'재생 오류',100:'삭제되었거나 비공개',101:'사이트 안 재생이 막힘',150:'사이트 안 재생이 막힘',153:'주소 확인 오류'};
+let Q=[],all=0,done=0,bad=[];
+// 막힌 영상은 바로 오류가 온다. 오류 없이 재생되거나(광고 포함) 6초가 지나면 열리는 것으로 본다
+const test=(P,id)=>new Promise(ok=>{let t=0;const end=r=>{clearTimeout(t);P.on=null;ok(r)};
+  P.on=(k,v)=>{if(k==='err')end(v);else if(v===1){clearTimeout(t);t=setTimeout(end,700,0)}};t=setTimeout(end,6000,0);P.mute();P.loadVideoById(id)});
+const rest=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(P){for(let x;x=Q.shift();){
+    let e=await test(P,x.id);if(e){await rest(900);e=await test(P,x.id)}                 // 잠깐 거절했다가 열어 주는 일이 있어 한 번 더 본다
+    if(e){bad.push({...x,e});bad.sort((a,b)=>a.rank-b.rank||a.alt-b.alt);list()}
+    done++;$('bar').style.width=done/all*100+'%';$('now').textContent=`${done} / ${all}, 막힌 영상 ${bad.length}개`}
+  P.stopVideo()}
+const name=x=>`${x.artist} – ${x.title}${x.alt?` (예비 ${x.alt})`:''}`;
+function list(){$('out').replaceChildren(...bad.map(x=>{const li=document.createElement('li');li.innerHTML='<b></b><span><em style="font-style:normal"></em><small></small></span><a target="_blank" rel="noopener">열기</a>';
+  li.querySelector('b').textContent=x.rank;li.querySelector('em').textContent=name(x);li.querySelector('small').textContent=`${WHY[x.e]||'오류'} (${x.e})`;li.querySelector('a').href='https://youtu.be/'+x.id;return li}))}
+const report=()=>`Top 100 재생 점검: ${all}개 중 ${bad.length}개 막힘\n`+bad.map(x=>`${x.rank}위 ${name(x)} / ${x.id} / ${x.e}`).join('\n');
+const player=id=>new Promise(ok=>{const P=new YT.Player(id,{width:'100%',height:'100%',playerVars:{playsinline:1,mute:1,origin:location.origin},events:{onReady:()=>ok(P),onStateChange:e=>P.on&&P.on('st',e.data),onError:e=>P.on&&P.on('err',e.data)}})});
+$('go').onclick=async()=>{
+  $('go').hidden=true;$('ps').hidden=false;$('now').textContent='준비하고 있습니다.';
+  try{
+    const d=await (await fetch('playlist.json',{cache:'no-cache'})).json();
+    Q=d.items.flatMap((x,k)=>[x,...x.alt||[]].map((v,n)=>({rank:k+1,artist:x.artist,title:x.title,id:vid(v.url),alt:n})));all=Q.length;
+    await new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=no;document.head.append(s)});
+    await Promise.all((await Promise.all(['p0','p1'].map(player))).map(run));
+    $('now').textContent=bad.length?`점검이 끝났습니다. ${all}개 중 ${bad.length}개가 막혀 있습니다.`:`점검이 끝났습니다. ${all}개 모두 열립니다.`;$('ps').hidden=true;$('copy').hidden=!bad.length;
+  }catch{$('now').textContent='불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.'}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('copy').textContent='복사했습니다'}catch{prompt('아래 내용을 복사해 주세요.',report())}};
+</script>
+</body>
+</html>

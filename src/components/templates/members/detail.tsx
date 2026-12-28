@@ -8,6 +8,7 @@ import {SHOW_CURRENT_PHOTOS, SHOW_ALUMNI_PHOTOS, SHOW_STUDENT_EMAIL} from '@/dat
 
 // Image Imports
 import { BannerImage } from '@/components/common/BannerImage'
+import { tieLastWord } from '@/utils/typography'
 
 // Email Popup Component
 const EmailPopup = ({ email, onClose, degree }: { email: string; onClose: () => void; degree?: string }) => {
@@ -427,18 +428,18 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                   {/* 단일 project 객체 */}
                   {member.research.project && (
                     <div className="p-20 md:p-24 bg-gray-50 border border-gray-100 rounded-xl">
-                      <p className="text-base font-semibold text-gray-800 mb-4">{member.research.project.en}</p>
+                      <p className="text-base font-semibold text-gray-800 mb-4 whitespace-pre-line">{tieLastWord(member.research.project.en)}</p>
                       {member.research.project.ko && (
-                        <p className="text-sm text-gray-500">{member.research.project.ko}</p>
+                        <p className="text-sm text-gray-500 whitespace-pre-line">{tieLastWord(member.research.project.ko)}</p>
                       )}
                     </div>
                   )}
                   {/* projects 배열 */}
                   {member.research.projects?.map((proj, idx) => (
                     <div key={idx} className="p-20 md:p-24 bg-gray-50 border border-gray-100 rounded-xl">
-                      <p className="text-base font-semibold text-gray-800 mb-4">{proj.en}</p>
+                      <p className="text-base font-semibold text-gray-800 mb-4 whitespace-pre-line">{tieLastWord(proj.en)}</p>
                       {proj.ko && (
-                        <p className="text-sm text-gray-500">{proj.ko}</p>
+                        <p className="text-sm text-gray-500 whitespace-pre-line">{tieLastWord(proj.ko)}</p>
                       )}
                     </div>
                   ))}
@@ -449,11 +450,11 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
                       <div key={idx} className="p-20 md:p-24 bg-gray-50 border border-gray-100 rounded-xl">
                         {isObject ? (
                           <>
-                            <p className="text-base font-semibold text-gray-800 mb-4">{proj.en}</p>
-                            <p className="text-sm text-gray-500">{proj.ko}</p>
+                            <p className="text-base font-semibold text-gray-800 mb-4 whitespace-pre-line">{tieLastWord(proj.en)}</p>
+                            <p className="text-sm text-gray-500 whitespace-pre-line">{tieLastWord(proj.ko)}</p>
                           </>
                         ) : (
-                          <p className="text-base font-semibold text-gray-800">{proj}</p>
+                          <p className="text-base font-semibold text-gray-800 whitespace-pre-line">{tieLastWord(proj)}</p>
                         )}
                       </div>
                     )
