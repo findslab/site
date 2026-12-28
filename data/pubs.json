@@ -1306,7 +1306,7 @@
             "harvard": "최인수 (2026) 경험을 설계하다 — 공학 포트폴리오의 이론과 제작, 퍼플.",
             "vancouver": "Choi I. 경험을 설계하다 — 공학 포트폴리오의 이론과 제작. PubPle; 2026.",
             "korean": "최인수. (2026). 경험을 설계하다 — 공학 포트폴리오의 이론과 제작. 퍼플.",
-            "bibtex": "@book{choi2026designing,\n  title = {{경험을 설계하다 --- 공학 포트폴리오의 이론과 제작}},\n  author = {Choi, I.},\n  publisher = {PubPle},\n  year = {2026}\n}"
+            "bibtex": "@book{choi2026designing,\n  title = {{경험을 설계하다 — 공학 포트폴리오의 이론과 제작}},\n  author = {Choi, I.},\n  publisher = {PubPle},\n  year = {2026}\n}"
         }
     },
     {
@@ -1333,7 +1333,7 @@
             "harvard": "최인수 (2027) 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지, 퍼플.",
             "vancouver": "Choi I. 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지. PubPle; 2027.",
             "korean": "최인수. (2027). 경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지. 퍼플.",
-            "bibtex": "@book{choi2027proving,\n  title = {{경험을 증명하다 --- 공학 포트폴리오의 경진대회에서 활용까지}},\n  author = {Choi, I.},\n  publisher = {PubPle},\n  year = {2027}\n}"
+            "bibtex": "@book{choi2027proving,\n  title = {{경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지}},\n  author = {Choi, I.},\n  publisher = {PubPle},\n  year = {2027}\n}"
         }
     },
     {
@@ -2356,8 +2356,8 @@
         "code_label": "C",
         "published_date": "2024-11-22",
         "year": 2024,
-        "title": "An Empirical Verification of Normality in Financial Time Series Data – Focusing on Moving-Window-Based Normality Tests",
-        "title_ko": "금융 시계열의 정규성에 대한 경험적 검증 – 이동창 기반 정규성 검정을 중심으로",
+        "title": "An Empirical Verification of Normality in Financial Time Series Data — Focusing on Moving-Window-Based Normality Tests",
+        "title_ko": "금융 시계열의 정규성에 대한 경험적 검증 — 이동창 기반 정규성 검정을 중심으로",
         "authors": [
             1,
             2
@@ -2372,13 +2372,13 @@
         "language": "Korean",
         "awards": 0,
         "citations": {
-            "apa": "Choi, I., & Kim, W. C. (2024, November 22). An empirical verification of normality in financial time series data – focusing on moving-window-based normality tests [Poster presentation]. 2024 Winter Conference of the Korean Statistical Society.",
-            "mla": "Choi, Insu, and Woo Chang Kim. \"An Empirical Verification of Normality in Financial Time Series Data – Focusing on Moving-Window-Based Normality Tests.\" 2024 Winter Conference of the Korean Statistical Society, 22 Nov. 2024.",
-            "chicago": "Choi, Insu, and Woo Chang Kim. \"An Empirical Verification of Normality in Financial Time Series Data – Focusing on Moving-Window-Based Normality Tests.\" Poster presented at the 2024 Winter Conference of the Korean Statistical Society, November 22, 2024.",
-            "harvard": "Choi, I. & Kim, W.C. (2024) 'An empirical verification of normality in financial time series data – focusing on moving-window-based normality tests', poster presented at the 2024 Winter Conference of the Korean Statistical Society, 22 November.",
-            "vancouver": "Choi I, Kim WC. An empirical verification of normality in financial time series data – focusing on moving-window-based normality tests. Poster presented at: 2024 Winter Conference of the Korean Statistical Society; 2024 Nov 22.",
-            "korean": "최인수, 김우창. (2024). 금융 시계열의 정규성에 대한 경험적 검증 – 이동창 기반 정규성 검정을 중심으로. 2024 한국통계학회 동계학술논문발표회 발표논문.",
-            "bibtex": "@inproceedings{choi2024empirical,\n  title = {{An Empirical Verification of Normality in Financial Time Series Data – Focusing on Moving-Window-Based Normality Tests}},\n  author = {Choi, I. and Kim, W. C.},\n  booktitle = {2024 Winter Conference of the Korean Statistical Society (KSS)},\n  year = {2024},\n}"
+            "apa": "Choi, I., & Kim, W. C. (2024, November 22). An empirical verification of normality in financial time series data — focusing on moving-window-based normality tests [Poster presentation]. 2024 Winter Conference of the Korean Statistical Society.",
+            "mla": "Choi, Insu, and Woo Chang Kim. \"An Empirical Verification of Normality in Financial Time Series Data — Focusing on Moving-Window-Based Normality Tests.\" 2024 Winter Conference of the Korean Statistical Society, 22 Nov. 2024.",
+            "chicago": "Choi, Insu, and Woo Chang Kim. \"An Empirical Verification of Normality in Financial Time Series Data — Focusing on Moving-Window-Based Normality Tests.\" Poster presented at the 2024 Winter Conference of the Korean Statistical Society, November 22, 2024.",
+            "harvard": "Choi, I. & Kim, W.C. (2024) 'An empirical verification of normality in financial time series data — focusing on moving-window-based normality tests', poster presented at the 2024 Winter Conference of the Korean Statistical Society, 22 November.",
+            "vancouver": "Choi I, Kim WC. An empirical verification of normality in financial time series data — focusing on moving-window-based normality tests. Poster presented at: 2024 Winter Conference of the Korean Statistical Society; 2024 Nov 22.",
+            "korean": "최인수, 김우창. (2024). 금융 시계열의 정규성에 대한 경험적 검증 — 이동창 기반 정규성 검정을 중심으로. 2024 한국통계학회 동계학술논문발표회 발표논문.",
+            "bibtex": "@inproceedings{choi2024empirical,\n  title = {{An Empirical Verification of Normality in Financial Time Series Data — Focusing on Moving-Window-Based Normality Tests}},\n  author = {Choi, I. and Kim, W. C.},\n  booktitle = {2024 Winter Conference of the Korean Statistical Society (KSS)},\n  year = {2024},\n}"
         }
     },
     {
@@ -2809,8 +2809,8 @@
         "code_label": "C",
         "published_date": "2024-10-24",
         "year": 2024,
-        "title": "Investigating the Presence of Normality in Financial Time Series Through Empirical Analysis – Focusing on the Discrepancy Between Theoretical and Empirical Values of Statistical Dependence Measures Related to the Pearson Correlation Coefficient",
-        "title_ko": "금융 시계열의 정규성에 대한 경험적 검증 – Pearson 상관 계수와 유관한 통계적 의존성 지표의 이론치와 측정치 간의 괴리를 중심으로",
+        "title": "Investigating the Presence of Normality in Financial Time Series Through Empirical Analysis — Focusing on the Discrepancy Between Theoretical and Empirical Values of Statistical Dependence Measures Related to the Pearson Correlation Coefficient",
+        "title_ko": "금융 시계열의 정규성에 대한 경험적 검증 — Pearson 상관 계수와 유관한 통계적 의존성 지표의 이론치와 측정치 간의 괴리를 중심으로",
         "authors": [
             1,
             2
@@ -2825,13 +2825,13 @@
         "language": "Korean",
         "awards": 0,
         "citations": {
-            "apa": "Choi, I., & Kim, W. C. (2024, October 24). Investigating the presence of normality in financial time series through empirical analysis – focusing on the discrepancy between theoretical and empirical values of statistical dependence measures related to the Pearson correlation coefficient [Paper presentation]. 2024 Fall Conference of the Korean Institute of Industrial Engineers.",
-            "mla": "Choi, Insu, and Woo Chang Kim. \"Investigating the Presence of Normality in Financial Time Series Through Empirical Analysis – Focusing on the Discrepancy Between Theoretical and Empirical Values of Statistical Dependence Measures Related to the Pearson Correlation Coefficient.\" 2024 Fall Conference of the Korean Institute of Industrial Engineers, 24 Oct. 2024.",
-            "chicago": "Choi, Insu, and Woo Chang Kim. \"Investigating the Presence of Normality in Financial Time Series Through Empirical Analysis – Focusing on the Discrepancy Between Theoretical and Empirical Values of Statistical Dependence Measures Related to the Pearson Correlation Coefficient.\" Paper presented at the 2024 Fall Conference of the Korean Institute of Industrial Engineers, October 24, 2024.",
-            "harvard": "Choi, I. & Kim, W.C. (2024) 'Investigating the presence of normality in financial time series through empirical analysis – focusing on the discrepancy between theoretical and empirical values of statistical dependence measures related to the Pearson correlation coefficient', paper presented at the 2024 Fall Conference of the Korean Institute of Industrial Engineers, 24 October.",
-            "vancouver": "Choi I, Kim WC. Investigating the presence of normality in financial time series through empirical analysis – focusing on the discrepancy between theoretical and empirical values of statistical dependence measures related to the Pearson correlation coefficient. Paper presented at: 2024 Fall Conference of the Korean Institute of Industrial Engineers; 2024 Oct 24.",
-            "korean": "최인수, 김우창. (2024). 금융 시계열의 정규성에 대한 경험적 검증 – Pearson 상관 계수와 유관한 통계적 의존성 지표의 이론치와 측정치 간의 괴리를 중심으로. 2024 대한산업공학회 추계학술대회 발표논문.",
-            "bibtex": "@inproceedings{choi2024investigating,\n  title = {{Investigating the Presence of Normality in Financial Time Series Through Empirical Analysis – Focusing on the Discrepancy Between Theoretical and Empirical Values of Statistical Dependence Measures Related to the Pearson Correlation Coefficient}},\n  author = {Choi, I. and Kim, W. C.},\n  booktitle = {2024 Fall Conference of the Korean Institute of Industrial Engineers (KIIE)},\n  year = {2024},\n}"
+            "apa": "Choi, I., & Kim, W. C. (2024, October 24). Investigating the presence of normality in financial time series through empirical analysis — focusing on the discrepancy between theoretical and empirical values of statistical dependence measures related to the Pearson correlation coefficient [Paper presentation]. 2024 Fall Conference of the Korean Institute of Industrial Engineers.",
+            "mla": "Choi, Insu, and Woo Chang Kim. \"Investigating the Presence of Normality in Financial Time Series Through Empirical Analysis — Focusing on the Discrepancy Between Theoretical and Empirical Values of Statistical Dependence Measures Related to the Pearson Correlation Coefficient.\" 2024 Fall Conference of the Korean Institute of Industrial Engineers, 24 Oct. 2024.",
+            "chicago": "Choi, Insu, and Woo Chang Kim. \"Investigating the Presence of Normality in Financial Time Series Through Empirical Analysis — Focusing on the Discrepancy Between Theoretical and Empirical Values of Statistical Dependence Measures Related to the Pearson Correlation Coefficient.\" Paper presented at the 2024 Fall Conference of the Korean Institute of Industrial Engineers, October 24, 2024.",
+            "harvard": "Choi, I. & Kim, W.C. (2024) 'Investigating the presence of normality in financial time series through empirical analysis — focusing on the discrepancy between theoretical and empirical values of statistical dependence measures related to the Pearson correlation coefficient', paper presented at the 2024 Fall Conference of the Korean Institute of Industrial Engineers, 24 October.",
+            "vancouver": "Choi I, Kim WC. Investigating the presence of normality in financial time series through empirical analysis — focusing on the discrepancy between theoretical and empirical values of statistical dependence measures related to the Pearson correlation coefficient. Paper presented at: 2024 Fall Conference of the Korean Institute of Industrial Engineers; 2024 Oct 24.",
+            "korean": "최인수, 김우창. (2024). 금융 시계열의 정규성에 대한 경험적 검증 — Pearson 상관 계수와 유관한 통계적 의존성 지표의 이론치와 측정치 간의 괴리를 중심으로. 2024 대한산업공학회 추계학술대회 발표논문.",
+            "bibtex": "@inproceedings{choi2024investigating,\n  title = {{Investigating the Presence of Normality in Financial Time Series Through Empirical Analysis — Focusing on the Discrepancy Between Theoretical and Empirical Values of Statistical Dependence Measures Related to the Pearson Correlation Coefficient}},\n  author = {Choi, I. and Kim, W. C.},\n  booktitle = {2024 Fall Conference of the Korean Institute of Industrial Engineers (KIIE)},\n  year = {2024},\n}"
         }
     },
     {
@@ -3392,7 +3392,7 @@
         "published_date": "2024-05-02",
         "year": 2024,
         "title": "Study on Strategies for Responding to Volatile Markets: Focusing on Consistent Volatility Avoidance Strategies",
-        "title_ko": "변동성 장세 대응 방법에 관한 연구 – 일관된 변동성 회피 전략을 중심으로",
+        "title_ko": "변동성 장세 대응 방법에 관한 연구 — 일관된 변동성 회피 전략을 중심으로",
         "authors": [
             46,
             1,
@@ -3414,7 +3414,7 @@
             "chicago": "Kim, Sangmok, Insu Choi, and Woo Chang Kim. \"Study on Strategies for Responding to Volatile Markets: Focusing on Consistent Volatility Avoidance Strategies.\" Poster presented at the 2024 Spring Joint Conference of the Korean Institute of Industrial Engineers, the Korean Operations Research and Management Science Society, and the Korea Society for Simulation, May 2, 2024.",
             "harvard": "Kim, S., Choi, I. & Kim, W.C. (2024) 'Study on strategies for responding to volatile markets: Focusing on consistent volatility avoidance strategies', poster presented at the 2024 Spring Joint Conference of the Korean Institute of Industrial Engineers, the Korean Operations Research and Management Science Society, and the Korea Society for Simulation, 2 May.",
             "vancouver": "Kim S, Choi I, Kim WC. Study on strategies for responding to volatile markets: Focusing on consistent volatility avoidance strategies. Poster presented at: 2024 Spring Joint Conference of the Korean Institute of Industrial Engineers, the Korean Operations Research and Management Science Society, and the Korea Society for Simulation; 2024 May 2.",
-            "korean": "김상목, 최인수, 김우창. (2024). 변동성 장세 대응 방법에 관한 연구 – 일관된 변동성 회피 전략을 중심으로. 2024 대한산업공학회·한국경영과학회·한국시뮬레이션학회 춘계공동학술대회 발표논문.",
+            "korean": "김상목, 최인수, 김우창. (2024). 변동성 장세 대응 방법에 관한 연구 — 일관된 변동성 회피 전략을 중심으로. 2024 대한산업공학회·한국경영과학회·한국시뮬레이션학회 춘계공동학술대회 발표논문.",
             "bibtex": "@inproceedings{kim2024studystrategies,\n  title = {{Study on Strategies for Responding to Volatile Markets: Focusing on Consistent Volatility Avoidance Strategies}},\n  author = {Kim, S. and Choi, I. and Kim, W. C.},\n  booktitle = {2024 Spring Joint Conference of the Korean Institute of Industrial Engineers (KIIE), the Korean Operations Research and Management Science Society (KORMS), and the Korea Society for Simulation (KSS)},\n  year = {2024},\n}"
         }
     },
@@ -4334,7 +4334,7 @@
         "published_date": "2023-11-10",
         "year": 2023,
         "title": "Statistical Data Analysis-Based Discovery of Financial and Welfare Characteristics of Koreans: Insights From the Survey of Household Finance and Living Conditions",
-        "title_ko": "통계적 데이터 분석 기반의 한국인의 금융 및 복지 관련 특성의 발견 – 가계금융·복지조사를 바탕으로",
+        "title_ko": "통계적 데이터 분석 기반의 한국인의 금융 및 복지 관련 특성의 발견 — 가계금융·복지조사를 바탕으로",
         "authors": [
             1,
             24,
@@ -4362,7 +4362,7 @@
             "chicago": "Choi, Insu, Yujin Chung, Doyoon Kim, Joonyong Lee, Yongsoo Jung, and Woo Chang Kim. \"Statistical Data Analysis-Based Discovery of Financial and Welfare Characteristics of Koreans: Insights From the Survey of Household Finance and Living Conditions.\" Poster presented at the 2023 Fall Conference of the Society of Korea Industrial and Systems Engineering, November 10, 2023.",
             "harvard": "Choi, I., Chung, Y., Kim, D., Lee, J., Jung, Y. & Kim, W.C. (2023) 'Statistical data analysis-based discovery of financial and welfare characteristics of Koreans: Insights from the survey of household finance and living conditions', poster presented at the 2023 Fall Conference of the Society of Korea Industrial and Systems Engineering, 10 November.",
             "vancouver": "Choi I, Chung Y, Kim D, Lee J, Jung Y, Kim WC. Statistical data analysis-based discovery of financial and welfare characteristics of Koreans: Insights from the survey of household finance and living conditions. Poster presented at: 2023 Fall Conference of the Society of Korea Industrial and Systems Engineering; 2023 Nov 10.",
-            "korean": "최인수, 정유진, 김도윤, 이준용, 정용수, 김우창. (2023). 통계적 데이터 분석 기반의 한국인의 금융 및 복지 관련 특성의 발견 – 가계금융·복지조사를 바탕으로. 2023 한국산업경영시스템학회 추계학술대회 발표논문.",
+            "korean": "최인수, 정유진, 김도윤, 이준용, 정용수, 김우창. (2023). 통계적 데이터 분석 기반의 한국인의 금융 및 복지 관련 특성의 발견 — 가계금융·복지조사를 바탕으로. 2023 한국산업경영시스템학회 추계학술대회 발표논문.",
             "bibtex": "@inproceedings{choi2023statistical,\n  title = {{Statistical Data Analysis-Based Discovery of Financial and Welfare Characteristics of Koreans: Insights From the Survey of Household Finance and Living Conditions}},\n  author = {Choi, I. and Chung, Y. and Kim, D. and Lee, J. and Jung, Y. and Kim, W. C.},\n  booktitle = {2023 Fall Conference of the Society of Korea Industrial and Systems Engineering (KSIE)},\n  year = {2023},\n}"
         }
     },
@@ -4937,7 +4937,7 @@
         "published_date": "2023-08-18",
         "year": 2023,
         "title": "Elucidating Impacts of Pearson Correlation Coefficient-Based Statistical Dependency Measures in Downside Risk Prediction Problems: Focusing on Machine Learning Models and Explainable Artificial Intelligence (XAI) Techniques",
-        "title_ko": "Pearson 상관 계수 중심 통계적 의존성 지표의 주가 하방 리스크 예측 문제에서의 영향력 규명 – 기계 학습 모형과 설명 가능한 인공지능 기법을 중심으로",
+        "title_ko": "Pearson 상관 계수 중심 통계적 의존성 지표의 주가 하방 리스크 예측 문제에서의 영향력 규명 — 기계 학습 모형과 설명 가능한 인공지능 기법을 중심으로",
         "authors": [
             1,
             2
@@ -4957,7 +4957,7 @@
             "chicago": "Choi, Insu, and Woo Chang Kim. \"Elucidating Impacts of Pearson Correlation Coefficient-Based Statistical Dependency Measures in Downside Risk Prediction Problems: Focusing on Machine Learning Models and Explainable Artificial Intelligence (XAI) Techniques.\" Paper presented at the 2023 25th Integrated Conference of the Korean Academic Society of Business Administration, August 18, 2023.",
             "harvard": "Choi, I. & Kim, W.C. (2023) 'Elucidating impacts of Pearson correlation coefficient-based statistical dependency measures in downside risk prediction problems: Focusing on machine learning models and explainable artificial intelligence (XAI) techniques', paper presented at the 2023 25th Integrated Conference of the Korean Academic Society of Business Administration, 18 August.",
             "vancouver": "Choi I, Kim WC. Elucidating impacts of Pearson correlation coefficient-based statistical dependency measures in downside risk prediction problems: Focusing on machine learning models and explainable artificial intelligence (XAI) techniques. Paper presented at: 2023 25th Integrated Conference of the Korean Academic Society of Business Administration; 2023 Aug 18.",
-            "korean": "최인수, 김우창. (2023). Pearson 상관 계수 중심 통계적 의존성 지표의 주가 하방 리스크 예측 문제에서의 영향력 규명 – 기계 학습 모형과 설명 가능한 인공지능 기법을 중심으로. 2023 제25회 한국경영학회 융합학술대회 발표논문.",
+            "korean": "최인수, 김우창. (2023). Pearson 상관 계수 중심 통계적 의존성 지표의 주가 하방 리스크 예측 문제에서의 영향력 규명 — 기계 학습 모형과 설명 가능한 인공지능 기법을 중심으로. 2023 제25회 한국경영학회 융합학술대회 발표논문.",
             "bibtex": "@inproceedings{choi2023elucidating,\n  title = {{Elucidating Impacts of Pearson Correlation Coefficient-Based Statistical Dependency Measures in Downside Risk Prediction Problems: Focusing on Machine Learning Models and Explainable Artificial Intelligence (XAI) Techniques}},\n  author = {Choi, I. and Kim, W. C.},\n  booktitle = {2023 25th Integrated Conference of the Korean Academic Society of Business Administration (KASBA)},\n  year = {2023},\n}"
         }
     },
@@ -5283,7 +5283,7 @@
         "published_date": "2023-06-01",
         "year": 2023,
         "title": "Enhancing Transparency and Explainability in Financial and Related Services Through Network and Graph-Based Approaches: A Brief Literature Review",
-        "title_ko": "금융 및 관련 서비스 분야에서의 투명성과 설명성의 중요성과 네트워크 및 그래프 기반의 설명력 개선 – 논문 리뷰를 중심으로",
+        "title_ko": "금융 및 관련 서비스 분야에서의 투명성과 설명성의 중요성과 네트워크 및 그래프 기반의 설명력 개선 — 논문 리뷰를 중심으로",
         "authors": [
             1,
             17,
@@ -5313,7 +5313,7 @@
             "chicago": "Choi, Insu, Minyoung Park, Eunhye Yang, Heejin Yang, Dongwoo Lee, Soyeong Lim, and Woo Chang Kim. \"Enhancing Transparency and Explainability in Financial and Related Services Through Network and Graph-Based Approaches: A Brief Literature Review.\" Paper presented at the 2023 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society, June 1, 2023.",
             "harvard": "Choi, I., Park, M., Yang, E., Yang, H., Lee, D., Lim, S. & Kim, W.C. (2023) 'Enhancing transparency and explainability in financial and related services through network and graph-based approaches: A brief literature review', paper presented at the 2023 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society, 1 June.",
             "vancouver": "Choi I, Park M, Yang E, Yang H, Lee D, Lim S, Kim WC. Enhancing transparency and explainability in financial and related services through network and graph-based approaches: A brief literature review. Paper presented at: 2023 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society; 2023 Jun 1.",
-            "korean": "최인수, 박민영, 양은혜, 양희진, 이동우, 임소영, 김우창. (2023). 금융 및 관련 서비스 분야에서의 투명성과 설명성의 중요성과 네트워크 및 그래프 기반의 설명력 개선 – 논문 리뷰를 중심으로. 2023 대한산업공학회·한국경영과학회 춘계공동학술대회 발표논문.",
+            "korean": "최인수, 박민영, 양은혜, 양희진, 이동우, 임소영, 김우창. (2023). 금융 및 관련 서비스 분야에서의 투명성과 설명성의 중요성과 네트워크 및 그래프 기반의 설명력 개선 — 논문 리뷰를 중심으로. 2023 대한산업공학회·한국경영과학회 춘계공동학술대회 발표논문.",
             "bibtex": "@inproceedings{choi2023enhancing,\n  title = {{Enhancing Transparency and Explainability in Financial and Related Services Through Network and Graph-Based Approaches: A Brief Literature Review}},\n  author = {Choi, I. and Park, M. and Yang, E. and Yang, H. and Lee, D. and Lim, S. and Kim, W. C.},\n  booktitle = {2023 Spring Joint Conference of the Korean Institute of Industrial Engineers (KIIE) and the Korean Operations Research and Management Science Society (KORMS)},\n  year = {2023},\n}"
         }
     },
@@ -5431,7 +5431,7 @@
         "published_date": "2023-05-12",
         "year": 2023,
         "title": "A Brief Review on the Sector and Industry Group-Based Analysis in the Financial Market",
-        "title_ko": "금융 시장에서의 섹터 및 산업군 기반 분석에 관한 연구 – 논문 리뷰를 중심으로",
+        "title_ko": "금융 시장에서의 섹터 및 산업군 기반 분석에 관한 연구 — 논문 리뷰를 중심으로",
         "authors": [
             1,
             4,
@@ -5461,7 +5461,7 @@
             "chicago": "Choi, Insu, Woosung Koh, Seoyeon Kim, Doyoung Lee, Hyunsu Choi, Subin Han, and Woo Chang Kim. \"A Brief Review on the Sector and Industry Group-Based Analysis in the Financial Market.\" Poster presented at the 2023 Spring Conference of the Society of Korea Industrial and Systems Engineering, May 12, 2023.",
             "harvard": "Choi, I., Koh, W., Kim, S., Lee, D., Choi, H., Han, S. & Kim, W.C. (2023) 'A brief review on the sector and industry group-based analysis in the financial market', poster presented at the 2023 Spring Conference of the Society of Korea Industrial and Systems Engineering, 12 May.",
             "vancouver": "Choi I, Koh W, Kim S, Lee D, Choi H, Han S, Kim WC. A brief review on the sector and industry group-based analysis in the financial market. Poster presented at: 2023 Spring Conference of the Society of Korea Industrial and Systems Engineering; 2023 May 12.",
-            "korean": "최인수, 고우성, 김서연, 이도영, 최현수, 한수빈, 김우창. (2023). 금융 시장에서의 섹터 및 산업군 기반 분석에 관한 연구 – 논문 리뷰를 중심으로. 2023 한국산업경영시스템학회 춘계학술대회 발표논문.",
+            "korean": "최인수, 고우성, 김서연, 이도영, 최현수, 한수빈, 김우창. (2023). 금융 시장에서의 섹터 및 산업군 기반 분석에 관한 연구 — 논문 리뷰를 중심으로. 2023 한국산업경영시스템학회 춘계학술대회 발표논문.",
             "bibtex": "@inproceedings{choi2023brief,\n  title = {{A Brief Review on the Sector and Industry Group-Based Analysis in the Financial Market}},\n  author = {Choi, I. and Koh, W. and Kim, S. and Lee, D. and Choi, H. and Han, S. and Kim, W. C.},\n  booktitle = {2023 Spring Conference of the Society of Korea Industrial and Systems Engineering (KSIE)},\n  year = {2023},\n}"
         }
     },
@@ -5928,7 +5928,7 @@
         "published_date": "2022-11-04",
         "year": 2022,
         "title": "A Review on Financial Market Forecasting Using Machine Learning",
-        "title_ko": "기계 학습을 활용한 금융 시장 예측 – 논문 리뷰를 중심으로",
+        "title_ko": "기계 학습을 활용한 금융 시장 예측 — 논문 리뷰를 중심으로",
         "authors": [
             1,
             7,
@@ -5954,7 +5954,7 @@
             "chicago": "Choi, Insu, Yuntae Jang, Kyungmo Cho, Younghwan Cho, and Woo Chang Kim. \"A Review on Financial Market Forecasting Using Machine Learning.\" Poster presented at the 2022 Fall Conference of the Korean Institute of Industrial Engineers, November 4, 2022.",
             "harvard": "Choi, I., Jang, Y., Cho, K., Cho, Y. & Kim, W.C. (2022) 'A review on financial market forecasting using machine learning', poster presented at the 2022 Fall Conference of the Korean Institute of Industrial Engineers, 4 November.",
             "vancouver": "Choi I, Jang Y, Cho K, Cho Y, Kim WC. A review on financial market forecasting using machine learning. Poster presented at: 2022 Fall Conference of the Korean Institute of Industrial Engineers; 2022 Nov 4.",
-            "korean": "최인수, 장윤태, 조경모, 조영환, 김우창. (2022). 기계 학습을 활용한 금융 시장 예측 – 논문 리뷰를 중심으로. 2022 대한산업공학회 추계학술대회 발표논문.",
+            "korean": "최인수, 장윤태, 조경모, 조영환, 김우창. (2022). 기계 학습을 활용한 금융 시장 예측 — 논문 리뷰를 중심으로. 2022 대한산업공학회 추계학술대회 발표논문.",
             "bibtex": "@inproceedings{choi2022reviewfinancial,\n  title = {{A Review on Financial Market Forecasting Using Machine Learning}},\n  author = {Choi, I. and Jang, Y. and Cho, K. and Cho, Y. and Kim, W. C.},\n  booktitle = {2022 Fall Conference of the Korean Institute of Industrial Engineers (KIIE)},\n  year = {2022},\n}"
         }
     },
@@ -5965,7 +5965,7 @@
         "published_date": "2022-11-04",
         "year": 2022,
         "title": "A Review of the Utilization of Network Analysis in Financial Markets: Focusing on Network Topology Analysis Based on Linear and Nonlinear Measures",
-        "title_ko": "금융 시장에서의 네트워크 분석 활용에 대한 리뷰 – 선형 및 비선형 분석을 기반으로 한 네트워크 위상분석을 중심으로",
+        "title_ko": "금융 시장에서의 네트워크 분석 활용에 대한 리뷰 — 선형 및 비선형 분석을 기반으로 한 네트워크 위상분석을 중심으로",
         "authors": [
             1,
             19,
@@ -5989,7 +5989,7 @@
             "chicago": "Choi, Insu, Doyoung Lee, Jungmin Lee, and Woo Chang Kim. \"A Review of the Utilization of Network Analysis in Financial Markets: Focusing on Network Topology Analysis Based on Linear and Nonlinear Measures.\" Poster presented at the 2022 Fall Conference of the Korean Institute of Industrial Engineers, November 4, 2022.",
             "harvard": "Choi, I., Lee, D., Lee, J. & Kim, W.C. (2022) 'A review of the utilization of network analysis in financial markets: Focusing on network topology analysis based on linear and nonlinear measures', poster presented at the 2022 Fall Conference of the Korean Institute of Industrial Engineers, 4 November.",
             "vancouver": "Choi I, Lee D, Lee J, Kim WC. A review of the utilization of network analysis in financial markets: Focusing on network topology analysis based on linear and nonlinear measures. Poster presented at: 2022 Fall Conference of the Korean Institute of Industrial Engineers; 2022 Nov 4.",
-            "korean": "최인수, 이도영, 이정민, 김우창. (2022). 금융 시장에서의 네트워크 분석 활용에 대한 리뷰 – 선형 및 비선형 분석을 기반으로 한 네트워크 위상분석을 중심으로. 2022 대한산업공학회 추계학술대회 발표논문.",
+            "korean": "최인수, 이도영, 이정민, 김우창. (2022). 금융 시장에서의 네트워크 분석 활용에 대한 리뷰 — 선형 및 비선형 분석을 기반으로 한 네트워크 위상분석을 중심으로. 2022 대한산업공학회 추계학술대회 발표논문.",
             "bibtex": "@inproceedings{choi2022reviewutilization,\n  title = {{A Review of the Utilization of Network Analysis in Financial Markets: Focusing on Network Topology Analysis Based on Linear and Nonlinear Measures}},\n  author = {Choi, I. and Lee, D. and Lee, J. and Kim, W. C.},\n  booktitle = {2022 Fall Conference of the Korean Institute of Industrial Engineers (KIIE)},\n  year = {2022},\n}"
         }
     },
@@ -6411,7 +6411,7 @@
         "published_date": "2022-06-03",
         "year": 2022,
         "title": "Feasibility of Cryptocurrency ETF Adoption in the Korean Market: Perspectives From Systemic Risk and Mean-Variance Portfolio Theory",
-        "title_ko": "국내 시장에서의 암호화폐 ETF 도입 가능성 분석 – 시스템 리스크와 평균–분산 포트폴리오 이론의 관점에서",
+        "title_ko": "국내 시장에서의 암호화폐 ETF 도입 가능성 분석 — 시스템 리스크와 평균–분산 포트폴리오 이론의 관점에서",
         "authors": [
             1,
             110,
@@ -6439,7 +6439,7 @@
             "chicago": "Choi, Insu, Minseok Kim, Doyoung Lee, Woosang Lim, Taechan Ahn, and Woo Chang Kim. \"Feasibility of Cryptocurrency ETF Adoption in the Korean Market: Perspectives From Systemic Risk and Mean-Variance Portfolio Theory.\" Poster presented at the 2022 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society, June 3, 2022.",
             "harvard": "Choi, I., Kim, M., Lee, D., Lim, W., Ahn, T. & Kim, W.C. (2022) 'Feasibility of cryptocurrency ETF adoption in the Korean market: Perspectives from systemic risk and mean-variance portfolio theory', poster presented at the 2022 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society, 3 June.",
             "vancouver": "Choi I, Kim M, Lee D, Lim W, Ahn T, Kim WC. Feasibility of cryptocurrency ETF adoption in the Korean market: Perspectives from systemic risk and mean-variance portfolio theory. Poster presented at: 2022 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society; 2022 Jun 3.",
-            "korean": "최인수, 김민석, 이도영, 임우상, 안태찬, 김우창. (2022). 국내 시장에서의 암호화폐 ETF 도입 가능성 분석 – 시스템 리스크와 평균–분산 포트폴리오 이론의 관점에서. 2022 대한산업공학회·한국경영과학회 춘계공동학술대회 발표논문.",
+            "korean": "최인수, 김민석, 이도영, 임우상, 안태찬, 김우창. (2022). 국내 시장에서의 암호화폐 ETF 도입 가능성 분석 — 시스템 리스크와 평균–분산 포트폴리오 이론의 관점에서. 2022 대한산업공학회·한국경영과학회 춘계공동학술대회 발표논문.",
             "bibtex": "@inproceedings{choi2022feasibility,\n  title = {{Feasibility of Cryptocurrency ETF Adoption in the Korean Market: Perspectives From Systemic Risk and Mean-Variance Portfolio Theory}},\n  author = {Choi, I. and Kim, M. and Lee, D. and Lim, W. and Ahn, T. and Kim, W. C.},\n  booktitle = {2022 Spring Joint Conference of the Korean Institute of Industrial Engineers (KIIE) and the Korean Operations Research and Management Science Society (KORMS)},\n  year = {2022},\n}"
         }
     },
@@ -6652,7 +6652,7 @@
         "published_date": "2022-05-13",
         "year": 2022,
         "title": "Improving Obesity Prediction Through Sentiment Analysis and Topic Modeling Results Using Korea National Health and Nutrition Examination Survey (KNHANES) Data",
-        "title_ko": "식단 섭취 데이터의 감성 분석 및 토픽 모델링을 통한 질병 예측력 개선 – 국민건강영양조사 (KNHANES) 데이터의 비만을 중심으로",
+        "title_ko": "식단 섭취 데이터의 감성 분석 및 토픽 모델링을 통한 질병 예측력 개선 — 국민건강영양조사 (KNHANES) 데이터의 비만을 중심으로",
         "authors": [
             1,
             87,
@@ -6674,7 +6674,7 @@
             "chicago": "Choi, Insu, Jihye Kim, and Woo Chang Kim. \"Improving Obesity Prediction Through Sentiment Analysis and Topic Modeling Results Using Korea National Health and Nutrition Examination Survey (KNHANES) Data.\" Paper presented at the 2022 Spring Conference of the Korean Institute of Intelligent Systems, May 13, 2022.",
             "harvard": "Choi, I., Kim, J. & Kim, W.C. (2022) 'Improving obesity prediction through sentiment analysis and topic modeling results using Korea National Health and Nutrition Examination Survey (KNHANES) data', paper presented at the 2022 Spring Conference of the Korean Institute of Intelligent Systems, 13 May.",
             "vancouver": "Choi I, Kim J, Kim WC. Improving obesity prediction through sentiment analysis and topic modeling results using Korea National Health and Nutrition Examination Survey (KNHANES) data. Paper presented at: 2022 Spring Conference of the Korean Institute of Intelligent Systems; 2022 May 13.",
-            "korean": "최인수, 김지혜, 김우창. (2022). 식단 섭취 데이터의 감성 분석 및 토픽 모델링을 통한 질병 예측력 개선 – 국민건강영양조사 (KNHANES) 데이터의 비만을 중심으로. 2022 한국지능시스템학회 춘계학술대회 발표논문.",
+            "korean": "최인수, 김지혜, 김우창. (2022). 식단 섭취 데이터의 감성 분석 및 토픽 모델링을 통한 질병 예측력 개선 — 국민건강영양조사 (KNHANES) 데이터의 비만을 중심으로. 2022 한국지능시스템학회 춘계학술대회 발표논문.",
             "bibtex": "@inproceedings{choi2022improving,\n  title = {{Improving Obesity Prediction Through Sentiment Analysis and Topic Modeling Results Using Korea National Health and Nutrition Examination Survey (KNHANES) Data}},\n  author = {Choi, I. and Kim, J. and Kim, W. C.},\n  booktitle = {2022 Spring Conference of the Korean Institute of Intelligent Systems (KIIS)},\n  year = {2022},\n}"
         }
     },
@@ -6882,7 +6882,7 @@
         "code_label": "C",
         "published_date": "2021-11-26",
         "year": 2021,
-        "title": "Metaverse and Non-Fungible Token Buying Surge in 2021 – Price Prediction Model of Non-Fungible Token-Related Cryptocurrencies and Stocks Based on the Sentiment Analysis and Causal Network Analysis",
+        "title": "Metaverse and Non-Fungible Token Buying Surge in 2021 — Price Prediction Model of Non-Fungible Token-Related Cryptocurrencies and Stocks Based on the Sentiment Analysis and Causal Network Analysis",
         "title_ko": "메타버스 및 NFT 키워드 감성 지수 기반의 NFT 관련 암호화폐 및 테마주의 인과관계 네트워크 개발과 가격 예측 모형",
         "authors": [
             1,
@@ -6898,13 +6898,13 @@
         "language": "Korean",
         "awards": 0,
         "citations": {
-            "apa": "Choi, I., & Kim, W. C. (2021, November 26). Metaverse and non-fungible token buying surge in 2021 – Price prediction model of non-fungible token-related cryptocurrencies and stocks based on the sentiment analysis and causal network analysis [Paper presentation]. 2021 Fall Conference of the Knowledge Management Society of Korea.",
-            "mla": "Choi, Insu, and Woo Chang Kim. \"Metaverse and Non-Fungible Token Buying Surge in 2021 – Price Prediction Model of Non-Fungible Token-Related Cryptocurrencies and Stocks Based on the Sentiment Analysis and Causal Network Analysis.\" 2021 Fall Conference of the Knowledge Management Society of Korea, 26 Nov. 2021.",
-            "chicago": "Choi, Insu, and Woo Chang Kim. \"Metaverse and Non-Fungible Token Buying Surge in 2021 – Price Prediction Model of Non-Fungible Token-Related Cryptocurrencies and Stocks Based on the Sentiment Analysis and Causal Network Analysis.\" Paper presented at the 2021 Fall Conference of the Knowledge Management Society of Korea, November 26, 2021.",
-            "harvard": "Choi, I. & Kim, W.C. (2021) 'Metaverse and non-fungible token buying surge in 2021 – Price prediction model of non-fungible token-related cryptocurrencies and stocks based on the sentiment analysis and causal network analysis', paper presented at the 2021 Fall Conference of the Knowledge Management Society of Korea, 26 November.",
-            "vancouver": "Choi I, Kim WC. Metaverse and non-fungible token buying surge in 2021 – Price prediction model of non-fungible token-related cryptocurrencies and stocks based on the sentiment analysis and causal network analysis. Paper presented at: 2021 Fall Conference of the Knowledge Management Society of Korea; 2021 Nov 26.",
+            "apa": "Choi, I., & Kim, W. C. (2021, November 26). Metaverse and non-fungible token buying surge in 2021 — Price prediction model of non-fungible token-related cryptocurrencies and stocks based on the sentiment analysis and causal network analysis [Paper presentation]. 2021 Fall Conference of the Knowledge Management Society of Korea.",
+            "mla": "Choi, Insu, and Woo Chang Kim. \"Metaverse and Non-Fungible Token Buying Surge in 2021 — Price Prediction Model of Non-Fungible Token-Related Cryptocurrencies and Stocks Based on the Sentiment Analysis and Causal Network Analysis.\" 2021 Fall Conference of the Knowledge Management Society of Korea, 26 Nov. 2021.",
+            "chicago": "Choi, Insu, and Woo Chang Kim. \"Metaverse and Non-Fungible Token Buying Surge in 2021 — Price Prediction Model of Non-Fungible Token-Related Cryptocurrencies and Stocks Based on the Sentiment Analysis and Causal Network Analysis.\" Paper presented at the 2021 Fall Conference of the Knowledge Management Society of Korea, November 26, 2021.",
+            "harvard": "Choi, I. & Kim, W.C. (2021) 'Metaverse and non-fungible token buying surge in 2021 — Price prediction model of non-fungible token-related cryptocurrencies and stocks based on the sentiment analysis and causal network analysis', paper presented at the 2021 Fall Conference of the Knowledge Management Society of Korea, 26 November.",
+            "vancouver": "Choi I, Kim WC. Metaverse and non-fungible token buying surge in 2021 — Price prediction model of non-fungible token-related cryptocurrencies and stocks based on the sentiment analysis and causal network analysis. Paper presented at: 2021 Fall Conference of the Knowledge Management Society of Korea; 2021 Nov 26.",
             "korean": "최인수, 김우창. (2021). 메타버스 및 NFT 키워드 감성 지수 기반의 NFT 관련 암호화폐 및 테마주의 인과관계 네트워크 개발과 가격 예측 모형. 2021 한국지식경영학회 추계학술대회 발표논문.",
-            "bibtex": "@inproceedings{choi2021metaverse,\n  title = {{Metaverse and Non-Fungible Token Buying Surge in 2021 – Price Prediction Model of Non-Fungible Token-Related Cryptocurrencies and Stocks Based on the Sentiment Analysis and Causal Network Analysis}},\n  author = {Choi, I. and Kim, W. C.},\n  booktitle = {2021 Fall Conference of the Knowledge Management Society of Korea (KMSK)},\n  year = {2021},\n}"
+            "bibtex": "@inproceedings{choi2021metaverse,\n  title = {{Metaverse and Non-Fungible Token Buying Surge in 2021 — Price Prediction Model of Non-Fungible Token-Related Cryptocurrencies and Stocks Based on the Sentiment Analysis and Causal Network Analysis}},\n  author = {Choi, I. and Kim, W. C.},\n  booktitle = {2021 Fall Conference of the Knowledge Management Society of Korea (KMSK)},\n  year = {2021},\n}"
         }
     },
     {
@@ -7094,7 +7094,7 @@
         "published_date": "2021-11-12",
         "year": 2021,
         "title": "Trend Analysis of Sustainable Service Models of Global Companies Combined With FinTech, TechFin, and Environmental, Social, and Governance (ESG) Management: A Multiple Case Study",
-        "title_ko": "핀테크–테크핀과 ESG 경영이 결합된 지속가능한 서비스 모형의 동향 분석 – 글로벌 사례 분석을 중심으로",
+        "title_ko": "핀테크–테크핀과 ESG 경영이 결합된 지속가능한 서비스 모형의 동향 분석 — 글로벌 사례 분석을 중심으로",
         "authors": [
             1,
             14,
@@ -7122,7 +7122,7 @@
             "chicago": "Choi, Insu, Dalli Nam, Taekyung Kim, Doyoung Lee, Hyemin Joo, and Woo Chang Kim. \"Trend Analysis of Sustainable Service Models of Global Companies Combined With FinTech, TechFin, and Environmental, Social, and Governance (ESG) Management: A Multiple Case Study.\" Poster presented at the 2021 Fall Conference of the Korean Institute of Industrial Engineers, November 12, 2021.",
             "harvard": "Choi, I., Nam, D., Kim, T., Lee, D., Joo, H. & Kim, W.C. (2021) 'Trend analysis of sustainable service models of global companies combined with FinTech, TechFin, and environmental, social, and governance (ESG) management: A multiple case study', poster presented at the 2021 Fall Conference of the Korean Institute of Industrial Engineers, 12 November.",
             "vancouver": "Choi I, Nam D, Kim T, Lee D, Joo H, Kim WC. Trend analysis of sustainable service models of global companies combined with FinTech, TechFin, and environmental, social, and governance (ESG) management: A multiple case study. Poster presented at: 2021 Fall Conference of the Korean Institute of Industrial Engineers; 2021 Nov 12.",
-            "korean": "최인수, 남달리, 김태경, 이도영, 주혜민, 김우창. (2021). 핀테크–테크핀과 ESG 경영이 결합된 지속가능한 서비스 모형의 동향 분석 – 글로벌 사례 분석을 중심으로. 2021 대한산업공학회 추계학술대회 발표논문.",
+            "korean": "최인수, 남달리, 김태경, 이도영, 주혜민, 김우창. (2021). 핀테크–테크핀과 ESG 경영이 결합된 지속가능한 서비스 모형의 동향 분석 — 글로벌 사례 분석을 중심으로. 2021 대한산업공학회 추계학술대회 발표논문.",
             "bibtex": "@inproceedings{choi2021trend,\n  title = {{Trend Analysis of Sustainable Service Models of Global Companies Combined With FinTech, TechFin, and Environmental, Social, and Governance (ESG) Management: A Multiple Case Study}},\n  author = {Choi, I. and Nam, D. and Kim, T. and Lee, D. and Joo, H. and Kim, W. C.},\n  booktitle = {2021 Fall Conference of the Korean Institute of Industrial Engineers (KIIE)},\n  year = {2021},\n}"
         }
     },
@@ -7132,8 +7132,8 @@
         "code_label": "C",
         "published_date": "2021-11-12",
         "year": 2021,
-        "title": "Developing a Sustainable Portfolio Optimization Model Using Environmental, Social, and Governance (ESG) and Human Capital Concepts – Focus on the Republic of Korea's Case",
-        "title_ko": "ESG와 인적 자본 개념을 활용한 지속가능한 투자 포트폴리오 최적화 모형 개발 – 한국의 사례를 중심으로",
+        "title": "Developing a Sustainable Portfolio Optimization Model Using Environmental, Social, and Governance (ESG) and Human Capital Concepts — Focus on the Republic of Korea's Case",
+        "title_ko": "ESG와 인적 자본 개념을 활용한 지속가능한 투자 포트폴리오 최적화 모형 개발 — 한국의 사례를 중심으로",
         "authors": [
             1,
             14,
@@ -7150,13 +7150,13 @@
         "language": "Korean",
         "awards": 0,
         "citations": {
-            "apa": "Choi, I., Nam, D., & Kim, W. C. (2021, November 12). Developing a sustainable portfolio optimization model using environmental, social, and governance (ESG) and human capital concepts – Focus on the Republic of Korea's case [Poster presentation]. 2021 Fall Conference of the Korean Institute of Industrial Engineers.",
-            "mla": "Choi, Insu, et al. \"Developing a Sustainable Portfolio Optimization Model Using Environmental, Social, and Governance (ESG) and Human Capital Concepts – Focus on the Republic of Korea's Case.\" 2021 Fall Conference of the Korean Institute of Industrial Engineers, 12 Nov. 2021.",
-            "chicago": "Choi, Insu, Dalli Nam, and Woo Chang Kim. \"Developing a Sustainable Portfolio Optimization Model Using Environmental, Social, and Governance (ESG) and Human Capital Concepts – Focus on the Republic of Korea's Case.\" Poster presented at the 2021 Fall Conference of the Korean Institute of Industrial Engineers, November 12, 2021.",
-            "harvard": "Choi, I., Nam, D. & Kim, W.C. (2021) 'Developing a sustainable portfolio optimization model using environmental, social, and governance (ESG) and human capital concepts – Focus on the Republic of Korea's case', poster presented at the 2021 Fall Conference of the Korean Institute of Industrial Engineers, 12 November.",
-            "vancouver": "Choi I, Nam D, Kim WC. Developing a sustainable portfolio optimization model using environmental, social, and governance (ESG) and human capital concepts – Focus on the Republic of Korea's case. Poster presented at: 2021 Fall Conference of the Korean Institute of Industrial Engineers; 2021 Nov 12.",
-            "korean": "최인수, 남달리, 김우창. (2021). ESG와 인적 자본 개념을 활용한 지속가능한 투자 포트폴리오 최적화 모형 개발 – 한국의 사례를 중심으로. 2021 대한산업공학회 추계학술대회 발표논문.",
-            "bibtex": "@inproceedings{choi2021developingsustainable,\n  title = {{Developing a Sustainable Portfolio Optimization Model Using Environmental, Social, and Governance (ESG) and Human Capital Concepts – Focus on the Republic of Korea's Case}},\n  author = {Choi, I. and Nam, D. and Kim, W. C.},\n  booktitle = {2021 Fall Conference of the Korean Institute of Industrial Engineers (KIIE)},\n  year = {2021},\n}"
+            "apa": "Choi, I., Nam, D., & Kim, W. C. (2021, November 12). Developing a sustainable portfolio optimization model using environmental, social, and governance (ESG) and human capital concepts — Focus on the Republic of Korea's case [Poster presentation]. 2021 Fall Conference of the Korean Institute of Industrial Engineers.",
+            "mla": "Choi, Insu, et al. \"Developing a Sustainable Portfolio Optimization Model Using Environmental, Social, and Governance (ESG) and Human Capital Concepts — Focus on the Republic of Korea's Case.\" 2021 Fall Conference of the Korean Institute of Industrial Engineers, 12 Nov. 2021.",
+            "chicago": "Choi, Insu, Dalli Nam, and Woo Chang Kim. \"Developing a Sustainable Portfolio Optimization Model Using Environmental, Social, and Governance (ESG) and Human Capital Concepts — Focus on the Republic of Korea's Case.\" Poster presented at the 2021 Fall Conference of the Korean Institute of Industrial Engineers, November 12, 2021.",
+            "harvard": "Choi, I., Nam, D. & Kim, W.C. (2021) 'Developing a sustainable portfolio optimization model using environmental, social, and governance (ESG) and human capital concepts — Focus on the Republic of Korea's case', poster presented at the 2021 Fall Conference of the Korean Institute of Industrial Engineers, 12 November.",
+            "vancouver": "Choi I, Nam D, Kim WC. Developing a sustainable portfolio optimization model using environmental, social, and governance (ESG) and human capital concepts — Focus on the Republic of Korea's case. Poster presented at: 2021 Fall Conference of the Korean Institute of Industrial Engineers; 2021 Nov 12.",
+            "korean": "최인수, 남달리, 김우창. (2021). ESG와 인적 자본 개념을 활용한 지속가능한 투자 포트폴리오 최적화 모형 개발 — 한국의 사례를 중심으로. 2021 대한산업공학회 추계학술대회 발표논문.",
+            "bibtex": "@inproceedings{choi2021developingsustainable,\n  title = {{Developing a Sustainable Portfolio Optimization Model Using Environmental, Social, and Governance (ESG) and Human Capital Concepts — Focus on the Republic of Korea's Case}},\n  author = {Choi, I. and Nam, D. and Kim, W. C.},\n  booktitle = {2021 Fall Conference of the Korean Institute of Industrial Engineers (KIIE)},\n  year = {2021},\n}"
         }
     },
     {
@@ -7387,7 +7387,7 @@
         "code_label": "C",
         "published_date": "2021-11-12",
         "year": 2021,
-        "title": "Evaluation of Owner Reputation Risk Based on Text Sentiment Analysis Using Online News Titles – Focus on Korean Conglomerate Firms",
+        "title": "Evaluation of Owner Reputation Risk Based on Text Sentiment Analysis Using Online News Titles — Focus on Korean Conglomerate Firms",
         "title_ko": "뉴스 데이터 감성분석을 통한 국내 대기업들의 오너 평판위험 측정",
         "authors": [
             73,
@@ -7405,13 +7405,13 @@
         "language": "Korean",
         "awards": 0,
         "citations": {
-            "apa": "Yun, W., Choi, I., & Kim, W. C. (2021, November 12). Evaluation of owner reputation risk based on text sentiment analysis using online news titles – Focus on Korean conglomerate firms [Poster presentation]. 2021 Fall Conference of the Korean Institute of Industrial Engineers.",
-            "mla": "Yun, Wonje, et al. \"Evaluation of Owner Reputation Risk Based on Text Sentiment Analysis Using Online News Titles – Focus on Korean Conglomerate Firms.\" 2021 Fall Conference of the Korean Institute of Industrial Engineers, 12 Nov. 2021.",
-            "chicago": "Yun, Wonje, Insu Choi, and Woo Chang Kim. \"Evaluation of Owner Reputation Risk Based on Text Sentiment Analysis Using Online News Titles – Focus on Korean Conglomerate Firms.\" Poster presented at the 2021 Fall Conference of the Korean Institute of Industrial Engineers, November 12, 2021.",
-            "harvard": "Yun, W., Choi, I. & Kim, W.C. (2021) 'Evaluation of owner reputation risk based on text sentiment analysis using online news titles – Focus on Korean conglomerate firms', poster presented at the 2021 Fall Conference of the Korean Institute of Industrial Engineers, 12 November.",
-            "vancouver": "Yun W, Choi I, Kim WC. Evaluation of owner reputation risk based on text sentiment analysis using online news titles – Focus on Korean conglomerate firms. Poster presented at: 2021 Fall Conference of the Korean Institute of Industrial Engineers; 2021 Nov 12.",
+            "apa": "Yun, W., Choi, I., & Kim, W. C. (2021, November 12). Evaluation of owner reputation risk based on text sentiment analysis using online news titles — Focus on Korean conglomerate firms [Poster presentation]. 2021 Fall Conference of the Korean Institute of Industrial Engineers.",
+            "mla": "Yun, Wonje, et al. \"Evaluation of Owner Reputation Risk Based on Text Sentiment Analysis Using Online News Titles — Focus on Korean Conglomerate Firms.\" 2021 Fall Conference of the Korean Institute of Industrial Engineers, 12 Nov. 2021.",
+            "chicago": "Yun, Wonje, Insu Choi, and Woo Chang Kim. \"Evaluation of Owner Reputation Risk Based on Text Sentiment Analysis Using Online News Titles — Focus on Korean Conglomerate Firms.\" Poster presented at the 2021 Fall Conference of the Korean Institute of Industrial Engineers, November 12, 2021.",
+            "harvard": "Yun, W., Choi, I. & Kim, W.C. (2021) 'Evaluation of owner reputation risk based on text sentiment analysis using online news titles — Focus on Korean conglomerate firms', poster presented at the 2021 Fall Conference of the Korean Institute of Industrial Engineers, 12 November.",
+            "vancouver": "Yun W, Choi I, Kim WC. Evaluation of owner reputation risk based on text sentiment analysis using online news titles — Focus on Korean conglomerate firms. Poster presented at: 2021 Fall Conference of the Korean Institute of Industrial Engineers; 2021 Nov 12.",
             "korean": "윤원제, 최인수, 김우창. (2021). 뉴스 데이터 감성분석을 통한 국내 대기업들의 오너 평판위험 측정. 2021 대한산업공학회 추계학술대회 발표논문.",
-            "bibtex": "@inproceedings{yun2021evaluation,\n  title = {{Evaluation of Owner Reputation Risk Based on Text Sentiment Analysis Using Online News Titles – Focus on Korean Conglomerate Firms}},\n  author = {Yun, W. and Choi, I. and Kim, W. C.},\n  booktitle = {2021 Fall Conference of the Korean Institute of Industrial Engineers (KIIE)},\n  year = {2021},\n}"
+            "bibtex": "@inproceedings{yun2021evaluation,\n  title = {{Evaluation of Owner Reputation Risk Based on Text Sentiment Analysis Using Online News Titles — Focus on Korean Conglomerate Firms}},\n  author = {Yun, W. and Choi, I. and Kim, W. C.},\n  booktitle = {2021 Fall Conference of the Korean Institute of Industrial Engineers (KIIE)},\n  year = {2021},\n}"
         }
     },
     {
@@ -7461,7 +7461,7 @@
         "code_label": "J",
         "published_date": "2021-06-09",
         "year": 2021,
-        "title": "Detecting and Analyzing Politically-Themed Stocks Using Text Mining Techniques and Transfer Entropy – Focus on the Republic of Korea's Case",
+        "title": "Detecting and Analyzing Politically-Themed Stocks Using Text Mining Techniques and Transfer Entropy — Focus on the Republic of Korea's Case",
         "authors": [
             1,
             2
@@ -7478,12 +7478,12 @@
         "language": "English",
         "awards": 0,
         "citations": {
-            "apa": "Choi, I., & Kim, W. C. (2021). Detecting and analyzing politically-themed stocks using text mining techniques and transfer entropy – Focus on the Republic of Korea's case. <em>Entropy</em>, <em>23</em>(6), 734. https://doi.org/10.3390/e23060734",
-            "mla": "Choi, Insu, and Woo Chang Kim. \"Detecting and Analyzing Politically-Themed Stocks Using Text Mining Techniques and Transfer Entropy – Focus on the Republic of Korea's Case.\" <em>Entropy</em>, vol. 23, no. 6, 2021, p. 734. https://doi.org/10.3390/e23060734.",
-            "chicago": "Choi, Insu, and Woo Chang Kim. \"Detecting and Analyzing Politically-Themed Stocks Using Text Mining Techniques and Transfer Entropy – Focus on the Republic of Korea's Case.\" <em>Entropy</em> 23, no. 6 (2021): 734. https://doi.org/10.3390/e23060734.",
-            "harvard": "Choi, I. & Kim, W.C. (2021) 'Detecting and analyzing politically-themed stocks using text mining techniques and transfer entropy – Focus on the Republic of Korea's case', <em>Entropy</em>, 23(6), p. 734. https://doi.org/10.3390/e23060734",
-            "vancouver": "Choi I, Kim WC. Detecting and analyzing politically-themed stocks using text mining techniques and transfer entropy – Focus on the Republic of Korea's case. Entropy. 2021;23(6):734.",
-            "bibtex": "@article{choi2021detecting,\n  title = {{Detecting and Analyzing Politically-Themed Stocks Using Text Mining Techniques and Transfer Entropy – Focus on the Republic of Korea's Case}},\n  author = {Choi, I. and Kim, W. C.},\n  journal = {Entropy},\n  volume = {23},\n  number = {6},\n  pages = {734},\n  year = {2021},\n  doi = {10.3390/e23060734},\n}"
+            "apa": "Choi, I., & Kim, W. C. (2021). Detecting and analyzing politically-themed stocks using text mining techniques and transfer entropy — Focus on the Republic of Korea's case. <em>Entropy</em>, <em>23</em>(6), 734. https://doi.org/10.3390/e23060734",
+            "mla": "Choi, Insu, and Woo Chang Kim. \"Detecting and Analyzing Politically-Themed Stocks Using Text Mining Techniques and Transfer Entropy — Focus on the Republic of Korea's Case.\" <em>Entropy</em>, vol. 23, no. 6, 2021, p. 734. https://doi.org/10.3390/e23060734.",
+            "chicago": "Choi, Insu, and Woo Chang Kim. \"Detecting and Analyzing Politically-Themed Stocks Using Text Mining Techniques and Transfer Entropy — Focus on the Republic of Korea's Case.\" <em>Entropy</em> 23, no. 6 (2021): 734. https://doi.org/10.3390/e23060734.",
+            "harvard": "Choi, I. & Kim, W.C. (2021) 'Detecting and analyzing politically-themed stocks using text mining techniques and transfer entropy — Focus on the Republic of Korea's case', <em>Entropy</em>, 23(6), p. 734. https://doi.org/10.3390/e23060734",
+            "vancouver": "Choi I, Kim WC. Detecting and analyzing politically-themed stocks using text mining techniques and transfer entropy — Focus on the Republic of Korea's case. Entropy. 2021;23(6):734.",
+            "bibtex": "@article{choi2021detecting,\n  title = {{Detecting and Analyzing Politically-Themed Stocks Using Text Mining Techniques and Transfer Entropy — Focus on the Republic of Korea's Case}},\n  author = {Choi, I. and Kim, W. C.},\n  journal = {Entropy},\n  volume = {23},\n  number = {6},\n  pages = {734},\n  year = {2021},\n  doi = {10.3390/e23060734},\n}"
         }
     },
     {
@@ -7525,7 +7525,7 @@
         "code_label": "C",
         "published_date": "2020-11-13",
         "year": 2020,
-        "title": "Evaluating the Management Efficiency of Professional Volleyball Teams From the Perspective of Operating Costs Using Bottom-Up DEA and AHP – Focusing on the V-League in Korea",
+        "title": "Evaluating the Management Efficiency of Professional Volleyball Teams From the Perspective of Operating Costs Using Bottom-Up DEA and AHP — Focusing on the V-League in Korea",
         "title_ko": "상향식 자료포락분석(DEA)과 계층분석(AHP)을 이용한 구단 운영비 관점에서 프로배구단의 경영효율성 평가",
         "authors": [
             1,
@@ -7543,13 +7543,13 @@
         "language": "Korean",
         "awards": 0,
         "citations": {
-            "apa": "Choi, I., Koo, M., & Kim, W. C. (2020, November 13). Evaluating the management efficiency of professional volleyball teams from the perspective of operating costs using bottom-up DEA and AHP – Focusing on the V-League in Korea [Poster presentation]. 2020 Fall Conference of the Korean Institute of Industrial Engineers.",
-            "mla": "Choi, Insu, et al. \"Evaluating the Management Efficiency of Professional Volleyball Teams From the Perspective of Operating Costs Using Bottom-Up DEA and AHP – Focusing on the V-League in Korea.\" 2020 Fall Conference of the Korean Institute of Industrial Engineers, 13 Nov. 2020.",
-            "chicago": "Choi, Insu, Minjin Koo, and Woo Chang Kim. \"Evaluating the Management Efficiency of Professional Volleyball Teams From the Perspective of Operating Costs Using Bottom-Up DEA and AHP – Focusing on the V-League in Korea.\" Poster presented at the 2020 Fall Conference of the Korean Institute of Industrial Engineers, November 13, 2020.",
-            "harvard": "Choi, I., Koo, M. & Kim, W.C. (2020) 'Evaluating the management efficiency of professional volleyball teams from the perspective of operating costs using bottom-up DEA and AHP – Focusing on the V-League in Korea', poster presented at the 2020 Fall Conference of the Korean Institute of Industrial Engineers, 13 November.",
-            "vancouver": "Choi I, Koo M, Kim WC. Evaluating the management efficiency of professional volleyball teams from the perspective of operating costs using bottom-up DEA and AHP – Focusing on the V-League in Korea. Poster presented at: 2020 Fall Conference of the Korean Institute of Industrial Engineers; 2020 Nov 13.",
+            "apa": "Choi, I., Koo, M., & Kim, W. C. (2020, November 13). Evaluating the management efficiency of professional volleyball teams from the perspective of operating costs using bottom-up DEA and AHP — Focusing on the V-League in Korea [Poster presentation]. 2020 Fall Conference of the Korean Institute of Industrial Engineers.",
+            "mla": "Choi, Insu, et al. \"Evaluating the Management Efficiency of Professional Volleyball Teams From the Perspective of Operating Costs Using Bottom-Up DEA and AHP — Focusing on the V-League in Korea.\" 2020 Fall Conference of the Korean Institute of Industrial Engineers, 13 Nov. 2020.",
+            "chicago": "Choi, Insu, Minjin Koo, and Woo Chang Kim. \"Evaluating the Management Efficiency of Professional Volleyball Teams From the Perspective of Operating Costs Using Bottom-Up DEA and AHP — Focusing on the V-League in Korea.\" Poster presented at the 2020 Fall Conference of the Korean Institute of Industrial Engineers, November 13, 2020.",
+            "harvard": "Choi, I., Koo, M. & Kim, W.C. (2020) 'Evaluating the management efficiency of professional volleyball teams from the perspective of operating costs using bottom-up DEA and AHP — Focusing on the V-League in Korea', poster presented at the 2020 Fall Conference of the Korean Institute of Industrial Engineers, 13 November.",
+            "vancouver": "Choi I, Koo M, Kim WC. Evaluating the management efficiency of professional volleyball teams from the perspective of operating costs using bottom-up DEA and AHP — Focusing on the V-League in Korea. Poster presented at: 2020 Fall Conference of the Korean Institute of Industrial Engineers; 2020 Nov 13.",
             "korean": "최인수, 구민진, 김우창. (2020). 상향식 자료포락분석(DEA)과 계층분석(AHP)을 이용한 구단 운영비 관점에서 프로배구단의 경영효율성 평가. 2020 대한산업공학회 추계학술대회 발표논문.",
-            "bibtex": "@inproceedings{choi2020evaluating,\n  title = {{Evaluating the Management Efficiency of Professional Volleyball Teams From the Perspective of Operating Costs Using Bottom-Up DEA and AHP – Focusing on the V-League in Korea}},\n  author = {Choi, I. and Koo, M. and Kim, W. C.},\n  booktitle = {2020 Fall Conference of the Korean Institute of Industrial Engineers (KIIE)},\n  year = {2020},\n}"
+            "bibtex": "@inproceedings{choi2020evaluating,\n  title = {{Evaluating the Management Efficiency of Professional Volleyball Teams From the Perspective of Operating Costs Using Bottom-Up DEA and AHP — Focusing on the V-League in Korea}},\n  author = {Choi, I. and Koo, M. and Kim, W. C.},\n  booktitle = {2020 Fall Conference of the Korean Institute of Industrial Engineers (KIIE)},\n  year = {2020},\n}"
         }
     },
     {
@@ -7559,7 +7559,7 @@
         "published_date": "2020-11-13",
         "year": 2020,
         "title": "An Empirical Investigation of Political Theme Stocks via Text Analytics and Entropy-Based Network Analysis: Evidence From Korea",
-        "title_ko": "텍스트마이닝과 엔트로피 기반의 네트워크 분석을 활용한 정치 테마주에 대한 실증적 분석 – 한국의 사례를 중심으로",
+        "title_ko": "텍스트마이닝과 엔트로피 기반의 네트워크 분석을 활용한 정치 테마주에 대한 실증적 분석 — 한국의 사례를 중심으로",
         "authors": [
             1,
             2
@@ -7579,7 +7579,7 @@
             "chicago": "Choi, Insu, and Woo Chang Kim. \"An Empirical Investigation of Political Theme Stocks via Text Analytics and Entropy-Based Network Analysis: Evidence From Korea.\" Poster presented at the 2020 Fall Conference of the Korean Institute of Industrial Engineers, November 13, 2020.",
             "harvard": "Choi, I. & Kim, W.C. (2020) 'An empirical investigation of political theme stocks via text analytics and entropy-based network analysis: Evidence from Korea', poster presented at the 2020 Fall Conference of the Korean Institute of Industrial Engineers, 13 November.",
             "vancouver": "Choi I, Kim WC. An empirical investigation of political theme stocks via text analytics and entropy-based network analysis: Evidence from Korea. Poster presented at: 2020 Fall Conference of the Korean Institute of Industrial Engineers; 2020 Nov 13.",
-            "korean": "최인수, 김우창. (2020). 텍스트마이닝과 엔트로피 기반의 네트워크 분석을 활용한 정치 테마주에 대한 실증적 분석 – 한국의 사례를 중심으로. 2020 대한산업공학회 추계학술대회 발표논문.",
+            "korean": "최인수, 김우창. (2020). 텍스트마이닝과 엔트로피 기반의 네트워크 분석을 활용한 정치 테마주에 대한 실증적 분석 — 한국의 사례를 중심으로. 2020 대한산업공학회 추계학술대회 발표논문.",
             "bibtex": "@inproceedings{choi2020empirical,\n  title = {{An Empirical Investigation of Political Theme Stocks via Text Analytics and Entropy-Based Network Analysis: Evidence From Korea}},\n  author = {Choi, I. and Kim, W. C.},\n  booktitle = {2020 Fall Conference of the Korean Institute of Industrial Engineers (KIIE)},\n  year = {2020},\n}"
         }
     },
@@ -7589,8 +7589,8 @@
         "code_label": "C",
         "published_date": "2020-11-13",
         "year": 2020,
-        "title": "Developing a Themed Stock-Based Network Using Text Mining and Causal Relationship Network Analysis – From the Perspective of RegTech and SupTech",
-        "title_ko": "텍스트 마이닝과 인과관계 네트워크 분석을 이용한 테마형 주식기반 네트워크 개발 – 레그테크와 섭테크의 관점에서",
+        "title": "Developing a Themed Stock-Based Network Using Text Mining and Causal Relationship Network Analysis — From the Perspective of RegTech and SupTech",
+        "title_ko": "텍스트 마이닝과 인과관계 네트워크 분석을 이용한 테마형 주식기반 네트워크 개발 — 레그테크와 섭테크의 관점에서",
         "authors": [
             1,
             19,
@@ -7613,13 +7613,13 @@
         "language": "Korean",
         "awards": 0,
         "citations": {
-            "apa": "Choi, I., Lee, D., Seo, Y., Lee, C., Lee, Y., & Kim, W. C. (2020, November 13). Developing a themed stock-based network using text mining and causal relationship network analysis – From the perspective of RegTech and SupTech [Poster presentation]. 2020 Fall Conference of the Korean Institute of Industrial Engineers.",
-            "mla": "Choi, Insu, et al. \"Developing a Themed Stock-Based Network Using Text Mining and Causal Relationship Network Analysis – From the Perspective of RegTech and SupTech.\" 2020 Fall Conference of the Korean Institute of Industrial Engineers, 13 Nov. 2020.",
-            "chicago": "Choi, Insu, Doyoung Lee, Yerim Seo, Chaeyeon Lee, Yoonji Lee, and Woo Chang Kim. \"Developing a Themed Stock-Based Network Using Text Mining and Causal Relationship Network Analysis – From the Perspective of RegTech and SupTech.\" Poster presented at the 2020 Fall Conference of the Korean Institute of Industrial Engineers, November 13, 2020.",
-            "harvard": "Choi, I., Lee, D., Seo, Y., Lee, C., Lee, Y. & Kim, W.C. (2020) 'Developing a themed stock-based network using text mining and causal relationship network analysis – From the perspective of RegTech and SupTech', poster presented at the 2020 Fall Conference of the Korean Institute of Industrial Engineers, 13 November.",
-            "vancouver": "Choi I, Lee D, Seo Y, Lee C, Lee Y, Kim WC. Developing a themed stock-based network using text mining and causal relationship network analysis – From the perspective of RegTech and SupTech. Poster presented at: 2020 Fall Conference of the Korean Institute of Industrial Engineers; 2020 Nov 13.",
-            "korean": "최인수, 이도영, 서예림, 이채연, 이윤지, 김우창. (2020). 텍스트 마이닝과 인과관계 네트워크 분석을 이용한 테마형 주식기반 네트워크 개발 – 레그테크와 섭테크의 관점에서. 2020 대한산업공학회 추계학술대회 발표논문.",
-            "bibtex": "@inproceedings{choi2020developing,\n  title = {{Developing a Themed Stock-Based Network Using Text Mining and Causal Relationship Network Analysis – From the Perspective of RegTech and SupTech}},\n  author = {Choi, I. and Lee, D. and Seo, Y. and Lee, C. and Lee, Y. and Kim, W. C.},\n  booktitle = {2020 Fall Conference of the Korean Institute of Industrial Engineers (KIIE)},\n  year = {2020},\n}"
+            "apa": "Choi, I., Lee, D., Seo, Y., Lee, C., Lee, Y., & Kim, W. C. (2020, November 13). Developing a themed stock-based network using text mining and causal relationship network analysis — From the perspective of RegTech and SupTech [Poster presentation]. 2020 Fall Conference of the Korean Institute of Industrial Engineers.",
+            "mla": "Choi, Insu, et al. \"Developing a Themed Stock-Based Network Using Text Mining and Causal Relationship Network Analysis — From the Perspective of RegTech and SupTech.\" 2020 Fall Conference of the Korean Institute of Industrial Engineers, 13 Nov. 2020.",
+            "chicago": "Choi, Insu, Doyoung Lee, Yerim Seo, Chaeyeon Lee, Yoonji Lee, and Woo Chang Kim. \"Developing a Themed Stock-Based Network Using Text Mining and Causal Relationship Network Analysis — From the Perspective of RegTech and SupTech.\" Poster presented at the 2020 Fall Conference of the Korean Institute of Industrial Engineers, November 13, 2020.",
+            "harvard": "Choi, I., Lee, D., Seo, Y., Lee, C., Lee, Y. & Kim, W.C. (2020) 'Developing a themed stock-based network using text mining and causal relationship network analysis — From the perspective of RegTech and SupTech', poster presented at the 2020 Fall Conference of the Korean Institute of Industrial Engineers, 13 November.",
+            "vancouver": "Choi I, Lee D, Seo Y, Lee C, Lee Y, Kim WC. Developing a themed stock-based network using text mining and causal relationship network analysis — From the perspective of RegTech and SupTech. Poster presented at: 2020 Fall Conference of the Korean Institute of Industrial Engineers; 2020 Nov 13.",
+            "korean": "최인수, 이도영, 서예림, 이채연, 이윤지, 김우창. (2020). 텍스트 마이닝과 인과관계 네트워크 분석을 이용한 테마형 주식기반 네트워크 개발 — 레그테크와 섭테크의 관점에서. 2020 대한산업공학회 추계학술대회 발표논문.",
+            "bibtex": "@inproceedings{choi2020developing,\n  title = {{Developing a Themed Stock-Based Network Using Text Mining and Causal Relationship Network Analysis — From the Perspective of RegTech and SupTech}},\n  author = {Choi, I. and Lee, D. and Seo, Y. and Lee, C. and Lee, Y. and Kim, W. C.},\n  booktitle = {2020 Fall Conference of the Korean Institute of Industrial Engineers (KIIE)},\n  year = {2020},\n}"
         }
     },
     {
