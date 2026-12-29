@@ -30,8 +30,8 @@
     "2021": 3
   },
   "pubStats": {
-    "totalPublications": 365,
-    "journals": 95,
+    "totalPublications": 366,
+    "journals": 96,
     "conferences": 264,
     "books": 4,
     "reports": 2,
@@ -44,14 +44,14 @@
       "scopusJournals": 7,
       "scopusProceedings": 4,
       "otherInternational": 1,
-      "kci": 41,
+      "kci": 42,
       "webOfScience": 46,
       "internationalConferences": 8,
       "domesticConferences": 256
     },
     "firstPubYear": 2017,
     "publicationsByYear": {
-      "2027": 25,
+      "2027": 26,
       "2026": 161,
       "2025": 25,
       "2024": 40,
