@@ -12575,5 +12575,37 @@
             "korean": "최인수. (2027). 상장폐지 종목을 포함한 개별 종목 자동 적립 투자와 거치식 투자의 성과 비교. 산업융합연구, 25(4).",
             "bibtex": "@article{choi2027automated,\n  title = {{Automated Single-Stock Investment Plans versus Lump-Sum Investing in Korea Including Delisted Firms}},\n  author = {Choi, I.},\n  journal = {Journal of Industrial Convergence},\n  volume = {25},\n  number = {4},\n  year = {2027},\n}"
         }
+    },
+    {
+        "type": "journal",
+        "indexing_group": "KCI",
+        "code_label": "J",
+        "published_date": "2027-01-31",
+        "year": 2027,
+        "title": "Day-Ahead Forecasts and Intraday Updates for Hours with Nonpositive Real-Time Electricity Prices in Jeju",
+        "title_ko": "전일 공개 정보와 당일 갱신을 활용한 제주 실시간 전력시장의 비양(非陽) 가격 발생 예측",
+        "authors": [
+            1
+        ],
+        "author_marks": [
+            "1,*"
+        ],
+        "venue": "Journal of Korean Institute of Information Technology",
+        "venue_ko": "한국정보기술학회논문지",
+        "volume": "25",
+        "issue": "1",
+        "pages": "",
+        "doi": "",
+        "language": "Korean",
+        "awards": 0,
+        "citations": {
+            "apa": "최인수. (2027). 전일 공개 정보와 당일 갱신을 활용한 제주 실시간 전력시장의 비양(非陽) 가격 발생 예측. <em>한국정보기술학회논문지</em>, <em>25</em>(1).",
+            "mla": "최인수. \"전일 공개 정보와 당일 갱신을 활용한 제주 실시간 전력시장의 비양(非陽) 가격 발생 예측.\" <em>한국정보기술학회논문지</em>, vol. 25, no. 1, 2027.",
+            "chicago": "최인수. \"전일 공개 정보와 당일 갱신을 활용한 제주 실시간 전력시장의 비양(非陽) 가격 발생 예측.\" <em>한국정보기술학회논문지</em> 25, no. 1 (2027).",
+            "harvard": "최인수 (2027) '전일 공개 정보와 당일 갱신을 활용한 제주 실시간 전력시장의 비양(非陽) 가격 발생 예측', <em>한국정보기술학회논문지</em>, 25(1).",
+            "vancouver": "Choi I. 전일 공개 정보와 당일 갱신을 활용한 제주 실시간 전력시장의 비양(非陽) 가격 발생 예측. 한국정보기술학회논문지. 2027;25(1).",
+            "korean": "최인수. (2027). 전일 공개 정보와 당일 갱신을 활용한 제주 실시간 전력시장의 비양(非陽) 가격 발생 예측. 한국정보기술학회논문지, 25(1).",
+            "bibtex": "@article{choi2027day,\n  title = {{Day-Ahead Forecasts and Intraday Updates for Hours with Nonpositive Real-Time Electricity Prices in Jeju}},\n  author = {Choi, I.},\n  journal = {Journal of Korean Institute of Information Technology},\n  volume = {25},\n  number = {1},\n  year = {2027},\n}"
+        }
     }
 ]

@@ -50,6 +50,22 @@
   {
     "role": "Lecturer",
     "periods": [
+      "2027 Spring"
+    ],
+    "school": "Gachon University",
+    "courses": [
+      {
+        "en": "Gachon Seminar (15978102)",
+        "ko": "가천인세미나 (15978102)"
+      }
+    ],
+    "credits": {
+      "2027 Spring": 1
+    }
+  },
+  {
+    "role": "Lecturer",
+    "periods": [
       "2026 Fall"
     ],
     "school": "Gachon University",

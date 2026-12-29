@@ -1145,6 +1145,15 @@
       "url": "https://www.sciencedirect.com/journal/journal-of-banking-and-finance"
     },
     {
+      "id": 131,
+      "category": "journal",
+      "name": "F1000Research",
+      "publisher": "Taylor & Francis",
+      "type": "Scopus",
+      "since": "2026-12-28",
+      "url": "https://f1000research.com/"
+    },
+    {
       "id": 115,
       "category": "chair",
       "name": "2026 Fall Conference of the Korean Institute of Information Technology, Session 1-OF",
