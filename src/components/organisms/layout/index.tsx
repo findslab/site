@@ -5,6 +5,7 @@ import { Mail as MailArtwork } from '@/components/common/Pictograms'
 import clsx from 'clsx'
 import logoFinds from '@/assets/images/brand/logo-finds.webp'
 import { useStoreModal } from '@/store/modal'
+import { useBackToClose } from '@/hooks/useBackToClose'
 
 type props = {
   children?: ReactNode
@@ -145,6 +146,7 @@ const LayoutOrganisms = ({ children }: props) => {
   const { showModal } = useStoreModal()
   const { showAlt: showAltText } = useLogoTextAnimation()
   const isHomePage = location.pathname === '/'
+  useBackToClose(mobileMenuOpen, () => setMobileMenuOpen(false))
 
   // 모바일 메뉴 열릴 때 body 스크롤 방지 (iOS 포함)
   useEffect(() => {
@@ -430,6 +432,7 @@ const LayoutOrganisms = ({ children }: props) => {
                             <Link
                               key={child.path}
                               to={child.path}
+                              replace  // 메뉴를 열 때 만든 방문 기록 칸을 새 페이지로 바꾼다
                               onClick={() => setMobileMenuOpen(false)}
                               className={clsx(
                                 'py-10 px-12 -ml-8 text-base rounded-lg transition-all duration-200',
@@ -447,6 +450,7 @@ const LayoutOrganisms = ({ children }: props) => {
                   ) : (
                     <Link
                       to={item.path}
+                      replace
                       onClick={() => setMobileMenuOpen(false)}
                       className={clsx(
                         'block py-12 text-base transition-colors',

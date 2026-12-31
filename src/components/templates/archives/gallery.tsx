@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { Home, Search } from 'lucide-react'
 import { ImageIcon, Calendar } from '@/components/common/Pictograms'
 import { useStoreModal } from '@/store/modal'
+import { pressOnKey } from '@/utils/pressOnKey'
 import { parseMarkdown, processJekyllContent } from '@/utils/parseMarkdown'
 
 // Image Imports
@@ -329,6 +330,9 @@ export const ArchivesGalleryTemplate = () => {
               return (
               <div
                 key={item.id}
+                role="button"
+                tabIndex={0}
+                onKeyDown={pressOnKey}
                 onClick={() => showModal({
                   maxWidth: '800px',
                   children: <GalleryDetailModal id={item.id} title={item.title} date={item.date} />

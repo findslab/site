@@ -1020,18 +1020,18 @@
         ],
         "venue": "International Journal of Computational Intelligence Systems",
         "volume": "19",
-        "issue": "",
+        "issue": "1",
         "pages": "286",
         "doi": "10.1007/s44196-026-01382-0",
         "language": "English",
         "awards": 0,
         "citations": {
-            "apa": "Choi, I. (2026). Wasserstein distance-based feature engineering for enhancing forecasting and asset allocation insights. <em>International Journal of Computational Intelligence Systems</em>, <em>19</em>, 286. https://doi.org/10.1007/s44196-026-01382-0",
-            "mla": "Choi, Insu. \"Wasserstein Distance-Based Feature Engineering for Enhancing Forecasting and Asset Allocation Insights.\" <em>International Journal of Computational Intelligence Systems</em>, vol. 19, 2026, p. 286. https://doi.org/10.1007/s44196-026-01382-0.",
-            "chicago": "Choi, Insu. \"Wasserstein Distance-Based Feature Engineering for Enhancing Forecasting and Asset Allocation Insights.\" <em>International Journal of Computational Intelligence Systems</em> 19 (2026): 286. https://doi.org/10.1007/s44196-026-01382-0.",
-            "harvard": "Choi, I. (2026) 'Wasserstein distance-based feature engineering for enhancing forecasting and asset allocation insights', <em>International Journal of Computational Intelligence Systems</em>, 19, p. 286. https://doi.org/10.1007/s44196-026-01382-0",
-            "vancouver": "Choi I. Wasserstein distance-based feature engineering for enhancing forecasting and asset allocation insights. International Journal of Computational Intelligence Systems. 2026;19:286.",
-            "bibtex": "@article{choi2026wasserstein,\n  title = {{Wasserstein Distance-Based Feature Engineering for Enhancing Forecasting and Asset Allocation Insights}},\n  author = {Choi, I.},\n  journal = {International Journal of Computational Intelligence Systems},\n  volume = {19},\n  pages = {286},\n  year = {2026},\n  doi = {10.1007/s44196-026-01382-0},\n}"
+            "apa": "Choi, I. (2026). Wasserstein distance-based feature engineering for enhancing forecasting and asset allocation insights. <em>International Journal of Computational Intelligence Systems</em>, <em>19</em>(1), 286. https://doi.org/10.1007/s44196-026-01382-0",
+            "mla": "Choi, Insu. \"Wasserstein Distance-Based Feature Engineering for Enhancing Forecasting and Asset Allocation Insights.\" <em>International Journal of Computational Intelligence Systems</em>, vol. 19, no. 1, 2026, p. 286. https://doi.org/10.1007/s44196-026-01382-0.",
+            "chicago": "Choi, Insu. \"Wasserstein Distance-Based Feature Engineering for Enhancing Forecasting and Asset Allocation Insights.\" <em>International Journal of Computational Intelligence Systems</em> 19, no. 1 (2026): 286. https://doi.org/10.1007/s44196-026-01382-0.",
+            "harvard": "Choi, I. (2026) 'Wasserstein distance-based feature engineering for enhancing forecasting and asset allocation insights', <em>International Journal of Computational Intelligence Systems</em>, 19(1), p. 286. https://doi.org/10.1007/s44196-026-01382-0",
+            "vancouver": "Choi I. Wasserstein distance-based feature engineering for enhancing forecasting and asset allocation insights. International Journal of Computational Intelligence Systems. 2026;19(1):286.",
+            "bibtex": "@article{choi2026wasserstein,\n  title = {{Wasserstein Distance-Based Feature Engineering for Enhancing Forecasting and Asset Allocation Insights}},\n  author = {Choi, I.},\n  journal = {International Journal of Computational Intelligence Systems},\n  volume = {19},\n  number = {1},\n  pages = {286},\n  year = {2026},\n  doi = {10.1007/s44196-026-01382-0},\n}"
         }
     },
     {
@@ -1313,7 +1313,7 @@
         "type": "book",
         "indexing_group": "Book",
         "code_label": "B",
-        "published_date": "2027-02-28",
+        "published_date": "2027-01-31",
         "year": 2027,
         "title": "Proving Experiences: From Engineering Portfolio Competitions to Application",
         "title_ko": "경험을 증명하다 — 공학 포트폴리오의 경진대회에서 활용까지",
@@ -6158,9 +6158,9 @@
             "mla": "김민석, 이도영, 임우상, 안태찬, 최인수, 김우창. \"미국 ETF 시장의 암호화폐 지수 도입 가능성: 시스템 리스크와 포트폴리오 이론의 관점에서.\" <em>대한산업공학회지</em>, vol. 48, no. 5, 2022, pp. 509-518. https://doi.org/10.7232/JKIIE.2022.48.5.509.",
             "chicago": "김민석, 이도영, 임우상, 안태찬, 최인수, 김우창. \"미국 ETF 시장의 암호화폐 지수 도입 가능성: 시스템 리스크와 포트폴리오 이론의 관점에서.\" <em>대한산업공학회지</em> 48, no. 5 (2022): 509-518. https://doi.org/10.7232/JKIIE.2022.48.5.509.",
             "harvard": "김민석, 이도영, 임우상, 안태찬, 최인수 & 김우창 (2022) '미국 ETF 시장의 암호화폐 지수 도입 가능성: 시스템 리스크와 포트폴리오 이론의 관점에서', <em>대한산업공학회지</em>, 48(5), pp. 509-518. https://doi.org/10.7232/JKIIE.2022.48.5.509",
-            "vancouver": "Kim M, Lee D, Lim W, Ahn T, Choi I, Kim WC. 미국 ETF 시장의 암호화폐 지수 도입 가능성: 시스템 리스크와 포트폴리오 이론의 관점에서. 대한산업공학회지. 2022;48(5):509-18.",
+            "vancouver": "Kim M, Lee D, Yim W, An T, Choi I, Kim WC. 미국 ETF 시장의 암호화폐 지수 도입 가능성: 시스템 리스크와 포트폴리오 이론의 관점에서. 대한산업공학회지. 2022;48(5):509-18.",
             "korean": "김민석, 이도영, 임우상, 안태찬, 최인수, 김우창. (2022). 미국 ETF 시장의 암호화폐 지수 도입 가능성: 시스템 리스크와 포트폴리오 이론의 관점에서. 대한산업공학회지, 48(5), 509-518.",
-            "bibtex": "@article{kim2022possibility,\n  title = {{On the Possibility of Incorporating Cryptocurrency Index Into the U.S. ETF Market: From the Perspective of Systemic Risk and Mean-Variance Portfolio Optimization}},\n  author = {Kim, M. and Lee, D. and Lim, W. and Ahn, T. and Choi, I. and Kim, W. C.},\n  journal = {Journal of the Korean Institute of Industrial Engineers},\n  volume = {48},\n  number = {5},\n  pages = {509--518},\n  year = {2022},\n  doi = {10.7232/JKIIE.2022.48.5.509},\n}"
+            "bibtex": "@article{kim2022possibility,\n  title = {{On the Possibility of Incorporating Cryptocurrency Index Into the U.S. ETF Market: From the Perspective of Systemic Risk and Mean-Variance Portfolio Optimization}},\n  author = {Kim, M. and Lee, D. and Yim, W. and An, T. and Choi, I. and Kim, W. C.},\n  journal = {Journal of the Korean Institute of Industrial Engineers},\n  volume = {48},\n  number = {5},\n  pages = {509--518},\n  year = {2022},\n  doi = {10.7232/JKIIE.2022.48.5.509},\n}"
         }
     },
     {
@@ -6434,13 +6434,13 @@
         "language": "Korean",
         "awards": 0,
         "citations": {
-            "apa": "Choi, I., Kim, M., Lee, D., Lim, W., Ahn, T., & Kim, W. C. (2022, June 3). Feasibility of cryptocurrency ETF adoption in the Korean market: Perspectives from systemic risk and mean-variance portfolio theory [Poster presentation]. 2022 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society.",
+            "apa": "Choi, I., Kim, M., Lee, D., Yim, W., An, T., & Kim, W. C. (2022, June 3). Feasibility of cryptocurrency ETF adoption in the Korean market: Perspectives from systemic risk and mean-variance portfolio theory [Poster presentation]. 2022 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society.",
             "mla": "Choi, Insu, et al. \"Feasibility of Cryptocurrency ETF Adoption in the Korean Market: Perspectives From Systemic Risk and Mean-Variance Portfolio Theory.\" 2022 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society, 3 June 2022.",
-            "chicago": "Choi, Insu, Minseok Kim, Doyoung Lee, Woosang Lim, Taechan Ahn, and Woo Chang Kim. \"Feasibility of Cryptocurrency ETF Adoption in the Korean Market: Perspectives From Systemic Risk and Mean-Variance Portfolio Theory.\" Poster presented at the 2022 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society, June 3, 2022.",
-            "harvard": "Choi, I., Kim, M., Lee, D., Lim, W., Ahn, T. & Kim, W.C. (2022) 'Feasibility of cryptocurrency ETF adoption in the Korean market: Perspectives from systemic risk and mean-variance portfolio theory', poster presented at the 2022 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society, 3 June.",
-            "vancouver": "Choi I, Kim M, Lee D, Lim W, Ahn T, Kim WC. Feasibility of cryptocurrency ETF adoption in the Korean market: Perspectives from systemic risk and mean-variance portfolio theory. Poster presented at: 2022 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society; 2022 Jun 3.",
+            "chicago": "Choi, Insu, Minseok Kim, Doyoung Lee, Woosang Yim, Taechan An, and Woo Chang Kim. \"Feasibility of Cryptocurrency ETF Adoption in the Korean Market: Perspectives From Systemic Risk and Mean-Variance Portfolio Theory.\" Poster presented at the 2022 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society, June 3, 2022.",
+            "harvard": "Choi, I., Kim, M., Lee, D., Yim, W., An, T. & Kim, W.C. (2022) 'Feasibility of cryptocurrency ETF adoption in the Korean market: Perspectives from systemic risk and mean-variance portfolio theory', poster presented at the 2022 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society, 3 June.",
+            "vancouver": "Choi I, Kim M, Lee D, Yim W, An T, Kim WC. Feasibility of cryptocurrency ETF adoption in the Korean market: Perspectives from systemic risk and mean-variance portfolio theory. Poster presented at: 2022 Spring Joint Conference of the Korean Institute of Industrial Engineers and the Korean Operations Research and Management Science Society; 2022 Jun 3.",
             "korean": "최인수, 김민석, 이도영, 임우상, 안태찬, 김우창. (2022). 국내 시장에서의 암호화폐 ETF 도입 가능성 분석 — 시스템 리스크와 평균–분산 포트폴리오 이론의 관점에서. 2022 대한산업공학회·한국경영과학회 춘계공동학술대회 발표논문.",
-            "bibtex": "@inproceedings{choi2022feasibility,\n  title = {{Feasibility of Cryptocurrency ETF Adoption in the Korean Market: Perspectives From Systemic Risk and Mean-Variance Portfolio Theory}},\n  author = {Choi, I. and Kim, M. and Lee, D. and Lim, W. and Ahn, T. and Kim, W. C.},\n  booktitle = {2022 Spring Joint Conference of the Korean Institute of Industrial Engineers (KIIE) and the Korean Operations Research and Management Science Society (KORMS)},\n  year = {2022},\n}"
+            "bibtex": "@inproceedings{choi2022feasibility,\n  title = {{Feasibility of Cryptocurrency ETF Adoption in the Korean Market: Perspectives From Systemic Risk and Mean-Variance Portfolio Theory}},\n  author = {Choi, I. and Kim, M. and Lee, D. and Yim, W. and An, T. and Kim, W. C.},\n  booktitle = {2022 Spring Joint Conference of the Korean Institute of Industrial Engineers (KIIE) and the Korean Operations Research and Management Science Society (KORMS)},\n  year = {2022},\n}"
         }
     },
     {
@@ -7741,7 +7741,7 @@
         "citations": {
             "apa": "Choi, I., Park, S., Cho, Y., Lee, C., Kim, A., & Kim, W. C. (2019, November 8). Developing business models in the publishing industry using book information and review data [Poster presentation]. 2019 Fall Conference of the Korean Institute of Industrial Engineers.",
             "mla": "Choi, Insu, et al. \"Developing Business Models in the Publishing Industry Using Book Information and Review Data.\" 2019 Fall Conference of the Korean Institute of Industrial Engineers, 8 Nov. 2019.",
-            "chicago": "Choi, Insu, Sookyun Park, Younghwan Cho, Chaeyeon Lee, Ahwon Kim, and Woo Chang Kim. \"Developing Business Models in the Publishing Industry Using Book Information and Review Data.\" Poster presented at the 2019 Fall Conference of the Korean Institute of Industrial Engineers, November 8, 2019.",
+            "chicago": "Choi, Insu, Sookyun Park, Younghwan Cho, Chaeyeon Lee, Awon Kim, and Woo Chang Kim. \"Developing Business Models in the Publishing Industry Using Book Information and Review Data.\" Poster presented at the 2019 Fall Conference of the Korean Institute of Industrial Engineers, November 8, 2019.",
             "harvard": "Choi, I., Park, S., Cho, Y., Lee, C., Kim, A. & Kim, W.C. (2019) 'Developing business models in the publishing industry using book information and review data', poster presented at the 2019 Fall Conference of the Korean Institute of Industrial Engineers, 8 November.",
             "vancouver": "Choi I, Park S, Cho Y, Lee C, Kim A, Kim WC. Developing business models in the publishing industry using book information and review data. Poster presented at: 2019 Fall Conference of the Korean Institute of Industrial Engineers; 2019 Nov 8.",
             "korean": "최인수, 박수견, 조영환, 이채연, 김아원, 김우창. (2019). 도서 정보 및 도서 리뷰 기반의 출판산업 비즈니스 모델 설계. 2019 대한산업공학회 추계학술대회 발표논문.",
@@ -10622,11 +10622,11 @@
     },
     {
         "type": "journal",
-        "indexing_group": "KCI",
+        "indexing_group": "ESCI",
         "code_label": "J",
         "published_date": "2026-12-31",
         "year": 2026,
-        "title": "Testing the Informational Redundancy of Two Distance Matrices: An Application to Candlestick-Shape Asset Networks",
+        "title": "Testing the Informational Redundancy of Two Distance Matrices: An Application to Candle-Shape Asset Networks",
         "title_ko": "두 거리행렬의 정보 중복성 검정: 캔들스틱 형태 자산 네트워크에 대한 응용",
         "authors": [
             1
@@ -10649,7 +10649,7 @@
             "harvard": "최인수 (2026) '두 거리행렬의 정보 중복성 검정: 캔들스틱 형태 자산 네트워크에 대한 응용', <em>응용통계연구</em>, 39(6).",
             "vancouver": "Choi I. 두 거리행렬의 정보 중복성 검정: 캔들스틱 형태 자산 네트워크에 대한 응용. 응용통계연구. 2026;39(6).",
             "korean": "최인수. (2026). 두 거리행렬의 정보 중복성 검정: 캔들스틱 형태 자산 네트워크에 대한 응용. 응용통계연구, 39(6).",
-            "bibtex": "@article{choi2026testinginformational,\n  title = {{Testing the Informational Redundancy of Two Distance Matrices: An Application to Candlestick-Shape Asset Networks}},\n  author = {Choi, I.},\n  journal = {The Korean Journal of Applied Statistics},\n  volume = {39},\n  number = {6},\n  year = {2026},\n}"
+            "bibtex": "@article{choi2026testinginformational,\n  title = {{Testing the Informational Redundancy of Two Distance Matrices: An Application to Candle-Shape Asset Networks}},\n  author = {Choi, I.},\n  journal = {The Korean Journal of Applied Statistics},\n  volume = {39},\n  number = {6},\n  year = {2026},\n}"
         }
     },
     {
@@ -12606,6 +12606,67 @@
             "vancouver": "Choi I. 전일 공개 정보와 당일 갱신을 활용한 제주 실시간 전력시장의 비양(非陽) 가격 발생 예측. 한국정보기술학회논문지. 2027;25(1).",
             "korean": "최인수. (2027). 전일 공개 정보와 당일 갱신을 활용한 제주 실시간 전력시장의 비양(非陽) 가격 발생 예측. 한국정보기술학회논문지, 25(1).",
             "bibtex": "@article{choi2027day,\n  title = {{Day-Ahead Forecasts and Intraday Updates for Hours with Nonpositive Real-Time Electricity Prices in Jeju}},\n  author = {Choi, I.},\n  journal = {Journal of Korean Institute of Information Technology},\n  volume = {25},\n  number = {1},\n  year = {2027},\n}"
+        }
+    },
+    {
+        "type": "journal",
+        "indexing_group": "SCIE",
+        "code_label": "J",
+        "published_date": "2026-12-30",
+        "year": 2026,
+        "title": "What Does the Coprime Frequency of Security Prices Measure? Split Adjustment, Price-Change Arithmetic, and Round-Number Levels",
+        "authors": [
+            1
+        ],
+        "author_marks": [
+            "1,*"
+        ],
+        "venue": "Mathematics",
+        "volume": "",
+        "issue": "",
+        "pages": "",
+        "doi": "",
+        "language": "English",
+        "awards": 0,
+        "citations": {
+            "apa": "Choi, I. (2026). What does the coprime frequency of security prices measure? Split adjustment, price-change arithmetic, and round-number levels. <em>Mathematics</em>.",
+            "mla": "Choi, Insu. \"What Does the Coprime Frequency of Security Prices Measure? Split Adjustment, Price-Change Arithmetic, and Round-Number Levels.\" <em>Mathematics</em>, 2026.",
+            "chicago": "Choi, Insu. \"What Does the Coprime Frequency of Security Prices Measure? Split Adjustment, Price-Change Arithmetic, and Round-Number Levels.\" <em>Mathematics</em> (2026).",
+            "harvard": "Choi, I. (2026) 'What does the coprime frequency of security prices measure? Split adjustment, price-change arithmetic, and round-number levels', <em>Mathematics</em>.",
+            "vancouver": "Choi I. What does the coprime frequency of security prices measure? Split adjustment, price-change arithmetic, and round-number levels. Mathematics. 2026.",
+            "bibtex": "@article{choi2026what,\n  title = {{What Does the Coprime Frequency of Security Prices Measure? Split Adjustment, Price-Change Arithmetic, and Round-Number Levels}},\n  author = {Choi, I.},\n  journal = {Mathematics},\n  year = {2026},\n}"
+        }
+    },
+    {
+        "type": "journal",
+        "indexing_group": "ESCI",
+        "code_label": "J",
+        "published_date": "2027-02-28",
+        "year": 2027,
+        "title": "Over-Rejection of Observation-Count t-Tests for Time-Dependent Intrinsic Correlation and a Reassessment of Won–Dollar Exchange Rate and Stock Market Co-Movement",
+        "title_ko": "시간의존 내재상관에서 관측치 수 기반 t 검정의 과대기각과 원/달러 환율·주가 연계의 재평가",
+        "authors": [
+            1
+        ],
+        "author_marks": [
+            "1,*"
+        ],
+        "venue": "The Korean Journal of Applied Statistics",
+        "venue_ko": "응용통계연구",
+        "volume": "40",
+        "issue": "1",
+        "pages": "",
+        "doi": "",
+        "language": "Korean",
+        "awards": 0,
+        "citations": {
+            "apa": "최인수. (2027). 시간의존 내재상관에서 관측치 수 기반 t 검정의 과대기각과 원/달러 환율·주가 연계의 재평가. <em>응용통계연구</em>, <em>40</em>(1).",
+            "mla": "최인수. \"시간의존 내재상관에서 관측치 수 기반 t 검정의 과대기각과 원/달러 환율·주가 연계의 재평가.\" <em>응용통계연구</em>, vol. 40, no. 1, 2027.",
+            "chicago": "최인수. \"시간의존 내재상관에서 관측치 수 기반 t 검정의 과대기각과 원/달러 환율·주가 연계의 재평가.\" <em>응용통계연구</em> 40, no. 1 (2027).",
+            "harvard": "최인수 (2027) '시간의존 내재상관에서 관측치 수 기반 t 검정의 과대기각과 원/달러 환율·주가 연계의 재평가', <em>응용통계연구</em>, 40(1).",
+            "vancouver": "Choi I. 시간의존 내재상관에서 관측치 수 기반 t 검정의 과대기각과 원/달러 환율·주가 연계의 재평가. 응용통계연구. 2027;40(1).",
+            "korean": "최인수. (2027). 시간의존 내재상관에서 관측치 수 기반 t 검정의 과대기각과 원/달러 환율·주가 연계의 재평가. 응용통계연구, 40(1).",
+            "bibtex": "@article{choi2027over,\n  title = {{Over-Rejection of Observation-Count t-Tests for Time-Dependent Intrinsic Correlation and a Reassessment of Won–Dollar Exchange Rate and Stock Market Co-Movement}},\n  author = {Choi, I.},\n  journal = {The Korean Journal of Applied Statistics},\n  volume = {40},\n  number = {1},\n  year = {2027},\n}"
         }
     }
 ]

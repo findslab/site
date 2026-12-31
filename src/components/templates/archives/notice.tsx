@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Home, Search } from 'lucide-react'
 import { Calendar, withHeadingPictograms } from '@/components/common/Pictograms'
 import { useStoreModal } from '@/store/modal'
+import { pressOnKey } from '@/utils/pressOnKey'
 import { parseMarkdown, processJekyllContent } from '@/utils/parseMarkdown'
 
 // Image Imports
@@ -188,12 +189,12 @@ export const ArchivesNoticeTemplate = () => {
     if (id && noticeItems.length > 0) {
       const item = noticeItems.find(n => n.id === id)
       if (item) {
+        // 주소에서 id를 먼저 지운다. 방문 기록에 남기면 뒤로 갈 때마다 글이 다시 열려 빠져나가지 못한다.
+        setSearchParams({}, { replace: true })
         showModal({
           title: '',
           children: <NoticeDetailModal id={item.id} title={item.title} date={item.date} />
         })
-        // URL에서 id 파라미터 제거
-        setSearchParams({})
       }
     }
   }, [searchParams, noticeItems])
@@ -396,6 +397,9 @@ export const ArchivesNoticeTemplate = () => {
               return (
               <div
                 key={item.id}
+                role="button"
+                tabIndex={0}
+                onKeyDown={pressOnKey}
                 onClick={() => showModal({
                   maxWidth: '800px',
                   children: <NoticeDetailModal id={item.id} title={item.title} date={item.date} />

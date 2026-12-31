@@ -1,21 +1,45 @@
 import {ReactNode, useEffect, useLayoutEffect, useRef, MouseEvent, memo, WheelEvent, useCallback} from "react";
 import {useStoreModal, useStoreModalValue} from "@/store/modal";
+import {useBackToClose} from "@/hooks/useBackToClose";
 import {X} from "lucide-react";
+
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
 
 const Modal = ({title, children}: { title?: string, children?: ReactNode }) => {
   const modalRef = useRef<HTMLDivElement>(null);
   const mouseDownTargetRef = useRef<EventTarget | null>(null);
   const scrollYRef = useRef<number>(0);
   const {modals} = useStoreModalValue();
-  const {closeModal} = useStoreModal();
+  const {closeModal, closeAllModals} = useStoreModal();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
+  useBackToClose(modals.length > 0, closeAllModals);
+
+  // Esc로 닫고, Tab은 창 안에서만 돈다. 닫으면 창을 연 버튼으로 초점이 돌아간다.
   useEffect(() => {
-    window.addEventListener('popstate', closeModal);
-
-    return () => {
-      window.removeEventListener('popstate', closeModal);
+    if (modals.length === 0) {
+      openerRef.current?.focus({preventScroll: true});
+      openerRef.current = null;
+      return;
+    }
+    if (!openerRef.current) openerRef.current = document.activeElement as HTMLElement | null;
+    panelRef.current?.focus({preventScroll: true});
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+      const panel = panelRef.current;
+      if (e.key !== 'Tab' || !panel) return;
+      const items = [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.getClientRects().length);
+      const first = items[0], last = items[items.length - 1], now = document.activeElement;
+      if (!first) return;
+      if (!panel.contains(now) || now === (e.shiftKey ? first : last) || (e.shiftKey && now === panel)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
     };
-  }, []);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [modals.length, closeModal]);
 
   // Use useLayoutEffect to capture scroll position before browser paint
   useLayoutEffect(() => {
@@ -93,7 +117,6 @@ const Modal = ({title, children}: { title?: string, children?: ReactNode }) => {
       {
         modals.map((modal, index) => {
           const isTopModal = index === modals.length - 1;
-          const zIndex = 50 + index;
 
           return (
             <div
@@ -107,7 +130,12 @@ const Modal = ({title, children}: { title?: string, children?: ReactNode }) => {
               ref={isTopModal ? modalRef : undefined}
             >
               <div
-                className="w-full max-h-[85vh] bg-white rounded-xl shadow-[rgb(0_0_0_/_15%)_0_0_6px_0] p-20 flex flex-col items-center justify-between gap-20 relative m-[7.5vh_auto_auto_auto] animate-fadeIn"
+                ref={isTopModal ? panelRef : undefined}
+                role="dialog"
+                aria-modal="true"
+                aria-label={modal.title || title || 'Details'}
+                tabIndex={-1}
+                className="outline-none w-full max-h-[85vh] bg-white rounded-xl shadow-[rgb(0_0_0_/_15%)_0_0_6px_0] p-20 flex flex-col items-center justify-between gap-20 relative m-[7.5vh_auto_auto_auto] animate-fadeIn"
                 style={{maxWidth: modal.maxWidth || '900px', touchAction: 'auto', overscrollBehavior: 'contain'}}
               >
                 {/* X button inside modal for mobile visibility */}

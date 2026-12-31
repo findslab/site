@@ -9,12 +9,13 @@
         "language": "ko",
         "roles": {
             "principalInvestigator": "",
-            "researchers": [
+            "leadResearcher": [
                 {
                     "name": "최인수",
                     "lab": true
                 }
-            ]
+            ],
+            "researchers": []
         }
     },
     {

@@ -184,6 +184,7 @@ export const HomeTemplate = () => {
   // Welcome Loading Screen - Clean Engineering Style (White Background)
   if (showWelcome) {
     return (
+      <div className="min-h-screen">
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-white">
         {/* Background Pattern - Subtle Grid */}
         <div className="absolute inset-0 opacity-[0.02]" 
@@ -394,6 +395,7 @@ export const HomeTemplate = () => {
             [style*="cpSeek"] { animation-duration: 14s !important; animation-timing-function: linear !important; }
           }
         `}</style>
+      </div>
       </div>
     )
   }

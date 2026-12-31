@@ -5,6 +5,7 @@
 // - 필터 버튼에는 적용 중인 필터 개수를 숫자로 표시한다.
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {SlidersHorizontal, X} from 'lucide-react'
+import {useBackToClose} from '@/hooks/useBackToClose'
 import {countSelected, emptyLike, sameSelection, toggleIn, type FilterState} from './filterUtils'
 
 type Props<T extends FilterState> = {
@@ -32,6 +33,7 @@ export function FilterPopover<T extends FilterState>({applied, onApply, countFor
 
   const openPanel = () => { setDraft(applied); setOpen(true) }
   const close = () => { setOpen(false); triggerRef.current?.focus() }
+  useBackToClose(open, close)
   const apply = () => { onApply(draft); setOpen(false); triggerRef.current?.focus() }
 
   useEffect(() => {

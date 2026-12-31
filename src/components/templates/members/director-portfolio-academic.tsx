@@ -1,33 +1,17 @@
-import {DirectorCardBody} from './director-card'
+import { DirectorCardBody } from './director-card'
 import CountUp from '@/components/common/CountUp'
-import {memo, useState, useEffect, useMemo, useRef, useCallback} from 'react'
-import {Link} from 'react-router-dom'
+import { memo, useState, useEffect, useMemo, useRef, useCallback } from 'react'
+import { Link } from 'react-router-dom'
 import PubOverviewGrid from '@/components/common/PubOverviewGrid'
 import {
-  Mail,
-  MapPin,
-  ExternalLink,
-  ChevronRight,
-  ChevronDown,
-  ChevronUp,
-  ChevronLeft,
-  Home,
-  Copy,
-  Check,
-  User,
-  Activity,
-  BookOpen,
-  Search,
-  ZoomIn,
-  ZoomOut,
-  Maximize2,
-  X,
+  ExternalLink, ChevronRight, ChevronDown, ChevronUp, ChevronLeft, Home, User, Activity, BookOpen, Search,
+  ZoomIn, ZoomOut, Maximize2, X,
 } from 'lucide-react'
 import { Briefcase, Building, Landmark, Network, School, BarChart3, BookOpen as CourseBook } from '@/components/common/Pictograms'
-import {useStoreModal} from '@/store/modal'
-import type {AcademicActivitiesData, Publication} from '@/types/data'
-import type {AuthorsData} from '@/types/data'
-import {citationStats, isDirectorInResearchers, DIRECTOR_NAME_KO, pubOverview} from '@/data/director-common'
+import { useStoreModal } from '@/store/modal'
+import type { AcademicActivitiesData, Publication } from '@/types/data'
+import type { AuthorsData } from '@/types/data'
+import { citationStats, isDirectorInResearchers, DIRECTOR_NAME_KO, pubOverview } from '@/data/director-common'
 
 // Scholar data type
 type ScholarData = {
@@ -70,84 +54,15 @@ type Lecture = {
 
 // Image Imports
 import { BannerImage } from '@/components/common/BannerImage'
-import directorImg from '@/assets/images/members/director.webp'
 import logoKaist from '@/assets/images/logos/kaist.webp'
 import logoKyunghee from '@/assets/images/logos/kyunghee.webp'
 import logoGcu from '@/assets/images/logos/gcu.webp'
 import logoDwu from '@/assets/images/logos/dwu.webp'
-import logoFinds from '@/assets/images/logos/finds.webp'
 import logoKangnam from '@/assets/images/logos/kangnam.png'
 import logoKorea from '@/assets/images/logos/korea.webp'
-import logoWorldquant from '@/assets/images/logos/worldquant.jpg'
-import logoEy from '@/assets/images/logos/ey.webp'
-import logoJl from '@/assets/images/logos/jl.webp'
 import { toYearMonth } from '@/utils/formatDate'
 import { maxCardShift } from '@/utils/stickyCard'
 import { tieLastWord } from '@/utils/typography'
-
-// Static Data - Education
-const education = [
-  {
-    school: 'Korea Advanced Institute of Science and Technology (KAIST)',
-    period: '2021-03 – 2025-02',
-    degree: 'Doctor of Philosophy in Engineering (Ph.D. in Engineering)',
-    field: 'Industrial and Systems Engineering',
-    advisors: [
-      {name: 'Woo Chang Kim', url: 'https://scholar.google.com/citations?user=7NmBs1kAAAAJ&hl=en'}
-    ],
-    leadership: [
-      {role: 'Member', context: 'Graduate School Central Operations Committee', period: '2021-09 – 2025-01'},
-      {role: 'Graduate Student Representative', context: 'Department of Industrial and Systems Engineering', period: '2021-09 – 2025-01'},
-    ],
-    awards: [{title: 'Best Doctoral Dissertation Award', org: 'Korean Operations Research and Management Science Society (KORMS, 한국경영과학회)'}],
-    logo: logoKaist
-  },
-  {
-    school: 'Korea Advanced Institute of Science and Technology (KAIST)',
-    period: '2018-02 – 2021-02',
-    degree: 'Master of Science (M.S.)',
-    field: 'Industrial and Systems Engineering',
-    advisors: [
-      {name: 'Woo Chang Kim', url: 'https://scholar.google.com/citations?user=7NmBs1kAAAAJ&hl=en'}
-    ],
-    leadership: [],
-    awards: [{title: 'Best Master Thesis Award', org: 'Korean Institute of Industrial Engineers (KIIE, 대한산업공학회)'}],
-    logo: logoKaist
-  },
-  {
-    school: 'Kyung Hee University',
-    period: '2013-02 – 2018-02',
-    degree: 'Bachelor of Engineering (B.E.)',
-    field: 'Industrial and Management Systems Engineering',
-    advisors: [
-      {name: 'Jang Ho Kim', url: 'https://scholar.google.com/citations?user=uTiqWBMAAAAJ&hl=en'},
-      {name: 'Myoung-Ju Park', url: 'https://scholar.google.com/citations?user=O8OYIzMAAAAJ&hl=en&oi=sra'}
-    ],
-    leadership: [
-      {role: 'Head of Culture & Public Relations', context: '41st Student Council, College of Engineering', period: '2017-01 – 2017-11'},
-      {role: 'President', context: '7th Student Council, Department of Industrial and Management Systems Engineering', period: '2016-01 – 2016-12'},
-    ],
-    awards: [{title: "Dean's Award for Academic Excellence", org: "College of Engineering, Kyung Hee University"}],
-    honors: [{title: 'Valedictorian', org: '1st out of 86 students', gpa: '4.42', gpaMax: '4.5'}],
-    logo: logoKyunghee
-  },
-]
-
-// Static Data - Employment (sorted by start date, newest first)
-const employment = [
-  {position: 'Assistant Professor (Tenure-Track)', positionKo: '조교수', department: 'Department of Finance and Big Data (Big Data Business Management Major), College of Business', departmentKo: '경영대학 금융·빅데이터학부 빅데이터경영전공', organization: 'Gachon University', organizationKo: '가천대학교', period: '2026-03 – Present', logo: logoGcu, isCurrent: true},
-  {position: 'Assistant Professor (Tenure-Track)', positionKo: '조교수', department: 'Division of Business Administration, College of Business', departmentKo: '경영대학 경영융합학부', organization: 'Dongduk Women\'s University', organizationKo: '동덕여자대학교', period: '2025-09 – 2026-02', logo: logoDwu, isCurrent: false},
-  {position: 'Director', positionKo: '디렉터', department: 'Financial Data Intelligence & Solutions Laboratory', departmentKo: '금융데이터인텔리전스 연구실', organization: 'FINDS Lab', organizationKo: '', period: '2025-06 – Present', logo: logoFinds, isCurrent: true},
-  {position: 'Postdoctoral Researcher', positionKo: '박사후연구원', department: 'Financial Technology Lab, Graduate School of Management of Technology', departmentKo: '기술경영전문대학원 금융기술연구실', organization: 'Korea University', organizationKo: '고려대학교', period: '2025-03 – 2025-08', logo: logoKorea, isCurrent: false},
-  {position: 'Postdoctoral Researcher', positionKo: '박사후연구원', department: 'Financial Engineering Lab, Department of Industrial and Systems Engineering', departmentKo: '산업및시스템공학과 금융공학연구실', organization: 'Korea Advanced Institute of Science and Technology (KAIST)', organizationKo: '한국과학기술원 (KAIST)', period: '2025-03 – 2025-08', logo: logoKaist, isCurrent: false},
-  {position: 'Lecturer', positionKo: '강사', department: 'Department of Electronic and Semiconductor Engineering, College of Engineering', departmentKo: '공과대학 전자반도체공학부', organization: 'Kangnam University', organizationKo: '강남대학교', period: '2025-03 – 2026-02', logo: logoKangnam, isCurrent: false},
-  {position: 'Lecturer', positionKo: '강사', department: 'Division of Convergence Business (Digital Business Major), College of Global Business', departmentKo: '글로벌비즈니스대학 융합경영학부 디지털경영전공', organization: 'Korea University Sejong Campus', organizationKo: '고려대학교 세종캠퍼스', period: '2025-03 – 2026-02', logo: logoKorea, isCurrent: false},
-  {position: 'Lecturer', positionKo: '강사', department: 'Department of Industrial and Management Systems Engineering, College of Engineering', departmentKo: '공과대학 산업경영공학과', organization: 'Kyung Hee University', organizationKo: '경희대학교', period: '2024-03 – 2024-08', logo: logoKyunghee, isCurrent: false},
-  {position: 'Research Consultant', positionKo: '연구 컨설턴트', department: '', departmentKo: '', organization: 'WorldQuant Brain', organizationKo: '월드퀀트 브레인', period: '2022-06 – Present', logo: logoWorldquant, isCurrent: true},
-  {position: 'Doctoral Technical Research Personnel', positionKo: '박사과정 전문연구요원', department: 'Department of Industrial and Systems Engineering', departmentKo: '산업및시스템공학과', organization: 'Korea Advanced Institute of Science and Technology (KAIST)', organizationKo: '한국과학기술원 (KAIST)', period: '2022-03 – 2025-02', logo: logoKaist, isCurrent: false},
-  {position: 'Intern', positionKo: '인턴', department: 'Data & Analytics Team, Performance Improvement Department', departmentKo: '성과개선부서 데이터애널리틱스팀', organization: 'EY Consulting', organizationKo: 'EY컨설팅', period: '2020-03 – 2020-05', logo: logoEy, isCurrent: false},
-  {position: 'Director', positionKo: '대표', department: '', departmentKo: '', organization: 'JL Creatives & Contents (JL C&C)', organizationKo: 'JL크리에이티브&콘텐츠', period: '2014-06 – Present', logo: logoJl, isCurrent: true},
-]
 
 // Static Data - Professional Affiliations, Citation Statistics, Research Interests
 // Now imported from @/data/director-common.ts
@@ -943,7 +858,6 @@ const CollaborationNetwork = memo(() => {
 })
 
 CollaborationNetwork.displayName = 'CollaborationNetwork'
-
 
 
 export const MembersDirectorPortfolioAcademicTemplate = () => {

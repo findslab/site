@@ -1,41 +1,10 @@
-import {DirectorCardBody} from './director-card'
-import {memo, useState, useEffect, useMemo, useRef} from 'react'
-import {Link} from 'react-router-dom'
-import {
-  Mail,
-  Phone,
-  MapPin,
-  ExternalLink,
-  Briefcase,
-  ChevronDown,
-  ChevronUp,
-  ChevronLeft,
-  Home,
-  Copy,
-  Check,
-  User,
-  Activity,
-  BookOpen,
-} from 'lucide-react'
+import { DirectorCardBody } from './director-card'
+import { memo, useState, useEffect, useMemo, useRef } from 'react'
+import { Link } from 'react-router-dom'
+import { ExternalLink, ChevronDown, ChevronUp, ChevronLeft, Home, User, Activity, BookOpen } from 'lucide-react'
 import { Building, Users, Medal, Trophy, GraduationCap } from '@/components/common/Pictograms'
-import {useStoreModal} from '@/store/modal'
-import type {HonorsData} from '@/types/data'
-import {researchInterests, isDirectorInResearchers, DIRECTOR_NAME_KO, pubIndexStats} from '@/data/director-common'
-
-// Format date from "Dec 5" to "MM-DD" format
-const formatHonorDate = (dateStr: string): string => {
-  const monthMap: Record<string, string> = {
-    'Jan': '01', 'Feb': '02', 'Mar': '03', 'Apr': '04', 'May': '05', 'Jun': '06',
-    'Jul': '07', 'Aug': '08', 'Sep': '09', 'Oct': '10', 'Nov': '11', 'Dec': '12'
-  }
-  const parts = dateStr.split(' ')
-  if (parts.length === 2) {
-    const month = monthMap[parts[0]] || '00'
-    const day = parts[1].padStart(2, '0')
-    return `${month}-${day}`
-  }
-  return dateStr
-}
+import { useStoreModal } from '@/store/modal'
+import { researchInterests, isDirectorInResearchers, DIRECTOR_NAME_KO, pubIndexStats } from '@/data/director-common'
 
 // Types
 type Project = {
@@ -63,7 +32,6 @@ type Lecture = {
 
 // Image Imports
 import { BannerImage } from '@/components/common/BannerImage'
-import directorImg from '@/assets/images/members/director.webp'
 import logoKaist from '@/assets/images/logos/kaist.webp'
 import logoKyunghee from '@/assets/images/logos/kyunghee.webp'
 import logoGcu from '@/assets/images/logos/gcu.webp'

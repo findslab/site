@@ -391,50 +391,7 @@ export const MembersAlumniTemplate = () => {
         
         className="max-w-1480 mx-auto w-full px-16 md:px-20 py-40 md:py-60 pb-60 md:pb-100"
       >
-        {loading ? (
-          <div className="space-y-48">
-            {/* Centered Spinner */}
-            <div className="flex items-center justify-center py-32">
-              <div className="relative">
-                <div className="w-40 h-40 rounded-full border-3 border-gray-200" />
-                <div className="absolute top-0 left-0 w-40 h-40 rounded-full border-3 border-transparent border-t-[#D6B14D] animate-spin" />
-              </div>
-            </div>
-            {/* Skeleton Statistics */}
-            <div className="flex flex-col gap-16 md:gap-24 animate-pulse">
-              <div className="flex items-center gap-12">
-                <div className="w-8 h-8 rounded-full bg-gray-200" />
-                <div className="h-24 w-96 bg-gray-200 rounded" />
-              </div>
-              <div className="bg-gray-100 rounded-2xl p-16 md:p-20 h-[80px]" />
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="bg-gray-100 rounded-2xl p-16 md:p-20 h-[100px] last:col-span-2 md:last:col-span-1" />
-                ))}
-              </div>
-            </div>
-            {/* Skeleton Member Section */}
-            <div className="flex flex-col gap-16 md:gap-24 animate-pulse">
-              <div className="flex items-center gap-12">
-                <div className="w-8 h-8 rounded-full bg-gray-200" />
-                <div className="h-24 w-128 bg-gray-200 rounded" />
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-16 md:gap-20">
-                {[1, 2, 3].map((card) => (
-                  <div key={card} className="bg-gray-50 border border-gray-100 rounded-xl p-20">
-                    <div className="flex items-start gap-16">
-                      <div className="w-[60px] h-[60px] rounded-full bg-gray-200 shrink-0" />
-                      <div className="flex-1 space-y-8">
-                        <div className="h-20 w-96 bg-gray-200 rounded" />
-                        <div className="h-16 w-128 bg-gray-200 rounded" />
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        ) : !data || totalCount === 0 ? (
+        {!loading && totalCount === 0 ? (
           <div className="text-center py-60">
             <GraduationCap size={48} className="mx-auto text-gray-300 mb-16"/>
             <p className="text-lg font-semibold text-gray-600 mb-8">No Alumni Yet</p>
@@ -443,7 +400,7 @@ export const MembersAlumniTemplate = () => {
         ) : (
           <div className="space-y-48">
             {/* Stats Summary */}
-            <section className="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+            <section className={`bg-white border border-gray-100 rounded-2xl overflow-hidden transition-opacity duration-500 ${loading ? 'opacity-60' : 'opacity-100'}`}>
               <button onClick={() => setStatsExpanded(!statsExpanded)} className="w-full flex items-center justify-between p-20 md:p-24 fbar fbar-section">
                 <h3 className="text-lg md:text-xl font-bold text-gray-900 flex items-center gap-12">
                   <span className="w-8 h-8 rounded-full bg-primary" />
@@ -494,6 +451,29 @@ export const MembersAlumniTemplate = () => {
               </div>
               )}
             </section>
+
+            {/* 불러오는 동안: 통계 칸은 그대로 두고 명단 자리만 잡아 둔다 */}
+            {loading && (
+              <div className="flex flex-col gap-16 md:gap-24 animate-pulse">
+                <div className="flex items-center gap-12">
+                  <div className="w-8 h-8 rounded-full bg-gray-200" />
+                  <div className="h-24 w-128 bg-gray-200 rounded" />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-16 md:gap-20">
+                  {[1, 2, 3].map((card) => (
+                    <div key={card} className="bg-gray-50 border border-gray-100 rounded-xl p-20">
+                      <div className="flex items-start gap-16">
+                        <div className="w-[60px] h-[60px] rounded-full bg-gray-200 shrink-0" />
+                        <div className="flex-1 space-y-8">
+                          <div className="h-20 w-96 bg-gray-200 rounded" />
+                          <div className="h-16 w-128 bg-gray-200 rounded" />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Ph.D. Section */}
             {phdAlumni.length > 0 ? (

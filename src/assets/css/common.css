@@ -22,7 +22,7 @@ html, body {
 body {
   box-sizing: border-box;
   -webkit-font-smoothing: antialiased;
-  touch-action: pan-x pan-y;
+  touch-action: pan-x pan-y pinch-zoom; /* 두 손가락 확대는 허용한다(작은 글씨를 키워 볼 수 있게) */
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;

@@ -117,7 +117,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
   if (loading) {
     return (
       <div className="flex flex-col bg-white min-h-screen">
-        <div className="relative w-full h-200 md:h-332 overflow-hidden">
+        <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
           <BannerImage name="current" />
           <div className="absolute inset-0 bg-black/40"/>
           <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
@@ -132,7 +132,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
   if (!member) {
     return (
       <div className="flex flex-col bg-white min-h-screen">
-        <div className="relative w-full h-200 md:h-332 overflow-hidden">
+        <div className="relative w-full h-[clamp(190px,26vw,440px)] overflow-hidden">
           <BannerImage name="current" />
           <div className="absolute inset-0 bg-black/40"/>
           <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />

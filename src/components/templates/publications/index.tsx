@@ -22,16 +22,10 @@ const indexingLabel = (pub: Publication) =>
 // 예) SCIE 학술지가 Scopus 에도 있으면 SCIE·Scopus 필터 모두에서 보인다. Scopus 등재 학회 발표는 Scopus 필터에서도 보인다.
 // Year headings and citations use the volume/issue year (the year publishers print in "cite this article").
 // published_date is when the version of record first appeared. When an article came out online in an earlier
-// year than its volume (e.g. online 2026-12, Vol. 115 (2027)), the badge says "Online" so the date and the year group agree.
+// year than its volume (e.g. online 2026-12, Vol. 115 (2027)), the badge shows the date alone, and hovering it explains the cited year.
 const isOnlineEarly = (pub: Publication) => !!pub.published_date && pub.published_date.slice(0, 4) !== String(pub.year)
 const pubDateTitle = (pub: Publication) =>
   isOnlineEarly(pub) ? `First published online ${pub.published_date} · cited as ${pub.year}${pub.volume ? ` (Vol. ${pub.volume})` : ''}` : undefined
-const PubDate = ({ pub }: { pub: Publication }) => (
-  <>
-    {isOnlineEarly(pub) && <span className="mr-4 font-medium text-gray-500">Online</span>}
-    {pub.published_date}
-  </>
-)
 
 const EXTRA_INDEX_LABEL = { scopus: 'Scopus', kci: 'KCI' } as const
 const filterIndexes = (pub: Publication, ix: IndexingData | null): string[] => {
@@ -1389,7 +1383,7 @@ export const PublicationsTemplate = () => {
                                   )}
                                   {/* Mobile: Date below venue */}
                                   <p className="md:hidden mt-4 inline-flex self-start date-badge" title={pubDateTitle(pub)}>
-                                    <PubDate pub={pub} />
+                                    {pub.published_date}
                                   </p>
                                   {/* DOI below venue/date - refined design */}
                                   {pub.doi && (
@@ -1428,7 +1422,7 @@ export const PublicationsTemplate = () => {
                                 {/* Right rail (PC only): date + Cite in their own column, so no line of the body runs under them */}
                                 <div className="hidden md:flex flex-col items-stretch gap-8 shrink-0">
                                   <span className="inline-flex date-badge" title={pubDateTitle(pub)}>
-                                    <PubDate pub={pub} />
+                                    {pub.published_date}
                                   </span>
                                   <button
                                     onClick={() => showModal({

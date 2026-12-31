@@ -1,24 +1,11 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
+import { PAGE_TITLES } from '@/data/pageTitles'
 
 const SITE = 'FINDS Lab'
-const HOME_TITLE = document.title
+// 페이지별 HTML은 <title>이 저마다 다르므로, 모든 페이지에 같은 값으로 남는 meta title을 홈 이름으로 쓴다
+const HOME_TITLE = document.querySelector<HTMLMetaElement>('meta[name="title"]')?.content || document.title
 const EVENTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
-const TITLES: Record<string, string> = {
-  '/publications': 'Publications',
-  '/projects': 'Projects',
-  '/about/introduction': 'Introduction',
-  '/about/research': 'Research Areas',
-  '/about/honors': 'Honors & Awards',
-  '/about/location': 'Location',
-  '/members/director': 'Director',
-  '/members/current': 'Current Members',
-  '/members/alumni': 'Alumni',
-  '/archives/news': 'News',
-  '/archives/notice': 'Notice',
-  '/archives/gallery': 'Gallery',
-  '/archives/playlist': 'Playlist',
-}
 
 // 탭 이름: "Publications | FINDS Lab". 회원 페이지는 이름을 안 뒤에 detail.tsx가 넣는다.
 export const setPageTitle = (name?: string) => {
@@ -49,7 +36,7 @@ export const usePageNavigation = () => {
   }, [key])
 
   useLayoutEffect(() => {
-    setPageTitle(TITLES[pathname] ?? (pathname.startsWith('/members/director/') ? 'Director' : undefined))
+    setPageTitle(PAGE_TITLES[pathname] ?? (pathname.startsWith('/members/director/') ? 'Director' : undefined))
     const target = type === 'POP' ? positions.current.get(key) ?? 0 : 0
     window.scrollTo(0, 0)
     positions.current.set(key, target)
