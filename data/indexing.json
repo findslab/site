@@ -2,7 +2,7 @@
   "_설명": "학술지별 추가 색인(필터용). 논문 개수는 pubs.json 의 indexing_group 하나(가장 높은 등급: SCIE = SSCI > A&HCI > ESCI > Scopus > Other International, 국내는 KCI)로만 센다. 여기 적힌 색인은 논문 목록 필터에서만 쓴다. 예: SCIE 학술지가 Scopus 에도 있으면 Scopus 필터에서도 보인다. from = 그 색인에 들어간 해(이 해부터 낸 논문만 해당, 없으면 전부).",
   "checked": {
     "scopus": "Scopus Source Title List (Elsevier 공개본, 2024-11) — ISSN 으로 대조",
-    "kci": "KCI 논문 상세의 등재 표시 (2026-12-17 확인)"
+    "kci": "KCI 논문 상세의 등재 표시 (2026-12-17 확인) · 응용통계연구의 ESCI 등재는 2026-12-31 wos-journal.info·ScholarsColab 으로 확인"
   },
   "scopus": {
     "Annals of Operations Research": {
@@ -193,6 +193,9 @@
       "status": "KCI 등재"
     },
     "Journal of the Korean Data Analysis Society": {
+      "status": "KCI 등재"
+    },
+    "The Korean Journal of Applied Statistics": {
       "status": "KCI 등재"
     },
     "Korean Management Review": {
