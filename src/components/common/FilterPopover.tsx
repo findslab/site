@@ -3,7 +3,7 @@
 // - [Apply] 버튼에 적용 시 결과 수를 미리 보여 준다. 결과가 0건이면 누를 수 없다.
 // - X·바깥 클릭·Esc·[Cancel]은 고른 값을 버리고 닫는다. [Reset]은 임시 선택만 모두 지운다.
 // - 필터 버튼에는 적용 중인 필터 개수를 숫자로 표시한다.
-import {useEffect, useRef, useState, type ReactNode} from 'react'
+import {useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode} from 'react'
 import {SlidersHorizontal, X} from 'lucide-react'
 import {useBackToClose} from '@/hooks/useBackToClose'
 import {countSelected, emptyLike, sameSelection, toggleIn, type FilterState} from './filterUtils'
@@ -140,6 +140,18 @@ export function FilterPopover<T extends FilterState>({applied, onApply, countFor
 }
 
 // 검색창 오른쪽의 지우기 버튼 (검색어가 있을 때만)
+// 검색칸 공통 속성. 휴대폰 자판의 완료 키를 '검색'으로 보여 주고, 누르면 자판을 내려 결과가 보이게 한다(PC에서는 입력을 이어 갈 수 있게 그대로 둔다).
+// 검색칸 테두리는 <label>로 만든다: 글자 칸 바깥 여백이나 돋보기를 눌러도 입력이 시작된다.
+export const searchInputProps = {
+  enterKeyHint: 'search',
+  'aria-label': 'Search',
+  onKeyDown: (e: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== 'Enter') return
+    e.preventDefault()
+    if (window.matchMedia('(pointer: coarse)').matches) e.currentTarget.blur()
+  },
+} as const
+
 export const SearchClear = ({value, onClear}: {value: string; onClear: () => void}) =>
   value ? (
     <button

@@ -60,6 +60,7 @@ import logoKorea from '@/assets/images/logos/korea.webp'
 import { toYearMonth } from '@/utils/formatDate'
 import { maxCardShift } from '@/utils/stickyCard'
 import { tieLastWord } from '@/utils/typography'
+import { loadData, loadPubs } from '@/utils/loadData'
 
 // Static Data - Professional Affiliations, Citation Statistics, Research Interests
 // Now imported from @/data/director-common.ts
@@ -128,15 +129,9 @@ const CollaborationNetwork = memo(() => {
 
   // Load and process collaboration data
   useEffect(() => {
-    const loadData = async () => {
+    const buildNetwork = async () => {
       try {
-        const baseUrl = import.meta.env.BASE_URL || '/'
-        const [pubsRes, authorsRes] = await Promise.all([
-          fetch(`${baseUrl}data/pubs.json`),
-          fetch(`${baseUrl}data/authors.json`),
-        ])
-        const pubs: Publication[] = await pubsRes.json()
-        const authors: AuthorsData = await authorsRes.json()
+        const [pubs, authors] = await Promise.all([loadPubs(), loadData<AuthorsData>('authors.json')])
 
         // Build collaboration map
         const collaborationMap = new Map<string, Map<string, number>>()
@@ -300,7 +295,7 @@ const CollaborationNetwork = memo(() => {
         setLoading(false)
       }
     }
-    loadData()
+    buildNetwork()
   }, [coworkRateThreshold])
 
   // Force simulation
@@ -950,7 +945,6 @@ export const MembersDirectorAcademicTemplate = () => {
 
   // Fetch Projects, Lectures, and Publications data
   useEffect(() => {
-    const baseUrl = import.meta.env.BASE_URL || '/'
     
     // Mobile: collapse some sections by default (but keep projects and academicService expanded)
     if (window.innerWidth < 768) {
@@ -961,22 +955,19 @@ export const MembersDirectorAcademicTemplate = () => {
     }
     
     // Fetch Google Scholar data
-    fetch(`${baseUrl}data/scholar.json`)
-      .then(res => res.json())
+    loadData('scholar.json')
       .then((data: ScholarData) => setScholarData(data))
       .catch(() => {}) // Silently fail, use fallback values
     
     // Fetch Publications and calculate stats
-    fetch(`${baseUrl}data/pubs.json`)
-      .then(res => res.json())
+    loadPubs()
       .then((pubs: any[]) => {
         setPubStats(pubIndexStats(pubs))
       })
       .catch(console.error)
     
     // Fetch Projects - all projects where director is involved
-    fetch(`${baseUrl}data/projects.json`)
-      .then(res => res.json())
+    loadData('projects.json')
       .then((data: Project[]) => {
         // Show all projects (no date filter) - most recent first
         const sortedProjects = [...data].sort((a, b) => {
@@ -992,16 +983,14 @@ export const MembersDirectorAcademicTemplate = () => {
       .catch(console.error)
 
     // Fetch Lectures - current semester
-    fetch(`${baseUrl}data/lectures.json`)
-      .then(res => res.json())
+    loadData('lectures.json')
       .then((data: Lecture[]) => {
         setLectures(data)
       })
       .catch(console.error)
     
     // Fetch Academic Activities
-    fetch(`${baseUrl}data/academicactivities.json`)
-      .then(res => res.json())
+    loadData('academicactivities.json')
       .then((data: AcademicActivitiesData) => setActivitiesData(data))
       .catch(console.error)
   }, [])
@@ -1716,37 +1705,19 @@ export const MembersDirectorAcademicTemplate = () => {
                             const directorRole = getDirectorRole()
                             return (
                               <div key={index} className="hover:bg-gray-50/50 transition-all relative overflow-hidden">
-                                {/* Mobile: Full-width top bar - solid color with Type | Role format */}
-                                <div className="md:hidden flex items-center justify-between px-12 py-8 border-b border-gray-50" style={{
-                                  background: project.type === 'government' ? '#D6B14D' :
-                                    project.type === 'industry' ? '#AC0E0E' :
-                                    project.type === 'institution' ? '#E8D688' :
-                                    project.type === 'academic' ? '#E8889C' :
-                                    '#6B7280'
-                                }}>
-                                  <div className="flex items-center gap-8">
-                                    {/* Type | Role Label */}
-                                    <span className={`text-[10px] md:text-[11px] font-bold tracking-wide ${
-                                      project.type === 'institution' ? 'text-white' : 'text-white'
-                                    }`}>
-                                      {typeLabels[project.type]}
-                                    </span>
-                                    <span className={`w-px h-12 ${project.type === 'institution' ? 'bg-white/50' : 'bg-white/50'}`} />
-                                    <span className={`text-[10px] md:text-[11px] font-bold tracking-wide ${
-                                      project.type === 'institution' ? 'text-white' : 'text-white'
-                                    }`}>
-                                      {directorRole}
-                                    </span>
-                                  </div>
-                                  {/* Right side: Status badge */}
-                                  <span className={`px-8 py-3 rounded text-[10px] md:text-[11px] font-bold ${
-                                    isOngoing ? 'bg-white/90 text-[#D6B14D]' : 'bg-white/70 text-gray-500'
+                                <div className="p-12 md:p-16">
+                                {/* 모바일: PC 배지를 가로로 눕힌 한 줄 — [아이콘 | 종류] 진행 상태 (Projects·Publications 카드와 같은 모양). 역할은 PC처럼 제목 위에 둔다 */}
+                                <div className="md:hidden flex flex-wrap items-center gap-6 mb-10">
+                                  <span className="inline-flex items-stretch rounded-lg overflow-hidden shadow-sm border border-gray-100">
+                                    <span className="flex items-center px-6 bg-white"><Icon size={16} /></span>
+                                    <span className={`flex items-center px-8 py-4 text-[11px] leading-tight font-bold tracking-wide text-white ${typeBgColors[project.type]}`}>{typeLabels[project.type]}</span>
+                                  </span>
+                                  <span className={`px-7 py-4 rounded-md text-[10px] leading-tight font-bold ${
+                                    isOngoing ? 'bg-[#FFF9E6] border border-[#FFEB99] text-[#D6B14D]' : 'bg-gray-50 border border-gray-200 text-gray-500'
                                   }`}>
                                     {isOngoing ? 'Ongoing' : 'Completed'}
                                   </span>
                                 </div>
-                                
-                                <div className="p-12 md:p-16">
                                 <div className="flex items-start gap-10 md:gap-14">
                                   {/* Left badge - Type + Status - Desktop only */}
                                   <div className="hidden md:flex flex-col items-center shrink-0 w-84">
@@ -1768,8 +1739,8 @@ export const MembersDirectorAcademicTemplate = () => {
                                   </div>
                                   
                                   <div className="min-w-0 break-words flex-1">
-                                    {/* Role badge - Desktop only (mobile shows in top banner) */}
-                                    <span className={`hidden md:inline-flex px-6 py-2 text-[10px] md:text-[11px] font-bold rounded-full mb-6 ${roleColor[directorRole] || 'bg-gray-600 text-white'}`}>
+                                    {/* 역할 */}
+                                    <span className={`inline-flex px-6 py-2 text-[10px] md:text-[11px] font-bold rounded-full mb-6 ${roleColor[directorRole] || 'bg-gray-600 text-white'}`}>
                                       {directorRole}
                                     </span>
                                     

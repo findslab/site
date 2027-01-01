@@ -1,6 +1,6 @@
-import { memo, useState, useEffect, useMemo, useCallback } from 'react'
+import { memo, useState, useEffect, useMemo, useCallback, useDeferredValue, type CSSProperties } from 'react'
 import CountUp from '@/components/common/CountUp'
-import { FilterPopover, SearchClear } from '@/components/common/FilterPopover'
+import { FilterPopover, SearchClear, searchInputProps } from '@/components/common/FilterPopover'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronDown, ChevronUp, Search, Home, Copy, Check } from 'lucide-react'
 import { FileText, MessageSquare, BookMarked, FileCheck, BarChart3, Calendar, Trophy } from '@/components/common/Pictograms'
@@ -11,12 +11,9 @@ import JournalMetricBadge from './JournalMetricBadge'
 // Image Imports
 import { BannerImage } from '@/components/common/BannerImage'
 import { tieLastWord } from '@/utils/typography'
+import { loadData, loadPubs, loadCitations, peekCitations, preloadCitations } from '@/utils/loadData'
 
 // 차트 세로축: 최댓값에 맞는 보기 좋은 눈금 간격과 상한
-// 학술지 색인 표기: 주 색인 + 추가 색인 (예: "SSCI · A&HCI")
-const indexingLabel = (pub: Publication) =>
-  [pub.indexing_group, ...(pub.indexing_extra ?? [])].filter(Boolean).join(' · ')
-
 // 필터용 색인 목록: 대표 색인(개수 기준) + 추가 색인 + 학술지별 Scopus 등재(indexing.json).
 // 개수는 대표 색인(indexing_group) 하나로만 세고, 필터는 이 목록 중 하나라도 맞으면 보여 준다.
 // 예) SCIE 학술지가 Scopus 에도 있으면 SCIE·Scopus 필터 모두에서 보인다. Scopus 등재 학회 발표는 Scopus 필터에서도 보인다.
@@ -42,6 +39,49 @@ const niceAxis = (raw: number) => {
   const target = Math.max(raw, 10)
   const step = [5, 10, 20, 25, 50, 100, 200, 250, 500].find((s) => Math.ceil(target / s) <= 6) ?? 1000
   return { step, max: Math.ceil(target / step) * step }
+}
+
+// 목록에서 논문 하나를 가리키는 값(React key). 배포본은 인용문 순번, 개발 화면은 종류·날짜·게재처·제목
+const pubKey = (pub: Publication) => pub.cite ?? `${pub.type}|${pub.published_date}|${pub.venue}|${pub.title}`
+
+// 카드 배지의 종류별 색: 색 칸의 바탕과 글자, 번호 글자
+const TYPE_BADGE: Record<string, { fill: string; label: string; number: string }> = {
+  journal: { fill: 'bg-[#D6B14D]', label: 'text-white', number: 'text-[#D6B14D]' },
+  conference: { fill: 'bg-[#AC0E0E]', label: 'text-white', number: 'text-[#AC0E0E]' },
+  book: { fill: 'bg-[#E8D688]', label: 'text-gray-800', number: 'text-[#B8962D]' },
+  report: { fill: 'bg-[#FFBAC4]', label: 'text-gray-800', number: 'text-[#E8889C]' },
+}
+const TYPE_BADGE_OTHER = { fill: 'bg-gray-500', label: 'text-white', number: 'text-gray-500' }
+
+// 카드의 작은 배지(색인·발표 형식·언어). PC는 번호 아래에 세로로, 모바일은 번호 옆에 가로로 놓는다.
+type Chip = { label: string; box: string; boxStyle?: CSSProperties; color: string }
+const tint = (rgb: string, fill: number, line: number): Pick<Chip, 'box' | 'boxStyle'> =>
+  ({ box: 'border', boxStyle: { backgroundColor: `rgba(${rgb},${fill})`, borderColor: `rgba(${rgb},${line})` } })
+const indexChip = (ix: string): Chip =>
+  ['SCIE', 'SSCI', 'A&HCI'].includes(ix) ? { label: ix, ...tint('214,177,77', 0.1, 0.3), color: '#D6B14D' } :
+  ix === 'ESCI' || ix === 'Scopus' ? { label: ix, ...tint('214,195,96', 0.1, 0.3), color: '#D6C360' } :
+  ix === 'Other International' ? { label: ix, ...tint('232,214,136', 0.15, 0.4), color: '#9A7D1F' } :
+  ix === 'KCI' ? { label: ix, ...tint('100,116,139', 0.08, 0.2), color: '#475569' } :
+  { label: ix, ...tint('148,163,184', 0.08, 0.2), color: '#64748b' }
+const pubChips = (pub: Publication): Chip[] => {
+  if (pub.type === 'journal') return pub.indexing_group ? [pub.indexing_group, ...(pub.indexing_extra ?? [])].map(indexChip) : []
+  if (pub.type === 'book') return pub.language ? [{ label: pub.language, ...tint('232,214,136', 0.15, 0.4), color: '#9A7D1F' }] : []
+  if (pub.type !== 'conference') return []
+  const chips: Chip[] = []
+  if (pub.indexing_group) {
+    const international = pub.indexing_group === 'International Conference' || pub.indexing_group === 'Scopus'
+    chips.push(international
+      ? { label: 'International', box: 'bg-[#AC0E0E]/10 border border-[#AC0E0E]/30', color: '#AC0E0E' }
+      : { label: 'Domestic', box: 'bg-[#E8889C]/10 border border-[#E8889C]/30', color: '#E8889C' })
+  }
+  // Scopus 등재 학회: International 과 별도 배지
+  if (pub.indexing_group === 'Scopus') chips.push({ label: 'Scopus', ...tint('214,195,96', 0.1, 0.3), color: '#D6C360' })
+  if (pub.presentation_type) {
+    chips.push(pub.presentation_type === 'oral'
+      ? { label: 'Oral', box: 'bg-[#FFBAC4]/20 border border-[#FFBAC4]/40', color: '#C41E3A' }
+      : { label: 'Poster', box: 'bg-[#FFE4E9]/60 border border-[#FFE4E9]', color: '#E8889C' })
+  }
+  return chips
 }
 
 // Color map for filter options - matches actual badge/rendering colors
@@ -255,6 +295,34 @@ const CitationModal = ({ citation: presentation, proceedings }: { citation: Publ
   )
 }
 
+// 인용문은 Cite를 누를 때 받는다(utils/loadData). 단추에 손을 대는 순간 미리 받으므로 보통은 바로 뜬다.
+const CitationLoader = ({ pub }: { pub: Publication }) => {
+  const [data, setData] = useState(() => peekCitations(pub))
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    if (data) return
+    let alive = true
+    loadCitations(pub).then((loaded) => alive && setData(loaded)).catch(() => alive && setFailed(true))
+    return () => { alive = false }
+  }, [pub, data])
+
+  if (data) return <CitationModal citation={data.citation} proceedings={data.proceedings} />
+  return (
+    <div className="flex flex-col gap-24 p-24" aria-busy={!failed}>
+      {failed ? (
+        <p className="py-40 text-center text-sm text-gray-500">Failed to load citations.</p>
+      ) : (
+        [0, 1, 2].map((i) => (
+          <div key={i} className="flex flex-col gap-8 animate-pulse">
+            <div className="h-20 w-64 rounded bg-gray-100" />
+            <div className="h-72 rounded-xl bg-gray-50 border border-gray-100" />
+          </div>
+        ))
+      )}
+    </div>
+  )
+}
+
 // 저자 역할 데이터
 const authorshipRemarks = [
   { symbol: 'P', label: '연구 책임자', subLabel: 'Principal Investigator' },
@@ -275,6 +343,8 @@ export const PublicationsTemplate = () => {
   const [indexingData, setIndexingData] = useState<IndexingData | null>(null)
   const [expandedYears, setExpandedYears] = useState<Set<number>>(new Set())
   const [searchTerm, setSearchTerm] = useState(() => searchParams.get('author') || '')
+  // 목록은 입력보다 한 박자 늦게 따라온다. 글자를 칠 때마다 수백 편을 다시 그리느라 입력이 끊기지 않게 한다.
+  const listSearch = useDeferredValue(searchTerm)
   const [statsExpanded, setStatsExpanded] = useState(true)
   const [filters, setFilters] = useState<{
     type: string[];
@@ -321,36 +391,16 @@ export const PublicationsTemplate = () => {
   }, [])
 
   useEffect(() => {
-    // 배포 직후 등 캐시가 어긋나 JSON이 아닌 응답을 받으면 캐시를 우회해 최대 2번 더 받는다
-    const safeJsonFetch = async (url: string) => {
-      let lastErr: unknown
-      for (let attempt = 0; attempt < 3; attempt++) {
-        try {
-          const response = await fetch(attempt === 0 ? url : `${url}?v=${Date.now()}`, attempt === 0 ? undefined : {cache: 'no-store'})
-          if (!response.ok) throw new Error(`HTTP ${response.status}`)
-          const text = await response.text()
-          // Trailing commas 제거 (사람이 작성한 JSON 대응)
-          const cleaned = text.replace(/,(\s*[\}\]])/g, '$1')
-          return JSON.parse(cleaned)
-        } catch (e) {
-          lastErr = e
-          await new Promise(r => setTimeout(r, 400 * (attempt + 1)))
-        }
-      }
-      throw lastErr
-    }
-
-    const baseUrl = import.meta.env.BASE_URL || '/'
     // 학술지 지표는 목록 표시를 막지 않도록 따로 받는다 (실패하면 배지만 빠진다)
-    safeJsonFetch(`${baseUrl}data/journalmetrics.json`)
+    loadData('journalmetrics.json')
       .then((d) => setJournalMetrics(d))
       .catch((err) => console.error('Failed to load journal metrics:', err))
-    safeJsonFetch(`${baseUrl}data/indexing.json`)
+    loadData('indexing.json')
       .then((d) => setIndexingData(d))
       .catch((err) => console.error('Failed to load indexing data:', err))
     Promise.all([
-      safeJsonFetch(`${baseUrl}data/pubs.json`),
-      safeJsonFetch(`${baseUrl}data/authors.json`),
+      loadPubs(),
+      loadData('authors.json'),
     ])
       .then(([pubsData, authorsData]) => {
         setPublications(pubsData)
@@ -485,8 +535,8 @@ export const PublicationsTemplate = () => {
     let result = publications
 
     // 검색어 필터링
-    if (searchTerm.trim()) {
-      const term = searchTerm.toLowerCase()
+    if (listSearch.trim()) {
+      const term = listSearch.toLowerCase()
       result = result.filter((pub) => {
         const titleMatch = pub.title?.toLowerCase().includes(term) || pub.title_ko?.toLowerCase().includes(term)
         // 발표 학회명뿐 아니라 프로시딩 제목·총서·출판사로도 찾는다 (예: CEUR, IEEE, Springer)
@@ -537,7 +587,7 @@ export const PublicationsTemplate = () => {
     }
 
     return result
-  }, [publications, searchTerm, authors, indexingData])
+  }, [publications, listSearch, authors, indexingData])
 
   const filteredPublications = useMemo(() => filterPublications(filters), [filterPublications, filters])
 
@@ -570,13 +620,13 @@ export const PublicationsTemplate = () => {
   const sortedYears = useMemo(() => {
     const years = Object.keys(publicationsByYear).map(Number)
     // 필터 없을 때만 현재 연도 포함
-    const hasActiveFilters = searchTerm.trim() !== '' || filters.type.length > 0 || filters.indexing.length > 0 || filters.conference.length > 0 || filters.presentation.length > 0
+    const hasActiveFilters = listSearch.trim() !== '' || filters.type.length > 0 || filters.indexing.length > 0 || filters.conference.length > 0 || filters.presentation.length > 0
     const currentYear = new Date().getFullYear()
     if (!hasActiveFilters && !years.includes(currentYear)) {
       years.push(currentYear)
     }
     return years.sort((a, b) => b - a)
-  }, [publicationsByYear, searchTerm, filters])
+  }, [publicationsByYear, listSearch, filters])
 
   // Timeline 차트용 데이터 (전체 publications 기준, 필터 무관, 2017년부터)
   const yearlyChartData = useMemo(() => {
@@ -624,11 +674,11 @@ export const PublicationsTemplate = () => {
 
   // 검색어가 있을 때 검색 결과가 있는 모든 연도 펼침
   useEffect(() => {
-    if (searchTerm.trim()) {
+    if (listSearch.trim()) {
       const yearsWithResults = Object.keys(publicationsByYear).map(Number)
       setExpandedYears(new Set(yearsWithResults))
     }
-  }, [searchTerm, publicationsByYear])
+  }, [listSearch, publicationsByYear])
 
   const getYearStats = useCallback(
     (year: number) => {
@@ -976,22 +1026,18 @@ export const PublicationsTemplate = () => {
               {(draft, toggle) => <FilterModal filters={draft} onChange={toggle} />}
             </FilterPopover>
 
-            <div className="flex-1 flex items-center px-12 md:px-16 py-12 md:py-16 bg-white border border-gray-100 rounded-xl focus-within:border-primary transition-colors">
+            <label className="flex-1 flex items-center px-12 md:px-16 py-12 md:py-16 bg-white border border-gray-100 rounded-xl focus-within:border-primary transition-colors cursor-text">
               <input
                 type="text"
+                {...searchInputProps}
                 placeholder="Search by title, author, venue..."
                 className="flex-1 text-sm md:text-base text-gray-700 outline-none min-w-0"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault()
-                  }
-                }}
               />
               <SearchClear value={searchTerm} onClear={() => setSearchTerm('')} />
               <Search className="size-16 md:size-20 text-gray-500 shrink-0 ml-8" />
-            </div>
+            </label>
             <div className="px-12 md:px-16 py-12 md:py-16 bg-gray-50 border border-gray-100 rounded-xl text-sm md:text-base font-medium text-gray-500 text-center shrink-0">
               {filteredPublications.length} of {publications.length}
             </div>
@@ -1050,7 +1096,7 @@ export const PublicationsTemplate = () => {
                 const pubs = publicationsByYear[year] || []
                 const currentYear = new Date().getFullYear()
                 const isCurrentYear = year === currentYear
-                const hasFiltersActive = searchTerm.trim() !== '' || filters.type.length > 0 || filters.indexing.length > 0 || filters.conference.length > 0 || filters.presentation.length > 0
+                const hasFiltersActive = listSearch.trim() !== '' || filters.type.length > 0 || filters.indexing.length > 0 || filters.conference.length > 0 || filters.presentation.length > 0
 
                 // 필터 있을 때 빈 연도 숨김
                 if (pubs.length === 0 && hasFiltersActive) return null
@@ -1109,195 +1155,56 @@ export const PublicationsTemplate = () => {
                           <div className="p-32 md:p-40 text-center bg-white border-t border-gray-100">
                             <p className="text-sm md:text-base text-gray-500">아직 등록된 논문이 없습니다.</p>
                           </div>
-                        ) : pubs.map((pub, idx) => {
+                        ) : pubs.map((pub) => {
                           const authorList = getAuthorNames(pub.authors, pub.author_marks, pub.language)
                           const typeLabel = pub.type === 'journal' ? 'Journal' : pub.type === 'conference' ? 'Conference' : pub.type === 'book' ? 'Book' : pub.type === 'report' ? 'Report' : pub.type.charAt(0).toUpperCase() + pub.type.slice(1)
-                          const typeColor = pub.type === 'journal'
-                            ? 'bg-[#D6B14D]'
-                            : pub.type === 'conference'
-                            ? 'bg-[#AC0E0E]'
-                            : pub.type === 'book'
-                            ? 'bg-[#E8D688]'
-                            : pub.type === 'report'
-                            ? 'bg-[#FFBAC4]'
-                            : 'bg-gray-500'
+                          const badge = TYPE_BADGE[pub.type] ?? TYPE_BADGE_OTHER
+                          const chips = pubChips(pub)
 
                           return (
-                            <div key={idx} className="relative bg-white border-t border-gray-100 overflow-hidden">
-                              {/* Mobile: Full-width top bar - solid color */}
-                              <div className="md:hidden flex items-center justify-between px-12 py-8 border-b border-gray-50" style={{
-                                background: pub.type === 'journal' ? '#D6B14D' :
-                                  pub.type === 'conference' ? '#AC0E0E' :
-                                  pub.type === 'book' ? '#E8D688' :
-                                  pub.type === 'report' ? '#FFBAC4' :
-                                  '#6B7280'
-                              }}>
-                                <div className="flex items-center gap-6">
-                                  {/* Type Label */}
-                                  <span className={`text-xs font-bold tracking-wide ${
-                                    pub.type === 'book' || pub.type === 'report' ? 'text-gray-800' : 'text-white'
-                                  }`}>
-                                    {typeLabel}
-                                  </span>
-                                  {/* Divider */}
-                                  <span className={`text-[10px] md:text-[11px] ${pub.type === 'book' || pub.type === 'report' ? 'text-gray-600' : 'text-white/60'}`}>|</span>
-                                  {/* Number */}
-                                  <span className={`text-xs font-bold ${
-                                    pub.type === 'book' || pub.type === 'report' ? 'text-gray-700' : 'text-white/90'
-                                  }`}>
-                                    {getPublicationNumber(pub)}
-                                  </span>
-                                  {/* Indexing/Presentation next to number */}
-                                  {pub.type === 'journal' && pub.indexing_group && (
-                                    <>
-                                      <span className="text-[10px] md:text-[11px] text-white/60">|</span>
-                                      <span className="text-xs font-bold text-white/90">
-                                        {indexingLabel(pub)}
-                                      </span>
-                                    </>
-                                  )}
-                                  {pub.type === 'book' && pub.language && (
-                                    <>
-                                      <span className="text-[10px] md:text-[11px] text-gray-600">|</span>
-                                      <span className="text-xs font-bold text-gray-700">{pub.language}</span>
-                                    </>
-                                  )}
-                                  {pub.type === 'conference' && (pub.presentation_type || pub.indexing_group) && (
-                                    <>
-                                      {pub.indexing_group && (
-                                        <>
-                                          <span className="text-[10px] md:text-[11px] text-white/60">|</span>
-                                          <span className="text-xs font-bold text-white/90">
-                                            {pub.indexing_group === 'Scopus' || pub.indexing_group === 'International Conference' ? 'International' : pub.indexing_group === 'Domestic Conference' ? 'Domestic' : ''}
-                                          </span>
-                                          {pub.indexing_group === 'Scopus' && (
-                                            <>
-                                              <span className="text-[10px] md:text-[11px] text-white/60">|</span>
-                                              <span className="text-xs font-bold text-white/90">Scopus</span>
-                                            </>
-                                          )}
-                                        </>
-                                      )}
-                                      {pub.presentation_type && (
-                                        <>
-                                          <span className="text-[10px] md:text-[11px] text-white/60">|</span>
-                                          <span className="text-xs font-bold text-white/90">
-                                            {pub.presentation_type === 'oral' ? 'Oral' : pub.presentation_type === 'poster' ? 'Poster' : ''}
-                                          </span>
-                                        </>
-                                      )}
-                                    </>
-                                  )}
-                                </div>
-                                {/* Right side: Cite button */}
-                                <button
-                                  onClick={() => showModal({
-                                    title: 'Citation Formats',
-                                    maxWidth: '600px',
-                                    children: <CitationModal citation={pub.citations} proceedings={pub.citations_proceedings} />
-                                  })}
-                                  className="px-10 py-5 bg-white/90 rounded text-[10px] md:text-[11px] font-bold text-gray-700 hover:bg-white transition-colors"
-                                >
-                                  Cite
-                                </button>
-                              </div>
-                              
+                            // 논문마다 고정된 key. 검색으로 목록이 줄어도 남는 카드는 그대로 두고 빠지는 카드만 지운다.
+                            // 검색·필터 결과는 수백 편이 한꺼번에 펼쳐지므로, 화면 밖 카드는 자리만 잡아 두고 보일 때 그린다(content-visibility).
+                            // 평소 목록에는 쓰지 않는다: 카드 높이를 어림하게 되어 뒤로 가기의 스크롤 위치 복원이 어긋날 수 있다.
+                            <div key={pubKey(pub)} className={`relative bg-white border-t border-gray-100 overflow-hidden ${hasFiltersActive ? '[content-visibility:auto] [contain-intrinsic-size:auto_300px] md:[contain-intrinsic-size:auto_170px]' : ''}`}>
                               <div className="p-16 md:p-20 pb-20 md:pb-24">
                                 <div className="flex flex-col gap-12 md:gap-16">
+                                {/* 모바일: PC 배지를 가로로 눕힌 한 줄 — [종류 | 번호] 색인·발표 형식. 번호 칸은 글자 수에 맞춰 늘어나고 양옆에 10px씩 둔다. Cite는 아래 날짜 줄 오른쪽에 둔다(PC의 날짜·Cite 묶음과 같은 짝) */}
+                                <div className="md:hidden flex flex-wrap items-center gap-6">
+                                  <span className="inline-flex items-stretch rounded-lg overflow-hidden shadow-sm border border-gray-100">
+                                    <span className={`flex items-center px-8 py-4 text-[11px] leading-tight font-bold tracking-wide ${badge.fill} ${badge.label}`}>{typeLabel}</span>
+                                    <span className={`flex items-center px-10 py-4 text-sm leading-tight font-bold tabular-nums bg-white ${badge.number}`}>{getPublicationNumber(pub)}</span>
+                                  </span>
+                                  {/* 배지들은 한 묶음으로 둔다: 좁은 화면에서 자리가 모자라면 하나만 떨어지지 않고 묶음째 아랫줄로 내려간다 */}
+                                  {chips.length > 0 && (
+                                    <span className="inline-flex flex-wrap gap-6">
+                                      {chips.map((chip) => (
+                                        <span key={chip.label} className={`px-7 py-4 rounded-md text-[10px] leading-tight font-bold ${chip.box}`} style={{...chip.boxStyle, color: chip.color}}>{chip.label}</span>
+                                      ))}
+                                    </span>
+                                  )}
+                                </div>
                                 <div className="flex flex-row items-start gap-16 md:gap-20">
-                                  {/* Desktop: Left Type Badge - Split design (top colored, bottom white) */}
-                                  <div className="hidden md:flex flex-col items-center shrink-0 w-72">
+                                  {/* PC: 왼쪽 배지 — 위는 종류(색), 아래는 번호. 그 아래에 색인·발표 형식. 폭 84px(Projects와 같음): 'Conference'·'International'과 네 자리 번호(C1000)에도 양옆 여백이 남는다 */}
+                                  <div className="hidden md:flex flex-col items-center shrink-0 w-84">
                                     <div className="w-full rounded-lg overflow-hidden shadow-sm border border-gray-100">
-                                      {/* Top part - colored background */}
-                                      <div className={`w-full py-6 text-center ${
-                                        pub.type === 'journal' ? 'bg-[#D6B14D]' :
-                                        pub.type === 'conference' ? 'bg-[#AC0E0E]' :
-                                        pub.type === 'book' ? 'bg-[#E8D688]' :
-                                        pub.type === 'report' ? 'bg-[#FFBAC4]' : 'bg-gray-500'
-                                      }`}>
-                                        <span className={`inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold tracking-wide ${
-                                          pub.type === 'book' || pub.type === 'report' ? 'text-gray-800' : 'text-white'
-                                        }`}>
+                                      <div className={`w-full py-6 text-center ${badge.fill}`}>
+                                        <span className={`inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold tracking-wide ${badge.label}`}>
                                           {typeLabel}
                                         </span>
                                       </div>
-                                      {/* Bottom part - white background with number */}
                                       <div className="w-full py-6 text-center bg-white">
-                                        <span className={`text-lg font-bold ${
-                                          pub.type === 'journal' ? 'text-[#D6B14D]' :
-                                          pub.type === 'conference' ? 'text-[#AC0E0E]' :
-                                          pub.type === 'book' ? 'text-[#B8962D]' :
-                                          pub.type === 'report' ? 'text-[#E8889C]' : 'text-gray-500'
-                                        }`}>
-                                          {getPublicationNumber(pub)}
-                                        </span>
+                                        <span className={`text-lg font-bold ${badge.number}`}>{getPublicationNumber(pub)}</span>
                                       </div>
                                     </div>
-                                    {/* Status badge below - Conference: 2-row design */}
-                                    {pub.type === 'conference' && (pub.indexing_group || pub.presentation_type) && (
+                                    {chips.length > 0 && (
                                       <div className="w-full mt-4 space-y-4">
-                                        {/* Row 1: Domestic/International */}
-                                        {pub.indexing_group && (
-                                          <div className={`w-full py-3 text-center rounded-md ${
-                                            pub.indexing_group === 'International Conference' || pub.indexing_group === 'Scopus' ? 'bg-[#AC0E0E]/10 border border-[#AC0E0E]/30' : 
-                                            'bg-[#E8889C]/10 border border-[#E8889C]/30'
-                                          }`}>
-                                            <span className="inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold" style={{color: pub.indexing_group === 'International Conference' || pub.indexing_group === 'Scopus' ? '#AC0E0E' : '#E8889C'}}>
-                                              {pub.indexing_group === 'Scopus' || pub.indexing_group === 'International Conference' ? 'International' : 'Domestic'}
-                                            </span>
+                                        {chips.map((chip) => (
+                                          <div key={chip.label} className={`w-full ${pub.type === 'conference' ? 'py-3' : 'py-4'} text-center rounded-md ${chip.box}`} style={chip.boxStyle}>
+                                            <span className="inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold" style={{color: chip.color}}>{chip.label}</span>
                                           </div>
-                                        )}
-                                        {/* Scopus 등재 학회: International 과 별도 배지 */}
-                                        {pub.indexing_group === 'Scopus' && (
-                                          <div className="w-full py-3 text-center rounded-md border" style={{backgroundColor: 'rgba(214,195,96,0.1)', borderColor: 'rgba(214,195,96,0.3)'}}>
-                                            <span className="inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold" style={{color: '#D6C360'}}>Scopus</span>
-                                          </div>
-                                        )}
-                                        {/* Row 2: Oral/Poster */}
-                                        {pub.presentation_type && (
-                                          <div className={`w-full py-3 text-center rounded-md ${
-                                            pub.presentation_type === 'oral' ? 'bg-[#FFBAC4]/20 border border-[#FFBAC4]/40' : 'bg-[#FFE4E9]/60 border border-[#FFE4E9]'
-                                          }`}>
-                                            <span className="inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold" style={{color: pub.presentation_type === 'oral' ? '#C41E3A' : '#E8889C'}}>
-                                              {pub.presentation_type === 'oral' ? 'Oral' : 'Poster'}
-                                            </span>
-                                          </div>
-                                        )}
+                                        ))}
                                       </div>
                                     )}
-                                    {pub.type === 'book' && pub.language && (
-                                      <div className="w-full mt-4 py-4 text-center rounded-md border" style={{backgroundColor: 'rgba(232,214,136,0.15)', borderColor: 'rgba(232,214,136,0.4)'}}>
-                                        <span className="inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold" style={{color: '#9A7D1F'}}>{pub.language}</span>
-                                      </div>
-                                    )}
-                                    {pub.type === 'journal' && pub.indexing_group && [pub.indexing_group, ...(pub.indexing_extra ?? [])].map((ix) => (
-                                      <div key={ix} className={`w-full mt-4 py-4 text-center rounded-md border`}
-                                        style={{
-                                          backgroundColor: 
-                                            ['SCIE', 'SSCI', 'A&HCI'].includes(ix) ? 'rgba(214,177,77,0.1)' :
-                                            ix === 'ESCI' || ix === 'Scopus' ? 'rgba(214,195,96,0.1)' :
-                                            ix === 'Other International' ? 'rgba(232,214,136,0.15)' :
-                                            ix === 'KCI' ? 'rgba(100,116,139,0.08)' : 'rgba(148,163,184,0.08)',
-                                          borderColor: 
-                                            ['SCIE', 'SSCI', 'A&HCI'].includes(ix) ? 'rgba(214,177,77,0.3)' :
-                                            ix === 'ESCI' || ix === 'Scopus' ? 'rgba(214,195,96,0.3)' :
-                                            ix === 'Other International' ? 'rgba(232,214,136,0.4)' :
-                                            ix === 'KCI' ? 'rgba(100,116,139,0.2)' : 'rgba(148,163,184,0.2)'
-                                        }}
-                                      >
-                                        <span 
-                                          className="inline-block align-middle leading-tight text-[10px] md:text-[11px] font-bold"
-                                          style={{
-                                            color: ['SCIE', 'SSCI', 'A&HCI'].includes(ix) ? '#D6B14D' :
-                                              ix === 'ESCI' || ix === 'Scopus' ? '#D6C360' :
-                                              ix === 'Other International' ? '#9A7D1F' :
-                                              ix === 'KCI' ? '#475569' : '#64748b'
-                                          }}
-                                        >
-                                          {ix}
-                                        </span>
-                                      </div>
-                                    ))}
                                   </div>
 
                                   {/* Middle: Content */}
@@ -1381,17 +1288,31 @@ export const PublicationsTemplate = () => {
                                       </p>
                                     </>
                                   )}
-                                  {/* Mobile: Date below venue */}
-                                  <p className="md:hidden mt-4 inline-flex self-start date-badge" title={pubDateTitle(pub)}>
-                                    {pub.published_date}
-                                  </p>
+                                  {/* 모바일: 학술지 아래에 날짜, 같은 줄 오른쪽에 Cite */}
+                                  <div className="md:hidden mt-6 flex items-center justify-between gap-8">
+                                    <p className="inline-flex date-badge" title={pubDateTitle(pub)}>
+                                      {pub.published_date}
+                                    </p>
+                                    <button
+                                      onPointerEnter={preloadCitations}
+                                      onFocus={preloadCitations}
+                                      onClick={() => showModal({
+                                        title: 'Citation Formats',
+                                        maxWidth: '600px',
+                                        children: <CitationLoader pub={pub} />
+                                      })}
+                                      className="relative shrink-0 px-14 py-6 bg-gray-50 border border-gray-100 rounded-lg text-[10px] leading-tight font-medium text-gray-600 active:bg-gray-100 transition-colors after:absolute after:-inset-8 after:content-['']"
+                                    >
+                                      Cite
+                                    </button>
+                                  </div>
                                   {/* DOI below venue/date - refined design */}
                                   {pub.doi && (
                                     <a
                                       href={`https://doi.org/${pub.doi}`}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex md:inline-flex w-fit max-w-full items-center gap-6 mt-10 md:mt-8 group/doi"
+                                      className="relative flex md:inline-flex w-fit max-w-full items-center gap-6 mt-10 md:mt-8 group/doi after:absolute after:-inset-y-6 after:inset-x-0 after:content-['']"
                                     >
                                       <span className="px-6 py-2 bg-gray-100 rounded text-[10px] md:text-[11px] font-semibold text-gray-500 uppercase tracking-wide">
                                         doi
@@ -1425,10 +1346,12 @@ export const PublicationsTemplate = () => {
                                     {pub.published_date}
                                   </span>
                                   <button
+                                    onPointerEnter={preloadCitations}
+                                    onFocus={preloadCitations}
                                     onClick={() => showModal({
                                       title: 'Citation Formats',
                                       maxWidth: '600px',
-                                      children: <CitationModal citation={pub.citations} proceedings={pub.citations_proceedings} />
+                                      children: <CitationLoader pub={pub} />
                                     })}
                                     className="flex items-center justify-center gap-4 md:gap-6 px-10 md:px-12 py-4 md:py-6 bg-gray-50 border border-gray-100 rounded-lg text-[10px] md:text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-800 transition-colors"
                                   >

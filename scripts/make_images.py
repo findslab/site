@@ -6,6 +6,7 @@
   banner/이름-m.webp    → 이름-m-1100.avif, 이름-m-750.avif (모바일)
   hero/1~3.webp, icons/{fds,ba,dim}.webp → 이름.avif
   hero/4.webp           → 4-2560.avif, 4-1280.avif
+  location/1.webp       → 1.avif (카드 뒤에 아주 옅게 깔리는 그림이라 폭 900으로 줄인다)
   bannerBlur.json       → 그림이 뜨기 전에 깔아 두는 아주 작은 흐린 그림
 AVIF를 못 읽는 오래된 브라우저는 원래 .webp를 그대로 쓴다. 필요: Pillow 11.3 이상
 """
@@ -49,6 +50,8 @@ def main() -> None:
         print(src.name, src.stat().st_size // 1024, '→', avif(src, src.stem, None, 60) // 1024, 'KB')
     src = ROOT / 'hero/4.webp'
     print(src.name, src.stat().st_size // 1024, '→', [avif(src, f'4-{w}', w, 48) // 1024 for w in (2560, 1280)], 'KB')
+    src = ROOT / 'location/1.webp'
+    print(src.name, src.stat().st_size // 1024, '→', avif(src, '1', 900, 45) // 1024, 'KB')
 
 
 if __name__ == '__main__':

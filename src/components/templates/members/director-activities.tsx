@@ -49,6 +49,7 @@ import logoDam from '@/assets/images/logos/dam.webp'
 import { ClubCards } from './director-club-cards'
 import { maxCardShift } from '@/utils/stickyCard'
 import { keepDotGroup } from '@/utils/typography'
+import { loadData, loadPubs } from '@/utils/loadData'
 
 // affiliations imported from @/data/director-common.ts
 
@@ -200,6 +201,11 @@ export const MembersDirectorActivitiesTemplate = () => {
   const [showAllConferences, setShowAllConferences] = useState(false)
   const [loading, setLoading] = useState(true)
   const [mentees, setMentees] = useState<MenteeWithId[]>([])
+  // 가장 최근 참여 연도(배지 강조). 새 연도의 멘티를 추가하면 강조도 저절로 넘어간다.
+  const latestMenteeYear = useMemo(() => mentees.reduce((latest, mentee) => mentee.participationYears.reduce((max: string, py) => {
+    const year = typeof py === 'string' ? py : py.year
+    return year > max ? year : max
+  }, latest), ''), [mentees])
   const [selectedMentoringYear, setSelectedMentoringYear] = useState<string>('all')
   const [selectedUniversity, setSelectedUniversity] = useState<string>('all')
   const [menteeSearchTerm, setMenteeSearchTerm] = useState('')
@@ -241,7 +247,8 @@ export const MembersDirectorActivitiesTemplate = () => {
     })
   }
 
-  const [expandedYears, setExpandedYears] = useState<Set<string>>(new Set(['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015', '2014', '2013']))
+  // 수상 연도는 모두 펼쳐 둔다. 해가 바뀌어도 새 연도가 접힌 채 나오지 않게 내년까지 만들어 둔다.
+  const [expandedYears, setExpandedYears] = useState<Set<string>>(() => new Set(Array.from({length: new Date().getFullYear() - 2013 + 2}, (_, i) => String(2013 + i))))
   const [expandedSections, setExpandedSections] = useState<{[key: string]: boolean}>({
     onCampus: true,
     honorsAwards: true,
@@ -318,10 +325,8 @@ export const MembersDirectorActivitiesTemplate = () => {
   }
 
   useEffect(() => {
-    const baseUrl = import.meta.env.BASE_URL || '/'
     // Load academic activities data
-    fetch(`${baseUrl}data/academicactivities.json`)
-      .then((res) => res.json())
+    loadData('academicactivities.json')
       .then((data: AcademicActivitiesData) => {
         setActivitiesData(data)
         setLoading(false)
@@ -332,8 +337,7 @@ export const MembersDirectorActivitiesTemplate = () => {
       })
 
     // Load mentees data
-    fetch(`${baseUrl}data/mentees.json`)
-      .then((res) => res.json())
+    loadData('mentees.json')
       .then((data: { [id: string]: Mentee }) => {
         const menteesList = Object.entries(data).map(([id, mentee]) => ({
           id,
@@ -346,8 +350,7 @@ export const MembersDirectorActivitiesTemplate = () => {
       })
 
     // Load honors data
-    fetch(`${baseUrl}data/honors.json`)
-      .then((res) => res.json())
+    loadData('honors.json')
       .then((data: HonorsData) => {
         // Filter to show only items where director is a winner
         const filteredData: HonorsData = {}
@@ -473,9 +476,7 @@ export const MembersDirectorActivitiesTemplate = () => {
   const [publicationStats, setPublicationStats] = useState<{label: string, count: number}[]>(pubIndexStats([]))
 
   useEffect(() => {
-    const baseUrl = import.meta.env.BASE_URL || '/'
-    fetch(`${baseUrl}data/pubs.json`)
-      .then(res => res.json())
+    loadPubs()
       .then((pubs: any[]) => {
         setPublicationStats(pubIndexStats(pubs))
       })
@@ -929,11 +930,11 @@ export const MembersDirectorActivitiesTemplate = () => {
                                     <span
                                       key={year}
                                       className={`relative px-6 md:px-8 py-2 rounded text-[10px] md:text-[11px] font-bold ${program ? 'cursor-help' : ''} ${
-                                        year === '2026'
+                                        year === latestMenteeYear
                                           ? ''
                                           : 'bg-gray-100 text-gray-500'
                                       }`}
-                                      style={year === '2026' ? {backgroundColor: 'rgba(255,186,196,0.3)', color: 'rgb(172,14,14)'} : {}}
+                                      style={year === latestMenteeYear ? {backgroundColor: 'rgba(255,186,196,0.3)', color: 'rgb(172,14,14)'} : {}}
                                       onMouseEnter={(e) => { if (program) { const rect = e.currentTarget.getBoundingClientRect(); const info = parseProgramInfo(program); setProgramTooltip({name: info.name, org: info.org, x: rect.left, y: rect.bottom + 6}); }}}
                                       onMouseLeave={() => setProgramTooltip(null)}
                                     >
@@ -953,11 +954,11 @@ export const MembersDirectorActivitiesTemplate = () => {
                                 <span
                                   key={year}
                                   className={`relative px-6 py-2 rounded text-[10px] md:text-[11px] font-bold ${program ? 'cursor-help' : ''} ${
-                                    year === '2026'
+                                    year === latestMenteeYear
                                       ? ''
                                       : 'bg-gray-100 text-gray-500'
                                   }`}
-                                  style={year === '2026' ? {backgroundColor: 'rgba(255,186,196,0.3)', color: 'rgb(172,14,14)'} : {}}
+                                  style={year === latestMenteeYear ? {backgroundColor: 'rgba(255,186,196,0.3)', color: 'rgb(172,14,14)'} : {}}
                                   onMouseEnter={(e) => { if (program) { const rect = e.currentTarget.getBoundingClientRect(); const info = parseProgramInfo(program); setProgramTooltip({name: info.name, org: info.org, x: rect.left, y: rect.bottom + 6}); }}}
                                   onMouseLeave={() => setProgramTooltip(null)}
                                 >

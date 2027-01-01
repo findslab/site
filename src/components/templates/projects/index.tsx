@@ -1,6 +1,6 @@
 import { memo, useState, useEffect } from 'react'
 import CountUp from '@/components/common/CountUp'
-import { FilterPopover, SearchClear } from '@/components/common/FilterPopover'
+import { FilterPopover, SearchClear, searchInputProps } from '@/components/common/FilterPopover'
 import { toggleIn } from '@/components/common/filterUtils'
 import { DIRECTOR_NAME_KO } from '@/data/director-common'
 import {Link} from 'react-router-dom'
@@ -8,6 +8,7 @@ import { Home, ChevronDown, ChevronUp, X, Search } from 'lucide-react'
 import { School, Landmark, Building, Briefcase, Folder, TrendingUp, CheckCircle } from '@/components/common/Pictograms'
 import { BannerImage } from '@/components/common/BannerImage'
 import { tieLastWord } from '@/utils/typography'
+import { loadData } from '@/utils/loadData'
 
 type Project = {
   titleEn: string
@@ -190,9 +191,7 @@ export const ProjectsTemplate = () => {
   }
 
   useEffect(() => {
-    const baseUrl = import.meta.env.BASE_URL || '/'
-    fetch(`${baseUrl}data/projects.json`)
-      .then((res) => res.json())
+    loadData('projects.json')
       .then((data: Project[]) => {
         // 2025년 6월 14일 이후 시작된 프로젝트만 표시
         const cutoffDate = new Date('2025-06-14')
@@ -450,22 +449,18 @@ export const ProjectsTemplate = () => {
               {(draft, toggle) => <FilterModal filters={draft} onChange={toggle} />}
             </FilterPopover>
 
-            <div className="flex-1 flex items-center px-12 md:px-16 py-12 md:py-16 bg-white border border-gray-100 rounded-xl focus-within:border-primary transition-colors">
+            <label className="flex-1 flex items-center px-12 md:px-16 py-12 md:py-16 bg-white border border-gray-100 rounded-xl focus-within:border-primary transition-colors cursor-text">
               <input
                 type="text"
+                {...searchInputProps}
                 placeholder="Search by title, funding agency..."
                 className="flex-1 text-sm md:text-base text-gray-700 outline-none min-w-0"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault()
-                  }
-                }}
               />
               <SearchClear value={searchQuery} onClear={() => setSearchQuery('')} />
               <Search className="size-16 md:size-20 text-gray-500 shrink-0 ml-8" />
-            </div>
+            </label>
             <div className="px-12 md:px-16 py-12 md:py-16 bg-gray-50 border border-gray-100 rounded-xl text-sm md:text-base font-medium text-gray-500 text-center shrink-0">
               {filteredProjects.length} of {projects.length}
             </div>
@@ -628,13 +623,6 @@ export const ProjectsTemplate = () => {
                               academic: 'bg-[#E8889C]',
                             }
                             
-                            const typeTextColors: Record<string, string> = {
-                              government: 'text-white',
-                              industry: 'text-white',
-                              institution: 'text-white',
-                              academic: 'text-white',
-                            }
-                            
                             // Filter researchers - handle both string[] and {name, lab}[] formats, show only lab members
                             const filteredResearchers = (project.roles.researchers || [])
                               .filter((r: any) => {
@@ -655,29 +643,19 @@ export const ProjectsTemplate = () => {
                             
                             return (
                               <div key={idx} className="relative bg-white border-t border-gray-100 hover:bg-gray-50/50 transition-all overflow-hidden">
-                                {/* Mobile: Full-width top bar - solid color with Type | Role format */}
-                                <div className="md:hidden flex items-center justify-between px-12 py-8 border-b border-gray-50" style={{
-                                  background: project.type === 'government' ? '#D6B14D' :
-                                    project.type === 'industry' ? '#AC0E0E' :
-                                    project.type === 'institution' ? '#E8D688' :
-                                    project.type === 'academic' ? '#E8889C' :
-                                    '#6B7280'
-                                }}>
-                                  <div className="flex items-center gap-8">
-                                    {/* Type | Role Label */}
-                                    <span className="text-[10px] md:text-[11px] font-bold tracking-wide text-white">
-                                      {config?.label || project.type}
-                                    </span>
-                                  </div>
-                                  {/* Right side: Status badge */}
-                                  <span className={`px-8 py-3 rounded text-[10px] md:text-[11px] font-bold ${
-                                    status === 'ongoing' ? 'bg-white/90 text-[#D6B14D]' : 'bg-white/70 text-gray-500'
+                                <div className="p-16 md:p-24">
+                                {/* 모바일: PC 배지를 가로로 눕힌 한 줄 — [아이콘 | 종류] 진행 상태 (Publications 카드와 같은 모양) */}
+                                <div className="md:hidden flex flex-wrap items-center gap-6 mb-12">
+                                  <span className="inline-flex items-stretch rounded-lg overflow-hidden shadow-sm border border-gray-100">
+                                    <span className="flex items-center px-6 bg-white"><Icon size={16} /></span>
+                                    <span className={`flex items-center px-8 py-4 text-[11px] leading-tight font-bold tracking-wide text-white ${typeColors[project.type] ?? 'bg-gray-300'}`}>{config?.label || project.type}</span>
+                                  </span>
+                                  <span className={`px-7 py-4 rounded-md text-[10px] leading-tight font-bold ${
+                                    status === 'ongoing' ? 'bg-[#FFF9E6] border border-[#FFEB99] text-[#D6B14D]' : 'bg-gray-50 border border-gray-200 text-gray-500'
                                   }`}>
                                     {status === 'ongoing' ? 'Ongoing' : 'Completed'}
                                   </span>
                                 </div>
-                                
-                                <div className="p-16 md:p-24">
                                 <div className="flex flex-row items-start gap-12 md:gap-20">
                                   {/* Left: Type Badge - 3-tier design as in Publications; 84px wide so "Government"·"Institutional" keep side padding */}
                                   <div className="hidden md:flex flex-col items-center shrink-0 w-84">

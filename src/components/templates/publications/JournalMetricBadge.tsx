@@ -46,7 +46,8 @@ function useTapToggle() {
   return { open, ref, toggle: () => setOpen((v) => !v) }
 }
 
-const badgeBtn = 'relative inline-flex items-stretch rounded-md border border-[#E8D688] bg-white group/jcr cursor-help focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B14D]'
+// after: 보이는 크기는 그대로 두고 누를 수 있는 자리만 위아래로 6px씩 넓힌다(휴대폰)
+const badgeBtn = "relative inline-flex items-stretch rounded-md border border-[#E8D688] bg-white group/jcr cursor-help focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B14D] after:absolute after:-inset-y-6 after:inset-x-0 after:content-['']"
 
 // 마우스를 올리거나 탭하면 뜨는 말풍선 (카드가 overflow-hidden 이라 배지 위쪽에 띄움)
 function Tip({ open, children }: { open: boolean; children: ReactNode }) {
@@ -91,11 +92,12 @@ function JcrBadge({ year, m }: { year: string; m: JcrMetric }) {
         type="button"
         onClick={toggle}
         aria-expanded={open}
-        aria-label={`JCR ${year} ${m.q}, JIF ${fmtJif(m.jif)}, 상위 ${top}% — ${m.category} ${rankN}위 / ${rankOf}`}
+        aria-label={`${m.q} JIF ${fmtJif(m.jif)} Top ${top}% (JCR ${year}, ${m.category} ${rankN} / ${rankOf})`} // 화면에 보이는 글자로 시작해야 음성 명령·화면 낭독과 어긋나지 않는다
         className={badgeBtn}
       >
-        <span className={`${pill} px-6 py-3 font-bold rounded-l-[5px] border-r border-[#E8D688] ${Q_CLASS[m.q] ?? Q_CLASS.Q4}`}>{m.q}</span>
-        <span className={`${pill} px-8 py-3`}><span className={label}>JIF</span> <span className={value}>{fmtJif(m.jif)}</span></span>
+        {/* 칸 사이의 {' '}: 화면에는 나타나지 않고(inline-flex), 읽히는 글자가 "Q1JIF"처럼 붙지 않게 한다 */}
+        <span className={`${pill} px-6 py-3 font-bold rounded-l-[5px] border-r border-[#E8D688] ${Q_CLASS[m.q] ?? Q_CLASS.Q4}`}>{m.q}</span>{' '}
+        <span className={`${pill} px-8 py-3`}><span className={label}>JIF</span> <span className={value}>{fmtJif(m.jif)}</span></span>{' '}
         <span className={`${pill} px-8 py-3 border-l border-[#E8D688]`}><span className={label}>Top</span> <span className={value}>{top}%</span></span>
         <Tip open={open}>
           <span className="flex items-baseline gap-12 whitespace-nowrap">

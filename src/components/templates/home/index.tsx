@@ -1,26 +1,21 @@
-import { preload } from 'react-dom'
-import { memo, useState, useEffect, useMemo } from 'react'
+import { memo, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { Newspaper, Megaphone } from '@/components/common/Pictograms'
 import Slider from '@/components/atoms/slider'
-import { parseMarkdown } from '@/utils/parseMarkdown'
+import { loadList, peekList, type ListEntry } from '@/utils/loadList'
 
 // Image Imports
 import hero1 from '@/assets/images/hero/1.webp'
-import hero1Avif from '@/assets/images/hero/1.avif'
 import hero2 from '@/assets/images/hero/2.webp'
-import hero2Avif from '@/assets/images/hero/2.avif'
 import hero3 from '@/assets/images/hero/3.webp'
-import hero3Avif from '@/assets/images/hero/3.avif'
 import hero1Depth from '@/assets/images/hero/1_depth.webp'
 import hero2Depth from '@/assets/images/hero/2_depth.webp'
 import hero3Depth from '@/assets/images/hero/3_depth.webp'
 import hero4 from '@/assets/images/hero/4.webp'
-import hero4Avif from '@/assets/images/hero/4-2560.avif'
-import hero4AvifM from '@/assets/images/hero/4-1280.avif'
 import logoFinds from '@/assets/images/brand/logo-finds.webp'
 import HoloImage from '@/components/common/HoloImage'
+import { hero1Avif, hero2Avif, hero3Avif, HERO4_SET, HERO4_SIZES, preloadHeroFirst, preloadHeroRest } from '@/components/common/heroImage'
 import { keepDotGroup } from '@/utils/typography'
 
 // 슬라이드 데이터
@@ -66,29 +61,30 @@ const heroSlides = [
   },
 ]
 
-// 높이가 정해져 있어 그림 폭은 모바일 713px, PC 984px 아래로 줄지 않는다
-const HERO4_SET = `${hero4AvifM} 1280w, ${hero4Avif} 2560w`
-const HERO4_SIZES = '(max-width: 767px) max(100vw, 713px), max(100vw, 984px)'
-
-// 첫 화면(나침반)이 도는 동안 바로 다음에 보일 그림을 미리 받아 둔다
-const preloadHero = () => {
-  if (window.matchMedia('(min-width: 768px)').matches) {
-    preload(hero1Avif, { as: 'image', type: 'image/avif', fetchPriority: 'high' })
-    for (const src of [hero2Avif, hero3Avif]) preload(src, { as: 'image', type: 'image/avif', fetchPriority: 'low' })
-  } else preload(hero4Avif, { as: 'image', type: 'image/avif', imageSrcSet: HERO4_SET, imageSizes: HERO4_SIZES, fetchPriority: 'high' })
-}
+// 최신 글 2개의 제목과 날짜
+type LatestPost = { title: string; date: string; slug: string }
+const toLatest = (entries: ListEntry[]): LatestPost[] =>
+  entries.map(({ name, data }) => ({ title: (data.title as string) || 'No Title', date: (data.date as string) || '', slug: name.replace('.md', '') }))
 
 export const HomeTemplate = () => {
-  preloadHero()
-  const [newsItems, setNewsItems] = useState<{ title: string; date: string; slug: string }[]>([])
-  const [noticeItems, setNoticeItems] = useState<{ title: string; date: string; slug: string }[]>([])
-  const [isLoaded, setIsLoaded] = useState(false)
-  const [showWelcome, setShowWelcome] = useState(true)
-  const [loadStartTime] = useState(Date.now())
+  // 첫 화면(나침반)이 도는 동안 바로 다음에 보일 그림을 미리 받아 둔다
+  preloadHeroFirst()
+  preloadHeroRest()
+  // 최신 글 목록을 이미 받아 두었으면(미리 받기, 다른 페이지에 갔다가 돌아온 경우) 나침반 화면 없이 바로 그린다
+  const [ready] = useState(() => {
+    const news = peekList('news', 2)
+    const notice = peekList('notice', 2)
+    return news && notice ? { news: toLatest(news), notice: toLatest(notice) } : null
+  })
+  const [newsItems, setNewsItems] = useState<LatestPost[]>(ready?.news ?? [])
+  const [noticeItems, setNoticeItems] = useState<LatestPost[]>(ready?.notice ?? [])
+  const [isLoaded, setIsLoaded] = useState(!!ready)
+  const [showWelcome, setShowWelcome] = useState(!ready)
+  const [loadStartTime] = useState(() => Date.now())
   const [logoTapped, setLogoTapped] = useState(false)
 
-  // Loader: scattered data points that converge into an ordered ring
-  const dataPoints = useMemo(() => {
+  // Loader: scattered data points that converge into an ordered ring (흩어진 자리는 처음 한 번만 정한다)
+  const [dataPoints] = useState(() => {
     const N = 12
     const ordered = Array.from({ length: N }, (_, i) => {
       const a = (i / N) * Math.PI * 2 - Math.PI / 2
@@ -111,75 +107,28 @@ export const HomeTemplate = () => {
         nx: Number(nx.toFixed(1)), ny: Number(ny.toFixed(1)),
       }
     })
-  }, [])
+  })
 
   useEffect(() => {
-    const fetchLatest = async () => {
-      const baseUrl = import.meta.env.BASE_URL || '/'
-      try {
-        // News index.json 로드
-        const newsIndexRes = await fetch(`${baseUrl}data/news/index.json`)
-        if (newsIndexRes.ok) {
-          const newsIndex = await newsIndexRes.json()
-          const newsFiles = newsIndex.files.slice(0, 2) // 최신 2개만
-          
-          const newsResults = await Promise.all(
-            newsFiles.map(async (file: string) => {
-              try {
-                const response = await fetch(`${baseUrl}data/news/${file}`)
-                if (!response.ok) return null
-                const text = await response.text()
-                const { data } = parseMarkdown(text)
-                const slug = file.replace('.md', '')
-                return { title: data.title || 'No Title', date: data.date || '', slug }
-              } catch {
-                return null
-              }
-            })
-          )
-          const validNews = newsResults.filter((item): item is { title: string; date: string; slug: string } => item !== null)
-          setNewsItems(validNews)
-        }
-
-        // Notice index.json 로드
-        const noticeIndexRes = await fetch(`${baseUrl}data/notice/index.json`)
-        if (noticeIndexRes.ok) {
-          const noticeIndex = await noticeIndexRes.json()
-          const noticeFiles = noticeIndex.files.slice(0, 2) // 최신 2개만
-          
-          const noticeResults = await Promise.all(
-            noticeFiles.map(async (file: string) => {
-              try {
-                const response = await fetch(`${baseUrl}data/notice/${file}`)
-                if (!response.ok) return null
-                const text = await response.text()
-                const { data } = parseMarkdown(text)
-                const slug = file.replace('.md', '')
-                return { title: data.title || 'No Title', date: data.date || '', slug }
-              } catch {
-                return null
-              }
-            })
-          )
-          const validNotice = noticeResults.filter((item): item is { title: string; date: string; slug: string } => item !== null)
-          setNoticeItems(validNotice)
-        }
-      } catch (err) {
-        console.error('Failed to load home data:', err)
-      } finally {
-        setIsLoaded(true)
-        const loadTime = Date.now() - loadStartTime
-        // 로딩이 200ms 이내면 바로 넘어감, 아니면 잠시 보여주고 페이드아웃
-        if (loadTime < 200) {
-          setShowWelcome(false)
-        } else {
-          setTimeout(() => setShowWelcome(false), 400)
-        }
+    if (ready) return
+    // 뉴스와 공지를 동시에 받는다. 한쪽이 실패해도 다른 쪽은 보여 준다.
+    const latest = (kind: 'news' | 'notice') => loadList(kind, 2).then(toLatest, (err) => {
+      console.error('Failed to load home data:', err)
+      return null
+    })
+    Promise.all([latest('news'), latest('notice')]).then(([news, notice]) => {
+      if (news) setNewsItems(news)
+      if (notice) setNoticeItems(notice)
+      setIsLoaded(true)
+      const loadTime = Date.now() - loadStartTime
+      // 로딩이 200ms 이내면 바로 넘어감, 아니면 잠시 보여주고 페이드아웃
+      if (loadTime < 200) {
+        setShowWelcome(false)
+      } else {
+        setTimeout(() => setShowWelcome(false), 400)
       }
-    }
-
-    fetchLatest()
-  }, [loadStartTime])
+    })
+  }, [ready, loadStartTime])
 
   // Welcome Loading Screen - Clean Engineering Style (White Background)
   if (showWelcome) {
@@ -462,7 +411,7 @@ export const HomeTemplate = () => {
               onClick={() => setLogoTapped(prev => !prev)}
             />
           </div>
-          <h2 className="text-xl md:text-2xl font-semibold text-primary mb-8">FINDS Lab</h2>
+          <h1 className="text-xl md:text-2xl font-semibold text-primary mb-8">FINDS Lab</h1>
           <p className="text-base md:text-xl font-medium mb-12 md:mb-16">
             <span style={{ color: '#E8D688' }}>Fin</span>
             <span className="text-white">ancial </span>

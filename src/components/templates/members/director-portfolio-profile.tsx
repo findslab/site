@@ -43,6 +43,7 @@ import logoWorldquant from '@/assets/images/logos/worldquant.jpg'
 import logoEy from '@/assets/images/logos/ey.webp'
 import logoJl from '@/assets/images/logos/jl.webp'
 import { maxCardShift } from '@/utils/stickyCard'
+import { loadData, loadPubs } from '@/utils/loadData'
 
 // Static Data - Education
 const education: any[] = [
@@ -250,19 +251,16 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
 
   // Fetch Projects, Lectures, and Publications data
   useEffect(() => {
-    const baseUrl = import.meta.env.BASE_URL || '/'
     
     // Fetch Publications and calculate stats
-    fetch(`${baseUrl}data/pubs.json`)
-      .then(res => res.json())
+    loadPubs()
       .then((pubs: any[]) => {
         setPubStats(pubIndexStats(pubs))
       })
       .catch(console.error)
     
     // Fetch Projects - all projects where director is involved
-    fetch(`${baseUrl}data/projects.json`)
-      .then(res => res.json())
+    loadData('projects.json')
       .then((data: Project[]) => {
         // Show all projects (no date filter) - most recent first
         const sortedProjects = [...data].sort((a, b) => {
@@ -278,8 +276,7 @@ export const MembersDirectorPortfolioProfileTemplate = () => {
       .catch(console.error)
 
     // Fetch Lectures - current semester
-    fetch(`${baseUrl}data/lectures.json`)
-      .then(res => res.json())
+    loadData('lectures.json')
       .then((data: Lecture[]) => {
         setLectures(data)
       })

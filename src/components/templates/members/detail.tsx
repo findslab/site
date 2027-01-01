@@ -9,6 +9,7 @@ import {SHOW_CURRENT_PHOTOS, SHOW_ALUMNI_PHOTOS, SHOW_STUDENT_EMAIL} from '@/dat
 // Image Imports
 import { BannerImage } from '@/components/common/BannerImage'
 import { tieLastWord } from '@/utils/typography'
+import { loadData } from '@/utils/loadData'
 
 // Email Popup Component
 const EmailPopup = ({ email, onClose, degree }: { email: string; onClose: () => void; degree?: string }) => {
@@ -83,22 +84,15 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
     if (!memberId) return
     setAlumniProjects([]) // 다른 구성원으로 바로 넘어올 때 앞 사람의 과제가 남지 않게
 
-    const safeJsonFetch = async (url: string) => {
-      const response = await fetch(url)
-      const text = await response.text()
-      const cleaned = text.replace(/,(\s*[\}\]])/g, '$1')
-      return JSON.parse(cleaned)
-    }
-
     // Load member data, then match alumni projects by Korean name
-    safeJsonFetch(`${baseUrl}data/members/${memberId}.json`)
+    loadData(`members/${memberId}.json`)
       .then((data: MemberData) => {
         setMember(data)
         setPageTitle(data.name.en || data.name.ko)
         setLoading(false)
 
         // Load alumni.json to get projects (match by Korean name)
-        safeJsonFetch(`${baseUrl}data/alumni.json`)
+        loadData('alumni.json')
           .then((alumniData: { undergradAlumni?: Array<{ name: string; projects?: string[] }>; graduateAlumni?: Array<{ name: string; projects?: string[] }> }) => {
             const all = [...(alumniData.undergradAlumni || []), ...(alumniData.graduateAlumni || [])]
             const match = all.find(a => a.name === data.name?.ko)
@@ -122,7 +116,8 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
           <div className="absolute inset-0 bg-black/40"/>
           <div className="absolute inset-0" style={{backgroundColor: 'rgba(214, 177, 77, 0.08)'}} />
         </div>
-        <div className="flex-1 flex items-center justify-center">
+        {/* key: 내용이 뜰 때 이 칸을 다른 용도로 다시 쓰지 않고 새로 그린다(같은 칸의 크기가 바뀌면 화면이 밀린 것으로 잡힌다) */}
+        <div key="loading" className="flex-1 flex items-center justify-center">
           <div className="text-gray-500">Loading member profile...</div>
         </div>
       </div>
@@ -217,7 +212,7 @@ export const MembersDetailTemplate = ({memberId}: Props) => {
             <span className="text-gray-200">—</span>
             <span className="text-sm text-gray-500 font-medium">Members</span>
             <span className="text-gray-200">—</span>
-            <Link to={backTo} className="text-sm text-gray-500 font-medium hover:text-gray-800 transition-colors">{backLabel}</Link>
+            <Link to={backTo} className="relative after:absolute after:-inset-y-6 after:inset-x-0 after:content-[''] text-sm text-gray-500 font-medium hover:text-gray-800 transition-colors">{backLabel}</Link>
             <span className="text-gray-200">—</span>
             <span className="text-sm text-primary font-semibold">{member.name.ko}</span>
           </div>

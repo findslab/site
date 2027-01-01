@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { Home, X, Minimize2, Maximize2, Play, Pause, List, LayoutGrid, SkipBack, SkipForward } from 'lucide-react'
 import { Music as Music2 } from '@/components/common/Pictograms'
 import { loadYouTubeApi } from '@/utils/youtube'
+import { loadData } from '@/utils/loadData'
 
 // 화면 크기 체크 hook
 const useIsPC = () => {
@@ -223,12 +224,8 @@ const PlaylistView = () => {
 
   useEffect(() => {
     const fetchPlaylists = async () => {
-      const baseUrl = import.meta.env.BASE_URL || '/'
       try {
-        const response = await fetch(`${baseUrl}data/playlist/ischoi.json`)
-        const text = await response.text()
-        const cleaned = text.replace(/,(\s*[}\]])/g, '$1')
-        const data = JSON.parse(cleaned)
+        const data = await loadData('playlist/ischoi.json')
 
         // 데이터 형식 변환
         const items = data.items.map((item: RawPlaylistItem) => {

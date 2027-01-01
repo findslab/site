@@ -105,6 +105,13 @@ pnpm run preview
 
 모든 콘텐츠는 `public/data/` 폴더의 JSON 또는 Markdown 파일로 관리됩니다.
 
+화면에서는 `src/utils/loadData.ts`의 `loadData('파일이름.json')`으로 읽습니다(`fetch`를 직접 쓰지 않습니다).
+- 한 번 받은 파일은 모든 페이지가 함께 씁니다. 페이지를 오갈 때 다시 받지 않고, 메뉴에 손을 대는 순간 그 페이지의 데이터를 미리 받습니다(`src/utils/preloadPage.ts`의 표에 페이지별 파일을 적습니다).
+- 받은 값은 여러 화면이 같이 쓰므로 고치지 않습니다. 정렬하거나 덧붙일 때는 복사해서 씁니다(`[...data].sort()`, `{ ...item }`). `pnpm dev`에서는 값을 얼려 두어, 고치면 바로 오류가 납니다.
+- 받지 못하면(오프라인, 서버 오류) 화면 위쪽에 "데이터를 불러오지 못했습니다." 알림과 [새로고침] 단추가 뜹니다(`src/components/common/DataLoadNotice.tsx`). 알림이 없으면 빈 목록이 "등록된 논문이 없습니다"로 보여 내용이 없는 것으로 오해합니다. 파일이 없다는 답(404)은 알리지 않고, 없어도 지장이 없는 파일은 `loadData(파일, { quiet: true })`로 읽습니다(재생목록).
+- 글 목록(News·Notice·Gallery)은 `src/utils/loadList.ts`의 `loadList('news')`로 읽습니다. 빌드할 때 `index.json`에 글마다의 머리말(제목·날짜·분류)을 `items`로 넣어 두어(`vite.config.ts`의 `listItems`), 목록을 파일 하나로 그립니다(News는 요청 23번 → 1번). **고치는 방법은 그대로**입니다: 글 파일을 넣고 `index.json`의 `files`에 이름을 적습니다. `items`는 빌드가 만들며 `public/data`의 원본에는 적지 않습니다.
+- 논문은 `loadPubs()`로 읽습니다. 빌드할 때 `pubs.json`에서 목록용 `pubs.lite.json`(인용문 제외, 약 40% 크기)과 인용문 `pubs.cite.<해시>.json`을 만들고(`vite.config.ts`), 인용문은 Cite를 누를 때만 받습니다. **고치는 파일은 지금처럼 `pubs.json` 하나**이고, 두 파일은 빌드가 알아서 만듭니다.
+
 ### 주요 데이터 파일
 
 #### `pubs.json` - 논문 목록
@@ -507,6 +514,10 @@ pnpm run build
 | 일러스트 입체 효과 | `src/components/common/HoloImage` 의 `<HoloImage src avifSrc depthSrc alt className eager?>` (깊이 지도는 `python3 scripts/make_depth.py 그림.webp`로 만든 `*_depth.webp`, 첫 화면 그림은 `eager`) | 홈 첫 화면 슬라이드 세 그림(`hero/1~3`)과 Research Areas·Introduction의 세 일러스트에 씁니다. 마우스·손가락을 따라 최대 14° 기울고, 깊이 지도에 따라 앞부분이 더 움직이며, 기본색 `rgb(214,177,77)`·`rgb(172,14,14)`를 섞은 홀로 광택이 흐릅니다(어두운 부분은 덜 밝혀 윤곽을 살립니다). 처음 화면에 들어올 때 WebGL을 켜고(모바일에서 숨긴 홈 슬라이드는 켜지 않음), 원본을 캔버스 크기로 미리 줄여 올려 선명도를 유지합니다. 화면에 보일 때만 그리고, 움직임 줄이기 설정에서는 자동 흔들림이 꺼집니다. WebGL이 안 되면 원래 이미지가 그대로 보입니다. 그림을 바꾸면 같은 스크립트로 깊이 지도도 다시 만듭니다. |
 | 학술지 지표 배지 | `src/components/templates/publications/JournalMetricBadge` (데이터는 `journalmetrics.json`) | 학술지 이름 아래 배지 하나만 둡니다(옆에 글씨 없음). SCIE·SSCI는 `Q칸 · JIF · Top %`, ESCI·Scopus는 `CiteScore`. 라벨(JIF·Top)은 회색 보통 굵기, 값은 Oak 굵게, 상위 %는 항상 소수 첫째 자리(42.0%)까지. JIF도 소수 첫째 자리로 보입니다: JCR 2022판(2023년 발표)부터 Clarivate가 첫째 자리로 표기하므로, 그 전 판의 셋째 자리 값(예: 2.494)은 화면에서만 반올림(2.5)하고 `journalmetrics.json`에는 원래 값을 둡니다. Q칸은 팔레트 금색 단계: Q1 FINDS Gold `#D6B14D` · Q2 Cream `#E8D688`(둘 다 진회색 글씨) · Q3 Vanilla `#FFF3CC` · Q4 Buttercream `#FFF9E6`(둘 다 Oak 글씨). 마우스를 올리거나(데스크톱) 탭하면(모바일·태블릿) 위쪽 말풍선에 `JCR 연도`·`JIF 값`, 대표 분야 하나와 `순위 / 전체`·Q칸·Top %가 나옵니다. 바깥을 누르거나 Esc로 닫힙니다(카드가 overflow-hidden이라 위로 띄움). |
 | 목록 제목 폭 | 논문·프로젝트 제목과 영문 부제에 `title-measure` | 국문 제목과 영문 부제를 같은 폭에서 줄바꿈해 오른쪽 끝을 맞춥니다. 780px, 화면 1600px 이상 960px, 2200px 이상 1120px(그 이상은 가독성 때문에 넓히지 않음). |
+| 목록 카드의 배지 줄 | Publications·Projects·Director(Academics)의 카드 | PC는 왼쪽에 세로 배지(종류 색 칸 + 번호/아이콘, 그 아래 색인·상태 칩), 모바일은 같은 배지를 가로로 눕혀 제목 위 한 줄에 둡니다(`inline-flex items-stretch rounded-lg overflow-hidden shadow-sm border border-gray-100`). 카드 폭을 가득 채우는 색 띠는 쓰지 않습니다(목록이 무겁고, 좁은 화면에서 글자가 Cite 단추와 겹쳤음). 모바일 Cite 단추는 날짜 배지와 같은 줄 오른쪽에 둡니다. 논문 카드의 색은 `TYPE_BADGE`, 칩은 `pubChips()` 한 곳에서 정해 PC와 모바일이 함께 씁니다. PC 배지 폭은 Publications·Projects 모두 84px(`w-84`)로, 세 자리·네 자리 번호(J100, C1000)에도 양옆이 남습니다. 모바일 번호 칸은 글자 수에 맞춰 늘어나고 양옆 10px입니다. |
+| 글 목록 카드 (News·Notice) | `archives/news.tsx`, `archives/notice.tsx` | 카드 높이는 내용(날짜 줄 + 제목)에 맡기고 `min-height`를 주지 않습니다(제목이 한 줄이면 아래만 비어 보였음). 로딩 뼈대도 같은 높이로 그려, 내용이 뜰 때 아래가 밀리지 않습니다. |
+| 검색칸 | 테두리는 `<label>`, 입력칸에 `{...searchInputProps}` (`FilterPopover.tsx`) | 여백이나 돋보기를 눌러도 입력이 시작됩니다. 휴대폰에서는 자판의 검색 키를 누르면 자판이 내려갑니다. |
+| 작은 단추의 누르는 자리 | `relative after:absolute after:-inset-8 after:content-['']` (세로만 넓힐 때 `after:-inset-y-6 after:inset-x-0`) | 보이는 크기는 그대로 두고 손가락이 닿는 자리만 넓힙니다(Cite, 학술지 지표 배지, DOI). |
 | 프로젝트 역할 배지 | Projects·Director(Academics, 포트폴리오) 공통 | 흰 글씨 + 회색 단계: Principal Investigator `gray-900` · Lead Researcher `gray-700` · Visiting Researcher `gray-600` · Researcher `gray-500`. 가장 옅은 단계도 흰 글씨 대비 4.8:1 이상을 지킵니다. |
 | KOR/ENG 전환 카드 | Introduction의 목표 카드 | 두 언어 문단을 같은 칸에 겹쳐 두고(`grid` + `[grid-area:1/1]`), 안 보이는 쪽은 `invisible`·`aria-hidden`. 카드 높이가 늘 긴 쪽에 맞아 전환해도 흔들리지 않고, 고정 높이처럼 어떤 폭에서 글이 잘리지도 않습니다. |
 
@@ -590,8 +601,9 @@ pnpm run audit:design                 # 또는 node scripts/design_audit.mjs <�
 
 페이지 이동:
 
-- **페이지별 HTML:** 빌드하면 `vite.config.ts`의 `pageHtml`이 공개 페이지마다 HTML을 하나씩 만듭니다(`dist/publications.html` 등). 주소를 바로 열어도 404.html을 거치지 않아 빠르고, 카카오톡 미리보기와 검색에 페이지 이름이 나옵니다. 제목은 `src/data/pageTitles.ts`에서 가져옵니다. 재생목록과 포트폴리오는 공개 메뉴에 없으므로 만들지 않습니다. 새 공개 페이지는 `public/sitemap.xml`에도 추가합니다.
+- **페이지별 HTML:** 빌드하면 `vite.config.ts`의 `pageHtml`이 공개 페이지마다 HTML을 하나씩 만듭니다(`dist/publications.html` 등). 주소를 바로 열어도 404.html을 거치지 않아 빠르고, 카카오톡 미리보기와 검색에 페이지 이름이 나옵니다. 제목은 `src/data/pageTitles.ts`에서 가져옵니다. 재생목록과 포트폴리오는 공개 메뉴에 없으므로 만들지 않습니다. 새 공개 페이지는 `public/sitemap.xml`에도 추가합니다. 멤버 페이지(`/members/detail/<id>`)도 멤버 파일마다 하나씩 만듭니다(내린 멤버 `status: removed` 제외). 제목은 홈과 같고, 이름은 화면이 뜬 뒤 탭에 들어갑니다.
 - **뒤로 가기로 닫기:** 창(Cite·뉴스·Contact 등), 모바일 메뉴, 필터는 휴대폰의 뒤로 가기로 닫힙니다(`src/hooks/useBackToClose.ts`). 새 창을 만들 때는 `showModal`을 쓰면 저절로 적용되고, 따로 만든 창에는 `useBackToClose(열림, 닫기)`를 넣습니다. 창은 Esc로도 닫히고 Tab은 창 안에서만 돕니다.
+- **해가 바뀔 때:** 연도 강조·펼침은 `new Date().getFullYear()`나 데이터의 최신 연도로 정합니다. 코드에 연도 숫자(`'2026'`)를 적지 않습니다. Honors와 Projects는 새해 첫 항목이 들어오기 전까지 올해 칸을 빈 상태로 보여 줍니다.
 - `?id=`처럼 창을 여는 주소는 `setSearchParams({}, { replace: true })`로 지웁니다. `replace` 없이 지우면 뒤로 갈 때마다 창이 다시 열려 빠져나가지 못합니다.
 - 페이지를 옮기면 맨 위에서 시작하고, 뒤로·앞으로 가면 보던 자리로 돌아갑니다. 탭 이름은 "페이지 이름 | FINDS Lab"입니다. 새 페이지를 만들면 `src/data/pageTitles.ts`에 이름을 추가합니다.
 - 상단 메뉴는 1024px부터 PC 메뉴, 그보다 좁으면 모바일 메뉴입니다. PC 메뉴의 하위 메뉴는 마우스를 올리거나 Tab으로 이동하면 열리고, 태블릿에서는 한 번 누르면 열리고 한 번 더 누르면 이동합니다. 하위 메뉴 글씨는 두 메뉴 모두 15px, 굵기 500(지금 페이지 600)입니다.
@@ -631,6 +643,13 @@ Top 100 모드:
 - 바닥글 연도는 현재 연도로 자동 표시됩니다.
 - 온점: 화면에 나오는 완결된 문장("~습니다")은 안내 문구까지 모두 온점으로 끝냅니다. 제목·라벨·명사형 구절에는 붙이지 않습니다.
 - 숫자 간격: 큰 숫자(`CountUp`)는 글자 고유 폭으로 그립니다. 모든 숫자를 같은 폭으로 만드는 `tabular-nums`를 쓰면 "212"의 1 양옆이 벌어져 보입니다. 날짜 배지(`.date-badge`)만 목록에서 폭이 같도록 `tabular-nums`에 자간 -0.02em을 씁니다. `design_audit.mjs`의 `digit-spacing` 항목이 검사합니다.
+
+속도 규칙:
+- **긴 검색 결과:** Publications의 검색어는 `useDeferredValue`로 목록에 한 박자 늦게 전하고, 검색·필터 중에는 화면 밖 카드에 `content-visibility: auto`를 씁니다(느린 휴대폰에서 글자 하나에 0.85초 → 0.13초). 평소 목록에는 쓰지 않습니다(카드 높이를 어림하게 되어 뒤로 가기의 스크롤 복원이 어긋날 수 있음). 목록의 `key`는 순번(`idx`)이 아니라 항목마다 고정된 값을 씁니다.
+- **처음 들어온 페이지:** 데이터는 페이지 코드가 도착한 뒤에 받고, 첫 화면이 그려진 뒤에 넘깁니다(`loadData.ts`). 코드·배너와 동시에 받으면 느린 회선에서 첫 화면이 0.8초 늦어졌습니다(실측). 글 목록 `index.json`과 멤버 파일처럼 1~2KB인 것만 코드와 함께 받습니다(`preloadPage.ts`).
+- **홈:** 첫 그림(PC `hero/1`, 휴대폰 `hero/4`)은 페이지 코드와 함께 받기 시작합니다(`components/common/heroImage.ts`). 최신 글 목록이 이미 와 있으면 나침반 화면을 건너뛰고 바로 그립니다. 나침반은 목록이 늦을 때만 보입니다(실측: 느린 휴대폰 첫 화면 2.7 → 2.0초, 빠른 회선 1.3 → 0.8초).
+- **코드가 오기 전:** `index.html`의 `#root` 안에 도는 고리를 넣어 두었습니다. 코드가 실행되면 React가 같은 자리에 같은 모양을 이어 그립니다(`pages/app`의 Suspense fallback과 모양을 맞춥니다).
+- **그림:** 옅게 깔리는 장식 그림과 어두운 막 아래 그림은 작은 파일을 씁니다(`scripts/make_images.py`). 홈 모바일 배너 85 → 32KB, Location 카드 배경 97 → 21KB.
 
 CSS 속도 규칙 (`theme.css`):
 - `body:has(…) … *`처럼 끝이 `*`인 규칙이나, 색 규칙의 자식 쪽에 `[class*="…"]`를 쓰지 않습니다. 화면에서 작은 것 하나만 움직여도 페이지의 모든 요소를 다시 계산하게 되어, Publications에서 창을 열 때 계산이 약 9배 걸렸습니다(2026-12-31 수정). 투명도가 있는 흰 글자(`text-white/60`, `/90`)를 새로 쓰면 이름을 그대로 목록에 추가합니다.

@@ -1,6 +1,5 @@
 import ReactDOM from 'react-dom/client';
 import {BrowserRouter} from "react-router-dom";
-import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import Modal from "@/components/atoms/modal";
 import Alert from "@/components/atoms/alert";
 import Snackbar from "@/components/atoms/snackbar";
@@ -34,10 +33,6 @@ if (typeof window !== 'undefined') {
   };
 }
 
-const queryClient = new QueryClient({
-  defaultOptions: {queries: {refetchOnWindowFocus: false, retryOnMount: true, refetchOnReconnect: false, retry: false}},
-});
-
 initPagePreload(basename);
 initBannerPan();
 
@@ -48,11 +43,9 @@ window.addEventListener('vite:preloadError', (event) => {
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 root.render(
   <BrowserRouter basename={basename}>
-    <QueryClientProvider client={queryClient}>
-      <App/>
-      <Modal/>
-      <Alert/>
-      <Snackbar/>
-    </QueryClientProvider>
+    <App/>
+    <Modal/>
+    <Alert/>
+    <Snackbar/>
   </BrowserRouter>
 );

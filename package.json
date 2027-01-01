@@ -16,7 +16,6 @@
     "audit:design": "node scripts/design_audit.mjs"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.90.12",
     "clsx": "^2.1.1",
     "embla-carousel-autoplay": "^8.6.0",
     "embla-carousel-react": "^8.6.0",

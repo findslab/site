@@ -5,6 +5,7 @@ import { Home } from 'lucide-react'
 // Image Imports
 import { BannerImage } from '@/components/common/BannerImage'
 import locationImg from '@/assets/images/location/1.webp'
+import locationAvif from '@/assets/images/location/1.avif'
 
 export const LocationTemplate = () => {
 
@@ -87,10 +88,10 @@ export const LocationTemplate = () => {
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-[#D6C360] to-primary" />
               
               {/* Background Image */}
-              <div 
-                className="absolute inset-0 opacity-10"
-                style={{ backgroundImage: `url(${locationImg})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
-              />
+              <picture>
+                <source type="image/avif" srcSet={locationAvif} />
+                <img src={locationImg} alt="" loading="lazy" decoding="async" draggable={false} className="absolute inset-0 w-full h-full object-cover opacity-10" />
+              </picture>
               
               <div className="relative p-20 md:p-28 h-full flex flex-col">
                 {/* Title */}
@@ -142,10 +143,10 @@ export const LocationTemplate = () => {
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#B8962D] via-[#D6B14D] to-[#B8962D]" />
               
               {/* Background Image */}
-              <div 
-                className="absolute inset-0 opacity-5"
-                style={{ backgroundImage: `url(${locationImg})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
-              />
+              <picture>
+                <source type="image/avif" srcSet={locationAvif} />
+                <img src={locationImg} alt="" loading="lazy" decoding="async" draggable={false} className="absolute inset-0 w-full h-full object-cover opacity-5" />
+              </picture>
               
               <div className="relative p-20 md:p-28 h-full flex flex-col">
                 {/* Title */}

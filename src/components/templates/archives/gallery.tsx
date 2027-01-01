@@ -1,11 +1,12 @@
 import React, { memo, useState, useEffect } from 'react'
-import { FilterPopover, SearchClear } from '@/components/common/FilterPopover'
+import { FilterPopover, SearchClear, searchInputProps } from '@/components/common/FilterPopover'
 import { Link } from 'react-router-dom'
 import { Home, Search } from 'lucide-react'
 import { ImageIcon, Calendar } from '@/components/common/Pictograms'
 import { useStoreModal } from '@/store/modal'
 import { pressOnKey } from '@/utils/pressOnKey'
 import { parseMarkdown, processJekyllContent } from '@/utils/parseMarkdown'
+import { loadList } from '@/utils/loadList'
 
 // Image Imports
 import { BannerImage } from '@/components/common/BannerImage'
@@ -136,51 +137,24 @@ export const ArchivesGalleryTemplate = () => {
   }
 
   useEffect(() => {
-    const fetchAllGalleries = async () => {
-      try {
-        const indexResponse = await fetch(`${baseUrl}data/gallery/index.json`)
-        const indexData = await indexResponse.json()
-        const galleryFolders: string[] = indexData.folders || []
-
-        const results = await Promise.all(
-          galleryFolders.map(async (folder) => {
-            const response = await fetch(`${baseUrl}data/gallery/${folder}/index.md`)
-            const text = await response.text()
-            const { data } = parseMarkdown(text)
-            // date를 문자열로 확실히 변환
-            const dateStr = data.date ? String(data.date).slice(0, 10) : ''
-            // Validate category (map 'Lab Events' to 'Events' for backward compatibility)
-            const validCategories: GalleryCategory[] = ['Conferences', 'Events', 'Celebrations', 'Design', 'General']
-            let parsedCategory: GalleryCategory = 'General'
-            if (data.category === 'Lab Events') {
-              parsedCategory = 'Events'
-            } else if (validCategories.includes(data.category as GalleryCategory)) {
-              parsedCategory = data.category as GalleryCategory
-            }
-            return {
-              id: folder,
-              title: (data.title as string) || 'No Title',
-              date: dateStr,
-              thumb: (data.thumb as string) || '',
-              author: (data.author as string) || 'FINDS Lab',
-              category: parsedCategory
-            }
-          })
-        )
-        // 최신 날짜가 먼저 오도록 정렬 (내림차순) - 왼쪽 첫 번째에 최신 글
-        setGalleryItems(results.sort((a, b) => {
-          const dateA = new Date(a.date).getTime() || 0
-          const dateB = new Date(b.date).getTime() || 0
-          return dateB - dateA  // 최신이 먼저 (내림차순)
+    const validCategories: GalleryCategory[] = ['Conferences', 'Events', 'Celebrations', 'Design', 'General']
+    loadList('gallery')
+      .then((entries) => {
+        const items = entries.map(({ name, data }) => ({
+          id: name,
+          title: (data.title as string) || 'No Title',
+          // date를 문자열로 확실히 변환
+          date: data.date ? String(data.date).slice(0, 10) : '',
+          thumb: (data.thumb as string) || '',
+          author: (data.author as string) || 'FINDS Lab',
+          // 예전 이름 'Lab Events'는 'Events'로 읽는다
+          category: data.category === 'Lab Events' ? 'Events' : validCategories.includes(data.category as GalleryCategory) ? (data.category as GalleryCategory) : 'General',
         }))
-      } catch (err) {
-        console.error('Failed to load galleries:', err)
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchAllGalleries()
+        // 최신 날짜가 먼저 오도록 정렬 (내림차순) - 왼쪽 첫 번째에 최신 글
+        setGalleryItems(items.sort((a, b) => (new Date(b.date).getTime() || 0) - (new Date(a.date).getTime() || 0)))
+      })
+      .catch((err) => console.error('Failed to load galleries:', err))
+      .finally(() => setLoading(false))
   }, [])
 
   const filterItems = (sel: string[]) => galleryItems.filter(item => {
@@ -273,11 +247,11 @@ export const ArchivesGalleryTemplate = () => {
                 </>
               )}
             </FilterPopover>
-            <div className="flex-1 flex items-center px-12 md:px-16 py-12 md:py-16 bg-white border border-gray-100 rounded-xl focus-within:border-primary transition-colors">
-              <input type="text" placeholder="Search by title..." className="flex-1 text-sm md:text-base text-gray-700 outline-none min-w-0" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+            <label className="flex-1 flex items-center px-12 md:px-16 py-12 md:py-16 bg-white border border-gray-100 rounded-xl focus-within:border-primary transition-colors cursor-text">
+              <input type="text" {...searchInputProps} placeholder="Search by title..." className="flex-1 text-sm md:text-base text-gray-700 outline-none min-w-0" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
               <SearchClear value={searchTerm} onClear={() => setSearchTerm('')} />
               <Search className="size-16 md:size-20 text-gray-500 shrink-0 ml-8" />
-            </div>
+            </label>
             <div className="px-12 md:px-16 py-12 md:py-16 bg-gray-50 border border-gray-100 rounded-xl text-sm md:text-base font-medium text-gray-500 text-center shrink-0">
               {filteredItems.length} of {galleryItems.length}
             </div>

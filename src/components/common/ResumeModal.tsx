@@ -1,6 +1,7 @@
 // Common Resume Modal Component - shared across all director pages
 import { useEffect, useState } from 'react'
 import { useStoreLayoutValue } from '@/store/layout'
+import { loadData, loadPubs } from '@/utils/loadData'
 
 // 숫자는 pubs.json / academicactivities.json에서 직접 계산 — 다른 페이지 통계와 항상 일치
 const ResumeModal = () => {
@@ -8,11 +9,10 @@ const ResumeModal = () => {
   const [journalCount, setJournalCount] = useState<number | null>(null)
   const [reviewerCount, setReviewerCount] = useState<number | null>(null)
   useEffect(() => {
-    const baseUrl = import.meta.env.BASE_URL || '/'
-    fetch(`${baseUrl}data/pubs.json`).then(r => r.json())
+    loadPubs()
       .then((pubs: { type: string }[]) => setJournalCount(pubs.filter(p => p.type === 'journal').length))
       .catch(() => {})
-    fetch(`${baseUrl}data/academicactivities.json`).then(r => r.json())
+    loadData('academicactivities.json')
       .then((d: { activities: { category: string; name: string }[] }) =>
         setReviewerCount(new Set(d.activities.filter(a => a.category === 'journal').map(a => a.name)).size))
       .catch(() => {})

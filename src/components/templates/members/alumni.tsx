@@ -7,6 +7,7 @@ import { Home, ChevronDown, ChevronUp, ExternalLink, ArrowUpDown, ArrowUp, Arrow
 import { GraduationCap, Building as Building2, FileText, BookOpen, Lightbulb, Users, Handshake } from '@/components/common/Pictograms'
 import { BannerImage } from '@/components/common/BannerImage'
 import { keepDotGroup } from '@/utils/typography'
+import { loadData } from '@/utils/loadData'
 
 // Get initials from English name (Korean style: "First-Name Last" → "LFN")
 const getInitialsFromEnglishName = (nameEn?: string): string => {
@@ -182,8 +183,7 @@ export const MembersAlumniTemplate = () => {
   }
 
   useEffect(() => {
-    fetch(`${baseUrl}data/alumni.json`)
-      .then((res) => res.json())
+    loadData('alumni.json')
       .then((json: AlumniData) => {
         setData(json)
         setLoading(false)

@@ -67,6 +67,8 @@ export type Publication = {
   awards: number
   // 상이 하나면 객체, 둘 이상이면 배열(수상 순서대로). 개수는 awards 와 같아야 한다.
   award_details?: AwardDetail | AwardDetail[]
+  // 인용문. 배포본의 목록 파일(pubs.lite.json)에는 없고, 대신 인용문 파일에서의 순번(cite)이 있다(utils/loadData.ts).
+  cite?: number
   citations: {
     apa: string
     mla: string

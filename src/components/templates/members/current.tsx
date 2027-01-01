@@ -77,6 +77,7 @@ const EmailPopup = ({ email, onClose, degree }: { email: string; onClose: () => 
 
 // Image Imports
 import { BannerImage } from '@/components/common/BannerImage'
+import { loadData } from '@/utils/loadData'
 
 const degreeLabels = {
   phd: 'Ph.D. Students',
@@ -131,13 +132,6 @@ export const MembersCurrentTemplate = () => {
   const baseUrl = import.meta.env.BASE_URL || '/'
 
   useEffect(() => {
-    const safeJsonFetch = async (url: string) => {
-      const response = await fetch(url)
-      const text = await response.text()
-      const cleaned = text.replace(/,(\s*[\}\]])/g, '$1')
-      return JSON.parse(cleaned)
-    }
-
     // 재학 중인 구성원 파일. 새 기수를 받으면 여기에 추가하고, 수료하면 뺀다(check_members.py 가 빠진 파일을 알려 준다)
     const memberFiles: string[] = [
       'hdw1-undergrad.json',
@@ -161,7 +155,7 @@ export const MembersCurrentTemplate = () => {
 
     Promise.all(
       memberFiles.map((file) =>
-        safeJsonFetch(`${baseUrl}data/members/${file}`)
+        loadData(`members/${file}`)
           .catch(() => null)
       )
     )

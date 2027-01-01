@@ -1,6 +1,6 @@
 import { memo, useState, useEffect, useMemo } from 'react'
 import CountUp from '@/components/common/CountUp'
-import { FilterPopover, SearchClear } from '@/components/common/FilterPopover'
+import { FilterPopover, SearchClear, searchInputProps } from '@/components/common/FilterPopover'
 import { Link } from 'react-router-dom'
 import { Home, ChevronDown, ChevronUp, Search } from 'lucide-react'
 import { Award, Trophy, Medal } from '@/components/common/Pictograms'
@@ -9,6 +9,7 @@ import type { HonorsData, HonorItem } from '@/types/data'
 // Image Imports
 import { BannerImage } from '@/components/common/BannerImage'
 import { keepDotGroup } from '@/utils/typography'
+import { loadData } from '@/utils/loadData'
 
 // Format date from "Dec 5" to "MM-DD" format, or handle date ranges
 const formatDate = (dateStr: string, year?: string): string => {
@@ -72,15 +73,7 @@ export const AboutHonorsTemplate = () => {
   }
 
   useEffect(() => {
-    const baseUrl = import.meta.env.BASE_URL || '/'
-    const safeJsonFetch = async (url: string) => {
-      const response = await fetch(url)
-      const text = await response.text()
-      const cleaned = text.replace(/,(\s*[\}\]])/g, '$1')
-      return JSON.parse(cleaned)
-    }
-
-    safeJsonFetch(`${baseUrl}data/honors.json`)
+    loadData('honors.json')
       .then((data: HonorsData) => {
         // 2025년 6월 14일 이후 데이터만 필터링
         const cutoffDate = new Date('2025-06-14')
@@ -339,11 +332,11 @@ export const AboutHonorsTemplate = () => {
                 </>
               )}
             </FilterPopover>
-            <div className="flex-1 flex items-center px-12 md:px-16 py-12 md:py-16 bg-white border border-gray-100 rounded-xl focus-within:border-primary transition-colors">
-              <input type="text" placeholder="Search by title, organization..." className="flex-1 text-sm md:text-base text-gray-700 outline-none min-w-0" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+            <label className="flex-1 flex items-center px-12 md:px-16 py-12 md:py-16 bg-white border border-gray-100 rounded-xl focus-within:border-primary transition-colors cursor-text">
+              <input type="text" {...searchInputProps} placeholder="Search by title, organization..." className="flex-1 text-sm md:text-base text-gray-700 outline-none min-w-0" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
               <SearchClear value={searchTerm} onClear={() => setSearchTerm('')} />
               <Search className="size-16 md:size-20 text-gray-500 shrink-0 ml-8" />
-            </div>
+            </label>
             <div className="px-12 md:px-16 py-12 md:py-16 bg-gray-50 border border-gray-100 rounded-xl text-sm md:text-base font-medium text-gray-500 text-center shrink-0">
               {filteredTotalItems} of {totalItems}
             </div>

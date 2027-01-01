@@ -1,11 +1,12 @@
 import React, { memo, useState, useEffect } from 'react'
-import { FilterPopover, SearchClear } from '@/components/common/FilterPopover'
+import { FilterPopover, SearchClear, searchInputProps } from '@/components/common/FilterPopover'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Home, Search } from 'lucide-react'
 import { Calendar, withHeadingPictograms } from '@/components/common/Pictograms'
 import { useStoreModal } from '@/store/modal'
 import { pressOnKey } from '@/utils/pressOnKey'
 import { parseMarkdown, processJekyllContent } from '@/utils/parseMarkdown'
+import { loadList } from '@/utils/loadList'
 
 // Image Imports
 import { BannerImage } from '@/components/common/BannerImage'
@@ -200,56 +201,26 @@ export const ArchivesNoticeTemplate = () => {
   }, [searchParams, noticeItems])
 
   useEffect(() => {
-    const baseUrl = import.meta.env.BASE_URL || '/'
-
-    const fetchAllNotices = async () => {
-      try {
-        // Fetch index.json to get the list of notice files
-        const indexResponse = await fetch(`${baseUrl}data/notice/index.json`)
-        if (!indexResponse.ok) {
-          console.error('Failed to load notice index')
-          setLoading(false)
-          return
-        }
-        const indexData = await indexResponse.json()
-        // files 만 화면에 나온다. hidden 은 보관용(다음 모집 때 files 로 옮겨 다시 쓴다)
-        const noticeFiles: string[] = indexData.files || []
-
-        const results = await Promise.all(
-          noticeFiles.map(async (file) => {
-            try {
-              const response = await fetch(`${baseUrl}data/notice/${file}`)
-              if (!response.ok) return null
-              const text = await response.text()
-              const { data } = parseMarkdown(text)
-              return {
-                id: file.replace('.md', ''),
-                title: data.title || 'No Title',
-                date: data.date || '',
-                description: data.excerpt || '',
-                isPinned: data.isPinned === 'true',
-                author: data.author || 'FINDS Lab',
-                tag: (data.tag as NoticeTag) || 'General'
-              }
-            } catch (err) {
-              return null
-            }
-          })
-        )
-        const validResults = results.filter((item) => item !== null) as NoticeItem[]
-        setNoticeItems(validResults.sort((a, b) => {
-          if (a.isPinned && !b.isPinned) return -1;
-          if (!a.isPinned && b.isPinned) return 1;
-          return b.date.localeCompare(a.date);
+    // index.json의 files 만 화면에 나온다. hidden 은 보관용(다음 모집 때 files 로 옮겨 다시 쓴다)
+    loadList('notice')
+      .then((entries) => {
+        const items: NoticeItem[] = entries.map(({ name, data }) => ({
+          id: name.replace('.md', ''),
+          title: (data.title as string) || 'No Title',
+          date: (data.date as string) || '',
+          description: (data.excerpt as string) || '',
+          isPinned: data.isPinned === 'true',
+          author: (data.author as string) || 'FINDS Lab',
+          tag: (data.tag as NoticeTag) || 'General',
         }))
-      } catch (err) {
-        console.error('Failed to load notices:', err)
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchAllNotices()
+        setNoticeItems(items.sort((a, b) => {
+          if (a.isPinned && !b.isPinned) return -1
+          if (!a.isPinned && b.isPinned) return 1
+          return b.date.localeCompare(a.date)
+        }))
+      })
+      .catch((err) => console.error('Failed to load notices:', err))
+      .finally(() => setLoading(false))
   }, [])
 
   const filterItems = (sel: string[]) => noticeItems.filter(item => {
@@ -343,11 +314,11 @@ export const ArchivesNoticeTemplate = () => {
                 </>
               )}
             </FilterPopover>
-            <div className="flex-1 flex items-center px-12 md:px-16 py-12 md:py-16 bg-white border border-gray-100 rounded-xl focus-within:border-primary transition-colors">
-              <input type="text" placeholder="Search by title, content..." className="flex-1 text-sm md:text-base text-gray-700 outline-none min-w-0" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+            <label className="flex-1 flex items-center px-12 md:px-16 py-12 md:py-16 bg-white border border-gray-100 rounded-xl focus-within:border-primary transition-colors cursor-text">
+              <input type="text" {...searchInputProps} placeholder="Search by title, content..." className="flex-1 text-sm md:text-base text-gray-700 outline-none min-w-0" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
               <SearchClear value={searchTerm} onClear={() => setSearchTerm('')} />
               <Search className="size-16 md:size-20 text-gray-500 shrink-0 ml-8" />
-            </div>
+            </label>
             <div className="px-12 md:px-16 py-12 md:py-16 bg-gray-50 border border-gray-100 rounded-xl text-sm md:text-base font-medium text-gray-500 text-center shrink-0">
               {filteredItems.length} of {noticeItems.length}
             </div>
@@ -378,15 +349,16 @@ export const ArchivesNoticeTemplate = () => {
             </div>
             {/* Skeleton Loading - 3 notice cards */}
             {[1, 2, 3].map((i) => (
-              <div key={i} className="bg-white border border-[#f0f0f0] rounded-xl md:rounded-[20px] p-16 md:p-30 min-h-[120px] md:min-h-[140px] animate-pulse">
-                <div className="flex items-center gap-8 md:gap-16 mb-8 md:mb-12">
+              <div key={i} className="bg-white border border-[#f0f0f0] rounded-xl md:rounded-[20px] p-16 md:p-30 animate-pulse">
+                {/* 실제 카드와 같은 높이(날짜 줄 + 제목 한 줄)라, 내용이 뜰 때 아래가 밀리지 않는다 */}
+                <div className="flex items-center gap-8 md:gap-16 mb-8 md:mb-12 h-22 md:h-23">
                   <div className="h-16 w-96 bg-gray-200 rounded" />
                   <div className="h-16 w-64 bg-gray-200 rounded hidden md:block" />
                   <div className="h-20 w-80 bg-gray-200 rounded-full" />
                 </div>
-                <div className="h-20 md:h-24 w-3/4 bg-gray-200 rounded mb-8" />
-                <div className="h-16 w-full bg-gray-100 rounded mb-4" />
-                <div className="h-16 w-2/3 bg-gray-100 rounded" />
+                <div className="flex items-center h-21 md:h-26">
+                  <div className="h-16 md:h-20 w-3/4 bg-gray-200 rounded" />
+                </div>
               </div>
             ))}
           </div>
@@ -404,7 +376,7 @@ export const ArchivesNoticeTemplate = () => {
                   maxWidth: '800px',
                   children: <NoticeDetailModal id={item.id} title={item.title} date={item.date} />
                 })}
-                className={`bg-white border rounded-xl md:rounded-[20px] p-16 md:p-30 transition-all duration-300 cursor-pointer group min-h-[120px] md:min-h-[140px] hover:shadow-lg hover:[border-color:var(--tag-hover-color)] hover:[box-shadow:0_10px_15px_-3px_var(--tag-hover-shadow)] ${
+                className={`bg-white border rounded-xl md:rounded-[20px] p-16 md:p-30 transition-all duration-300 cursor-pointer group hover:shadow-lg hover:[border-color:var(--tag-hover-color)] hover:[box-shadow:0_10px_15px_-3px_var(--tag-hover-shadow)] ${
                   item.isPinned ? 'border-primary bg-primary/5' : 'border-[#f0f0f0]'
                 }`}
                 style={{ '--tag-hover-color': hoverColor, '--tag-hover-shadow': `${hoverColor}15` } as React.CSSProperties}

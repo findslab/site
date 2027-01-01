@@ -15,6 +15,8 @@ import { FloatingButtons } from '@/components/common/FloatingButtons'
 import { usePageNavigation } from '@/hooks/usePageNavigation'
 import { loaders } from './loaders'
 import { Top100Overlay } from '@/components/common/Top100Overlay'
+import { loadData } from '@/utils/loadData'
+import { DataLoadNotice } from '@/components/common/DataLoadNotice'
 
 const Home = lazy(() => loaders.Home().then((module) => ({ default: module.Home })));
 const Publications = lazy(() => loaders.Publications().then((module) => ({ default: module.Publications })));
@@ -108,9 +110,7 @@ const GlobalMusicPlayer = memo(() => {
 
   useEffect(() => {
     if (!isLoaded) {
-      const baseUrl = import.meta.env.BASE_URL || '/'
-      fetch(`${baseUrl}data/playlist/ischoi.json`)
-        .then(res => res.json())
+      loadData('playlist/ischoi.json', { quiet: true }) // 재생목록은 없어도 페이지를 보는 데 지장이 없다
         .then(data => {
           const items = data.items.map((item: { url: string; artist?: string; title?: string }) => {
             // youtu.be/VIDEO_ID 또는 youtube.com/watch?v=VIDEO_ID 형식 모두 지원
@@ -506,6 +506,7 @@ export const App = () => {
   return (
     <>
       <GlobalMusicPlayer />
+      <DataLoadNotice />
       <RouteErrorBoundary resetKey={location.pathname}>
       <Suspense fallback={
         <div className="min-h-screen flex items-center justify-center bg-white">

@@ -68,6 +68,7 @@ import logoJl from '@/assets/images/logos/jl.webp'
 import { useStoreLayoutValue } from '@/store/layout'
 import { maxCardShift } from '@/utils/stickyCard'
 import { keepDotGroup } from '@/utils/typography'
+import { loadData, loadPubs } from '@/utils/loadData'
 
 // 학교명 영문 → 국문
 const schoolKo = (s: string) => {
@@ -304,17 +305,14 @@ export const MembersDirectorTemplate = () => {
 
   // Fetch Projects, Lectures, and Publications data
   useEffect(() => {
-    const baseUrl = import.meta.env.BASE_URL || '/'
     
     // Fetch Google Scholar data
-    fetch(`${baseUrl}data/scholar.json`)
-      .then(res => res.json())
+    loadData('scholar.json')
       .then((data: ScholarData) => setScholarData(data))
       .catch(() => {}) // Silently fail, use fallback values
     
     // Fetch Publications and calculate stats
-    fetch(`${baseUrl}data/pubs.json`)
-      .then(res => res.json())
+    loadPubs()
       .then((pubs: any[]) => {
         setTotalPubs(pubs.length)
         setPubGroups(pubOverview(pubs))
@@ -322,8 +320,7 @@ export const MembersDirectorTemplate = () => {
       .catch(console.error)
     
     // Fetch Projects - all projects where director is involved
-    fetch(`${baseUrl}data/projects.json`)
-      .then(res => res.json())
+    loadData('projects.json')
       .then((data: Project[]) => {
         // Show all projects (no date filter) - most recent first
         const sortedProjects = [...data].sort((a, b) => {
@@ -339,16 +336,14 @@ export const MembersDirectorTemplate = () => {
       .catch(console.error)
 
     // Fetch Lectures - current semester
-    fetch(`${baseUrl}data/lectures.json`)
-      .then(res => res.json())
+    loadData('lectures.json')
       .then((data: Lecture[]) => {
         setLectures(data)
       })
       .catch(console.error)
     
     // Fetch Honors data
-    fetch(`${baseUrl}data/honors.json`)
-      .then(res => res.json())
+    loadData('honors.json')
       .then((data: HonorsData) => {
         // 지도자 본인이 수상자인 항목만 집계 (학생 단독 수상 제외)
         const filtered: HonorsData = {}
@@ -366,8 +361,7 @@ export const MembersDirectorTemplate = () => {
       })
       .catch(console.error)
 
-    fetch(`${baseUrl}data/academicactivities.json`)
-      .then(res => res.json())
+    loadData('academicactivities.json')
       .then((data: AcademicActivitiesData) => setActivitiesData(data))
       .catch(console.error)
   }, [])
@@ -497,7 +491,7 @@ export const MembersDirectorTemplate = () => {
             courseNameKo: course.ko,
             periods: [...lecture.periods],
             role: lecture.role,
-            credits: lecture.credits || {}
+            credits: { ...lecture.credits } // 복사해서 쓴다(아래에서 합치므로 원본 데이터를 고치지 않게)
           }
         } else {
           // Add new periods that are not already in the list
