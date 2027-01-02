@@ -137,12 +137,14 @@ li .lt{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
 li .la{font-size:12.5px;color:var(--sub)}
 .lt,.la{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 li .ly{font-size:12.5px;color:var(--sub)}
-/* 10위 안은 금색 숫자, 1~3위는 줄도 크게 */
+/* 10위 안은 금색 숫자, 1~3위는 줄도 크게. 셋 사이에도 차이를 살짝 둔다: 1위가 기준이고 2위, 3위로 갈수록 조금씩 작다(--k 줄·그림·숫자, --kt 글자).
+   1위를 더 키우지 않는 까닭: 그림과 글자가 커지면 휴대폰에서 제목 자리가 줄어 제목이 잘린다. */
+li.best{--k:1;--kt:1}li.b2{--k:.93;--kt:.975}li.b3{--k:.86;--kt:.95}
 li.ten .n{font-size:21px;color:var(--gold)}
-li.best button{height:76px;grid-template-columns:36px 92px minmax(0,1fr) auto;background:linear-gradient(90deg,rgba(214,177,77,.1),transparent 72%)}
-li.best .p{height:52px}
-li.best .n{font-size:32px;font-weight:200;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
-li.best .lt{font-size:16px;font-weight:700}
+li.best button{height:calc(76px*var(--k));grid-template-columns:36px calc(92px*var(--k)) minmax(0,1fr) auto;background:linear-gradient(90deg,rgba(214,177,77,.1),transparent 72%)}
+li.best .p{height:calc(52px*var(--k))}
+li.best .n{font-size:calc(32px*var(--k));font-weight:200;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+li.best .lt{font-size:calc(16px*var(--kt));font-weight:700}
 li button:focus-visible{outline-offset:-2px}
 li.on button{background:linear-gradient(90deg,rgba(214,177,77,.26),rgba(214,177,77,.05))}
 li.on .n,li.on .lt,li.on .ly{color:var(--gold-hi)}
@@ -240,11 +242,11 @@ li.bad .w,li.bad img{opacity:.4}
   li button{height:76px;grid-template-columns:52px 100px minmax(0,1fr) auto;gap:18px;padding:0 28px 0 14px}
   li .p{height:56px;border-radius:7px}
   li .n{font-size:22px}li.ten .n{font-size:30px}
-  li.best button{height:108px;grid-template-columns:52px 144px minmax(0,1fr) auto}li.best .p{height:81px}li.best .n{font-size:50px}li.best .lt{font-size:20px}li.best .la{font-size:15px}
+  li.best button{height:calc(108px*var(--k));grid-template-columns:52px calc(144px*var(--k)) minmax(0,1fr) auto}li.best .p{height:calc(81px*var(--k))}li.best .n{font-size:calc(50px*var(--k))}li.best .lt{font-size:calc(20px*var(--kt))}li.best .la{font-size:calc(15px*var(--kt))}
   li .lt{font-size:16.5px}li .la{font-size:14px;margin-top:1px}li .ly{font-size:14px}
   .eq i{height:22px;width:4px}
 }
-@media (min-width:900px) and (max-width:1199px){.screen{grid-template-columns:minmax(420px,52%) minmax(0,1fr)}.rank{font-size:92px;min-width:100px}.head{gap:18px;height:100px}.t{font-size:22px}.a{font-size:15.5px}.player{padding:0 26px}.tp button{width:46px}.tp .pp{height:46px}.mode button{padding:0 12px;font-size:13.5px}li button{padding-right:20px;gap:14px;grid-template-columns:44px 80px minmax(0,1fr) auto}li .p{height:45px}li.best button{grid-template-columns:44px 108px minmax(0,1fr) auto}li.best .p{height:61px}li.best .lt{font-size:17.5px}}
+@media (min-width:900px) and (max-width:1199px){.screen{grid-template-columns:minmax(420px,52%) minmax(0,1fr)}.rank{font-size:92px;min-width:100px}.head{gap:18px;height:100px}.t{font-size:22px}.a{font-size:15.5px}.player{padding:0 26px}.tp button{width:46px}.tp .pp{height:46px}.mode button{padding:0 12px;font-size:13.5px}li button{padding-right:20px;gap:14px;grid-template-columns:44px 80px minmax(0,1fr) auto}li .p{height:45px}li.best button{grid-template-columns:44px calc(108px*var(--k)) minmax(0,1fr) auto}li.best .p{height:calc(61px*var(--k))}li.best .lt{font-size:calc(17.5px*var(--kt))}}
 /* 세로로 세운 모니터: 영상을 크게 위에 두고 목록을 아래에 채운다 */
 @media (min-width:900px) and (min-height:1300px) and (max-aspect-ratio:9/10){
   .screen{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
@@ -314,7 +316,7 @@ fetch('playlist.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;retur
   const m=/^(.*\S)\s+(\d+)$/.exec(d.title);$('h1').textContent=m?m[1]:d.title;
   if(m){const b=document.createElement('b');b.className='metal';b.textContent=m[2];$('h1').append(' ',b)}
   $('list').append(...songs.map((s,k)=>{
-    const li=document.createElement('li');li.className=s.rank<=3?'ten best':s.rank<=10?'ten':'';
+    const li=document.createElement('li');li.className=s.rank<=3?'ten best b'+s.rank:s.rank<=10?'ten':'';
     li.innerHTML='<button><span class="n"></span><span class="p"><img alt="" loading="lazy" decoding="async" width="72" height="40"></span><span class="w"><span class="lt"></span><span class="la"></span></span><span class="ly"></span></button>';
     li.querySelector('.n').textContent=s.rank;li.querySelector('.ly').textContent=s.year||'';
     li.querySelector('img').src=`https://i.ytimg.com/vi/${s.id}/mqdefault.jpg`;
