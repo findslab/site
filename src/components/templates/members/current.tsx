@@ -134,8 +134,10 @@ export const MembersCurrentTemplate = () => {
   useEffect(() => {
     // 재학 중인 구성원 파일. 새 기수를 받으면 여기에 추가하고, 수료하면 뺀다(check_members.py 가 빠진 파일을 알려 준다)
     const memberFiles: string[] = [
+      'bcw1-undergrad.json',
       'hdw1-undergrad.json',
       'hjy1-undergrad.json',
+      'hye1-undergrad.json',
       'kbm1-undergrad.json',
       'kbo1-undergrad.json',
       'kjs1-undergrad.json',

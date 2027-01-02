@@ -15,6 +15,7 @@ import hero3Depth from '@/assets/images/hero/3_depth.webp'
 import hero4 from '@/assets/images/hero/4.webp'
 import logoFinds from '@/assets/images/brand/logo-finds.webp'
 import HoloImage from '@/components/common/HoloImage'
+import WelcomeScreen from './WelcomeScreen'
 import { hero1Avif, hero2Avif, hero3Avif, HERO4_SET, HERO4_SIZES, preloadHeroFirst, preloadHeroRest } from '@/components/common/heroImage'
 import { keepDotGroup } from '@/utils/typography'
 
@@ -61,6 +62,12 @@ const heroSlides = [
   },
 ]
 
+// 나침반 화면(WelcomeScreen): 이미 보여 주었는지(이 문서에서 한 번만), 보여 주는 시간, 사라지는 시간.
+// INTRO_MS는 나침반의 움직임 한 번(바늘이 북쪽에 멈추기까지 0.7초)에 맞춘 값이다. 줄이면 움직임이 도중에 끊긴다.
+let introShown = false
+const INTRO_MS = 720
+const EXIT_MS = 280
+
 // 최신 글 2개의 제목과 날짜
 type LatestPost = { title: string; date: string; slug: string }
 const toLatest = (entries: ListEntry[]): LatestPost[] =>
@@ -70,7 +77,9 @@ export const HomeTemplate = () => {
   // 첫 화면(나침반)이 도는 동안 바로 다음에 보일 그림을 미리 받아 둔다
   preloadHeroFirst()
   preloadHeroRest()
-  // 최신 글 목록을 이미 받아 두었으면(미리 받기, 다른 페이지에 갔다가 돌아온 경우) 나침반 화면 없이 바로 그린다
+  // 나침반 화면: 홈을 처음 열 때 한 번만 잠깐(INTRO_MS) 보여 준다. 다른 메뉴에 갔다가 돌아오면 건너뛴다.
+  const [intro] = useState(() => !introShown)
+  // 최신 글 목록을 이미 받아 두었으면(미리 받기, 다른 페이지에 갔다가 돌아온 경우) 기다리지 않고 바로 쓴다
   const [ready] = useState(() => {
     const news = peekList('news', 2)
     const notice = peekList('notice', 2)
@@ -79,277 +88,63 @@ export const HomeTemplate = () => {
   const [newsItems, setNewsItems] = useState<LatestPost[]>(ready?.news ?? [])
   const [noticeItems, setNoticeItems] = useState<LatestPost[]>(ready?.notice ?? [])
   const [isLoaded, setIsLoaded] = useState(!!ready)
-  const [showWelcome, setShowWelcome] = useState(!ready)
+  const [showWelcome, setShowWelcome] = useState(intro || !ready)
+  const [leaving, setLeaving] = useState(false) // 나침반이 사라지는 중(그 아래에 홈이 이미 그려져 있다)
   const [loadStartTime] = useState(() => Date.now())
   const [logoTapped, setLogoTapped] = useState(false)
 
-  // Loader: scattered data points that converge into an ordered ring (흩어진 자리는 처음 한 번만 정한다)
-  const [dataPoints] = useState(() => {
-    const N = 12
-    const ordered = Array.from({ length: N }, (_, i) => {
-      const a = (i / N) * Math.PI * 2 - Math.PI / 2
-      return [100 + Math.cos(a) * 43, 100 + Math.sin(a) * 43] as [number, number]
-    })
-    const rnd = (min: number, max: number) => min + Math.random() * (max - min)
-    return ordered.map(([ex, ey], i) => {
-      const w = Array.from({ length: 3 }, () => {
-        const a = rnd(0, Math.PI * 2)
-        const r = rnd(14, 72)
-        return [
-          Number((100 + Math.cos(a) * r).toFixed(1)),
-          Number((100 + Math.sin(a) * r).toFixed(1)),
-        ] as [number, number]
-      })
-      const [nx, ny] = ordered[(i + 1) % N]
-      return {
-        w,
-        ex: Number(ex.toFixed(1)), ey: Number(ey.toFixed(1)),
-        nx: Number(nx.toFixed(1)), ny: Number(ny.toFixed(1)),
-      }
-    })
-  })
-
   useEffect(() => {
-    if (ready) return
+    introShown = true
+    let timer = 0
+    let shownAt = 0 // 나침반이 실제로 화면에 그려진 때. 보여 주는 시간은 여기서부터 잰다(느린 기기에서 움직임이 잘리지 않게).
+    const frame = requestAnimationFrame(() => { shownAt = Date.now() })
+    const hide = () => {
+      setLeaving(true)
+      timer = window.setTimeout(() => setShowWelcome(false), EXIT_MS)
+    }
+    // 나침반을 내린다. 처음 여는 홈이면 INTRO_MS를 채우고, 목록이 그보다 늦으면 목록이 오는 대로 내린다.
+    // 처음이 아닌데 목록을 기다린 경우: 200ms 안에 왔으면 바로, 아니면 잠시 더 보여 주고 내린다.
+    const close = () => {
+      const elapsed = Date.now() - loadStartTime
+      const wait = intro ? INTRO_MS - (shownAt ? Date.now() - shownAt : 0) : elapsed < 200 ? 0 : 400
+      if (wait > 0) timer = window.setTimeout(hide, wait)
+      else hide()
+    }
+    const stop = () => {
+      cancelAnimationFrame(frame)
+      window.clearTimeout(timer)
+    }
+    if (ready) {
+      if (intro) timer = window.setTimeout(close, 0)
+      return stop
+    }
     // 뉴스와 공지를 동시에 받는다. 한쪽이 실패해도 다른 쪽은 보여 준다.
     const latest = (kind: 'news' | 'notice') => loadList(kind, 2).then(toLatest, (err) => {
       console.error('Failed to load home data:', err)
       return null
     })
+    let active = true
     Promise.all([latest('news'), latest('notice')]).then(([news, notice]) => {
+      if (!active) return
       if (news) setNewsItems(news)
       if (notice) setNoticeItems(notice)
       setIsLoaded(true)
-      const loadTime = Date.now() - loadStartTime
-      // 로딩이 200ms 이내면 바로 넘어감, 아니면 잠시 보여주고 페이드아웃
-      if (loadTime < 200) {
-        setShowWelcome(false)
-      } else {
-        setTimeout(() => setShowWelcome(false), 400)
-      }
+      close()
     })
-  }, [ready, loadStartTime])
+    return () => {
+      active = false
+      stop()
+    }
+  }, [intro, ready, loadStartTime])
 
   // Welcome Loading Screen - Clean Engineering Style (White Background)
-  if (showWelcome) {
-    return (
-      <div className="min-h-screen">
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-white">
-        {/* Background Pattern - Subtle Grid */}
-        <div className="absolute inset-0 opacity-[0.02]" 
-          style={{
-            backgroundImage: `
-              linear-gradient(to right, #D6B14D 1px, transparent 1px),
-              linear-gradient(to bottom, #D6B14D 1px, transparent 1px)
-            `,
-            backgroundSize: '60px 60px'
-          }}
-        />
-        
-        {/* Soft radial glow */}
-        <div 
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle at 50% 45%, rgba(214,177,77,0.03) 0%, transparent 50%)'
-          }}
-        />
-        
-        {/* Central Animation Container */}
-        <div className="relative flex flex-col items-center">
-          {/* Compass — data scattered, then aligned to a direction */}
-          <div className="relative w-[188px] h-[188px] mb-32">
-            {/* fixed indicator (does not rotate) */}
-            <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-px h-16 bg-[#B8962D] z-10">
-              <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#B8962D]" />
-            </div>
-
-            {/* knurled bezel */}
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 200"
-                 style={{ animation: 'cpDrift 18s linear infinite' }}>
-              <circle cx="100" cy="100" r="94" fill="none" stroke="#18181b"
-                      strokeWidth="8" opacity="0.12" strokeDasharray="3.2 6.5" />
-            </svg>
-
-            {/* dial face */}
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 200">
-              <defs>
-                <linearGradient id="cpFace" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="rgba(214,177,77,0.07)" />
-                  <stop offset="100%" stopColor="rgba(184,150,45,0.02)" />
-                </linearGradient>
-                <linearGradient id="cpNeedle" x1="50%" y1="0%" x2="50%" y2="100%">
-                  <stop offset="0%" stopColor="#E8D688" />
-                  <stop offset="100%" stopColor="#B8962D" />
-                </linearGradient>
-              </defs>
-              <circle cx="100" cy="100" r="88" fill="none" stroke="#D6B14D" strokeWidth="1" opacity="0.28" />
-              <circle cx="100" cy="100" r="58" fill="url(#cpFace)" stroke="#D6B14D" strokeWidth="1" opacity="0.38" />
-              <circle cx="100" cy="100" r="70" fill="none" stroke="#D6B14D" strokeWidth="0.6" opacity="0.16" />
-              <g stroke="#D6B14D">
-                {Array.from({ length: 36 }, (_, i) => {
-                  const major = i % 9 === 0
-                  const a = (i / 36) * Math.PI * 2 - Math.PI / 2
-                  const r1 = major ? 74 : 78
-                  return (
-                    <line key={i}
-                      x1={(100 + Math.cos(a) * r1).toFixed(2)} y1={(100 + Math.sin(a) * r1).toFixed(2)}
-                      x2={(100 + Math.cos(a) * 84).toFixed(2)} y2={(100 + Math.sin(a) * 84).toFixed(2)}
-                      strokeWidth={major ? 1.4 : 0.7} opacity={major ? 0.5 : 0.2} />
-                  )
-                })}
-              </g>
-              <g fontSize="11" fontWeight="700" fill="#9A7D1F" textAnchor="middle" letterSpacing="0.5">
-                <text x="100" y="40.5" style={{ animation: 'cpLock 5.2s ease-in-out infinite' }}>N</text>
-                <text x="163.5" y="104" opacity="0.26">E</text>
-                <text x="100" y="167.5" opacity="0.26">S</text>
-                <text x="36.5" y="104" opacity="0.26">W</text>
-              </g>
-              {/* ring of light released on lock */}
-              <circle cx="100" cy="100" r="58" fill="none" stroke="#D6B14D" strokeWidth="1.2"
-                      style={{ transformOrigin: '100px 100px', animation: 'cpFlash 5.2s ease-out infinite' }} />
-            </svg>
-
-            {/* data points: scattered -> ordered */}
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 200">
-              <g>
-                {dataPoints.map((d, i) => (
-                  <line key={`l-${i}`} x1={d.ex} y1={d.ey} x2={d.nx} y2={d.ny}
-                    stroke="#D6B14D" strokeWidth="0.6" strokeDasharray="60" strokeDashoffset="60"
-                    style={{ animation: 'cpDraw 5.2s ease-out infinite', animationDelay: `${i * 0.02}s` }} />
-                ))}
-              </g>
-              <g>
-                {dataPoints.map((d, i) => (
-                  <circle key={`d-${i}`} cx={d.w[0][0]} cy={d.w[0][1]} r="1.5" fill="#D6B14D">
-                    <animate attributeName="cx" dur="5.2s" repeatCount="indefinite"
-                      keyTimes="0;0.22;0.42;0.52;0.66;1"
-                      values={`${d.w[0][0]};${d.w[1][0]};${d.w[2][0]};${d.w[2][0]};${d.ex};${d.ex}`} />
-                    <animate attributeName="cy" dur="5.2s" repeatCount="indefinite"
-                      keyTimes="0;0.22;0.42;0.52;0.66;1"
-                      values={`${d.w[0][1]};${d.w[1][1]};${d.w[2][1]};${d.w[2][1]};${d.ey};${d.ey}`} />
-                    <animate attributeName="r" dur="5.2s" repeatCount="indefinite"
-                      keyTimes="0;0.42;0.52;0.66;0.74;1"
-                      values="1.5;1.7;1.8;2.9;2.2;2.4" />
-                    <animate attributeName="opacity" dur="5.2s" repeatCount="indefinite"
-                      keyTimes="0;0.22;0.42;0.52;0.66;0.74;1"
-                      values="0.16;0.22;0.3;0.4;1;0.85;0.9" />
-                  </circle>
-                ))}
-              </g>
-            </svg>
-
-            {/* needle */}
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 200">
-              <g style={{ transformOrigin: '100px 100px', animation: 'cpSeek 5.2s cubic-bezier(.65,0,.35,1) infinite' }}>
-                <path d="M100 52 L105.5 100 L100 108 L94.5 100 Z" fill="url(#cpNeedle)" />
-                <path d="M100 148 L94.5 100 L100 92 L105.5 100 Z" fill="#D6B14D" opacity="0.2" />
-              </g>
-              <circle cx="100" cy="100" r="6.2" fill="#D6B14D"
-                      style={{ transformOrigin: '100px 100px', animation: 'cpHub 5.2s ease-in-out infinite' }} />
-              <circle cx="100" cy="100" r="2.5" fill="#fff" opacity="0.92" />
-            </svg>
-          </div>
-          
-          {/* Text */}
-          <div className="text-center">
-            <h1 className="text-[25px] font-bold leading-none tracking-tight">
-              <span style={{ color: '#D6B14D' }}>FINDS</span>{' '}
-              <span className="text-gray-900">Lab</span>
-            </h1>
-            <div className="mt-13 text-[10px] md:text-[11px] font-semibold tracking-wide">
-              <span style={{ color: '#D6B14D' }}>F</span>
-              <span style={{ color: '#E8D688' }}>inancial </span>
-              <span style={{ color: '#D6B14D' }}>D</span>
-              <span style={{ color: '#E8D688' }}>ata </span>
-              <span style={{ color: '#D6B14D' }}>I</span>
-              <span style={{ color: '#E8D688' }}>ntelligence &amp; </span>
-              <span style={{ color: '#D6B14D' }}>S</span>
-              <span style={{ color: '#E8D688' }}>olutions </span>
-              <span className="text-gray-900/70">Laboratory</span>
-            </div>
-          </div>
-
-          {/* hairline progress */}
-          <div className="mt-24 w-168 h-px bg-[#e3ded8] overflow-hidden">
-            <span className="block h-full w-0 bg-[#D6B14D]"
-                  style={{ animation: 'cpFill 5.2s cubic-bezier(.4,0,.2,1) infinite' }} />
-          </div>
-
-          {/* Bottom decorative line */}
-          <div className="absolute -bottom-20 w-64 h-px bg-gradient-to-r from-transparent via-[#D6B14D]/20 to-transparent" />
-        </div>
-        
-        {/* Corner decorations - more subtle */}
-        <div className="absolute top-12 left-12 w-12 h-12 border-l border-t border-[#D6B14D]/10" />
-        <div className="absolute top-12 right-12 w-12 h-12 border-r border-t border-[#D6B14D]/10" />
-        <div className="absolute bottom-12 left-12 w-12 h-12 border-l border-b border-[#D6B14D]/10" />
-        <div className="absolute bottom-12 right-12 w-12 h-12 border-r border-b border-[#D6B14D]/10" />
-        
-        {/* CSS for spin animation */}
-        <style>{`
-          @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-          }
-          @keyframes pulse {
-            0%, 100% { opacity: 0.3; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.2); }
-          }
-          @keyframes cpDrift { to { transform: rotate(360deg); } }
-          @keyframes cpSeek {
-            /* 가속하며 두 바퀴 회전 */
-            0%   { transform: rotate(0deg);   animation-timing-function: cubic-bezier(.4,0,.9,.6); }
-            12%  { transform: rotate(150deg); animation-timing-function: linear; }
-            34%  { transform: rotate(520deg); animation-timing-function: cubic-bezier(.15,.6,.35,1); }
-            /* 정북을 살짝 지나침 */
-            54%  { transform: rotate(736deg); animation-timing-function: ease-in-out; }
-            /* 반대쪽으로 약하게, 점점 잦아들며 정북으로 수렴 */
-            63%  { transform: rotate(709deg); animation-timing-function: ease-in-out; }
-            71%  { transform: rotate(727deg); animation-timing-function: ease-in-out; }
-            78%  { transform: rotate(715deg); animation-timing-function: ease-in-out; }
-            84%  { transform: rotate(723deg); animation-timing-function: ease-in-out; }
-            88%  { transform: rotate(718deg); animation-timing-function: ease-in-out; }
-            91%  { transform: rotate(721deg); animation-timing-function: ease-in-out; }
-            94%  { transform: rotate(720deg); animation-timing-function: linear; }
-            /* 정북에서 정지 */
-            100% { transform: rotate(720deg); }
-          }
-          @keyframes cpLock {
-            0%, 48% { opacity: 0.26; }
-            56%     { opacity: 1; }
-            66%     { opacity: 0.55; }
-            76%     { opacity: 0.9; }
-            94%, 100% { opacity: 1; }
-          }
-          @keyframes cpHub {
-            0%, 48% { opacity: 0.55; }
-            57%     { opacity: 1; }
-            94%,100% { opacity: 0.9; }
-          }
-          @keyframes cpFlash {
-            0%, 50% { opacity: 0; transform: scale(0.5); }
-            57%     { opacity: 0.55; transform: scale(1); }
-            72%, 100% { opacity: 0; transform: scale(1.45); }
-          }
-          @keyframes cpDraw {
-            0%, 56% { opacity: 0; stroke-dashoffset: 60; }
-            74%     { opacity: 0.4; stroke-dashoffset: 0; }
-            100%    { opacity: 0.28; stroke-dashoffset: 0; }
-          }
-          @keyframes cpFill {
-            0% { width: 0; } 20% { width: 28%; } 45% { width: 58%; }
-            70% { width: 88%; } 94%, 100% { width: 100%; }
-          }
-          @media (prefers-reduced-motion: reduce) {
-            [style*="cpSeek"] { animation-duration: 14s !important; animation-timing-function: linear !important; }
-          }
-        `}</style>
-      </div>
-      </div>
-    )
-  }
+  // 나침반 화면은 홈과 같은 자리(맨 앞)에 두어, 사라지는 동안에도 다시 만들어지지 않는다(움직임이 처음부터 다시 돌지 않는다)
+  const welcome = showWelcome ? <WelcomeScreen leaving={leaving} /> : null
+  if (showWelcome && !leaving) return <>{welcome}<div className="min-h-screen" /></>
 
   return (
+    <>
+    {welcome}
     <div className="flex flex-col bg-white">
       {/* Hero Section - PC only */}
       <section className="hidden md:block relative px-16 md:px-20 py-24 md:py-40">
@@ -523,6 +318,7 @@ export const HomeTemplate = () => {
         </div>
       </section>
     </div>
+    </>
   )
 }
 
