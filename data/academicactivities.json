@@ -764,6 +764,62 @@
       "name_ko": "한국금융정보학회"
     },
     {
+      "id": 132,
+      "category": "membership",
+      "name": "Korea Management Engineers Society",
+      "name_ko": "한국경영공학회",
+      "type": "Lifetime Member",
+      "since": "2027-01-04"
+    },
+    {
+      "id": 133,
+      "category": "membership",
+      "name": "Korea Society of Management Information Systems (KMIS)",
+      "name_ko": "한국경영정보학회",
+      "type": "Lifetime Member",
+      "since": "2027-01-04"
+    },
+    {
+      "id": 134,
+      "category": "membership",
+      "name": "Korean Operations Research and Management Science Society (KORMS)",
+      "name_ko": "한국경영과학회",
+      "type": "Lifetime Member",
+      "since": "2027-01-04"
+    },
+    {
+      "id": 135,
+      "category": "membership",
+      "name": "Korean Institute of Information Technology (KIIT)",
+      "name_ko": "한국정보기술학회",
+      "type": "Lifetime Member",
+      "since": "2027-01-02"
+    },
+    {
+      "id": 136,
+      "category": "membership",
+      "name": "Korea Society of Computer and Information (KSCI)",
+      "name_ko": "한국컴퓨터정보학회",
+      "type": "Lifetime Member",
+      "since": "2027-01-02"
+    },
+    {
+      "id": 137,
+      "category": "membership",
+      "name": "Korean Association of Financial Engineering (KAFE)",
+      "name_ko": "한국금융공학회",
+      "type": "Lifetime Member",
+      "since": "2027-01-02"
+    },
+    {
+      "id": 138,
+      "category": "membership",
+      "name": "Korea Academia-Industrial Cooperation Society (KAIS)",
+      "name_ko": "한국산학기술학회",
+      "type": "Lifetime Member",
+      "since": "2027-01-02"
+    },
+    {
       "id": 82,
       "category": "chair",
       "name": "2026 Summer Conference of the Korean Institute of Information Technology, Session 1-OB",
