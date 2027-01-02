@@ -1,4 +1,4 @@
-import{j as v}from"./index-Czs631nF.js";import{r as d}from"./vendor-BOOd1V9y.js";const Y=14,ie=.07,z=.32,ce="attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}",se=`precision mediump float;
+import{j as v}from"./index-D__-sDy4.js";import{r as d}from"./vendor-BOOd1V9y.js";const Y=14,ie=.07,z=.32,ce="attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}",se=`precision mediump float;
 varying vec2 v;uniform sampler2D img,dep;uniform vec2 t;uniform float s;
 vec3 pal(float x){
   vec3 gold=vec3(.839,.694,.302),pale=vec3(1.,.93,.70),red=vec3(.675,.055,.055),
